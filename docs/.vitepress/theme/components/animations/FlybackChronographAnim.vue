@@ -30,8 +30,17 @@ let rafId: number | null = null
 let lastTs = 0
 let observer: IntersectionObserver | null = null
 let demoTimers: number[] = []
+let hammerSeqTimer: number | null = null
+
+function clearHammerSeqTimer() {
+  if (hammerSeqTimer !== null) {
+    window.clearTimeout(hammerSeqTimer)
+    hammerSeqTimer = null
+  }
+}
 
 function clearDemoTimers() {
+  clearHammerSeqTimer()
   for (const id of demoTimers) {
     window.clearTimeout(id)
   }
@@ -59,15 +68,27 @@ const secAngle = computed(() => (elapsed.value % 60) * 6)
 const minAngle = computed(() => ((elapsed.value / 60) % 60) * 6)
 const smallSecAngle = computed(() => (smallSec.value % 60) * 6)
 
-// Heart cam SVG path (cleft at top when rotation = 0)
+// True horological heart cam with clear concave cleft at phi = 0 (kappa(0) = -1.18 < 0)
+// and strictly monotonic radius on [0, pi]
+const HEART_R_MIN = 10
+const HEART_R_MAX = 32
+const HEART_EPS = 0.1
+const HEART_NORM = Math.sqrt(1 + HEART_EPS * HEART_EPS) - HEART_EPS
+
+function heartCamRadius(phi: number): number {
+  const s = Math.sin(phi / 2)
+  const u = (Math.sqrt(s * s + HEART_EPS * HEART_EPS) - HEART_EPS) / HEART_NORM
+  const shape = 1 - Math.pow(1 - u, 2.1)
+  return HEART_R_MIN + (HEART_R_MAX - HEART_R_MIN) * shape
+}
+
+// Heart cam SVG path (concave cleft at top 12 o'clock when rotation = 0)
 const heartCamPath = computed(() => {
   const pts: string[] = []
-  const steps = 72
-  const rMin = 15
-  const rMax = 30
+  const steps = 96
   for (let i = 0; i <= steps; i++) {
     const phi = (i / steps) * Math.PI * 2
-    const r = rMin + ((rMax - rMin) * (1 - Math.cos(phi))) / 2
+    const r = heartCamRadius(phi)
     const svgAngle = phi - Math.PI / 2
     const x = r * Math.cos(svgAngle)
     const y = r * Math.sin(svgAngle)
@@ -76,8 +97,23 @@ const heartCamPath = computed(() => {
   return pts.join(' ') + ' Z'
 })
 
-// Hammer Y offset: lifted at -46, strikes cleft at -20
-const hammerY = computed(() => (hammerStrike.value > 0.5 ? -21 : -44))
+// Exact top contact Y on the rotated heart cam directly below the hammer tip (x = 0, y < 0)
+const camTopContactY = computed(() => {
+  const phi = (-secAngle.value * Math.PI) / 180
+  return -heartCamRadius(phi)
+})
+
+// Hammer tip sits at local y = +4; lifted at -44 (tip at -40, clears rMax = 32),
+// seats at camTopContactY - 4 during reset strike or conflict contact (0 px gap)
+const hammerY = computed(() => {
+  if (state.value === 'conflict' && conflictFlash.value) {
+    return camTopContactY.value - 4
+  }
+  if (hammerStrike.value > 0.5) {
+    return camTopContactY.value - 4
+  }
+  return -44
+})
 // Flyback lever rotation: 0 deg at rest, -18 deg when pushing clutch open
 const flybackLeverAngle = computed(() =>
   mode.value === 'flyback' && state.value === 'flyback_hold' ? -18 : 0
@@ -109,7 +145,7 @@ function switchMode(newMode: WatchMode) {
   resetAll()
   if (newMode === 'flyback') {
     statusHint.value =
-      '已切换至「飞返计时模式」：走时中只需按一下 4 点位，杠杆强制脱开离合并敲击归零，松手立即开启下一段！'
+      '已切换至「飞返计时模式」：走时中只需按一下 4 点位，杠杆先强制脱开离合、随即归零锤压向心形凸轮回零，松手立即开启下一段！'
   } else {
     statusHint.value =
       '已切换至「普通计时模式」：必须按“2点暂停 → 4点归零 → 2点重启”三步操作；走时中误按 4 点将触发机械冲突！'
@@ -128,20 +164,34 @@ function pressPusher2() {
     activeStep.value = 1
     statusHint.value =
       mode.value === 'flyback'
-        ? '2 点位启动：垂直离合器啮合，计时秒针开始走时。现在可直接按 4 点位体验飞返！'
-        : '2 点位启动：垂直离合器啮合，计时秒针走时中。若此时误按 4 点位将发生机械冲突。'
+        ? '2 点位启动：垂直离合器向下贴合啮合，计时秒针开始走时。现在可直接按 4 点位体验飞返！'
+        : '2 点位启动：垂直离合器向下贴合啮合，计时秒针走时中。若此时误按 4 点位将发生机械冲突。'
   } else if (state.value === 'running' || state.value === 'conflict') {
     state.value = 'paused'
     clutchEngaged.value = false
+    hammerStrike.value = 0
     activeStep.value = mode.value === 'standard' ? 2 : 0
     statusHint.value =
-      '2 点位暂停：垂直离合器脱开，计时针停走。此时可安全按 4 点位归零。'
+      '2 点位暂停：垂直离合器向上抬起脱开，计时针停走。此时可安全按 4 点位归零。'
   }
 }
 
-function holdPusher4() {
-  clearDemoTimers()
+function holdPusher4(fromDemo = false) {
+  if (!fromDemo) {
+    clearDemoTimers()
+  } else {
+    clearHammerSeqTimer()
+  }
   pusher4Pressed.value = true
+
+  if (state.value === 'conflict') {
+    conflictFlash.value = true
+    hammerStrike.value = 0.5
+    statusHint.value =
+      '⚠️ 仍处于机械冲突拦截态：离合器尚未脱开，继续强按 4 点位会顶伤锁止/归零杠杆与心形凸轮！请先按 2 点位暂停。'
+    return
+  }
+
   conflictFlash.value = false
 
   if (state.value === 'idle') {
@@ -164,8 +214,8 @@ function holdPusher4() {
     activeStep.value = mode.value === 'standard' ? 3 : 0
     statusHint.value =
       mode.value === 'standard'
-        ? '4 点位归零完成（第 2 步）：离合已提前脱开，归零锤安全敲击心形凸轮回零。需再按 2 点位才能重启。'
-        : '4 点位归零完成：离合脱开，归零锤将秒针敲回 12 点位。'
+        ? '4 点位归零完成（第 2 步）：离合已提前脱开，归零锤安全压向心形凸轮回零。需再按 2 点位才能重启。'
+        : '4 点位归零完成：离合脱开，归零锤将秒针压回 12 点位待命。'
     return
   }
 
@@ -179,48 +229,68 @@ function holdPusher4() {
       })
       if (lapRecords.value.length > 4) lapRecords.value.pop()
 
+      // Step A: disengage clutch first; Step B (65ms later): hammer strikes heart cam to zero
       state.value = 'flyback_hold'
       clutchEngaged.value = false
-      hammerStrike.value = 1
-      elapsed.value = 0
+      hammerStrike.value = 0
       activeStep.value = 2
       statusHint.value =
-        '按住 4 点位（待命）：专用飞返杠杆强制脱开离合器，归零锤同时敲击心形凸轮瞬时回零，松手即起跑！'
+        '按住 4 点位（待命）：专用飞返杠杆先强制脱开离合器，紧接着归零锤压向心形凸轮凹槽瞬时回零，松手即起跑！'
+
+      hammerSeqTimer = window.setTimeout(() => {
+        hammerSeqTimer = null
+        if (state.value === 'flyback_hold') {
+          elapsed.value = 0
+          hammerStrike.value = 1
+        }
+      }, 65)
     } else {
       // Standard chrono conflict!
       state.value = 'conflict'
       conflictFlash.value = true
+      hammerStrike.value = 0.5
       activeStep.value = 2
       statusHint.value =
-        '⚠️ 机械冲突拦截：普通计时离合器仍处于啮合状态！强行按 4 点位会导致归零锤顶撞心形凸轮与齿轮。请先按 2 点位暂停！'
+        '⚠️ 机械冲突拦截：普通计时离合器仍处于啮合状态！现代机芯多靠防误触锁止杆阻挡，强行按 4 点位会导致归零锤顶撞心形凸轮与杠杆。请先按 2 点位暂停！'
     }
   }
 }
 
-function releasePusher4() {
+function releasePusher4(fromDemo = false) {
+  if (!fromDemo && !pusher4Pressed.value && state.value !== 'flyback_hold') return
   pusher4Pressed.value = false
+
+  if (state.value === 'conflict') {
+    return
+  }
+
   if (state.value === 'flyback_hold') {
+    clearHammerSeqTimer()
+    elapsed.value = 0
     hammerStrike.value = 0
     clutchEngaged.value = true
     state.value = 'running'
     activeStep.value = 3
     statusHint.value =
-      '松开 4 点位：归零锤抬起，垂直离合器瞬间重新咬合，下一航段无缝起跑！'
+      '松开 4 点位：归零锤抬起，垂直离合器瞬间重新向下贴合咬合，下一航段无缝起跑！'
   } else if (state.value === 'paused' || state.value === 'idle') {
     hammerStrike.value = 0
+    if (state.value === 'paused' && elapsed.value === 0) {
+      state.value = 'idle'
+    }
   }
 }
 
 function clickPusher4Once() {
-  holdPusher4()
+  holdPusher4(true)
   if (mode.value === 'flyback' && state.value === 'flyback_hold') {
     const id = window.setTimeout(() => {
-      releasePusher4()
+      releasePusher4(true)
     }, 520)
     demoTimers.push(id)
   } else {
     const id = window.setTimeout(() => {
-      releasePusher4()
+      releasePusher4(true)
     }, 220)
     demoTimers.push(id)
   }
@@ -236,15 +306,16 @@ function runFlybackDemo() {
   statusHint.value = '自动演示 [1/3]：2 点位启动第一段计时...'
 
   const t1 = window.setTimeout(() => {
-    // Step 2: hold 4H (flyback zero & hold)
-    holdPusher4()
-    statusHint.value = '自动演示 [2/3]：走时中直接按住 4 点位 — 杠杆脱开离合 + 锤击心形轮归零待命！'
+    // Step 2: hold 4H (flyback disengage clutch -> hammer zero & hold)
+    holdPusher4(true)
+    statusHint.value =
+      '自动演示 [2/3]：走时中直接按住 4 点位 — 杠杆先脱开离合，紧接着归零锤压向心形凸轮归零待命！'
   }, 1800)
 
   const t2 = window.setTimeout(() => {
     // Step 3: release 4H (instant restart)
-    releasePusher4()
-    statusHint.value = '自动演示 [3/3]：松开 4 点位 — 离合瞬间重新啮合，第二段无缝起跑！'
+    releasePusher4(true)
+    statusHint.value = '自动演示 [3/3]：松开 4 点位 — 归零锤抬起、离合瞬间重新啮合，第二段无缝起跑！'
   }, 2800)
 
   demoTimers.push(t1, t2)
@@ -261,30 +332,42 @@ function selectStep(step: number) {
         state.value = 'running'
         clutchEngaged.value = true
       }
-      holdPusher4()
+      holdPusher4(true)
     } else if (step === 3) {
       if (state.value !== 'flyback_hold') {
         elapsed.value = 4.25
         state.value = 'running'
         clutchEngaged.value = true
-        holdPusher4()
+        holdPusher4(true)
       }
-      const id = window.setTimeout(() => releasePusher4(), 160)
+      const id = window.setTimeout(() => releasePusher4(true), 220)
       demoTimers.push(id)
     }
   } else {
     if (step === 1) {
-      if (state.value !== 'running') pressPusher2()
+      if (state.value === 'conflict') {
+        conflictFlash.value = false
+        hammerStrike.value = 0
+        state.value = 'running'
+        clutchEngaged.value = true
+        activeStep.value = 1
+        statusHint.value =
+          '2 点位启动：垂直离合器向下贴合啮合，计时秒针走时中。若此时误按 4 点位将发生机械冲突。'
+      } else if (state.value !== 'running') {
+        pressPusher2()
+      }
     } else if (step === 2) {
       if (state.value === 'idle') {
         elapsed.value = 3.5
         state.value = 'running'
         clutchEngaged.value = true
       }
-      if (state.value === 'running') pressPusher2()
+      if (state.value === 'running' || state.value === 'conflict') pressPusher2()
     } else if (step === 3) {
       if (state.value !== 'paused') {
         elapsed.value = 3.5
+        conflictFlash.value = false
+        hammerStrike.value = 0
         state.value = 'paused'
         clutchEngaged.value = false
       }
@@ -332,7 +415,7 @@ onBeforeUnmount(() => {
       <div>
         <div class="fb-title">飞返计时 vs 普通计时：双视图机械原理对比</div>
         <div class="fb-subtitle">
-          切换模式并点击表壳 2 点 / 4 点位按钮（飞返模式支持“按住归零、松手瞬走”交互）
+          切换模式并点击表壳 2 点 / 4 点位按钮（以现代主流垂直离合架构为例；飞返模式支持“按住归零、松手瞬走”交互）
         </div>
       </div>
       <div class="fb-mode-tabs">
@@ -358,16 +441,16 @@ onBeforeUnmount(() => {
     <div class="fb-toolbar">
       <div class="fb-btn-group">
         <button type="button" class="fb-btn primary" @click="pressPusher2">
-          {{ state === 'running' ? '2点位 暂停' : '2点位 启动' }}
+          {{ state === 'running' || state === 'conflict' ? '2点位 暂停' : '2点位 启动' }}
         </button>
         <button
           type="button"
           class="fb-btn accent"
-          @mousedown="holdPusher4"
-          @mouseup="releasePusher4"
-          @mouseleave="releasePusher4"
-          @touchstart.prevent="holdPusher4"
-          @touchend.prevent="releasePusher4"
+          @mousedown="holdPusher4()"
+          @mouseup="releasePusher4()"
+          @mouseleave="releasePusher4()"
+          @touchstart.prevent="holdPusher4()"
+          @touchend.prevent="releasePusher4()"
         >
           4点位 {{ mode === 'flyback' ? '飞返（按住/松手）' : '归零' }}
         </button>
@@ -498,11 +581,11 @@ onBeforeUnmount(() => {
             <g
               class="fb-pusher"
               :transform="`translate(${pusher4Pressed ? -3 : 0}, ${pusher4Pressed ? -2 : 0})`"
-              @mousedown="holdPusher4"
-              @mouseup="releasePusher4"
-              @mouseleave="releasePusher4"
-              @touchstart.prevent="holdPusher4"
-              @touchend.prevent="releasePusher4"
+              @mousedown="holdPusher4()"
+              @mouseup="releasePusher4()"
+              @mouseleave="releasePusher4()"
+              @touchstart.prevent="holdPusher4()"
+              @touchend.prevent="releasePusher4()"
             >
               <rect
                 x="222"
@@ -612,7 +695,7 @@ onBeforeUnmount(() => {
       <!-- Right: Micro Movement View -->
       <div class="fb-panel">
         <div class="fb-panel-head">
-          <span class="fb-panel-label">机芯微观透视（离合 + 归零锤）</span>
+          <span class="fb-panel-label">机芯微观透视（以垂直离合为例）</span>
           <span
             class="fb-iso-pill"
             :class="{
@@ -636,15 +719,15 @@ onBeforeUnmount(() => {
 
             <!-- Vertical Clutch Assembly (Bottom Half) -->
             <g transform="translate(140, 208)">
-              <text x="0" y="-42" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">
-                垂直离合器（Vertical Clutch）
+              <text x="0" y="-42" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600">
+                垂直离合器（以现代垂直离合为例）
               </text>
               <!-- Driving wheel (always rotating subtly) -->
               <rect x="-42" y="16" width="84" height="10" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.2" />
               <text x="52" y="24" fill="#64748b" font-size="8.5">主动轮</text>
 
               <!-- Driven chrono wheel (moves down to engage, up to disengage) -->
-              <g :transform="`translate(0, ${clutchEngaged ? 0 : -16})`">
+              <g class="fb-mech-smooth" :transform="`translate(0, ${clutchEngaged ? 0 : -16})`">
                 <rect
                   x="-38"
                   y="4"
@@ -673,8 +756,8 @@ onBeforeUnmount(() => {
                   conflictFlash
                     ? '离合咬死中 — 严禁强行归零！'
                     : clutchEngaged
-                      ? '▲ 贴合传力中（走时）'
-                      : '▼ 摩擦盘抬起脱开（安全归零态）'
+                      ? '▼ 向下贴合传力中（走时）'
+                      : '▲ 摩擦盘向上抬起脱开（安全归零态）'
                 }}
               </text>
             </g>
@@ -682,6 +765,7 @@ onBeforeUnmount(() => {
             <!-- Flyback Lever linking 4H pusher to Clutch & Hammer -->
             <g
               v-if="mode === 'flyback'"
+              class="fb-mech-smooth"
               :transform="`translate(215, 145) rotate(${flybackLeverAngle})`"
             >
               <path
@@ -714,19 +798,19 @@ onBeforeUnmount(() => {
               </g>
 
               <!-- Reset Hammer -->
-              <g :transform="`translate(0, ${hammerY})`">
+              <g class="fb-mech-smooth" :transform="`translate(0, ${hammerY.toFixed(1)})`">
                 <path
-                  d="M -18 -14 L 18 -14 L 6 4 L -6 4 Z"
-                  :fill="hammerStrike > 0.5 ? '#f59e0b' : '#475569'"
-                  :stroke="hammerStrike > 0.5 ? '#fde047' : '#cbd5e1'"
+                  d="M -14 -16 L 14 -16 L 4 -2 L 0 4 L -4 -2 Z"
+                  :fill="conflictFlash ? '#9f1239' : hammerStrike > 0.5 ? '#f59e0b' : '#475569'"
+                  :stroke="conflictFlash ? '#fda4af' : hammerStrike > 0.5 ? '#fde047' : '#cbd5e1'"
                   stroke-width="1.5"
                 />
               </g>
 
-              <!-- Conflict spark if standard mode mis-clicked -->
-              <g v-if="conflictFlash">
-                <circle cx="0" cy="-22" r="14" fill="rgba(244,63,94,0.28)" stroke="#f43f5e" stroke-width="1.5" />
-                <text x="0" y="-19" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="800">
+              <!-- Conflict spark positioned right at hammer-cam contact point -->
+              <g v-if="conflictFlash" :transform="`translate(0, ${camTopContactY.toFixed(1)})`">
+                <circle cx="0" cy="0" r="13" fill="rgba(244,63,94,0.32)" stroke="#f43f5e" stroke-width="1.5" />
+                <text x="0" y="3.5" text-anchor="middle" fill="#fda4af" font-size="9.5" font-weight="800">
                   撞击!
                 </text>
               </g>
@@ -953,6 +1037,10 @@ onBeforeUnmount(() => {
 
 .fb-pusher {
   cursor: pointer;
+}
+
+.fb-mech-smooth {
+  transition: transform 0.12s ease-out;
 }
 
 .fb-readouts {

@@ -222,7 +222,7 @@ export const WATCH_PARTS: WatchPartInfo[] = [
     categoryLabel: '内部核心',
     anchor: '#part-balance-wheel',
     summary:
-      '机芯调速机构中的环形飞轮部件，在擒纵机构推动与游丝牵引下围绕摆轴高速往复摆动（常见每小时摆动 21,600 次或 28,800 次），把发条能量切割成均匀的时间单位。',
+      '机芯调速机构中的环形飞轮部件，在擒纵机构推动与游丝牵引下围绕摆轴高速往复摆动，常见振频为每小时 21,600 次半摆动（3 Hz，每秒 6 拍）或 28,800 次半摆动（4 Hz，每秒 8 拍），把发条能量切割成均匀的时间单位。',
     relationNote:
       '摆轮与游丝共同构成机械表的“心脏”；贴耳听到的规律“滴答”声，就源于摆轮往复摆动时擒纵叉与擒纵轮的周期性锁放。',
     businessTip:
@@ -248,7 +248,7 @@ export const WATCH_PARTS: WatchPartInfo[] = [
       '腕表若突然出现每天快几分钟甚至几十分钟，最常见原因之一就是游丝受磁粘连变形，通常需先消磁再复测走时。',
     focusCamera: {
       position: [-0.92, 1.05, 1.22],
-      target: [-0.38, -0.02, 0.52],
+      target: [-0.38, -0.045, 0.52],
       preferMode: 'movement'
     }
   }

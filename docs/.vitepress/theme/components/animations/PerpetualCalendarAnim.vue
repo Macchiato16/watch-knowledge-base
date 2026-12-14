@@ -297,27 +297,71 @@ const leapAngleDeg = computed(() => {
   return yearFloat * 90
 })
 
-// 探针深入程度（0=悬空待机，1=完全落入当前月凹槽）
+// 探针深入程度（0=待机悬停于凸轮外缘 R=114，1=完全落入当前月凹槽底部）
 const probeDropRatio = computed(() => {
-  if (phase.value === 0) return 0.15
-  if (phase.value === 1) return 0.15 + 0.85 * easeInOut(phaseProgress.value)
+  if (phase.value === 0) return 0
+  if (phase.value === 1) return easeInOut(phaseProgress.value)
   if (phase.value === 2) return 1
-  if (phase.value === 3) return 1 - 0.85 * easeInOut(phaseProgress.value)
-  return 0.15
+  if (phase.value === 3) return 1 - easeInOut(phaseProgress.value)
+  return 0
 })
 
-// 探针当前与凸轮中心的半径距离
-const probeTargetR = computed(() => {
-  const notchR = radiusForDays(activeScenario.value.daysInMonth)
-  const restR = 114
-  return restR - (restR - notchR) * probeDropRatio.value
-})
+// 采样大杠杆与探针精确刚体几何参数
+const CAM_CENTER = { x: 175, y: 190 }
+const LEVER_PIVOT = { x: 260, y: 76 }
+const PROBE_ARM_LEN = 116
+const PROBE_REST_R = 114
 
-// 采样大杠杆旋转角度（以支点 (340, 82) 为中心，逆时针下压使探针深入凸轮）
-// 槽越深（28天 R=62），摆角越大
+interface ProbeSolution {
+  x: number
+  y: number
+  leverDeg: number
+}
+
+// 精确反解圆弧交点：探针随大杠杆绕支点 (260, 76) 刚体旋转，半径 L=116 与凸轮圆心 (175, 190) 半径 r 的交点
+function solveProbeContact(r: number): ProbeSolution {
+  const dx = LEVER_PIVOT.x - CAM_CENTER.x
+  const dy = LEVER_PIVOT.y - CAM_CENTER.y
+  const d = Math.hypot(dx, dy)
+  const a = (r * r - PROBE_ARM_LEN * PROBE_ARM_LEN + d * d) / (2 * d)
+  const h = Math.sqrt(Math.max(0, r * r - a * a))
+  const xm = CAM_CENTER.x + (a * dx) / d
+  const ym = CAM_CENTER.y + (a * dy) / d
+  const rx = (-dy * h) / d
+  const ry = (dx * h) / d
+  const p1 = { x: xm + rx, y: ym + ry }
+  const p2 = { x: xm - rx, y: ym - ry }
+  // 选取靠近凸轮 3 点钟方向 (175 + r, 190) 的交点
+  const refX = CAM_CENTER.x + r
+  const refY = CAM_CENTER.y
+  const d1 = Math.hypot(p1.x - refX, p1.y - refY)
+  const d2 = Math.hypot(p2.x - refX, p2.y - refY)
+  const pt = d1 < d2 ? p1 : p2
+  const leverDeg = (Math.atan2(pt.y - LEVER_PIVOT.y, pt.x - LEVER_PIVOT.x) * 180) / Math.PI
+  return { x: pt.x, y: pt.y, leverDeg }
+}
+
+// 待机位 (R=114) 探针在杠杆局部坐标系中的基准位置（旋转角 0° 时）
+const REST_PROBE = solveProbeContact(PROBE_REST_R)
+
+// 采样大杠杆旋转角度（以支点 (260, 76) 为中心，SVG 顺时针正角使下垂左臂向左压入凸轮凹槽）
+// 槽越深（28天 R=62），反解出的正向摆角越大（31d:+6.05°, 30d:+12.01°, 29d:+18.93°, 28d:+25.91°）
 const leverAngleDeg = computed(() => {
-  const maxSwing = (114 - radiusForDays(activeScenario.value.daysInMonth)) * 0.36
-  return -maxSwing * probeDropRatio.value
+  const targetR = radiusForDays(activeScenario.value.daysInMonth)
+  const target = solveProbeContact(targetR)
+  const fullSwingDeg = target.leverDeg - REST_PROBE.leverDeg
+  return fullSwingDeg * probeDropRatio.value
+})
+
+// 探针尖端在世界坐标系中的实时坐标（用于绘制水平标注文字与辅助对齐验证）
+const probeWorldPos = computed(() => {
+  const rad = (leverAngleDeg.value * Math.PI) / 180
+  const dx = REST_PROBE.x - LEVER_PIVOT.x
+  const dy = REST_PROBE.y - LEVER_PIVOT.y
+  return {
+    x: LEVER_PIVOT.x + dx * Math.cos(rad) - dy * Math.sin(rad),
+    y: LEVER_PIVOT.y + dx * Math.sin(rad) + dy * Math.cos(rad)
+  }
 })
 
 // 31 齿日历环旋转角度：初始让 daysInMonth 对齐 12 点钟窗；第 3 步跳过 jumpTeeth 格到达 1 日
@@ -468,7 +512,7 @@ onBeforeUnmount(() => {
           </g>
           <!-- 3 点钟采样基准线 -->
           <line x1="230" y1="190" x2="305" y2="190" stroke="rgba(251,191,36,0.28)" stroke-dasharray="3 3" />
-          <text x="175" y="54" text-anchor="middle" class="svg-label">48 个月阶梯凸轮（4 年一圈）</text>
+          <text x="155" y="42" text-anchor="middle" class="svg-label">48 个月阶梯凸轮（4 年一圈）</text>
         </g>
 
         <!-- 2. 闰年指示盘（左下 cx=92, cy=335） -->
@@ -515,7 +559,7 @@ onBeforeUnmount(() => {
           <!-- 12 点钟日期读数窗口框 -->
           <rect x="528" y="96" width="34" height="28" rx="5" fill="none" stroke="#f8fafc" stroke-width="2" />
           <polygon points="545,76 539,86 551,86" fill="#f8fafc" />
-          <text x="545" y="54" text-anchor="middle" class="svg-label">31 齿日历环（12点位读数窗）</text>
+          <text x="545" y="42" text-anchor="middle" class="svg-label">31 齿日历环（12点位读数窗）</text>
           <!-- 环心状态显示 -->
           <text x="545" y="194" text-anchor="middle" class="svg-ring-center-title">跨跳格数</text>
           <text x="545" y="218" text-anchor="middle" class="svg-ring-center-val" :fill="activeScenario.color">
@@ -523,46 +567,65 @@ onBeforeUnmount(() => {
           </text>
         </g>
 
-        <!-- 4. 采样大杠杆与探针（支点 cx=340, cy=82） -->
+        <!-- 4. 采样大杠杆与一体式探针（支点 cx=260, cy=76） -->
         <g>
-          <!-- 支点宝石轴承 -->
-          <circle cx="340" cy="82" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
-          <circle cx="340" cy="82" r="4" fill="#fb7185" />
-          <text x="340" y="62" text-anchor="middle" class="svg-label">大杠杆支点</text>
-
-          <g :transform="`rotate(${leverAngleDeg} 340 82)`">
-            <!-- 左臂：通往凸轮 3 点钟方向 -->
+          <g :transform="`rotate(${leverAngleDeg.toFixed(3)} ${LEVER_PIVOT.x} ${LEVER_PIVOT.y})`">
+            <!-- 左臂：从支点 (260,76) 刚体延伸至探针基准点 REST_PROBE (288.99, 188.32) -->
             <path
-              d="M 340 82 L 308 188 L 288 190"
+              :d="`M ${LEVER_PIVOT.x} ${LEVER_PIVOT.y} L 298 156 L ${REST_PROBE.x.toFixed(2)} ${REST_PROBE.y.toFixed(2)}`"
               fill="none"
               stroke="#e2e8f0"
               stroke-width="6"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
-            <!-- 右臂：通往日历环拨齿区 -->
+            <!-- 右臂：通往 31 齿日历环左侧拨齿区 -->
             <path
-              d="M 340 82 L 420 156 L 444 176"
+              :d="`M ${LEVER_PIVOT.x} ${LEVER_PIVOT.y} L 368 104 L 444 134`"
               fill="none"
               stroke="#cbd5e1"
               stroke-width="5"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
-            <!-- 拨日爪（靠近 31 齿日历环左侧齿牙） -->
-            <polygon points="440,172 454,180 442,186" fill="#fbbf24" />
+            <!-- 拨日爪（随杠杆同步蓄力，并在第 4 步释能拨齿） -->
+            <polygon
+              points="438,128 456,138 441,143"
+              :fill="phase === 3 ? '#34d399' : '#fbbf24'"
+              stroke="#0f172a"
+              stroke-width="0.9"
+            />
+            <!-- 刚体绑定的红宝石探针触头（直接位于杠杆左臂末端，零错位落入凸轮凹槽） -->
+            <circle
+              :cx="REST_PROBE.x.toFixed(2)"
+              :cy="REST_PROBE.y.toFixed(2)"
+              r="5.5"
+              :fill="activeScenario.color"
+              stroke="#0f172a"
+              stroke-width="1.6"
+            />
+            <circle
+              :cx="REST_PROBE.x.toFixed(2)"
+              :cy="REST_PROBE.y.toFixed(2)"
+              r="2"
+              fill="#f8fafc"
+            />
           </g>
 
-          <!-- 动态探针指示点（直观落入凸轮槽底） -->
-          <circle
-            :cx="175 + probeTargetR"
-            cy="190"
-            r="5.5"
+          <!-- 支点宝石轴承（绘于杠杆之上） -->
+          <circle :cx="LEVER_PIVOT.x" :cy="LEVER_PIVOT.y" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <circle :cx="LEVER_PIVOT.x" :cy="LEVER_PIVOT.y" r="4" fill="#fb7185" />
+          <text :x="LEVER_PIVOT.x + 18" :y="LEVER_PIVOT.y - 4" text-anchor="start" class="svg-label">大杠杆支点</text>
+
+          <!-- 探针实时水平标签 -->
+          <text
+            :x="(probeWorldPos.x + 11).toFixed(1)"
+            :y="(probeWorldPos.y + 18).toFixed(1)"
+            class="svg-sub"
             :fill="activeScenario.color"
-            stroke="#0f172a"
-            stroke-width="1.5"
-          />
-          <text :x="175 + probeTargetR + 10" y="210" class="svg-sub" :fill="activeScenario.color">探针</text>
+          >
+            探针
+          </text>
         </g>
 
         <!-- 图例 -->

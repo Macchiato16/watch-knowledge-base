@@ -10,26 +10,43 @@ const activeStep = ref<number>(0)
 const isVisible = ref<boolean>(true)
 const speedMultiplier = ref<number>(1)
 
+// Independent mechanical clamp state (stays true even if chronograph is paused while split!)
+const isSplitClamped = ref<boolean>(false)
+// Isolator toggle: true = modern isolator (roller physically lifted clear when clamped); false = classic friction climb
+const isolatorEnabled = ref<boolean>(true)
+// Highlights hint bar when a red-line operation (reset while running or clamped) is blocked
+const resetWarning = ref<boolean>(false)
+
 // Elapsed times in seconds
 const primaryTime = ref<number>(0)
 const splitTime = ref<number>(0)
 const splitRecords = ref<{ label: string; value: number }[]>([])
 const statusHint = ref<string>('点击「2点位 启动」或下方第 1 步，观察双针同步走时')
 
-// Snap animation state (when clamp opens and split hand catches up to primary)
+// Snap animation state (shortest mod 60s arc when clamp opens and split hand catches up)
 const snapProgress = ref<number>(1)
 const snapStartSplit = ref<number>(0)
+const snapBasePrimary = ref<number>(0)
+const snapArcSec = ref<number>(0)
+const snapReturnPhase = ref<'running' | 'paused'>('running')
 
 let rafId: number | null = null
 let lastTimestamp = 0
 let observer: IntersectionObserver | null = null
+let step4Timer: number | null = null
 
 const isRunning = computed(() => phase.value === 'running' || phase.value === 'split' || phase.value === 'snapping')
-const isClamped = computed(() => phase.value === 'split')
+const isClamped = computed(() => isSplitClamped.value)
+const isIsolated = computed(() => isolatorEnabled.value && isSplitClamped.value)
+
+// Shortest signed difference modulo 60 seconds in [-30, +30)
+function shortestMod60(diffSec: number): number {
+  return ((((diffSec % 60) + 90) % 60) - 30)
+}
 
 // Angles in degrees (0 = 12 o'clock, clockwise positive)
-const primaryAngle = computed(() => (primaryTime.value % 60) * 6)
-const splitAngle = computed(() => (splitTime.value % 60) * 6)
+const primaryAngle = computed(() => ((((primaryTime.value % 60) + 60) % 60) * 6))
+const splitAngle = computed(() => ((((splitTime.value % 60) + 60) % 60) * 6))
 
 // Relative angle between heart cam (primary) and ruby roller (split) in radians
 const deltaRad = computed(() => {
@@ -37,18 +54,28 @@ const deltaRad = computed(() => {
   return (diffDeg * Math.PI) / 180
 })
 
-// Heart cam radius function: cleft at phi=0 (R_min=20), peak at phi=PI (R_max=42)
-const R_MIN = 20
+// True horological concave heart cam:
+// r(phi) = R_MIN + (R_MAX - R_MIN) * (1 - exp(-K * sin^2(phi/2))) / (1 - exp(-K))
+// Strictly monotonic r'(phi) > 0 on (0, pi), concave cleft at phi=0 with kappa(0) = -0.1228 < 0
+const R_MIN = 15
 const R_MAX = 42
-const ROLLER_R = 5.5
+const HEART_K = 3.0
+const HEART_DENOM = 1 - Math.exp(-HEART_K)
+const ROLLER_R = 5.0
+const ISOLATED_ROLLER_DIST = R_MAX + ROLLER_R + 7 // 54px: clearly detached above R_MAX (42px)
+
+function heartCamRadius(phi: number): number {
+  const s = Math.sin(phi / 2)
+  return R_MIN + ((R_MAX - R_MIN) * (1 - Math.exp(-HEART_K * s * s))) / HEART_DENOM
+}
 
 const heartCamPath = computed(() => {
   const pts: string[] = []
-  const steps = 72
+  const steps = 96
   for (let i = 0; i <= steps; i++) {
     const phi = (i / steps) * Math.PI * 2
     // Cleft at top (-PI/2 in SVG coords) when cam rotation = 0
-    const r = R_MIN + ((R_MAX - R_MIN) * (1 - Math.cos(phi))) / 2
+    const r = heartCamRadius(phi)
     const svgAngle = phi - Math.PI / 2
     const x = r * Math.cos(svgAngle)
     const y = r * Math.sin(svgAngle)
@@ -58,14 +85,19 @@ const heartCamPath = computed(() => {
 })
 
 // Ruby roller distance from center along split-wheel axis
+// When modern isolator is active & clamped, isolator lifts roller clear off the cam (0 friction drag)
 const rollerRadialDist = computed(() => {
-  const r = R_MIN + ((R_MAX - R_MIN) * (1 - Math.cos(deltaRad.value))) / 2
-  return r + ROLLER_R
+  if (isIsolated.value) {
+    return ISOLATED_ROLLER_DIST
+  }
+  return heartCamRadius(deltaRad.value) + ROLLER_R
 })
 
-// Spring tension percentage (0% at cleft, 100% at peak)
+// Spring tension / cam friction load percentage (0% at cleft, 100% at peak; 0% friction when isolated)
 const springTensionPct = computed(() => {
-  return Math.round(((1 - Math.cos(deltaRad.value)) / 2) * 100)
+  if (isIsolated.value) return 0
+  const r = heartCamRadius(deltaRad.value)
+  return Math.round(((r - R_MIN) / (R_MAX - R_MIN)) * 100)
 })
 
 // Pincer clamp opening angle (0 = closed gripping wheel, 14 = open)
@@ -82,10 +114,28 @@ const smallSecondsTime = ref<number>(0)
 const smallSecondsAngle = computed(() => (smallSecondsTime.value % 60) * 6)
 
 function formatSec(sec: number): string {
-  const mins = Math.floor(sec / 60)
-  const rem = sec % 60
+  const safe = Math.max(0, sec)
+  const mins = Math.floor(safe / 60)
+  const rem = safe % 60
   const s = rem.toFixed(2).padStart(5, '0')
   return mins > 0 ? `${String(mins).padStart(2, '0')}:${s}` : `${s}s`
+}
+
+function clearStep4Timer() {
+  if (step4Timer !== null) {
+    window.clearTimeout(step4Timer)
+    step4Timer = null
+  }
+}
+
+function beginSnap(returnTo: 'running' | 'paused') {
+  isSplitClamped.value = false
+  snapStartSplit.value = splitTime.value
+  snapBasePrimary.value = primaryTime.value
+  snapArcSec.value = shortestMod60(primaryTime.value - splitTime.value)
+  snapReturnPhase.value = returnTo
+  snapProgress.value = 0
+  phase.value = 'snapping'
 }
 
 function tick(now: number) {
@@ -104,16 +154,21 @@ function tick(now: number) {
       primaryTime.value += dt * speedMultiplier.value
       // splitTime stays frozen!
     } else if (phase.value === 'snapping') {
-      primaryTime.value += dt * speedMultiplier.value
-      snapProgress.value = Math.min(1, snapProgress.value + dt / 0.22)
-      // Ease-out cubic snap
+      if (snapReturnPhase.value === 'running') {
+        primaryTime.value += dt * speedMultiplier.value
+      }
+      snapProgress.value = Math.min(1, snapProgress.value + dt / 0.24)
+      // Ease-out cubic snap along shortest mod 60s angular distance [-30s, +30s]
       const ease = 1 - Math.pow(1 - snapProgress.value, 3)
-      splitTime.value =
-        snapStartSplit.value + (primaryTime.value - snapStartSplit.value) * ease
+      const primaryAdvance = primaryTime.value - snapBasePrimary.value
+      splitTime.value = snapStartSplit.value + (snapArcSec.value + primaryAdvance) * ease
       if (snapProgress.value >= 1) {
         splitTime.value = primaryTime.value
-        phase.value = 'running'
-        statusHint.value = '松钳瞬间，红宝石滚轮滑回心形凸轮凹槽，追针已瞬跳对齐主计时针！'
+        phase.value = snapReturnPhase.value
+        statusHint.value =
+          snapReturnPhase.value === 'paused'
+            ? '钳夹已松开，追针沿最短角距瞬跳对齐主计时针！双针已重合且暂停，现可安全按「4点位 归零」。'
+            : '松钳瞬间，红宝石滚轮滑回心形凸轮凹槽，追针已沿最短角距瞬跳对齐主计时针！'
       }
     }
   }
@@ -134,56 +189,104 @@ function stopLoop() {
   }
 }
 
+function toggleIsolator() {
+  isolatorEnabled.value = !isolatorEnabled.value
+  resetWarning.value = false
+  if (isSplitClamped.value) {
+    statusHint.value = isolatorEnabled.value
+      ? '已切换为「现代隔离器模式」：追针锁钳时隔离器将滚轮物理抬离凸轮，消除摩擦阻力与摆幅跌落。'
+      : '已切换为「经典无隔离器模式」：追针锁钳时滚轮紧压旋转的心形凸轮摩擦爬坡，弹簧张力随相对角剧烈波动。'
+  }
+}
+
 // Pusher 1: 2 o'clock Start / Stop
 function onStartStop() {
-  if (phase.value === 'idle' || phase.value === 'paused') {
+  clearStep4Timer()
+  resetWarning.value = false
+  if (phase.value === 'idle') {
+    isSplitClamped.value = false
     phase.value = 'running'
     activeStep.value = 1
     statusHint.value = '计时启动：钳夹张开，滚轮稳坐心形凸轮凹槽，双针严格重合同步走时。'
+  } else if (phase.value === 'paused') {
+    if (isSplitClamped.value) {
+      phase.value = 'split'
+      activeStep.value = 2
+      statusHint.value = '恢复走时（追针仍处于钳夹锁定分段状态，主针继续前进）。'
+    } else {
+      phase.value = 'running'
+      activeStep.value = 1
+      statusHint.value = '恢复双针重合同步走时。'
+    }
   } else if (phase.value === 'running' || phase.value === 'snapping') {
+    if (phase.value === 'snapping') {
+      splitTime.value = primaryTime.value
+      snapProgress.value = 1
+    }
+    isSplitClamped.value = false
     phase.value = 'paused'
     activeStep.value = 4
-    statusHint.value = '计时已暂停，可读取最终成绩，或点击「4点位 归零」复位。'
+    statusHint.value = '计时已暂停且双针重合，可读取成绩或安全点击「4点位 归零」复位。'
   } else if (phase.value === 'split') {
-    // Allow pausing while split, keep split frozen
+    // Pause while split: pincer clamp MUST remain visually & mechanically CLOSED!
     phase.value = 'paused'
-    activeStep.value = 4
-    statusHint.value = '计时已暂停（追针仍处于分段锁定状态）。'
+    activeStep.value = 2
+    statusHint.value = '计时已暂停，但追针钳夹仍处于锁死状态！归零前务必先按 10 点/同轴追针键松钳合针。'
   }
 }
 
 // Pusher 2: 10 o'clock / Coaxial Split / Catch-up
 function onSplitToggle() {
+  clearStep4Timer()
+  resetWarning.value = false
   if (phase.value === 'idle') {
     statusHint.value = '请先按「2点位 启动」开始计时，再使用追针分段功能。'
     return
   }
   if (phase.value === 'paused') {
-    statusHint.value = '计时处于暂停状态，请先恢复走时再切换追针状态。'
+    if (isSplitClamped.value) {
+      // Allow unlocking split clamp while paused so user can safely re-align before resetting!
+      beginSnap('paused')
+      activeStep.value = 3
+      statusHint.value = '暂停态松开追针钳夹！滚轮滑入心形凸轮凹槽，追针沿最短角距瞬跳对齐主针。'
+    } else {
+      statusHint.value = '计时处于暂停状态且双针已重合，可直接按「4点位 归零」或按「2点位」恢复走时。'
+    }
     return
   }
   if (phase.value === 'running') {
+    isSplitClamped.value = true
     phase.value = 'split'
     activeStep.value = 2
     const label = `第 ${splitRecords.value.length + 1} 段`
     splitRecords.value = [...splitRecords.value.slice(-1), { label, value: splitTime.value }]
-    statusHint.value = `钳夹闭合锁死追针轮！追针定格在 ${formatSec(splitTime.value)}，主针与心形凸轮继续旋转，滚轮沿凸轮斜坡爬升。`
+    statusHint.value = isolatorEnabled.value
+      ? `钳夹闭合锁死追针轮！追针定格在 ${formatSec(splitTime.value)}；现代隔离器同步将滚轮抬离凸轮，避免拖垮摆轮振幅。`
+      : `钳夹闭合锁死追针轮！追针定格在 ${formatSec(splitTime.value)}；无隔离器状态下，滚轮被迫紧贴旋转心形凸轮摩擦爬坡。`
   } else if (phase.value === 'split') {
-    snapStartSplit.value = splitTime.value
-    snapProgress.value = 0
-    phase.value = 'snapping'
+    beginSnap('running')
     activeStep.value = 3
-    statusHint.value = '钳夹松开！回位弹簧推动滚轮滑入心形凸轮最低凹槽，追针瞬跳追平主针！'
+    statusHint.value = '钳夹松开！回位弹簧推动滚轮滑入心形凸轮凹槽，追针沿最短角距瞬跳追平主针！'
   }
 }
 
-// Pusher 3: 4 o'clock Reset
+// Pusher 3: 4 o'clock Reset (strictly enforces horological safety interlocks)
 function onReset() {
-  if (isRunning.value) {
-    statusHint.value = '提示：请先按「2点位 暂停」，再按「4点位 归零」（避免损伤机芯）。'
+  clearStep4Timer()
+  if (isSplitClamped.value) {
+    resetWarning.value = true
+    statusHint.value =
+      '高危防损红线：追针钳夹仍处于锁死状态（双针未重合），严禁直接按 4 点归零！请先按「10点 追针分段」或表冠同轴键松钳合针，再执行归零。'
     return
   }
+  if (isRunning.value) {
+    resetWarning.value = true
+    statusHint.value = '防损提示：请先按「2点位 暂停」，确认双针停止重合后再按「4点位 归零」。'
+    return
+  }
+  resetWarning.value = false
   phase.value = 'idle'
+  isSplitClamped.value = false
   activeStep.value = 0
   primaryTime.value = 0
   splitTime.value = 0
@@ -192,55 +295,86 @@ function onReset() {
   statusHint.value = '双针已归零至 12 点位，钳夹张开、滚轮复位。'
 }
 
+// Toolbar Reset Demo (always cleanly resets demo state)
+function resetDemo() {
+  clearStep4Timer()
+  resetWarning.value = false
+  phase.value = 'idle'
+  isSplitClamped.value = false
+  activeStep.value = 0
+  primaryTime.value = 0
+  splitTime.value = 0
+  splitRecords.value = []
+  snapProgress.value = 1
+  statusHint.value = '演示已重置：双针归零至 12 点位，钳夹张开、滚轮复位。'
+}
+
 // 4-step guided teaching actions
 function runGuidedStep(step: number) {
+  clearStep4Timer()
+  resetWarning.value = false
   activeStep.value = step
   if (step === 1) {
     primaryTime.value = 0
     splitTime.value = 0
     splitRecords.value = []
+    isSplitClamped.value = false
     phase.value = 'running'
-    statusHint.value = '第 1 步：主计时导柱轮啮合，追针与主针叠合同步出发，滚轮位于心形凸轮凹槽底部。'
+    statusHint.value = '第 1 步：主计时导柱轮啮合，追针与主针叠合同步出发，滚轮稳坐心形凸轮凹槽底部。'
   } else if (step === 2) {
     if (phase.value === 'idle' || phase.value === 'paused') {
       primaryTime.value = 4.25
       splitTime.value = 4.25
     }
+    isSplitClamped.value = true
     phase.value = 'split'
     const label = `第 ${splitRecords.value.length + 1} 段`
     splitRecords.value = [...splitRecords.value.slice(-1), { label, value: splitTime.value }]
-    statusHint.value = `第 2 步：追针钳夹闭合锁死追针轮，记录 ${formatSec(splitTime.value)}；主针与心形凸轮继续旋转，滚轮被迫爬坡压缩弹簧。`
+    statusHint.value = isolatorEnabled.value
+      ? `第 2 步：追针钳夹闭合锁死追针轮，记录 ${formatSec(splitTime.value)}；现代隔离器同步抬离滚轮防降摆幅（可切换右上角模式对比无隔离器爬坡）。`
+      : `第 2 步：追针钳夹闭合锁死追针轮，记录 ${formatSec(splitTime.value)}；无隔离器模式下，滚轮沿心形凸轮摩擦爬坡并压缩弹簧。`
   } else if (step === 3) {
-    if (phase.value !== 'split') {
+    if (!isSplitClamped.value) {
       // Ensure visible gap before snapping
       primaryTime.value = Math.max(primaryTime.value, 12.8)
       splitTime.value = Math.max(0, primaryTime.value - 8.5)
     }
-    snapStartSplit.value = splitTime.value
-    snapProgress.value = 0
-    phase.value = 'snapping'
-    statusHint.value = '第 3 步：松开钳夹！弹簧推力使红宝石滚轮瞬间滑入心形凸轮凹槽，追针瞬跳追平主针。'
+    beginSnap('running')
+    statusHint.value = '第 3 步：松开钳夹！弹簧推力使红宝石滚轮瞬间滑入心形凸轮凹槽，追针沿最短角距瞬跳追平主针。'
   } else if (step === 4) {
+    // Properly demonstrate safe sequence: unclamp & merge first, pause, then reset
+    isSplitClamped.value = false
+    splitTime.value = primaryTime.value
     phase.value = 'paused'
-    setTimeout(() => {
-      if (phase.value === 'paused') {
+    statusHint.value = '第 4 步：先确认松钳合针并按 2 点暂停，再执行 4 点归零…'
+    step4Timer = window.setTimeout(() => {
+      if (phase.value === 'paused' && !isSplitClamped.value) {
         primaryTime.value = 0
         splitTime.value = 0
         splitRecords.value = []
         phase.value = 'idle'
-        statusHint.value = '第 4 步：先暂停再归零，双针严丝合缝回到 12 点位（验表重点：静止时应完全重合）。'
+        statusHint.value = '第 4 步：松钳合针 → 暂停 → 归零完成，双针严丝合缝回到 12 点位（验表重点：静止时应完全重合）。'
       }
-    }, 350)
+      step4Timer = null
+    }, 380)
   }
 }
 
 function togglePlayPause() {
+  clearStep4Timer()
+  resetWarning.value = false
   if (isRunning.value) {
+    if (phase.value === 'snapping') {
+      splitTime.value = primaryTime.value
+      snapProgress.value = 1
+    }
     phase.value = 'paused'
-    statusHint.value = '演示已暂停。'
+    statusHint.value = isSplitClamped.value
+      ? '演示已暂停（追针钳夹仍处于锁死状态，归零前需先按追针键松钳）。'
+      : '演示已暂停。'
   } else {
-    phase.value = splitTime.value < primaryTime.value - 0.05 ? 'split' : 'running'
-    statusHint.value = '演示继续运行。'
+    phase.value = isSplitClamped.value ? 'split' : 'running'
+    statusHint.value = isSplitClamped.value ? '演示继续运行（追针锁钳分段中）。' : '演示继续运行。'
   }
 }
 
@@ -258,6 +392,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  clearStep4Timer()
   stopLoop()
   observer?.disconnect()
   observer = null
@@ -276,8 +411,8 @@ onBeforeUnmount(() => {
         <button type="button" class="ss-ctrl-btn" @click="togglePlayPause">
           {{ isRunning ? '⏸ 暂停' : '▶ 播放' }}
         </button>
-        <button type="button" class="ss-ctrl-btn" @click="onReset">
-          ↺ 重置
+        <button type="button" class="ss-ctrl-btn" @click="resetDemo">
+          ↺ 重置演示
         </button>
       </div>
     </div>
@@ -324,7 +459,7 @@ onBeforeUnmount(() => {
       <div class="ss-panel">
         <div class="ss-panel-head">
           <span class="ss-panel-label">表盘视图：双大秒针与三枚实体按钮</span>
-          <span class="ss-state-pill" :class="phase">
+          <span class="ss-state-pill" :class="[phase, { clamped: isSplitClamped && phase === 'paused' }]">
             {{
               phase === 'idle'
                 ? '待机归零'
@@ -334,7 +469,9 @@ onBeforeUnmount(() => {
                     ? '追针定格分段中'
                     : phase === 'snapping'
                       ? '瞬跳追平中'
-                      : '已暂停'
+                      : isSplitClamped
+                        ? '已暂停（追针锁钳）'
+                        : '已暂停（可归零）'
             }}
           </span>
         </div>
@@ -469,9 +606,23 @@ onBeforeUnmount(() => {
       <div class="ss-panel">
         <div class="ss-panel-head">
           <span class="ss-panel-label">机芯微观视图：钳夹 + 心形凸轮 + 滚轮杠杆</span>
-          <span class="ss-iso-pill" :class="{ active: isClamped }">
-            {{ isClamped ? '隔离器：已脱开防降摆幅' : '隔离器：常规耦合' }}
-          </span>
+          <button
+            type="button"
+            class="ss-iso-pill"
+            :class="{ active: isIsolated, friction: !isolatorEnabled && isClamped }"
+            :title="'点击切换：现代隔离器 vs 经典无隔离器'"
+            @click="toggleIsolator"
+          >
+            {{
+              isolatorEnabled
+                ? isIsolated
+                  ? '现代隔离器：已脱开防降摆幅 ⇄'
+                  : '现代隔离器：待命（点击切换）⇄'
+                : isClamped
+                  ? '经典无隔离器：滚轮摩擦爬坡 ⇄'
+                  : '经典无隔离器模式（点击切换）⇄'
+            }}
+          </button>
         </div>
 
         <div class="ss-svg-wrap">
@@ -517,29 +668,34 @@ onBeforeUnmount(() => {
                 <!-- Return Spring + Ruby Roller Lever mounted on Split Wheel -->
                 <line
                   x1="0"
-                  y1="-58"
+                  y1="-60"
                   x2="0"
                   :y2="-rollerRadialDist"
-                  stroke="#38bdf8"
+                  :stroke="isIsolated ? '#34d399' : '#38bdf8'"
                   stroke-width="2.2"
                   stroke-dasharray="2.5 2"
                 />
+                <!-- Isolator lifting fork indicator when modern isolator physically disengages the roller -->
+                <g v-if="isIsolated">
+                  <line x1="-11" :y1="-rollerRadialDist + 4" x2="11" :y2="-rollerRadialDist + 4" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="0" :cy="-rollerRadialDist" r="8.5" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="2 2" />
+                </g>
                 <!-- Ruby Roller -->
                 <circle
                   cx="0"
                   :cy="-rollerRadialDist"
-                  r="5.5"
+                  :r="ROLLER_R"
                   fill="#ec4899"
                   stroke="#fbcfe8"
                   stroke-width="1.5"
                 />
               </g>
 
-              <!-- Heart-Shaped Cam (Rotates with primaryAngle) -->
+              <!-- Heart-Shaped Cam (Rotates with primaryAngle, true concave cleft at y=-15) -->
               <g :transform="`rotate(${primaryAngle})`">
                 <path :d="heartCamPath" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="2.2" />
-                <!-- Indicator dot at cam cleft -->
-                <circle cx="0" cy="-20" r="2.2" fill="#fef08a" />
+                <!-- Indicator dot at cam concave cleft -->
+                <circle cx="0" :cy="-R_MIN" r="2.2" fill="#fef08a" />
               </g>
 
               <!-- Center Jewel -->
@@ -566,15 +722,15 @@ onBeforeUnmount(() => {
               <rect x="76" y="-7" width="10" height="8" rx="1.5" fill="#facc15" fill-opacity="0.4" stroke="#facc15" stroke-width="1" />
               <text x="90" y="0" fill="#cbd5e1" font-size="8.5">心形凸轮(随主针)</text>
 
-              <text x="192" y="0" fill="#38bdf8" font-size="8.5" font-weight="600">
-                弹簧张力: {{ springTensionPct }}%
+              <text x="190" y="0" :fill="isIsolated ? '#34d399' : '#38bdf8'" font-size="8.5" font-weight="600">
+                {{ isIsolated ? '凸轮摩擦: 已隔离' : `弹簧张力: ${springTensionPct}%` }}
               </text>
             </g>
           </svg>
         </div>
 
         <!-- Hint Bar -->
-        <div class="ss-hint-bar">
+        <div class="ss-hint-bar" :class="{ warning: resetWarning }">
           {{ statusHint }}
         </div>
       </div>
@@ -721,6 +877,18 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: #1e293b;
   color: #94a3b8;
+  border: 1px solid transparent;
+}
+
+.ss-iso-pill {
+  cursor: pointer;
+  border-color: #334155;
+  transition: all 0.15s ease;
+}
+
+.ss-iso-pill:hover {
+  border-color: #60a5fa;
+  color: #f8fafc;
 }
 
 .ss-state-pill.running {
@@ -729,9 +897,17 @@ onBeforeUnmount(() => {
 }
 
 .ss-state-pill.split,
-.ss-iso-pill.active {
+.ss-state-pill.clamped,
+.ss-iso-pill.friction {
   background: rgba(244, 63, 94, 0.2);
   color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.45);
+}
+
+.ss-iso-pill.active {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.45);
 }
 
 .ss-state-pill.snapping {
@@ -820,6 +996,14 @@ onBeforeUnmount(() => {
   line-height: 1.55;
   color: #cbd5e1;
   min-height: 44px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ss-hint-bar.warning {
+  background: rgba(127, 29, 29, 0.35);
+  border-color: #f43f5e;
+  color: #fecdd3;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {

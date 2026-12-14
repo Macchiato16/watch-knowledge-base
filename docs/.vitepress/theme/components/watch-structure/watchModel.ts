@@ -794,6 +794,9 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   registerMesh('balance-wheel', balanceStaff)
   balanceGroup.add(balanceStaff)
 
+  const balanceBridgeGroup = new THREE.Group()
+  balanceGroup.add(balanceBridgeGroup)
+
   const balanceBridge = new THREE.Mesh(
     trackGeo(new THREE.BoxGeometry(0.46, 0.032, 0.11)),
     bridgeMat()
@@ -801,7 +804,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   balanceBridge.position.set(-0.18, -0.072, 0.12)
   balanceBridge.rotation.y = 0.55
   registerMesh('balance-wheel', balanceBridge)
-  balanceGroup.add(balanceBridge)
+  balanceBridgeGroup.add(balanceBridge)
 
   const balanceJewel = new THREE.Mesh(
     trackGeo(new THREE.CylinderGeometry(0.045, 0.045, 0.045, 16)),
@@ -809,7 +812,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   )
   balanceJewel.position.set(0, -0.072, 0)
   registerMesh('balance-wheel', balanceJewel)
-  balanceGroup.add(balanceJewel)
+  balanceBridgeGroup.add(balanceJewel)
 
   const balanceHitRing = new THREE.Mesh(
     trackGeo(new THREE.RingGeometry(0.185, 0.37, 32)),
@@ -834,7 +837,8 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     })
 
   const spiralPoints: THREEType.Vector3[] = []
-  const turns = 4.25
+  // 终止角 4.405 圈（145.8°）使外端精确落于摆轮夹板中轴正上方，便于外桩直接衔接夹板
+  const turns = 4.405
   const totalSteps = 150
   const rInner = 0.038
   const rOuter = 0.175
@@ -853,23 +857,25 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   hairspringBreathGroup.add(hairspringTube)
 
   const collet = new THREE.Mesh(
-    trackGeo(new THREE.CylinderGeometry(0.038, 0.038, 0.035, 16)),
+    trackGeo(new THREE.CylinderGeometry(0.038, 0.038, 0.026, 16)),
     hairspringMat()
   )
   registerMesh('hairspring', collet)
   hairspringGroup.add(collet)
 
+  // 外桩向下延伸锚入摆轮夹板内侧（装配态游丝 y=-0.044，外桩跨 [-0.081, -0.035]，夹板跨 [-0.098, -0.066]）
   const stud = new THREE.Mesh(
-    trackGeo(new THREE.BoxGeometry(0.042, 0.04, 0.042)),
+    trackGeo(new THREE.BoxGeometry(0.042, 0.046, 0.042)),
     hairspringMat()
   )
   const lastPt = spiralPoints[spiralPoints.length - 1]
-  stud.position.copy(lastPt)
+  stud.position.set(lastPt.x, -0.014, lastPt.z)
+  stud.rotation.y = 0.55
   registerMesh('hairspring', stud)
   hairspringGroup.add(stud)
 
   const hairspringHitDisk = new THREE.Mesh(
-    trackGeo(new THREE.CylinderGeometry(0.18, 0.18, 0.06, 24)),
+    trackGeo(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 24)),
     new THREE.MeshBasicMaterial({ visible: false })
   )
   registerMesh('hairspring', hairspringHitDisk, true)
@@ -1111,14 +1117,16 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     crownGroup.position.set(THREE.MathUtils.lerp(1.56, 2.62, t), 0.01, 0)
     movementGroup.position.set(0, 0, 0)
 
-    hairspringGroup.position.set(
-      BALANCE_X,
-      THREE.MathUtils.lerp(0.032, -0.28, t),
-      BALANCE_Z
-    )
+    // 真实装配层级（由表盘侧至底盖侧）：主夹板 -> 摆轮 -> 游丝与外桩 -> 摆轮夹板 -> 自动陀 -> 底盖
     balanceGroup.position.set(
       BALANCE_X,
-      THREE.MathUtils.lerp(-0.01, -0.58, t),
+      THREE.MathUtils.lerp(-0.01, -0.34, t),
+      BALANCE_Z
+    )
+    balanceBridgeGroup.position.set(0, THREE.MathUtils.lerp(0, -0.408, t), 0)
+    hairspringGroup.position.set(
+      BALANCE_X,
+      THREE.MathUtils.lerp(-0.044, -0.58, t),
       BALANCE_Z
     )
     rotorGroup.position.set(0, THREE.MathUtils.lerp(-0.155, -1.12, t), 0)

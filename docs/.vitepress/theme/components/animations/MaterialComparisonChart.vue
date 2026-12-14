@@ -329,7 +329,7 @@ const dimensions: DimensionDef[] = [
     id: 'hardness',
     label: '维氏抗刮硬度',
     shortLabel: '抗刮硬度',
-    title: '维氏抗刮硬度排行（日常防划痕能力）',
+    title: '维氏抗刮硬度排行（表壳常规成型/退火态典型值）',
     desc: '决定表壳与表圈抵抗袖口摩擦、桌面蹭划及发丝纹的能力。'
   },
   {
@@ -368,31 +368,31 @@ const materials: MaterialDef[] = [
       hardness: 42,
       toughness: 95,
       corrosion: 76,
-      warmth: 52
+      warmth: 64
     },
     values: {
       density: '~7.9–8.0 g/cm³',
-      hardness: '~180–240 HV',
+      hardness: '~170–230 HV',
       toughness: '极高（宁弯不折）',
       corrosion: '良好（钝化膜防锈）',
-      warmth: '中等（~15 W/m·K）'
+      warmth: '中等偏低（~12–16 W/m·K）'
     },
     notes: {
       density: '中等扎实分量，既能感受金属存在感，长时间佩戴也不累手腕。',
       hardness: '高于传统 18K 金，但抛光表圈与表扣仍会随日常桌面摩擦出现发丝划痕。',
       toughness: '极其抗摔耐造，硬磕多为凹坑或划痕，可通过专业补焊、拉丝与抛光修复。',
       corrosion: '日常防锈可靠，但长期积汗盐分未清洗时，表带缝隙仍有轻微点蚀风险。',
-      warmth: '导热比贵金属慢，冬日初戴微凉，贴肤几分钟后随体温回暖。'
+      warmth: '316L/904L 导热慢于贵金属（904L 约 11.5–13，316L 约 15–16 W/m·K），冬日初戴微凉，数十秒至一两分钟内即可随体温回暖。'
     },
-    chemicalDetail: '靠表面富铬钝化膜防锈；极少数镍过敏体质佩戴 316L 需注意清洁',
+    chemicalDetail: '靠表面富铬钝化膜防锈；316L（含镍 10%–14%）与 904L（含镍 23%–28%）靠钝化膜锁镍使释放率极低（< 0.5 µg/cm²/week），重度镍过敏者久戴积汗需勤清洁',
     psychTags: ['原教旨运动信仰', '日常耐造无负担', '热门钢王硬通货'],
     psychSummary: '预算最友好却往往最难买到热门款，承载“纯粹机械与运动实用主义”心态。'
   },
   {
     id: 'ceramic',
     name: '陶瓷',
-    hallmarkShort: '精密氧化锆',
-    hallmarks: '常见 CERAMIC / ZrO₂ 标示或品牌专有命名（如劳力士 Cerachrom）',
+    hallmarkShort: '氧化锆 / 氧化铝',
+    hallmarks: '常见 CERAMIC / ZrO₂ / Al₂O₃ 标示或品牌专有命名（如劳力士 Cerachrom、理查米尔 TZP/ATZ）',
     swatch: 'linear-gradient(135deg, #334155, #0f172a)',
     barGradient: 'linear-gradient(90deg, #0ea5e9, #38bdf8)',
     scores: {
@@ -403,18 +403,18 @@ const materials: MaterialDef[] = [
       warmth: 95
     },
     values: {
-      density: '~3.8–6.0 g/cm³',
+      density: '~3.9–6.0 g/cm³',
       hardness: '1200–1500+ HV',
       toughness: '较低（高硬脆性）',
       corrosion: '极佳（化学惰性）',
       warmth: '极温润（~2.5 W/m·K）'
     },
     notes: {
-      density: '全材质最轻盈，大幅减轻大尺寸运动表的手腕负担。',
-      hardness: '维氏硬度碾压金属，钥匙、袖口或日常金属摩擦几乎零划痕。',
+      density: '全材质最轻盈（主流 Y-TZP 氧化锆约 5.9–6.05，氧化铝约 3.9–4.0 g/cm³），大幅减轻大尺寸运动表的手腕负担。',
+      hardness: '维氏硬度碾压金属（主流氧化锆约 1200–1450 HV，莫氏 8–8.5 级），钥匙、袖口或日常金属摩擦几乎零划痕。',
       toughness: '“宁折不弯”——跌落硬地或猛烈撞击易崩角断裂，无法局部抛光只能换件。',
       corrosion: '终生不氧化、不褪色、不惧汗水与泳池氯水，100% 亲肤低致敏。',
-      warmth: '导热率极低，冬日贴肤温润如玉，完全没有金属的冰冷刺骨感。'
+      warmth: '主流氧化锆陶瓷导热率极低，冬日贴肤温润如玉，完全没有金属的冰冷刺骨感。'
     },
     chemicalDetail: '化学惰性极强，终生不变色、抗紫外线、100% 低致敏',
     psychTags: ['前卫撞色科技感', '戴五年零划痕强迫症治愈', '怕摔隐忧'],
@@ -424,29 +424,29 @@ const materials: MaterialDef[] = [
     id: 'yellow-gold',
     name: '黄金',
     hallmarkShort: '18K Au750',
-    hallmarks: 'Au750 / 750 + 天平或圣伯纳犬头官方印记（PP 后缀 J）',
+    hallmarks: 'Au750 / 750 + 瑞士法定圣伯纳犬头（1995-08 起，古董金表为女神头），出口款常并附维也纳公约天平秤（PP 后缀 J）',
     swatch: 'linear-gradient(135deg, #fde047, #ca8a04)',
     barGradient: 'linear-gradient(90deg, #ca8a04, #facc15)',
     scores: {
       density: 75,
-      hardness: 28,
+      hardness: 30,
       toughness: 78,
       corrosion: 82,
-      warmth: 25
+      warmth: 24
     },
     values: {
-      density: '~15.0–15.6 g/cm³',
+      density: '~15.2–15.6 g/cm³',
       hardness: '~130–160 HV',
       toughness: '较高（延展性好）',
       corrosion: '优良（偶有包浆斑）',
-      warmth: '偏凉快导热（高导热）'
+      warmth: '高导热（~70–130 W/m·K）'
     },
     notes: {
       density: '标准贵金属压手感，全金表带款上手沉稳有力，分量感十足。',
       hardness: '质地偏软，高频摩擦处易产生细密划痕，需注意保护表圈镜面。',
       toughness: '韧性与延展性好，受撞击会产生凹坑而非碎裂，可专业补金翻新。',
       corrosion: '金本位稳定，但长期闲置表壳缝隙偶现红褐色铜银氧化斑（专业轻拭可除）。',
-      warmth: '导热极快，刚戴上偏凉，但很快与手腕体温同步。'
+      warmth: '18K 黄金合金导热虽低于纯金（318 W/m·K），在六大材质中仍居第一梯队，刚戴上偏凉但很快与体温同步。'
     },
     chemicalDetail: '75% 纯金极稳定；25% 银铜配比长期静置可能生成红褐色表面氧化斑',
     psychTags: ['最直白经典实力图腾', '复古贵族回潮', '高辨识度气场'],
@@ -456,29 +456,29 @@ const materials: MaterialDef[] = [
     id: 'rose-gold',
     name: '玫瑰金',
     hallmarkShort: '18K Au750',
-    hallmarks: 'Au750 / 750 + 圣伯纳犬头印记（PP 后缀 R）',
+    hallmarks: 'Au750 / 750 + 瑞士法定圣伯纳犬头（1995-08 起，古董金表为女神头），出口款常并附维也纳公约天平秤（PP 后缀 R）',
     swatch: 'linear-gradient(135deg, #fdba74, #c2410c)',
     barGradient: 'linear-gradient(90deg, #c2410c, #fb923c)',
     scores: {
       density: 74,
-      hardness: 32,
+      hardness: 34,
       toughness: 78,
       corrosion: 72,
-      warmth: 28
+      warmth: 26
     },
     values: {
-      density: '~15.0–15.5 g/cm³',
-      hardness: '~140–175 HV',
+      density: '~15.1–15.4 g/cm³',
+      hardness: '~140–180 HV',
       toughness: '较高（可补金修复）',
       corrosion: '良好（忌长期氯水）',
-      warmth: '偏凉快导热（视觉温暖）'
+      warmth: '高导热（~70–130 W/m·K）'
     },
     notes: {
       density: '与黄金同梯队的沉实坠手感，贵金属分量分毫不少。',
-      hardness: '提高铜比例后硬度略高于传统黄金，但仍属于需爱惜防刮的贵金属。',
+      hardness: '提高铜比例后硬度略高于传统黄金（时效硬化态可更高），但仍属于需爱惜防刮的贵金属。',
       toughness: '韧性良好，受磕碰留凹坑后可由专业工匠激光补金与重塑倒角。',
       corrosion: '传统高铜玫瑰金忌长期接触泳池氯水与强汗液，久戴颜色可能略微变深偏红。',
-      warmth: '物理导热仍快，但粉铜色调在视觉上最有暖意。'
+      warmth: '物理导热与 18K 黄金同处高导热梯队（5N 高铜配方略偏区间下沿），但粉铜色调在视觉上最有暖意。'
     },
     chemicalDetail: '含铜量较高，传统配方长期接触氯水或强汗易微变深红（永恒玫瑰金除外）',
     psychTags: ['温暖衬亚洲肤色', '显贵不暴发的儒雅平衡', '正装休闲通吃'],
@@ -488,31 +488,31 @@ const materials: MaterialDef[] = [
     id: 'white-gold',
     name: '白金',
     hallmarkShort: '18K Au750',
-    hallmarks: 'Au750 / 750 + 圣伯纳犬头印记（PP 后缀 G）',
+    hallmarks: 'Au750 / 750 + 瑞士法定圣伯纳犬头（1995-08 起，古董金表为女神头），出口款常并附维也纳公约天平秤（PP 后缀 G）',
     swatch: 'linear-gradient(135deg, #f1f5f9, #94a3b8)',
     barGradient: 'linear-gradient(90deg, #94a3b8, #f8fafc)',
     scores: {
       density: 78,
-      hardness: 35,
+      hardness: 36,
       toughness: 80,
       corrosion: 84,
-      warmth: 28
+      warmth: 44
     },
     values: {
       density: '~15.5–16.5 g/cm³',
       hardness: '~145–190 HV',
-      toughness: '较高（重抛需重镀铑）',
-      corrosion: '优良（镀铑磨损微露暖底）',
-      warmth: '偏凉快导热（高导热）'
+      toughness: '较高（镀铑款重抛需重镀）',
+      corrosion: '优良（分镀铑/免镀铑路线）',
+      warmth: '中等导热（~30–55 W/m·K）'
     },
     notes: {
       density: '远重于精钢，外表看似低调银白，上手瞬间却沉甸甸压手。',
-      hardness: '与 18K 黄金接近，日常摩擦易留下细微划痕。',
-      toughness: '延展性好不易碎裂，但深度抛光打磨后通常需重新镀铑以恢复冷白亮度。',
-      corrosion: '抗腐蚀强，但表层极薄镀铑经多年磨损后，可能隐约透出底层淡淡暖白微黄底色。',
-      warmth: '导热快，初触皮肤带有明显贵金属的冷冽感。'
+      hardness: '略高于常规 18K 黄金，日常摩擦仍易留下细微划痕。',
+      toughness: '延展性好不易碎裂；传统镀铑白金深度抛光后常需重镀铑，而劳力士等免镀铑高钯白金重抛无需重镀。',
+      corrosion: '抗腐蚀强；传统镀铑款经多年磨损可能微露暖白微黄底色，免镀铑高钯白金则始终呈现自然温润银灰本色。',
+      warmth: '18K 钯白金受钯元素固溶散射影响，导热率显著低于黄金/玫瑰金、与 Pt950/Ru 相近；初戴微凉并较快贴合体温。'
     },
-    chemicalDetail: '18K 黄金+钯/银/镍，表面多镀铑；多年磨损或重抛后微露底层暖白微黄',
+    chemicalDetail: '现代顶奢普遍以钯/银漂白 18K 金（早期含镍白金约含 10%–15% 镍）；分传统镀铑与劳力士等免镀铑高钯白金（重抛无需重镀）两类',
     psychTags: ['隐形富豪 Stealth Wealth', '外表像钢上手沉甸甸', '闷骚悦己'],
     psychSummary: '把百万级实力藏在看似精钢的低调外表下，“只有自己和懂行的人才知道”。'
   },
@@ -520,31 +520,31 @@ const materials: MaterialDef[] = [
     id: 'platinum',
     name: '铂金',
     hallmarkShort: 'Pt950',
-    hallmarks: 'Pt950 / 950 + 圣伯纳犬头印记（PP 后缀 P + 6点位小钻）',
+    hallmarks: 'Pt950 / 950 + 瑞士法定圣伯纳犬头（1995-08 起，古董铂金为羱羊头），出口款常并附维也纳公约天平秤（PP 后缀 P + 6点小钻）',
     swatch: 'linear-gradient(135deg, #e0f2fe, #64748b)',
     barGradient: 'linear-gradient(90deg, #0284c7, #7dd3fc)',
     scores: {
       density: 100,
-      hardness: 30,
+      hardness: 28,
       toughness: 88,
       corrosion: 99,
-      warmth: 40
+      warmth: 46
     },
     values: {
-      density: '~21.4 g/cm³',
+      density: '~20.0–20.8 g/cm³',
       hardness: '~120–160 HV（位移纹）',
       toughness: '极佳（塑性强难脆断）',
       corrosion: '顶级（终生不氧化褪色）',
-      warmth: '导热低于黄金（~71 W/m·K）'
+      warmth: '中等导热（~31–38 W/m·K）'
     },
     notes: {
-      density: '六大材质之巅！上手沉坠感比 18K 白金还明显一截，拿在手里就能掂出来。',
-      hardness: '摩擦后主要产生“金属位移式”细微发丝纹，金属自身几乎不损耗重量。',
+      density: '六大材质之巅（主流 Pt950/Ru 约 20.7 g/cm³，纯铂单质 21.45 g/cm³）！上手沉坠感比 18K 白金还明显一截。',
+      hardness: '常规态硬度略低于或接近 18K 黄金（主流 Pt950/Ru 约 130–140 HV），摩擦主要产生“金属位移式”细微发丝纹，几乎不掉克重。',
       toughness: '极高韧性与延展性，受撞击只会变形位移不会脆裂；熔点高，翻新抛光最考验工匠。',
-      corrosion: '天然银白永不氧化、无需镀铑、100% 亲肤低致敏，戴几十年依然纯净冷冽。',
-      warmth: '导热率低于 18K 金但高于精钢，高密度使初戴瞬间具有厚重的冰凉仪式感。'
+      corrosion: '天然银白永不氧化、无需镀铑；主流高阶表壳所用的 Pt950/Ru 不含镍铜钴、极少致敏，戴几十年依然纯净冷冽。',
+      warmth: '主流 Pt950/Ru 合金导热率远低于纯铂（71.6 W/m·K），与 18K 钯白金同属中等导热梯队；高密度使初戴仍具厚重凉感。'
     },
-    chemicalDetail: '纯度 95% 天然银白贵金属，不镀铑、永不氧化发黄、100% 亲肤低致敏',
+    chemicalDetail: '纯度 95% 天然银白贵金属，不镀铑、永不氧化发黄；主流 Pt950/Ru 不含镍铜钴、极少致敏（少数铸造用 Pt950/Co、Pt950/Cu 除外）',
     psychTags: ['一步到位封顶毕业感', '顶层圈内默契认同', '冰蓝盘 / 6点小钻暗语'],
     psychSummary: '收藏级终极材料，“买到顶配不再折腾”的毕业感，靠细节暗记完成圈内默契共鸣。'
   }

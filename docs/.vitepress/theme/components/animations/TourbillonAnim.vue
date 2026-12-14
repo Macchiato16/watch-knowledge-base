@@ -59,7 +59,7 @@
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
           </marker>
           <marker
-            id="tb-torque-arrow"
+            id="tb-torque-arrow-pos"
             viewBox="0 0 10 10"
             refX="5"
             refY="5"
@@ -68,6 +68,17 @@
             orient="auto-start-reverse"
           >
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
+          </marker>
+          <marker
+            id="tb-torque-arrow-neg"
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            markerWidth="5"
+            markerHeight="5"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
           </marker>
         </defs>
 
@@ -86,42 +97,42 @@
           <text x="0" y="174" text-anchor="middle" class="tb-deg-label">180° (6点)</text>
           <text x="-162" y="4" text-anchor="end" class="tb-deg-label">270°</text>
 
-          <!-- 1. 外圈：静止的固定四轮齿圈 -->
+          <!-- 1. 外圈：静止的固定四轮内齿圈（2D 展开示意，60齿，分度圆 R=120，齿顶 R=116.8，齿根 R=123.2） -->
           <g class="fixed-fourth-wheel">
             <circle r="130" fill="#0f172a" stroke="#334155" stroke-width="2" />
-            <path :d="fixedWheelPath" fill="none" stroke="#64748b" stroke-width="2.2" />
-            <circle r="115" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="2 4" />
+            <path :d="fixedWheelPath" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+            <circle r="120" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.55" />
           </g>
 
           <!-- 2. 陀飞轮旋转笼架总成 -->
           <g :transform="`rotate(${cageAngle.toFixed(2)})`">
-            <!-- 笼架外环 -->
-            <circle r="102" fill="none" stroke="url(#tb-cage-metal)" stroke-width="3.5" opacity="0.88" />
+            <!-- 笼架外环（半径 R=96，恰好穿过行星擒纵轮轴心） -->
+            <circle r="96" fill="none" stroke="url(#tb-cage-metal)" stroke-width="3.5" opacity="0.88" />
             <!-- 笼架三臂支撑桥 -->
             <g v-for="arm in [0, 120, 240]" :key="arm" :transform="`rotate(${arm})`">
               <path
-                d="M -6 0 L -4 -102 L 4 -102 L 6 0 Z"
+                d="M -6 0 L -4 -96 L 4 -96 L 6 0 Z"
                 fill="url(#tb-cage-metal)"
                 opacity="0.72"
               />
-              <circle cx="0" cy="-102" r="4" fill="#cbd5e1" stroke="#334155" stroke-width="1" />
+              <circle cx="0" cy="-96" r="4" fill="#cbd5e1" stroke="#334155" stroke-width="1" />
             </g>
 
-            <!-- 3. 沿固定四轮行星公转的擒纵轮 + 小齿轴 (位于笼架 120° 臂内侧) -->
-            <g transform="translate(76, 44)">
-              <circle r="21" fill="#0b1120" stroke="#475569" stroke-width="1" opacity="0.75" />
-              <g :transform="`rotate(${escapeWheelAngle.toFixed(1)})`">
-                <path :d="escapeWheelPath" fill="none" stroke="#fbbf24" stroke-width="1.8" />
-                <circle r="7" fill="#94a3b8" stroke="#1e293b" stroke-width="1" />
-                <line x1="-15" y1="0" x2="15" y2="0" stroke="#fbbf24" stroke-width="1.2" />
-                <line x1="0" y1="-15" x2="0" y2="15" stroke="#fbbf24" stroke-width="1.2" />
+            <!-- 3. 与固定四轮内齿真实啮合的行星擒纵轮（12齿，分度圆 r=24，齿顶 r=26.8，轴心位于 120° 臂 R=96 处） -->
+            <g transform="translate(83.14, 48.00)">
+              <circle r="24" fill="#0b1120" stroke="#475569" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.7" />
+              <g :transform="`rotate(${escapeWheelAngle.toFixed(2)})`">
+                <path :d="escapeWheelPath" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round" />
+                <circle r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1" />
+                <line x1="-19" y1="0" x2="19" y2="0" stroke="#fbbf24" stroke-width="1.2" />
+                <line x1="0" y1="-19" x2="0" y2="19" stroke="#fbbf24" stroke-width="1.2" />
               </g>
-              <circle r="2.6" fill="#e11d48" />
+              <circle r="3" fill="#e11d48" stroke="#fda4af" stroke-width="0.8" />
             </g>
 
-            <!-- 4. 笼架重心偏置点 Δm (位于 0° 臂外缘) -->
-            <g transform="translate(0, -86)">
-              <circle r="6.5" fill="#f97316" stroke="#fff7ed" stroke-width="1.5" />
+            <!-- 4. 笼架重心偏置点 Δm (位于 0° 臂 R=82 处) -->
+            <g transform="translate(0, -82)">
+              <circle r="6" fill="#f97316" stroke="#fff7ed" stroke-width="1.5" />
               <text
                 x="11"
                 y="4"
@@ -135,11 +146,11 @@
             <!-- 5. 高频往复呼吸的摆轮与阿基米德螺旋游丝 -->
             <g :transform="`rotate(${balanceAngle.toFixed(2)})`">
               <!-- 摆轮圆环与配重螺钉 -->
-              <circle r="62" fill="none" stroke="url(#tb-gold)" stroke-width="5" />
-              <line x1="-60" y1="0" x2="60" y2="0" stroke="url(#tb-gold)" stroke-width="3" />
-              <line x1="0" y1="-60" x2="0" y2="60" stroke="url(#tb-gold)" stroke-width="3" />
+              <circle r="59" fill="none" stroke="url(#tb-gold)" stroke-width="4.8" />
+              <line x1="-57" y1="0" x2="57" y2="0" stroke="url(#tb-gold)" stroke-width="3" />
+              <line x1="0" y1="-57" x2="0" y2="57" stroke="url(#tb-gold)" stroke-width="3" />
               <g v-for="screw in [0, 45, 90, 135, 180, 225, 270, 315]" :key="screw" :transform="`rotate(${screw})`">
-                <rect x="-2" y="-67" width="4" height="4" rx="1" fill="#fde68a" />
+                <rect x="-2" y="-64" width="4" height="4" rx="1" fill="#fde68a" />
               </g>
             </g>
 
@@ -151,17 +162,17 @@
             <circle r="2.2" fill="#e2e8f0" />
           </g>
 
-          <!-- 6. 偏置点 Δm 所受瞬时切向重力分量箭头 (在世界坐标系中指示) -->
+          <!-- 6. 偏置点 Δm 所受瞬时切向重力分量箭头 Ft = g·sin(θ)·t̂（严格沿圆周切线方向，长度随 |sin(θ)| 实时缩放） -->
           <g v-if="Math.abs(tangentialBias) > 0.08" :transform="`translate(${massX.toFixed(1)}, ${massY.toFixed(1)})`">
             <line
               x1="0"
               y1="0"
-              x2="0"
-              :y2="34"
-              stroke="#f97316"
-              stroke-width="2"
-              stroke-dasharray="3 2"
-              marker-end="url(#tb-torque-arrow)"
+              :x2="tangentialVecX.toFixed(1)"
+              :y2="tangentialVecY.toFixed(1)"
+              :stroke="tangentialBias >= 0 ? '#f97316' : '#38bdf8'"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              :marker-end="tangentialBias >= 0 ? 'url(#tb-torque-arrow-pos)' : 'url(#tb-torque-arrow-neg)'"
             />
           </g>
         </g>
@@ -188,7 +199,7 @@
             <text x="10" y="20" class="tb-legend-title">核心构件</text>
 
             <circle cx="14" cy="40" r="4" fill="none" stroke="#64748b" stroke-width="2" />
-            <text x="24" y="44" class="tb-legend-item">固定四轮(静止)</text>
+            <text x="24" y="44" class="tb-legend-item">固定四轮(内齿)</text>
 
             <rect x="10" y="61" width="8" height="4" rx="1" fill="#cbd5e1" />
             <text x="24" y="67" class="tb-legend-item">旋转笼架(60s)</text>
@@ -306,49 +317,62 @@ let lastTime = 0
 let isVisible = true
 let observer: IntersectionObserver | null = null
 
-// 固定四轮（60齿环形轮廓）
+// 固定四轮内齿圈（60齿，分度圆 R=120，内向齿顶 R=116.8，齿根 R=123.2；齿顶中心位于 i*6°）
 const fixedWheelPath = computed(() => {
   const teeth = 60
-  const rOuter = 130
-  const rInner = 123
+  const rRoot = 123.2
+  const rTip = 116.8
+  const step = (Math.PI * 2) / teeth
   let d = ''
   for (let i = 0; i < teeth; i++) {
-    const a1 = (i / teeth) * Math.PI * 2
-    const a2 = ((i + 0.45) / teeth) * Math.PI * 2
-    const x1 = Math.cos(a1) * rInner
-    const y1 = Math.sin(a1) * rInner
-    const x2 = Math.cos(a1) * rOuter
-    const y2 = Math.sin(a1) * rOuter
-    const x3 = Math.cos(a2) * rOuter
-    const y3 = Math.sin(a2) * rOuter
-    const x4 = Math.cos(a2) * rInner
-    const y4 = Math.sin(a2) * rInner
-    d += i === 0 ? `M ${x1.toFixed(1)} ${y1.toFixed(1)} ` : `L ${x1.toFixed(1)} ${y1.toFixed(1)} `
-    d += `L ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} L ${x4.toFixed(1)} ${y4.toFixed(1)} `
+    const center = i * step
+    const a1 = center - step * 0.28
+    const a2 = center - step * 0.16
+    const a3 = center + step * 0.16
+    const a4 = center + step * 0.28
+    const x1 = Math.cos(a1) * rRoot
+    const y1 = Math.sin(a1) * rRoot
+    const x2 = Math.cos(a2) * rTip
+    const y2 = Math.sin(a2) * rTip
+    const x3 = Math.cos(a3) * rTip
+    const y3 = Math.sin(a3) * rTip
+    const x4 = Math.cos(a4) * rRoot
+    const y4 = Math.sin(a4) * rRoot
+    d += i === 0 ? `M ${x1.toFixed(2)} ${y1.toFixed(2)} ` : `L ${x1.toFixed(2)} ${y1.toFixed(2)} `
+    d += `L ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} L ${x4.toFixed(2)} ${y4.toFixed(2)} `
   }
   return d + 'Z'
 })
 
-// 行星公转擒纵轮（12齿棘轮）
+// 行星公转擒纵轮（12齿，分度圆 r=24，齿根 r=20.8，齿顶 r=26.8；齿顶错开半齿位于 (i+0.5)*30° 以与固定内齿精准咬合）
 const escapeWheelPath = computed(() => {
   const teeth = 12
-  const rOuter = 17
-  const rInner = 11.5
+  const rTip = 26.8
+  const rRoot = 20.8
+  const step = (Math.PI * 2) / teeth
   let d = ''
   for (let i = 0; i < teeth; i++) {
-    const a1 = (i / teeth) * Math.PI * 2
-    const a2 = ((i + 0.28) / teeth) * Math.PI * 2
-    const x1 = Math.cos(a1) * rInner
-    const y1 = Math.sin(a1) * rInner
-    const x2 = Math.cos(a2) * rOuter
-    const y2 = Math.sin(a2) * rOuter
-    d += i === 0 ? `M ${x1.toFixed(1)} ${y1.toFixed(1)} ` : `L ${x1.toFixed(1)} ${y1.toFixed(1)} `
-    d += `L ${x2.toFixed(1)} ${y2.toFixed(1)} `
+    const center = (i + 0.5) * step
+    const a1 = center - step * 0.28
+    const a2 = center - step * 0.14
+    const a3 = center + step * 0.14
+    const a4 = center + step * 0.28
+    const x1 = Math.cos(a1) * rRoot
+    const y1 = Math.sin(a1) * rRoot
+    const x2 = Math.cos(a2) * rTip
+    const y2 = Math.sin(a2) * rTip
+    const x3 = Math.cos(a3) * rTip
+    const y3 = Math.sin(a3) * rTip
+    const x4 = Math.cos(a4) * rRoot
+    const y4 = Math.sin(a4) * rRoot
+    d += i === 0 ? `M ${x1.toFixed(2)} ${y1.toFixed(2)} ` : `L ${x1.toFixed(2)} ${y1.toFixed(2)} `
+    d += `L ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} L ${x4.toFixed(2)} ${y4.toFixed(2)} `
   }
   return d + 'Z'
 })
 
-const escapeWheelAngle = computed(() => -cageAngle.value * 8)
+// 2D 展开外环内齿啮合严格无滑移齿比：60 / 12 = 5，笼架顺时针转 +θ 时擒纵轮相对笼架逆时针自转 -5θ
+const escapeWheelAngle = computed(() => -cageAngle.value * 5)
 
 // 摆轮高频往复摆动角度（-200° ~ +200°）
 const balanceAngle = computed(() => Math.sin(balancePhase.value) * 195)
@@ -372,13 +396,20 @@ const hairspringPath = computed(() => {
   return d
 })
 
-// 重心偏置点 Δm 在世界坐标系的位置（初始在 0° 即正上方 (0, -86)）
+// 重心偏置点 Δm 在世界坐标系的位置（初始在 0° 即正上方 (0, -82)）
 const massRad = computed(() => ((cageAngle.value - 90) * Math.PI) / 180)
-const massX = computed(() => Math.cos(massRad.value) * 86)
-const massY = computed(() => Math.sin(massRad.value) * 86)
+const massX = computed(() => Math.cos(massRad.value) * 82)
+const massY = computed(() => Math.sin(massRad.value) * 82)
 
 // 瞬时切向重力偏置分量（正值：顺时针拖曳，负值：逆时针抵消）
-const tangentialBias = computed(() => Math.sin((cageAngle.value * Math.PI) / 180))
+const cageRad = computed(() => (cageAngle.value * Math.PI) / 180)
+const tangentialBias = computed(() => Math.sin(cageRad.value))
+
+// 真实切向重力分量矢量 Ft = L_max * sin(θ) * t̂(θ)，其中顺时针单位切向量 t̂ = (cos θ, sin θ)
+// 满足 r · Ft = 0（严格相切）且 |Ft| = L_max * |sin θ|
+const TANGENTIAL_ARROW_MAX = 38
+const tangentialVecX = computed(() => TANGENTIAL_ARROW_MAX * Math.sin(cageRad.value) * Math.cos(cageRad.value))
+const tangentialVecY = computed(() => TANGENTIAL_ARROW_MAX * Math.sin(cageRad.value) * Math.sin(cageRad.value))
 
 const biasLabel = computed(() => {
   const v = tangentialBias.value
@@ -429,7 +460,7 @@ function snapToDegree(deg: number) {
   isPlaying.value = false
   cageAngle.value = deg
   if (mode.value === 'tourbillon') {
-    // 展示对应方位角的理论积分偏置（0° 和 180° 处对称，90° 处达到半周期峰值）
+    // 展示对应方位角的理论积分偏置：瞬时切向偏置 sin(θ) 在 90°/270° 达极值，而累积积分 (1 - cos θ)/2 在 180° 达半周期峰值并在 360° 归零
     cumulativeDrift.value = ((1 - Math.cos((deg * Math.PI) / 180)) / 2) * 32
   } else {
     cumulativeDrift.value = Math.sin((deg * Math.PI) / 180) * 65

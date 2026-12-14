@@ -111,13 +111,13 @@ const gearDriftSummary = computed(() => {
   if (gearType.value === 59) {
     return {
       period: '29.5 天 / 周期',
-      errorPerMonth: '每周期慢约 44 分 3 秒',
+      errorPerMonth: '每周期快约 44 分 3 秒',
       oneDayError: '约 2 年 7 个半月累积 1 天误差'
     }
   }
   return {
-    period: '29.53056 天 / 周期',
-    errorPerMonth: '每周期误差仅约 57 秒',
+    period: '29.53125 天 / 周期',
+    errorPerMonth: '每周期慢约 57 秒',
     oneDayError: '约 122 年才累积 1 天误差'
   }
 })
@@ -161,9 +161,20 @@ const eotPlaying = ref(false)
 let eotRaf: number | null = null
 let eotLastTs = 0
 
+// USNO / Meeus 高精度太阳时间等式（真太阳时 - 平太阳时，单位：分钟）
+// 以平年 2025-01-01 00:00 UTC (J2000.0 + 9131.5) 为基准：极值约 -14m12s (2/11) ~ +16m27s (11/3)，4 个零差日均落于 ±6s 内
 function calcEotMinutes(day: number): number {
-  const b = (2 * Math.PI * (day - 81)) / 365
-  return 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)
+  const n = 9131.5 + (day - 1)
+  const deg2rad = Math.PI / 180
+  const L0 = (((280.460 + 0.9856474 * n) % 360) + 360) % 360 * deg2rad
+  const g = (((357.528 + 0.9856003 * n) % 360) + 360) % 360 * deg2rad
+  const lambda = L0 + (1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * deg2rad
+  const eps = (23.439 - 0.0000004 * n) * deg2rad
+  const alpha = Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda))
+  let diff = L0 - alpha
+  while (diff > Math.PI) diff -= Math.PI * 2
+  while (diff < -Math.PI) diff += Math.PI * 2
+  return (diff / deg2rad) * 4.0
 }
 
 function dayToMonthDate(day: number): string {
@@ -180,12 +191,14 @@ function dayToMonthDate(day: number): string {
 
 const currentEot = computed(() => calcEotMinutes(yearDay.value))
 
+// 以总秒数 Math.round 整除取模格式化，彻底杜绝任何日期出现 "60秒" 进位 Bug
 const currentEotFormatted = computed(() => {
   const val = currentEot.value
+  const totalSecs = Math.round(Math.abs(val) * 60)
+  if (totalSecs === 0) return '0分00秒'
   const sign = val >= 0 ? '+' : '-'
-  const abs = Math.abs(val)
-  const mins = Math.floor(abs)
-  const secs = Math.round((abs - mins) * 60)
+  const mins = Math.floor(totalSecs / 60)
+  const secs = totalSecs % 60
   return `${sign}${mins}分${secs.toString().padStart(2, '0')}秒`
 })
 
@@ -666,7 +679,12 @@ onBeforeUnmount(() => {
             <text x="302" y="294" font-size="13" font-weight="700" fill="#fde68a">
               {{ dayToMonthDate(yearDay) }}：{{ currentEotFormatted }}
             </text>
-            <text x="490" y="294" font-size="11.5" :fill="currentEot >= 0 ? '#fbbf24' : '#f87171'">
+            <text
+              x="490"
+              y="294"
+              font-size="11.5"
+              :fill="Math.abs(currentEot) < 0.35 ? '#34d399' : currentEot > 0 ? '#fbbf24' : '#f87171'"
+            >
               {{ Math.abs(currentEot) < 0.35 ? '真平太阳时重合' : currentEot > 0 ? '真太阳时偏快' : '真太阳时偏慢' }}
             </text>
           </g>

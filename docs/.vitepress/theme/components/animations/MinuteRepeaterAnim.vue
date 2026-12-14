@@ -144,10 +144,41 @@ const completedMinutes = computed(() => {
   return c
 })
 
-// 蜗形轮旋转角度示意
-const hourSnailAngle = computed(() => ((selectedHour.value % 12) / 12) * 360)
-const quarterSnailAngle = computed(() => (quarterCount.value / 4) * 360)
-const minuteSnailAngle = computed(() => (minuteCount.value / 15) * 360)
+// 蜗形轮旋转角度（使当前时刻对应的阶梯精准对准 12 点采样触点）
+// 小时蜗形轮（12 阶）：12 小时 1 圈；刻钟蜗形轮（4 阶）与 4 叶分钟蜗形轮均为每小时 1 圈（60 分钟 360°）
+const hourSnailAngle = computed(() => -(((selectedHour.value - 1) % 12) / 12) * 360)
+const quarterSnailAngle = computed(() => -(selectedMinute.value / 60) * 360)
+const minuteSnailAngle = computed(() => -(selectedMinute.value / 60) * 360)
+
+// 生成真实阶梯蜗形轮 SVG 路径：起始于 12 点 (-90°) 顺时针排布
+function buildSteppedSnailPath(lobes: number, stepsPerLobe: number, rOuter: number, rInner: number): string {
+  const totalSteps = lobes * stepsPerLobe
+  const stepRad = (Math.PI * 2) / totalSteps
+  const parts: string[] = []
+  for (let l = 0; l < lobes; l++) {
+    for (let s = 0; s < stepsPerLobe; s++) {
+      const idx = l * stepsPerLobe + s
+      const r = stepsPerLobe === 1 ? rOuter : rOuter - (s / (stepsPerLobe - 1)) * (rOuter - rInner)
+      const a0 = -Math.PI / 2 + idx * stepRad
+      const a1 = -Math.PI / 2 + (idx + 1) * stepRad
+      const x0 = Math.cos(a0) * r
+      const y0 = Math.sin(a0) * r
+      const x1 = Math.cos(a1) * r
+      const y1 = Math.sin(a1) * r
+      parts.push(idx === 0 ? `M ${x0.toFixed(2)} ${y0.toFixed(2)}` : `L ${x0.toFixed(2)} ${y0.toFixed(2)}`)
+      parts.push(`A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`)
+    }
+  }
+  parts.push('Z')
+  return parts.join(' ')
+}
+
+// 12 阶小时蜗形轮（1~12 时台阶由外向内递减）
+const hourSnailPath = computed(() => buildSteppedSnailPath(1, 12, 21, 9.5))
+// 4 阶刻钟蜗形轮（4 个 90° 象限分别对应 0/1/2/3 刻，每小时 1 圈）
+const quarterSnailPath = computed(() => buildSteppedSnailPath(1, 4, 20, 9.5))
+// 4 叶 × 15 级（0 分外弧 + 14 级凹阶）分钟蜗形轮（每小时 1 圈，每叶对应 15 分钟）
+const minuteSnailPath = computed(() => buildSteppedSnailPath(4, 15, 20, 9.5))
 
 function ensureAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null
@@ -225,10 +256,10 @@ function clearStrikeTimer() {
 
 function triggerVisualStrike(tone: StrikeTone) {
   if (tone === 'low') {
-    lowHammerAngle.value = -26
+    lowHammerAngle.value = -20
     lowGongPulse.value = 1
   } else {
-    highHammerAngle.value = 26
+    highHammerAngle.value = 20
     highGongPulse.value = 1
   }
 }
@@ -472,135 +503,167 @@ onBeforeUnmount(() => {
           <text x="102" y="220" text-anchor="end" fill="#fbbf24" font-size="10">滑杆</text>
         </g>
 
-        <!-- 音簧固定座（Gong Block） -->
-        <rect x="298" y="34" width="44" height="22" rx="4" fill="url(#mrSteelGrad)" stroke="#cbd5e1" stroke-width="1" />
-        <circle cx="311" cy="45" r="3" fill="#0f172a" />
-        <circle cx="329" cy="45" r="3" fill="#0f172a" />
-        <text x="320" y="26" text-anchor="middle" fill="#94a3b8" font-size="10">音簧固定座</text>
+        <!-- 音簧固定座（Gong Block，12 点钟位置） -->
+        <rect x="298" y="36" width="44" height="28" rx="4" fill="url(#mrSteelGrad)" stroke="#cbd5e1" stroke-width="1" />
+        <circle cx="310" cy="50" r="3" fill="#0f172a" />
+        <circle cx="330" cy="50" r="3" fill="#0f172a" />
+        <text x="320" y="28" text-anchor="middle" fill="#94a3b8" font-size="10">音簧固定座</text>
 
-        <!-- 外圈：低音簧（Bass / Cathedral 环绕示意，琥珀金声波） -->
+        <!-- 外圈：低音簧（R=154，固定于座左侧 -96° 逆时针环绕至 -34°，琥珀金声波） -->
         <circle
           v-if="lowGongPulse > 0.02"
           cx="320"
           cy="200"
-          :r="156 + (1 - lowGongPulse) * 16"
+          :r="154 + (1 - lowGongPulse) * 16"
           fill="none"
           stroke="#f59e0b"
           :stroke-width="3.5 * lowGongPulse"
           :stroke-opacity="lowGongPulse * 0.75"
         />
         <path
-          d="M 308 48 A 154 154 0 1 0 338 49"
+          d="M 303.9 46.8 A 154 154 0 1 0 447.7 113.9"
           fill="none"
           :stroke="lowGongPulse > 0.1 ? '#fbbf24' : '#b45309'"
           :stroke-width="lowGongPulse > 0.1 ? 4.5 : 3.2"
           stroke-linecap="round"
         />
 
-        <!-- 内圈：高音簧（Treble Gong，银蓝声波） -->
+        <!-- 内圈：高音簧（R=140，固定于座右侧 -84° 顺时针环绕至 -146°，银蓝声波） -->
         <circle
           v-if="highGongPulse > 0.02"
           cx="320"
           cy="200"
-          :r="142 + (1 - highGongPulse) * 14"
+          :r="140 + (1 - highGongPulse) * 14"
           fill="none"
           stroke="#38bdf8"
           :stroke-width="3.5 * highGongPulse"
           :stroke-opacity="highGongPulse * 0.8"
         />
         <path
-          d="M 332 52 A 140 140 0 1 1 296 55"
+          d="M 334.6 60.8 A 140 140 0 1 1 203.9 121.7"
           fill="none"
           :stroke="highGongPulse > 0.1 ? '#7dd3fc' : '#64748b'"
           :stroke-width="highGongPulse > 0.1 ? 4.2 : 2.8"
           stroke-linecap="round"
         />
 
-        <!-- 三阶采样蜗形轮区（中央左侧） -->
-        <g transform="translate(248, 178)">
-          <circle cx="0" cy="0" r="66" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
-          <!-- 小时蜗形轮 -->
-          <g transform="translate(-26, -18)">
-            <g :transform="`rotate(${hourSnailAngle})`">
+        <!-- 音锤敲击触点声波脉冲（与低/高音锤敲击点 (252.5,61.6) / (381.4,74.2) 精准重合） -->
+        <circle
+          v-if="lowGongPulse > 0.15"
+          cx="252.5"
+          cy="61.6"
+          :r="4 + (1 - lowGongPulse) * 14"
+          fill="none"
+          stroke="#fde68a"
+          :stroke-width="2 * lowGongPulse"
+          :stroke-opacity="lowGongPulse"
+        />
+        <circle
+          v-if="highGongPulse > 0.15"
+          cx="381.4"
+          cy="74.2"
+          :r="4 + (1 - highGongPulse) * 14"
+          fill="none"
+          stroke="#bae6fd"
+          :stroke-width="2 * highGongPulse"
+          :stroke-opacity="highGongPulse"
+        />
+
+        <!-- 音簧固定座两侧双音锤（真实声学布局：敲击时精准触碰外圈 R=154 低音簧与内圈 R=140 高音簧） -->
+        <!-- 左锤：低音锤（支点 (239.4, 122.2)，臂长 62，敲击角 -20° 时锤面触达 (252.5, 61.6) 即 R=154.0） -->
+        <g transform="translate(239.4, 122.2)">
+          <g transform="rotate(-57.84)">
+            <g :transform="`rotate(${lowHammerAngle.toFixed(2)})`">
+              <path d="M 0 -4.5 L 53 -6.5 L 53 6.5 L 0 4.5 Z" fill="url(#mrSteelGrad)" stroke="#e2e8f0" stroke-width="1" />
+              <rect x="49" y="-7" width="13" height="14" rx="3" fill="url(#mrGoldGrad)" stroke="#fef3c7" stroke-width="0.9" />
+            </g>
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="2.2" fill="#fbbf24" />
+          <text x="-8" y="21" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="600">低音锤 (咚)</text>
+        </g>
+
+        <!-- 右锤：高音锤（支点 (394.8, 127.8)，臂长 55.29，敲击角 +20° 时锤面触达 (381.4, 74.2) 即 R=140.0） -->
+        <g transform="translate(394.8, 127.8)">
+          <g transform="rotate(-124.06)">
+            <g :transform="`rotate(${highHammerAngle.toFixed(2)})`">
+              <path d="M 0 -4.5 L 46 -6 L 46 6 L 0 4.5 Z" fill="url(#mrSteelGrad)" stroke="#e2e8f0" stroke-width="1" />
+              <rect x="43" y="-6.5" width="12.3" height="13" rx="3" fill="#38bdf8" stroke="#bae6fd" stroke-width="0.9" />
+            </g>
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="2.2" fill="#38bdf8" />
+          <text x="8" y="21" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="600">高音锤 (叮)</text>
+        </g>
+
+        <!-- 三枚真实阶梯采样蜗形轮区（左下，完整落于内圈高音簧 R=140 以内） -->
+        <g transform="translate(264, 232)">
+          <circle cx="0" cy="0" r="62" fill="#0f172a" fill-opacity="0.76" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
+          <!-- 12 阶小时蜗形轮 -->
+          <g transform="translate(-25, -18)">
+            <g :transform="`rotate(${hourSnailAngle.toFixed(1)})`">
               <path
-                d="M 0 -22 C 13 -22, 22 -11, 20 3 C 18 15, 7 22, -6 20 C -17 18, -22 8, -17 -3 L 0 0 Z"
+                :d="hourSnailPath"
                 fill="url(#mrGoldGrad)"
                 fill-opacity="0.88"
                 stroke="#fef3c7"
-                stroke-width="1"
+                stroke-width="0.9"
               />
-              <circle cx="0" cy="0" r="4" fill="#0f172a" />
+              <circle cx="0" cy="0" r="3.5" fill="#0f172a" />
             </g>
-            <text x="0" y="34" text-anchor="middle" fill="#cbd5e1" font-size="10">时蜗轮({{ hourCount }})</text>
+            <!-- 采样触点指示 -->
+            <polygon points="0,-23 -2.5,-27 2.5,-27" fill="#fde68a" />
+            <text x="0" y="31" text-anchor="middle" fill="#cbd5e1" font-size="9.5">12阶时蜗轮({{ hourCount }})</text>
           </g>
 
-          <!-- 刻钟蜗形轮 -->
-          <g transform="translate(30, -18)">
-            <g :transform="`rotate(${quarterSnailAngle})`">
+          <!-- 4 阶刻钟蜗形轮（每小时 1 圈） -->
+          <g transform="translate(28, -18)">
+            <g :transform="`rotate(${quarterSnailAngle.toFixed(1)})`">
               <path
-                d="M 0 -17 L 15 -4 L 10 15 L -10 15 L -15 -4 Z"
+                :d="quarterSnailPath"
                 fill="#38bdf8"
-                fill-opacity="0.75"
+                fill-opacity="0.78"
                 stroke="#bae6fd"
-                stroke-width="1"
+                stroke-width="0.9"
               />
               <circle cx="0" cy="0" r="3.5" fill="#0f172a" />
             </g>
-            <text x="0" y="34" text-anchor="middle" fill="#cbd5e1" font-size="10">刻蜗轮({{ quarterCount }})</text>
+            <polygon points="0,-23 -2.5,-27 2.5,-27" fill="#7dd3fc" />
+            <text x="0" y="31" text-anchor="middle" fill="#cbd5e1" font-size="9.5">4阶刻蜗轮({{ quarterCount }})</text>
           </g>
 
-          <!-- 分钟惊喜蜗形轮 -->
-          <g transform="translate(2, 34)">
-            <g :transform="`rotate(${minuteSnailAngle})`">
+          <!-- 4 叶 × 14 阶分钟蜗形轮（每小时 1 圈，附带惊喜片过渡示意） -->
+          <g transform="translate(2, 31)">
+            <g :transform="`rotate(${minuteSnailAngle.toFixed(1)})`">
               <path
-                d="M 0 -16 C 12 -16, 18 -6, 14 7 C 10 16, -4 18, -13 10 C -19 4, -17 -9, -7 -14 Z"
+                :d="minuteSnailPath"
                 fill="#94a3b8"
-                fill-opacity="0.85"
+                fill-opacity="0.86"
                 stroke="#f1f5f9"
-                stroke-width="1"
+                stroke-width="0.85"
               />
               <circle cx="0" cy="0" r="3.5" fill="#0f172a" />
             </g>
-            <text x="0" y="28" text-anchor="middle" fill="#cbd5e1" font-size="10">分蜗轮({{ minuteCount }})</text>
+            <polygon points="0,-22 -2.5,-26 2.5,-26" fill="#f8fafc" />
+            <text x="0" y="29" text-anchor="middle" fill="#cbd5e1" font-size="9.5">4叶分蜗轮({{ minuteCount }})</text>
           </g>
         </g>
 
-        <!-- 右侧：离心式静音调速器（Centrifugal Governor） -->
-        <g transform="translate(408, 174)">
-          <circle cx="0" cy="0" r="44" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+        <!-- 右下：离心式静音调速器（Centrifugal Governor） -->
+        <g transform="translate(396, 232)">
+          <circle cx="0" cy="0" r="42" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
           <g :transform="`rotate(${governorAngle})`">
-            <line x1="-28" y1="0" x2="28" y2="0" stroke="#94a3b8" stroke-width="2" />
-            <line x1="0" y1="-28" x2="0" y2="28" stroke="#94a3b8" stroke-width="2" />
+            <line x1="-26" y1="0" x2="26" y2="0" stroke="#94a3b8" stroke-width="2" />
+            <line x1="0" y1="-26" x2="0" y2="26" stroke="#94a3b8" stroke-width="2" />
             <!-- 离心飞块 -->
-            <circle :cx="isPlaying ? -26 : -19" cy="0" r="6.5" fill="url(#mrGoldGrad)" stroke="#fef3c7" stroke-width="0.8" />
-            <circle :cx="isPlaying ? 26 : 19" cy="0" r="6.5" fill="url(#mrGoldGrad)" stroke="#fef3c7" stroke-width="0.8" />
-            <circle cx="0" cy="0" r="7" fill="#334155" stroke="#cbd5e1" stroke-width="1.2" />
+            <circle :cx="isPlaying ? -25 : -18" cy="0" r="6" fill="url(#mrGoldGrad)" stroke="#fef3c7" stroke-width="0.8" />
+            <circle :cx="isPlaying ? 25 : 18" cy="0" r="6" fill="url(#mrGoldGrad)" stroke="#fef3c7" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="6.5" fill="#334155" stroke="#cbd5e1" stroke-width="1.2" />
           </g>
-          <text x="0" y="58" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">离心调速器</text>
-          <text x="0" y="71" text-anchor="middle" fill="#64748b" font-size="9.5">
+          <text x="0" y="55" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">离心调速器</text>
+          <text x="0" y="68" text-anchor="middle" fill="#64748b" font-size="9.5">
             {{ isPlaying ? '匀速旋转控拍中' : '待机静止' }}
           </text>
-        </g>
-
-        <!-- 底部双音锤（Hammers） -->
-        <!-- 左锤：低音锤（敲击外圈低音簧） -->
-        <g transform="translate(274, 308)">
-          <g :transform="`rotate(${lowHammerAngle})`">
-            <path d="M -5 0 L -8 -44 L 8 -48 L 6 0 Z" fill="url(#mrSteelGrad)" stroke="#e2e8f0" stroke-width="1" />
-            <rect x="-12" y="-52" width="16" height="10" rx="3" fill="url(#mrGoldGrad)" stroke="#fef3c7" stroke-width="0.9" />
-          </g>
-          <circle cx="0" cy="0" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="-38" y="18" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="600">低音锤 (咚)</text>
-        </g>
-
-        <!-- 右锤：高音锤（敲击内圈高音簧） -->
-        <g transform="translate(366, 308)">
-          <g :transform="`rotate(${highHammerAngle})`">
-            <path d="M -6 0 L -8 -48 L 8 -44 L 5 0 Z" fill="url(#mrSteelGrad)" stroke="#e2e8f0" stroke-width="1" />
-            <rect x="-4" y="-52" width="16" height="10" rx="3" fill="#38bdf8" stroke="#bae6fd" stroke-width="0.9" />
-          </g>
-          <circle cx="0" cy="0" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="38" y="18" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="600">高音锤 (叮)</text>
         </g>
 
         <!-- 图例标识 -->
