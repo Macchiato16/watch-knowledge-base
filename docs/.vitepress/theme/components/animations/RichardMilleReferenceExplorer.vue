@@ -28,13 +28,13 @@ const referenceCases: RmReferenceCase[] = [
     ref: 'RM 055',
     series: '55 系列 · Bubba Watson',
     tag: '第一代单段三位数',
-    subtitle: '早期单段三位数编码标杆：RM 后空格加前导零 055，绝不写作 RM 55 或 RM 055-01',
+    subtitle: '早期单段三位数编码标杆：官方文本写作 RM 055（表背刻字/手写保修纸常省略空格作 RM055），绝不写作 RM 55 或 RM 055-01',
     segments: [
       {
         kind: 'prefix',
         code: 'RM',
         label: '① 品牌前缀',
-        meaning: 'Richard Mille 官方前缀，与数字间固定保留一个半角空格'
+        meaning: 'Richard Mille 官方前缀；官方文本/报价单与数字间保留半角空格，实表表背刻字与手写保修纸普遍省略空格（如 `RM055`）'
       },
       {
         kind: 'family',
@@ -58,10 +58,10 @@ const referenceCases: RmReferenceCase[] = [
       }
     ],
     decodable: [
-      '属于第一代单段三位数体系，官方写法固定为 `RM 055`（不可省略前导零或补 `-01`）',
+      '属于第一代单段三位数体系，官方文本写作 `RM 055`（表背/手写保修纸省略空格写 `RM055` 属正常，但绝不可省略前导零或补 `-01`）',
       '锁定 Bubba Watson 主题手动上链镂空酒桶壳型平台（55 教学分组）',
-      '无自动上链 `AO` 标识与 `-xx` 代际号，属于已停产经典单段型号结构',
-      '若保卡印成 `RM 55` 或 `RM 055-01`，可直接触发异常假卡警报'
+      '无 `-xx` 代际号，属于已停产经典单段型号结构',
+      '若保卡违背前导零位数本身（如印成 `RM 55` 或 `RM 055-01`），可触发异常假卡警报；切勿因有无空格误杀真表'
     ],
     requiresLookup: [
       '具体表壳材质：同为 `RM 055`，包含 ATZ 白陶瓷前圈配白色橡胶包覆五级钛中壳与底盖、Carbon TPT® 全黑碳纤维（Asia Edition 等）及 18K 玫瑰金等多版本',
@@ -284,29 +284,29 @@ const referenceCases: RmReferenceCase[] = [
     ],
     decodable: [
       '锁定 65 家族 `-01` 自动双秒追针计时旗舰平台（非单纯数字排序决定，复杂度远高于 `RM 67-01`）',
-      '表壳主体材质 100% 确定为 Carbon TPT® 碳纤维（`CA`），区别于钛合金 `TI`、红金 `RG` 或混合壳 `RG-CA`',
-      '具备双秒追针（Rattrapante）与品牌标志性快速上链按钮架构',
+      '表壳主体材质 100% 确定为 Carbon TPT® 碳纤维（`CA`），区别于钛合金 `TI`、彩色石英 `FQ` 或红金碳中壳 `RG-CA`',
+      '具备双秒追针（Rattrapante）与品牌标志性 8 点快速上链按钮架构（连按 125 次满链）',
       '若保卡写 `CA` 但实物表圈为红金（`RG-CA`），可直接判断货不对版'
     ],
     requiresLookup: [
-      '具体版本配色：同为 `CA` 碳壳，既有常规黄/橙/绿刻度版，也有特定彩色 Quartz TPT® 或 McLaren W1 等特别合作款',
+      '具体版本配色与特别版：同为 `CA` 碳壳，既有常规五色功能编码版，也有 McLaren W1（碳纤上圈叠五级钛下圈）等特别合作款（注：彩色 Quartz TPT® 编码属 `FQ` 而非 `CA`）',
       '随附表带颜色与材质（黑色/彩色橡胶带）',
-      '5 Hz（36,000 vph）高频 Cal. RMAC4 机芯细节与 60 小时动力储存规格',
+      '5 Hz（36,000 vph）高频 Cal. RMAC4 机芯细节（与 Vaucher 联合研发）与 60 小时动力储存规格',
       '准确出厂激活年份（2020 年末发布，不同年份市场行情差异显著）'
     ]
   },
   {
-    id: 'rm-67-01-ao-ti',
-    ref: 'RM 67-01 AO TI',
+    id: 'rm-67-01-ti',
+    ref: 'RM 67-01 TI',
     series: '67 系列 · 都市超薄',
-    tag: 'AO 自动 + TI 五级钛',
-    subtitle: '7.75 mm 超薄酒桶标杆：保卡常见 AO（自动上链）与 TI（五级钛合金）连写',
+    tag: '超薄双针 + TI 五级钛',
+    subtitle: '7.75 mm 超薄双针酒桶标杆：TI 锁定五级钛壳（实表表背常见 RM67-01 TI / WG，并不标 AO）',
     segments: [
       {
         kind: 'prefix',
         code: 'RM',
         label: '① 品牌前缀',
-        meaning: 'Richard Mille 官方前缀'
+        meaning: 'Richard Mille 官方前缀（实表表背常省略空格作 `RM67-01`）'
       },
       {
         kind: 'family',
@@ -318,25 +318,25 @@ const referenceCases: RmReferenceCase[] = [
         kind: 'generation',
         code: '-01',
         label: '③ 代际细分段',
-        meaning: '7.75 mm 都市正装超薄款（带 5 点位日历窗与 2 点位 W-D-H 功能指示）'
+        meaning: '7.75 mm 都市正装超薄双针款（无秒针，带 5 点位日历窗与 1–2 点位拔冠联动 W-D-H 功能指示）'
       },
       {
         kind: 'suffix',
-        code: 'AO TI',
+        code: 'TI',
         label: '④ 材质/功能码',
-        meaning: '`AO`（Automatic Winding 自动上链）+ `TI`（Grade 5 Titanium 五级钛合金表壳）'
+        meaning: '`TI`（Grade 5 Titanium 五级钛合金表壳）；部分历史档案偶见 `AO` 实为工厂迭代批次代码，非所有自动款标配'
       }
     ],
     decodable: [
-      '属于 67 超薄家族第一代 `-01`（带日历与功能指示，区别于无日历极限减重运动款 `-02`）',
-      '`AO` 明确标识为自动上链机芯（*Automatic Winding*，保卡高频法英混用代码）',
-      '`TI` 100% 锁定表壳为五级钛合金，非 18K 红金（`RG`）或白金（`WG`）',
+      '属于 67 超薄家族第一代 `-01`（双针无秒针，带日历与拔冠功能指示，区别于无日历极限减重运动款 `-02`）',
+      '`TI` 100% 锁定表壳为五级钛合金，非 18K 红金（`RG`）或白金（`WG`）（常规量产仅纯金属壳，无碳纤中壳亦无常规铂金壳）',
+      '现代自动表背（如实拍 `RM67-01 WG/012`）普遍不带 `AO`，切勿将 `AO` 误作所有自动款刚性缩写',
       '印证“数字大于 `027` / `035` 并不等于更贵或更复杂”的编号铁律'
     ],
     requiresLookup: [
-      '是否原厂镶钻（`RM 67-01` 钛壳或白金壳均存在原厂镶钻版本，必须看保卡是否有镶钻明细）',
+      '是否原厂镶钻（`RM 67-01` 钛壳或贵金属壳均存在原厂镶钻版本，必须看保卡是否有镶钻明细）',
       '表盘数字夜光与内圈细节点缀配色（常规款与特定地区限量配色差异）',
-      '整表厚度 7.75 mm 与 Cal. CRMA6 机芯铂金微型/镂空摆陀参数',
+      '整表厚度 7.75 mm 与 Cal. CRMA6 机芯全直径中心镂空铂金摆陀参数',
       '具体出厂激活年份（2016 年推出，跨度近十年，早期与晚期配件及行情有别）'
     ]
   },
@@ -379,7 +379,7 @@ const referenceCases: RmReferenceCase[] = [
       '可排除全金属 `TI` 或 `RG` 表壳的 `67-01` 混淆'
     ],
     requiresLookup: [
-      '【高危项】具体运动员/国家特别版配色：同样简称 `RM 67-02 CA-FQ` 或 `FQ`，涵盖巴尔希姆紫红（Qatar）、勒克莱尔白红（Monaco）、奥吉尔蓝（France）、兹维列夫红黑、范尼凯克绿黄、意大利三色等十余种配色，二级市场价差可达数十万元！',
+      '【高危项】具体运动员/国家商业流通配色：同系列涵盖多种联名配色——其中巴尔希姆（Barshim，卡塔尔紫红）、范尼凯克（van Niekerk，南非绿黄）、皮图罗（Pinturault，法国白蓝红）为彩色 `Quartz TPT®` 拼碳纤中壳，兹维列夫（Zverev，红黑）为碳纤前后圈拼红石英中壳，均涉 `CA/FQ` 组合；而奥吉尔（Ogier，法国蓝白红）与意大利版则为全 `Carbon TPT®`（`CA`）碳壳（注：`Charles Leclerc Prototype` 为 Only Watch 2021 慈善孤品，非公开发售）。二级市场价差可达数十万元！',
       'Quartz TPT® 的实际色调与底盖/表桥彩绘细节是否与保卡一致',
       '随附无缝一体式弹性舒适表带（Comfort Strap）尺码与配色',
       '具体出厂激活年份与限量/非限量发行批次'
@@ -402,7 +402,7 @@ const referenceCases: RmReferenceCase[] = [
         kind: 'family',
         code: '72',
         label: '② 家族编号',
-        meaning: '品牌首个完全自主研发专利摆动小齿轮双离合飞返计时平台'
+        meaning: '品牌首个完全自主研发专利双摆动小齿轮离合飞返计时平台'
       },
       {
         kind: 'generation',
@@ -420,8 +420,8 @@ const referenceCases: RmReferenceCase[] = [
     decodable: [
       '锁定 72 家族 `-01` 全自产飞返计时（Flyback Chronograph）平台',
       '表壳主体材质 100% 确定为 18K 红金（`RG`），可清晰区分于五级钛 `TI`、黑陶 `TZP-N` 或白陶 `ATZ` 版',
-      '搭载 Cal. CRMC1 专利摆动小齿轮飞返计时架构，并带有 W-D-H 功能选择器',
-      '男女皆宜的中性尺寸（38.40 × 47.34 mm）属于该型号家族固有规格'
+      '搭载 Cal. CRMC1 专利双摆动小齿轮离合飞返计时架构，并带有 3 点位 `W-D-H` 拔冠功能指示器（无表冠同轴按钮）',
+      '男女皆宜的中性尺寸（47.34 × 38.40 × 11.68 mm）属于该型号家族固有规格'
     ],
     requiresLookup: [
       '是否原厂镶钻（`RM 72-01 RG` 同样存在素圈与原厂镶钻高珠版，必须核对保卡原厂镶钻说明）',

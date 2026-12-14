@@ -36,9 +36,15 @@ interface WatchAnchorCard {
   href: string
 }
 
+interface ComparisonGuide {
+  title: string
+  refs: string[]
+  href: string
+}
+
 const screwOptions: FilterOption<ScrewCountId>[] = [
-  { id: 'all', label: '全部（14款）' },
-  { id: '8-screws', label: '8 颗花键螺丝（小号/超薄/初代镁铝）' },
+  { id: 'all', label: '全部' },
+  { id: '8-screws', label: '8 颗花键螺丝（小号/超薄/初代铝镁）' },
   { id: '12-screws', label: '12 颗花键螺丝（主流运动与计时）' }
 ]
 
@@ -49,7 +55,7 @@ const pusherOptions: FilterOption<SidePusherId>[] = [
   { id: 'left-7-right-2', label: '左7点 + 右2点对称双键' },
   { id: 'right-2-chrono', label: '右侧双计时键（无左键）' },
   { id: 'right-2-left-9-gmt', label: '右侧双计时键 + 左9点单GMT键' },
-  { id: 'five-pushers', label: '右双键 + 左8点快速上链与10点追针（共5侧键）' }
+  { id: 'five-pushers', label: '4枚壳侧键（右双键+左8/10点）+ 3点表冠同轴键（共5功能键）' }
 ]
 
 const dialOptions: FilterOption<DialLayoutId>[] = [
@@ -58,7 +64,45 @@ const dialOptions: FilterOption<DialLayoutId>[] = [
   { id: 'three-hand-no-date', label: '纯粹大三针无日历' },
   { id: 'annual-flyback', label: '12点双窗大日历 + 年历飞返三眼' },
   { id: 'rm-72-01-flyback', label: '3-8-11数字 + 蓝橙绿不对称飞返' },
-  { id: 'rm-65-01-rattrapante', label: '11点垂直日历 + 多色编码双秒追针' }
+  { id: 'rm-65-01-rattrapante', label: '11点单窗垂直日历 + 多色编码双秒追针' }
+]
+
+const comparisonGuides: ComparisonGuide[] = [
+  {
+    title: '07 女装双姝对比：RM 07-01 vs RM 07-04',
+    refs: ['RM 07-01', 'RM 07-04'],
+    href: '/brands/richard-mille/comparisons/07-rm-07-01-vs-07-04'
+  },
+  {
+    title: '11 飞返年历三代对比：RM 011 vs 11-03 vs 11-05',
+    refs: ['RM 011', 'RM 11-03', 'RM 11-05'],
+    href: '/brands/richard-mille/comparisons/11-rm-011-vs-11-03-vs-11-05'
+  },
+  {
+    title: '35 手动前两代对比：RM 035 vs RM 35-01',
+    refs: ['RM 035', 'RM 35-01'],
+    href: '/brands/richard-mille/comparisons/35-manual-rm-035-vs-35-01'
+  },
+  {
+    title: '35 自动双主力对比：RM 35-02 vs RM 35-03',
+    refs: ['RM 35-02', 'RM 35-03'],
+    href: '/brands/richard-mille/comparisons/35-auto-rm-35-02-vs-35-03'
+  },
+  {
+    title: '67 超薄双生花对比：RM 67-01 vs RM 67-02',
+    refs: ['RM 67-01', 'RM 67-02'],
+    href: '/brands/richard-mille/comparisons/67-rm-67-01-vs-67-02'
+  },
+  {
+    title: '无侧键镂空三针对比：RM 055 vs 35-01 / 35-02',
+    refs: ['RM 055', 'RM 35-01', 'RM 35-02'],
+    href: '/brands/richard-mille/comparisons/skeleton-rm-055-vs-35-series'
+  },
+  {
+    title: '现代计时三旗舰对比：RM 11-03 vs 72-01 vs 65-01',
+    refs: ['RM 11-03', 'RM 72-01', 'RM 65-01'],
+    href: '/brands/richard-mille/comparisons/chrono-rm-11-03-vs-72-01-vs-65-01'
+  }
 ]
 
 const watchCatalog: WatchAnchorCard[] = [
@@ -84,7 +128,7 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'right-4',
     dialLayout: 'two-hand',
     anchor:
-      '修长小酒桶却配正面 12 颗花键螺丝，右侧 4 点位独有撞色 Quartz TPT® 功能按键，对应 5–6 点垂直 H / N / W 档位指示，全盘镂空无中心饰片。',
+      '修长小酒桶却配正面 12 颗花键螺丝，右侧 4 点位独有撞色 Quartz TPT® 功能按键，对应 6 点位竖排 H / N / W 档位指示（指针自 5 点指入），全盘镂空无中心饰片。',
     confusion:
       '易混 RM 07-01（8 颗螺丝、无 4 点按键、中央有饰片）与 RM 67-02（宽酒桶 8 颗螺丝、无按键、弹性舒适带）。',
     href: '/brands/richard-mille/07/rm-07-04'
@@ -99,9 +143,9 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'right-2-chrono',
     dialLayout: 'annual-flyback',
     anchor:
-      '12 颗花键螺丝大号圆润酒桶（宽约 40mm），中壳两侧平滑无纵向凹槽；右侧为斜切扁平双计时键 + 圆滑表冠，盘面 12 点双窗大日历 + 4–5 点月份窗 + 三眼飞返。',
+      '12 颗花键螺丝大号圆润酒桶（宽 40.00mm），表圈侧缘与中壳皆光滑无凹槽；右侧为斜切扁平双计时键 + 圆滑表冠，盘面 12 点双窗大日历 + 4–5 点月份窗 + 三眼飞返。',
     confusion:
-      '易混 RM 11-03（中壳有立体空气动力学凹槽、赛车踏板竖纹按键与轮毂表冠）及 RM 11-05（左侧多出 9 点 GMT 键）。',
+      '易混 RM 11-03（表圈侧缘与中壳立柱带立体纵向空气动力学凹槽、F1 踏板竖纹按键与轮毂表冠）及 RM 11-05（左侧多出 9 点 GMT 键）。',
     href: '/brands/richard-mille/11/rm-011'
   },
   {
@@ -112,9 +156,9 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'right-2-chrono',
     dialLayout: 'annual-flyback',
     anchor:
-      '44.50mm 宽体大酒桶配 12 颗花键螺丝，中层表壳两侧带立体纵向凹槽立柱；仅右侧配 F1 踏板竖纹双计时键与轮毂造型大表冠，12 点双窗大日历 + 年历三眼。',
+      '44.50mm 宽体大酒桶配 12 颗花键螺丝，表圈侧缘与中壳立柱均带立体纵向空气动力学凹槽；仅右侧配 F1 踏板竖纹双计时键与轮毂造型大表冠，12 点双窗大日历 + 年历三眼。',
     confusion:
-      '易混 RM 011（无中壳凹槽、圆润按键）与 RM 11-05（左 9 点多一枚 GMT 快调键）；更勿混入无大日历的 RM 72-01。',
+      '易混 RM 011（表圈侧缘与中壳皆光滑无凹槽、圆润斜切按键）与 RM 11-05（左 9 点多一枚 GMT 快调键）；更勿混入无大日历的 RM 72-01。',
     href: '/brands/richard-mille/11/rm-11-03'
   },
   {
@@ -125,24 +169,24 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'right-2-left-9-gmt',
     dialLayout: 'annual-flyback',
     anchor:
-      '正面 12 颗花键螺丝 + 独家哑光深灰 Cermet 金属陶瓷表圈（无 11-03 侧面深凹槽），右侧双计时键 + 左侧 9 点位独有 GMT 快调键，12 点双窗大日历 + 中置第二时区针。',
+      '正面 12 颗花键螺丝 + 独家哑光深灰 Cermet 金属陶瓷表圈（无 11-03 侧面深凹槽），右侧双计时键 + 左侧 9 点位 GMT 快调键，12 点双窗大日历 + 中置第二时区针。',
     confusion:
-      '11 家族唯一在左侧 9 点位带 GMT 按键的现行主力（区别于无左键的 RM 011 / RM 11-03）；注意核对 Cermet 表圈防崩角。',
+      '11 家族限量 140 枚已停产终章旗舰（本系收录 3 款中唯一左 9 点带 GMT 键，历史款 RM 11-02 亦配）；注意核对 Cermet 表圈防崩角。',
     href: '/brands/richard-mille/11/rm-11-05'
   },
 
   // 35 系列（4款）
   {
     ref: 'RM 035',
-    title: '初代镁铝手动“小牛”与美洲陶瓷限量',
+    title: '初代铝镁手动“小牛”与美洲陶瓷限量',
     series: '35 纳达尔手动',
     screws: ['8-screws', '12-screws'],
     sidePusher: 'no-pusher',
     dialLayout: 'three-hand-no-date',
     anchor:
-      '标准镁铝合金版为正面 8 颗花键螺丝 + 哑光深灰黑无云纹壳 + 实心密底（9 点红标 RM035）；Americas / Black Toro 陶瓷限量版则升级为 12 颗螺丝 + 透底。全壳无侧键、纯大三针无日历。',
+      '标准 Alumagnesium 铝镁铜合金版为正面 8 颗花键螺丝 + 哑光深灰黑无云纹壳 + 实心密底（9 点黑底红框红字 RM035）；Americas / Black Toro 陶瓷限量版则升级为 12 颗螺丝 + 透底。全壳无侧键、无阿拉伯数字、纯大三针无日历。',
     confusion:
-      '高危防坑：标准 RM 035 为不可抛光的镁铝氧化密底（防磕碰露白），而 RM 35-01 为 12 颗螺丝 Carbon TPT® 波浪纹；美洲限量版虽是 12 颗螺丝但仍属 RM 035。',
+      '高危防坑：标准 RM 035 为不可抛光的铝镁氧化密底（防磕碰露白），而 RM 35-01 为 12 颗螺丝 Carbon TPT® 波浪纹；美洲限量版虽是 12 颗螺丝但仍属 RM 035。',
     href: '/brands/richard-mille/35/rm-035'
   },
   {
@@ -153,7 +197,7 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'no-pusher',
     dialLayout: 'three-hand-no-date',
     anchor:
-      '正面 12 颗花键螺丝 + Carbon TPT® 波浪云纹表壳（侧翼带双凹槽护肩），光洁无侧键，纯大三针无日历；9 点位黄标 RM35-01 RAFA，配 RMUL3 手动机芯与实心 Carbon TPT® 密底盖。',
+      '正面 12 颗花键螺丝 + Carbon TPT® 波浪云纹表壳（侧翼带双凹槽护肩），光洁无侧键，无阿拉伯数字纯大三针无日历；9 点位黑底黄框黄字 RM35-01 RAFA，配 RMUL3 手动机芯与实心 Carbon TPT® 密底盖。',
     confusion:
       '正面极易与自动款 RM 35-02 撞脸！切分铁律：翻看背面，实心 Carbon TPT® 密底（手动）是 RM 35-01，蓝宝石透底带可变几何自动摆陀是 RM 35-02（透底无摆陀则是 RM 055）。',
     href: '/brands/richard-mille/35/rm-35-01'
@@ -166,9 +210,9 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'no-pusher',
     dialLayout: 'three-hand-no-date',
     anchor:
-      '正面 12 颗花键螺丝（常见红白 Quartz TPT®“红魔”或黑碳壳），光洁无侧键，纯大三针无日历；9 点位黄底 RM35-02 RAFA，背面透底可见 RMAL1 自动摆陀。',
+      '正面 12 颗花键螺丝（常见红白 Quartz TPT®“红魔”或黑碳壳），光洁无侧键，无阿拉伯数字纯大三针无日历；9 点位黑底黄框黄字 RM35-02 RAFA，背面透底可见 RMAL1 自动摆陀。',
     confusion:
-      '碳纤维版易混手动 RM 35-01（看背透是否有自动陀）及全镂空无数字的 RM 055；红色款勿混入左7右2双侧键的 RM 35-03。',
+      '碳纤维版易混手动 RM 35-01（看表背是密底还是透底自动陀）及悬空透肤、无 9 点铭牌的手动 RM 055；红色款勿混入左 7 右 2 双侧键且带 3/6/9/12 数字的 RM 35-03。',
     href: '/brands/richard-mille/35/rm-35-02'
   },
   {
@@ -179,7 +223,7 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'left-7-right-2',
     dialLayout: 'three-hand-no-date',
     anchor:
-      '正面 12 颗花键螺丝 + 纯大三针无日历，壳侧独有“左 7 点 SPORT 键 + 右 2 点 SELECTOR 键”对称双键；盘面 6 点带蝶形摆陀 ON/OFF 窗，2 点带 W/N/H 指示。',
+      '正面 12 颗花键螺丝 + 纯大三针无日历（35 家族唯一带 3/6/9/12 阿拉伯数字），壳侧独有“左 7 点 SPORT 键 + 右 2 点 SELECTOR 键”对称双键；盘面 6 点带蝶形摆陀 ON/OFF 窗，2 点带 W/N/H 指示。',
     confusion:
       '35 家族唯一带双侧功能键的型号，一眼区隔光洁无侧键的 RM 035 / 35-01 / 35-02；背面可看专利双扇蝶形摆陀。',
     href: '/brands/richard-mille/35/rm-35-03'
@@ -194,9 +238,9 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'no-pusher',
     dialLayout: 'three-hand-no-date',
     anchor:
-      '正面 12 颗花键螺丝（经典为高压 ATZ 纯白喷砂陶瓷圈 + 白胶包覆钛中壳），无任何侧键；盘面全镂空无数字时标，仅保留外圈黑环夜光点与红尖秒针，RMUL2 手动极简透底。',
+      '正面 12 颗花键螺丝（经典为 ATZ 纯白喷砂陶瓷前圈 + 白胶高压包覆五级钛中壳与底盖），无任何侧键；机芯大幅内收悬空透肤、无数字无铭牌，黑色碳纤维上法兰配 12 颗夜光点与红尖秒针，RMUL2 手动极简透底。',
     confusion:
-      '与 35-01/35-02 同为无侧键纯大三针，但 RM 055 盘面无阿拉伯数字且无 9 点 RAFA 铭牌，桥板呈极致对称工字通透骨架。',
+      '与 35-01/35-02 同为无侧键、无阿拉伯数字的纯大三针，但 RM 055 机芯大幅内收悬空可透视手腕皮肤且无 9 点 RAFA 铭牌，背面透底无摆陀。',
     href: '/brands/richard-mille/55/rm-055'
   },
 
@@ -209,9 +253,9 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'five-pushers',
     dialLayout: 'rm-65-01-rattrapante',
     anchor:
-      '正面 12 颗花键螺丝 + 壳侧多达 5 枚按键（右侧计时双键+表冠同轴 SELECT 键，左侧 10 点追针键 + 8 点独创橙/红快速上链键）；盘面 11 点绿色垂直日历 + 多色编码高振频三眼。',
+      '正面 12 颗花键螺丝 + 4 枚壳侧独立按键（右 2/4 点计时双键、左 10 点追针键与 8 点快上链键）+ 1 枚 3 点表冠同轴 SELECT 键（共 5 枚功能键）；盘面 11 点单窗绿色垂直日历 + 多色编码高振频三眼。',
     confusion:
-      '常与 11-03、72-01 并列计时三旗舰，但 RM 65-01 是唯一具备左 8 点快速上链键（共 5 侧键）与 11 点垂直日历的超级追针表。',
+      '常与 11-03、72-01 并列计时三旗舰，但 RM 65-01 是唯一具备左 8 点快速上链键（4 枚壳侧独立按键 + 1 枚表冠同轴 SELECT 键 = 共 5 枚功能键）与 11 点单窗垂直日历的非飞返双秒追针表。',
     href: '/brands/richard-mille/65/rm-65-01'
   },
 
@@ -224,7 +268,7 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'no-pusher',
     dialLayout: 'two-hand',
     anchor:
-      '38.70×47.52×7.75mm 超薄金属（钛/红金/白金）宽酒桶，正面 8 颗花键螺丝，无侧键；极简双针但保留 1–12 立体金属数字时标、5 点垂直日历窗与 1–2 点 W/D/H 指示。',
+      '47.52×38.70×7.75mm 超薄纯金属（钛/18K 红金/18K 白金）宽酒桶，正面 8 颗花键螺丝，无侧键；极简双针但保留全圈立体数字时标（5 点让位于垂直日历窗）与 1–2 点 W/D/H 指示（三档拔拉表冠联动）。',
     confusion:
       '同壳型 RM 67-02 彻底取消了 5 点日历窗与 1–2 点 W/D/H 指示，且 RM 67-02 必为 TPT 复合材质配弹性舒适带。',
     href: '/brands/richard-mille/67/rm-67-01'
@@ -237,7 +281,7 @@ const watchCatalog: WatchAnchorCard[] = [
     sidePusher: 'no-pusher',
     dialLayout: 'two-hand',
     anchor:
-      '正面 8 颗花键螺丝 + 7.80mm 超薄彩色 Quartz/Carbon TPT® 宽酒桶，无侧键；极简双针且取消日历与 W/D/H，桥板手绘运动员国旗色，配不可裁剪的无缝弹性舒适带。',
+      '正面 8 颗花键螺丝 + 47.52×38.70×7.80mm 超薄彩色 Quartz/Carbon TPT® 宽酒桶，无侧键；极简双针且取消日历与 W/D/H，桥板手绘运动员国旗色，配不可裁剪的无缝弹性舒适带。',
     confusion:
       '易混 RM 67-01（金属壳、有 5 点日历与 W/D/H）及 RM 07-04（窄酒桶、12 颗螺丝、有 4 点按键与 H/N/W）。',
     href: '/brands/richard-mille/67/rm-67-02'
@@ -246,13 +290,13 @@ const watchCatalog: WatchAnchorCard[] = [
   // 72 系列（1款）
   {
     ref: 'RM 72-01',
-    title: '全自产摆动齿轮双离合飞返计时',
+    title: '全自产双摆动小齿轮飞返计时',
     series: '72 自产飞返',
     screws: ['12-screws'],
     sidePusher: 'right-2-chrono',
     dialLayout: 'rm-72-01-flyback',
     anchor:
-      '紧凑中性酒桶（厚 11.68mm）配 12 颗花键螺丝，仅右侧双计时键无左键；盘面仅留 3 / 8 / 11 超大立体数字 + 蓝(9点)/橙(2点)/绿(5点)三色不对称副盘 + 7 点垂直日历。',
+      '紧凑中性酒桶（47.34×38.40×11.68mm）配 12 颗花键螺丝，仅右侧双计时键 + 传统三档拔拉式表冠（无左键、无同轴键）；盘面仅留 3 / 8 / 11 超大立体数字 + 蓝(9点)/橙(2点)/绿(5点)三色不对称副盘 + 7 点垂直日历 + 3 点 W/D/H。',
     confusion:
       '切勿与 11-03 / 65-01 混淆：RM 72-01 更轻薄紧凑，无 12 点双窗大日历（11-03），也无左侧追针/上链键（65-01）。',
     href: '/brands/richard-mille/72/rm-72-01'
@@ -263,16 +307,49 @@ const selectedScrew = ref<ScrewCountId>('all')
 const selectedPusher = ref<SidePusherId>('all')
 const selectedDial = ref<DialLayoutId>('all')
 
+function matchesCriteria(
+  watch: WatchAnchorCard,
+  screw: ScrewCountId,
+  pusher: SidePusherId,
+  dial: DialLayoutId
+): boolean {
+  const screwMatch = screw === 'all' || watch.screws.includes(screw)
+  const pusherMatch = pusher === 'all' || watch.sidePusher === pusher
+  const dialMatch = dial === 'all' || watch.dialLayout === dial
+  return screwMatch && pusherMatch && dialMatch
+}
+
 const filteredWatches = computed(() =>
-  watchCatalog.filter((watch) => {
-    const screwMatch =
-      selectedScrew.value === 'all' || watch.screws.includes(selectedScrew.value)
-    const pusherMatch =
-      selectedPusher.value === 'all' || watch.sidePusher === selectedPusher.value
-    const dialMatch =
-      selectedDial.value === 'all' || watch.dialLayout === selectedDial.value
-    return screwMatch && pusherMatch && dialMatch
-  })
+  watchCatalog.filter((watch) =>
+    matchesCriteria(watch, selectedScrew.value, selectedPusher.value, selectedDial.value)
+  )
+)
+
+const screwOptionsWithCount = computed(() =>
+  screwOptions.map((opt) => ({
+    ...opt,
+    count: watchCatalog.filter((watch) =>
+      matchesCriteria(watch, opt.id, selectedPusher.value, selectedDial.value)
+    ).length
+  }))
+)
+
+const pusherOptionsWithCount = computed(() =>
+  pusherOptions.map((opt) => ({
+    ...opt,
+    count: watchCatalog.filter((watch) =>
+      matchesCriteria(watch, selectedScrew.value, opt.id, selectedDial.value)
+    ).length
+  }))
+)
+
+const dialOptionsWithCount = computed(() =>
+  dialOptions.map((opt) => ({
+    ...opt,
+    count: watchCatalog.filter((watch) =>
+      matchesCriteria(watch, selectedScrew.value, selectedPusher.value, opt.id)
+    ).length
+  }))
 )
 
 const hasActiveFilter = computed(
@@ -281,6 +358,26 @@ const hasActiveFilter = computed(
     selectedPusher.value !== 'all' ||
     selectedDial.value !== 'all'
 )
+
+const relevantComparisons = computed(() => {
+  if (!hasActiveFilter.value || filteredWatches.value.length <= 1) return []
+  const matchedRefs = new Set(filteredWatches.value.map((watch) => watch.ref))
+  return comparisonGuides.filter(
+    (guide) => guide.refs.filter((refId) => matchedRefs.has(refId)).length >= 2
+  )
+})
+
+function selectScrew(id: ScrewCountId) {
+  selectedScrew.value = selectedScrew.value === id && id !== 'all' ? 'all' : id
+}
+
+function selectPusher(id: SidePusherId) {
+  selectedPusher.value = selectedPusher.value === id && id !== 'all' ? 'all' : id
+}
+
+function selectDial(id: DialLayoutId) {
+  selectedDial.value = selectedDial.value === id && id !== 'all' ? 'all' : id
+}
 
 function resetFilters() {
   selectedScrew.value = 'all'
@@ -320,14 +417,24 @@ function resetFilters() {
         </div>
         <div class="rm-vi-chips">
           <button
-            v-for="opt in screwOptions"
+            v-for="opt in screwOptionsWithCount"
             :key="opt.id"
             type="button"
             class="rm-vi-chip"
-            :class="{ active: selectedScrew === opt.id }"
-            @click="selectedScrew = opt.id"
+            :class="{
+              active: selectedScrew === opt.id,
+              'is-empty': opt.id !== 'all' && opt.count === 0 && selectedScrew !== opt.id
+            }"
+            :disabled="opt.id !== 'all' && opt.count === 0 && selectedScrew !== opt.id"
+            :title="
+              opt.id !== 'all' && opt.count === 0 && selectedScrew !== opt.id
+                ? '当前筛选组合下无匹配型号，可点击已选项取消或重置筛选'
+                : undefined
+            "
+            @click="selectScrew(opt.id)"
           >
-            {{ opt.label }}
+            <span>{{ opt.label }}</span>
+            <span class="rm-vi-chip-count">{{ opt.count }}</span>
           </button>
         </div>
       </section>
@@ -339,14 +446,24 @@ function resetFilters() {
         </div>
         <div class="rm-vi-chips">
           <button
-            v-for="opt in pusherOptions"
+            v-for="opt in pusherOptionsWithCount"
             :key="opt.id"
             type="button"
             class="rm-vi-chip"
-            :class="{ active: selectedPusher === opt.id }"
-            @click="selectedPusher = opt.id"
+            :class="{
+              active: selectedPusher === opt.id,
+              'is-empty': opt.id !== 'all' && opt.count === 0 && selectedPusher !== opt.id
+            }"
+            :disabled="opt.id !== 'all' && opt.count === 0 && selectedPusher !== opt.id"
+            :title="
+              opt.id !== 'all' && opt.count === 0 && selectedPusher !== opt.id
+                ? '当前筛选组合下无匹配型号，可点击已选项取消或重置筛选'
+                : undefined
+            "
+            @click="selectPusher(opt.id)"
           >
-            {{ opt.label }}
+            <span>{{ opt.label }}</span>
+            <span class="rm-vi-chip-count">{{ opt.count }}</span>
           </button>
         </div>
       </section>
@@ -358,17 +475,44 @@ function resetFilters() {
         </div>
         <div class="rm-vi-chips">
           <button
-            v-for="opt in dialOptions"
+            v-for="opt in dialOptionsWithCount"
             :key="opt.id"
             type="button"
             class="rm-vi-chip"
-            :class="{ active: selectedDial === opt.id }"
-            @click="selectedDial = opt.id"
+            :class="{
+              active: selectedDial === opt.id,
+              'is-empty': opt.id !== 'all' && opt.count === 0 && selectedDial !== opt.id
+            }"
+            :disabled="opt.id !== 'all' && opt.count === 0 && selectedDial !== opt.id"
+            :title="
+              opt.id !== 'all' && opt.count === 0 && selectedDial !== opt.id
+                ? '当前筛选组合下无匹配型号，可点击已选项取消或重置筛选'
+                : undefined
+            "
+            @click="selectDial(opt.id)"
           >
-            {{ opt.label }}
+            <span>{{ opt.label }}</span>
+            <span class="rm-vi-chip-count">{{ opt.count }}</span>
           </button>
         </div>
       </section>
+    </div>
+
+    <div v-if="relevantComparisons.length > 0" class="rm-vi-compare-bar">
+      <div class="rm-vi-compare-head">
+        <span class="rm-vi-compare-tag">多表命中 · 一秒切分专章</span>
+        <span class="rm-vi-compare-tip">当前组合命中多款易混型号，建议直达对应横向对比专章：</span>
+      </div>
+      <div class="rm-vi-compare-links">
+        <a
+          v-for="guide in relevantComparisons"
+          :key="guide.href"
+          :href="withBase(guide.href)"
+          class="rm-vi-compare-btn"
+        >
+          {{ guide.title }} →
+        </a>
+      </div>
     </div>
 
     <div v-if="filteredWatches.length > 0" class="rm-vi-grid">
@@ -564,6 +708,9 @@ function resetFilters() {
 
 .rm-vi-chip {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   max-width: 100%;
   padding: 6px 11px;
   border-radius: 8px;
@@ -578,7 +725,7 @@ function resetFilters() {
   overflow-wrap: anywhere;
 }
 
-.rm-vi-chip:hover {
+.rm-vi-chip:hover:not(:disabled) {
   border-color: #64748b;
   background: #131c31;
 }
@@ -589,6 +736,97 @@ function resetFilters() {
   color: #fde68a;
   font-weight: 600;
   box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.22);
+}
+
+.rm-vi-chip:disabled,
+.rm-vi-chip.is-empty {
+  opacity: 0.36;
+  cursor: not-allowed;
+  border-color: #1e293b;
+  color: #64748b;
+}
+
+.rm-vi-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.rm-vi-chip.active .rm-vi-chip-count {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fef3c7;
+}
+
+.rm-vi-compare-bar {
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rm-vi-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rm-vi-compare-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+
+.rm-vi-compare-tip {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.rm-vi-compare-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rm-vi-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.rm-vi-compare-btn:hover {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fef3c7;
+  text-decoration: none;
 }
 
 .rm-vi-grid {
