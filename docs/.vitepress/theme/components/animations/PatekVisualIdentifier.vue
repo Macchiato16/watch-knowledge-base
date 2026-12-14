@@ -8,6 +8,7 @@ type DialFeatureId =
   | 'two-hand'
   | 'three-hand-3'
   | 'three-hand-6'
+  | 'three-hand-nodate'
   | 'travel-time'
   | 'chronograph'
   | 'calendar-moonphase'
@@ -35,7 +36,7 @@ const caseOptions: FilterOption<CaseGroupId>[] = [
   { id: 'all', label: '全部（24款）' },
   { id: 'nautilus-men', label: '八角双耳 + 水平横纹（男款鹦鹉螺 8款）' },
   { id: 'nautilus-ladies', label: '八角双耳 + 起伏波浪纹（女款鹦鹉螺 2款）' },
-  { id: 'cubitus', label: '圆角方形 + 水平横纹（方形鹦鹉螺 Cubitus 3款）' },
+  { id: 'cubitus', label: '圆角方形 + 水平横纹（Cubitus 方形系列 3款）' },
   { id: 'aquanaut', label: '八角无左耳 + 棋盘格纹（男女款手雷 11款）' }
 ]
 
@@ -44,6 +45,7 @@ const dialOptions: FilterOption<DialFeatureId>[] = [
   { id: 'two-hand', label: '无秒针无日历（纯粹双针）' },
   { id: 'three-hand-3', label: '大三针 + 3点日历窗' },
   { id: 'three-hand-6', label: '大三针 + 6点日历窗' },
+  { id: 'three-hand-nodate', label: '大三针无日历（高珠 / 雪花满钻）' },
   { id: 'travel-time', label: '双时针 + 昼夜窗（两地时）' },
   { id: 'chronograph', label: '带计时副盘（右侧按键）' },
   { id: 'calendar-moonphase', label: '带月相（年历/万年历/大日历/动储）' }
@@ -52,7 +54,7 @@ const dialOptions: FilterOption<DialFeatureId>[] = [
 const bezelOptions: FilterOption<BezelSideId>[] = [
   { id: 'all', label: '全部' },
   { id: 'plain-no-pusher', label: '素圈无侧键' },
-  { id: 'diamond-bezel', label: '原厂钻圈' },
+  { id: 'diamond-bezel', label: '原厂钻圈 / 宝石满镶' },
   { id: 'side-pushers', label: '壳侧带凸出计时/快调键' }
 ]
 
@@ -65,8 +67,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'nautilus-men',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['plain-no-pusher', 'diamond-bezel'],
-    anchor: '40mm 经典三件式旋入表壳 + 3点日历窗（早期无框、后期带金属框），蝴蝶扣收尾，覆盖精钢/玫瑰金/铂金。',
-    confusion: '易混 5811（41mm 仅白金、两件式一体底壳、标配白金立体日历框与新微调扣）与 5810（无秒针无日历）。',
+    anchor: '40mm 经典三件式旋入表壳 + 3点日历窗（黑蓝盘与早期皮带款无框，白盘/玫瑰金/绿盘等带金属框），链带款全周期沿用传统外置翻盖安全锁扣（Flip-Lock，无免工具微调延伸），覆盖精钢 / 玫瑰金 / 早期白金与黄金皮带（5711G / 5711J）/ 铂金。',
+    confusion: '易混 5811（41mm 常规仅白金蓝盘、两件式一体底壳、标配白金立体日历框与每侧 2mm 可锁微调扣）与 5810（无秒针无日历）。',
     href: '/brands/patek-philippe/nautilus/5711'
   },
   {
@@ -75,9 +77,9 @@ const watchCatalog: WatchAnchorCard[] = [
     series: '男款鹦鹉螺',
     caseGroup: 'nautilus-men',
     dialFeatures: ['three-hand-3'],
-    bezelSides: ['plain-no-pusher'],
-    anchor: '41mm 且仅出 18K 白金蓝盘，采用致敬初代的两件式一体表壳（无传统底盖接缝），标配白金立体日历框与拉出式微调表扣。',
-    confusion: '易混 5711/1A（40mm 精钢或金款、三件式结构、底壳可见明显接缝）。',
+    bezelSides: ['plain-no-pusher', 'diamond-bezel'],
+    anchor: '41mm 两件式一体底壳（无传统底盖接缝），常规量产仅出 18K 白金蓝盘（5811/1G-001，另有 2025 满钻高珠白金版 5811/1460G-001），标配白金立体日历框与每侧 2mm（合计 2 或 4mm）可锁定微调表扣。',
+    confusion: '易混 5711/1A（40mm 精钢或金款、三件式结构、底壳可见明显接缝，且链带款全周期为传统 Flip-Lock 无免工具微调）。',
     href: '/brands/patek-philippe/nautilus/5811'
   },
   {
@@ -87,8 +89,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'nautilus-men',
     dialFeatures: ['two-hand'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '男款鹦鹉螺唯一“无秒针、无日历窗”的纯粹双针盘面，厚度仅 6.9mm；翻看背透可见 240 珍珠陀刻有“50 1976 - 2026”。',
-    confusion: '易混 5711 / 5811（两者均有中置大秒针与 3 点位日历窗）。',
+    anchor: '41mm 现代白金鹦鹉螺唯一“无秒针、无日历窗”纯粹双针盘面，厚仅 6.9mm（链带棒标 5810/1G-001 / 织物纹复合带·素圈配 13 颗长方钻时标 5810G-001）；翻看背透可见 240 珍珠陀刻有“50 1976 - 2026”。',
+    confusion: '易混 5711 / 5811（均有中置大秒针与 3 点日历窗）；另须区分 2026 W&W 同场发布的 38mm 铂金双针 5610/1P-001（9 点壳侧嵌钻，限量 2,000 枚）。',
     href: '/brands/patek-philippe/nautilus/5810'
   },
   {
@@ -109,8 +111,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'nautilus-men',
     dialFeatures: ['calendar-moonphase'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '盘面完全左右对称：12点并排“星期/月份”双矩形窗 + 6点大日历窗与 24 小时/月相圈，壳侧无凸出按键。',
-    confusion: '易混 5740（万年历无 12 点双矩形窗，改为 3/6/9 三圆盘且表壳极薄）与 5712（不对称盘面）。',
+    anchor: '盘面完全左右对称：12点并排“星期/月份”双矩形窗 + 6点竖向矩形日历窗与 24 小时/月相圈，壳侧无凸出按键（后期/现行已换装支持停秒的 Cal. 26-330 S QA LU 24H）。',
+    confusion: '易混 5740（万年历无 12 点双矩形窗，改为 3/6/9 三圆盘且表壳极薄仅 8.42mm）与 5712（不对称盘面）。',
     href: '/brands/patek-philippe/nautilus/5726'
   },
   {
@@ -119,9 +121,9 @@ const watchCatalog: WatchAnchorCard[] = [
     series: '男款鹦鹉螺',
     caseGroup: 'nautilus-men',
     dialFeatures: ['chronograph'],
-    bezelSides: ['side-pushers'],
-    anchor: '仅表壳右侧有两枚计时按键（左耳完整无按键），6点位单个“同轴盘中盘”计时累计器 + 3点位矩形日历窗。',
-    confusion: '易混 5990（左耳裂开变成上下两枚按键、共四按键，且 12 点为指针日历、左右有 LOCAL/HOME 窗）。',
+    bezelSides: ['side-pushers', 'diamond-bezel'],
+    anchor: '仅表壳右侧有两枚计时按键（左耳完整无按键），6点位单个“同轴盘中盘”双圈累计器 + 3点位矩形日历窗；2024 白金丹宁带 5980/60G-001（Cal. CH 28-520 C/522）仍在产，另有满钻高珠 5980/1400。',
+    confusion: '易混 5990（左耳裂开变成上 +1h / 下 -1h 两枚按键、共四按键，且 12 点为指针日历、左右有 LOCAL/HOME 窗）。',
     href: '/brands/patek-philippe/nautilus/5980'
   },
   {
@@ -130,9 +132,9 @@ const watchCatalog: WatchAnchorCard[] = [
     series: '男款鹦鹉螺',
     caseGroup: 'nautilus-men',
     dialFeatures: ['travel-time', 'chronograph'],
-    bezelSides: ['side-pushers'],
-    anchor: '左耳集成上下两枚时区快调键、右侧两枚计时键（全系唯一四侧键），12点指针日历 + 3/9点 HOME/LOCAL 昼夜窗。',
-    confusion: '易混 5980（左耳完好无按键、仅有右侧双计时键、3点位方窗日历）。',
+    bezelSides: ['side-pushers', 'diamond-bezel'],
+    anchor: '左耳集成上 +1h / 下 -1h 两枚时区快调键、右侧两枚计时键（全系唯一四侧键），12点指针日历 + 9/3点 LOCAL/HOME 昼夜窗；另有高珠钻圈版 5990/1422G。',
+    confusion: '易混 5980（左耳完好无按键、仅有右侧双计时键、3点位方窗日历与 6 点双圈盘中盘）。',
     href: '/brands/patek-philippe/nautilus/5990'
   },
   {
@@ -155,8 +157,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'nautilus-ladies',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['diamond-bezel'],
-    anchor: '32mm 小表径 + 水平起伏波浪纹，日历窗位于 3 点位，全系标配 46 颗圆钻表圈且均为密底石英跳秒。',
-    confusion: '易混 7118（35.2mm、日历窗在 6 点位、背透自动机械扫秒、分素圈与 56 颗钻圈）。',
+    anchor: '32mm 仅 18K 贵金属小表径（含 2025 白金蔚蓝盘 7010G-013）+ 水平起伏波浪纹，日历窗位于 3 点位，全系标配 46 颗圆钻表圈（现行官标约 0.8 ct）且均为密底石英跳秒。',
+    confusion: '易混 7118（35.2mm、常规日历窗在 6 点位、背透自动机械扫秒，分素圈、56 钻 /1200、锰铝榴石圈 /1300R 及雪花满钻高珠）。',
     href: '/brands/patek-philippe/nautilus/7010'
   },
   {
@@ -164,14 +166,14 @@ const watchCatalog: WatchAnchorCard[] = [
     title: 'Nautilus 女款自动机械',
     series: '女款鹦鹉螺',
     caseGroup: 'nautilus-ladies',
-    dialFeatures: ['three-hand-6'],
+    dialFeatures: ['three-hand-6', 'three-hand-nodate'],
     bezelSides: ['plain-no-pusher', 'diamond-bezel'],
-    anchor: '35.2mm 表径 + 水平起伏波浪纹，日历窗位于 6 点位，背透自动机械扫秒（分 /1 素圈与 /1200 56颗钻圈）。',
-    confusion: '易混 7010（32mm、日历窗在 3 点位、密底石英机芯）。',
+    anchor: '35.2mm 表径 + 水平起伏波浪纹，常规款日历窗位于 6 点位，背透自动机械扫秒（分 /1 素圈、/1200 56颗钻圈约 0.71 ct、/1300R 锰铝榴石圈；高珠雪花满钻 /1450–1453 为大三针无日历）。',
+    confusion: '易混 7010（32mm 仅贵金属、日历窗在 3 点位、46 钻密底石英机芯）。',
     href: '/brands/patek-philippe/nautilus/7118'
   },
 
-  // 3. Cubitus 方形鹦鹉螺 (3款)
+  // 3. Cubitus 方形运动系列 (3款)
   {
     ref: 'Ref. 5821',
     title: 'Cubitus 45mm 方形大三针',
@@ -179,7 +181,7 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'cubitus',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '45mm 大号圆角方形 + 横条纹 + 3点日历，材质与盘面完全专属：仅精钢橄榄绿盘（/1A）与间金蓝盘（/1AR）。',
+    anchor: '45mm 大号圆角方形 + 横条纹 + 3点 18K 金框日历（钢款白金框 / 间金款玫瑰金框），材质与盘面完全专属：仅精钢橄榄绿盘（/1A）与间金蓝盘（/1AR），配每侧 2mm（合计 2 或 4mm）微调扣。',
     confusion: '易混 7128（40mm 缩小版，仅全白金蓝灰盘或全玫瑰金棕盘，材质配色与 5821 零重叠）。',
     href: '/brands/patek-philippe/cubitus/5821'
   },
@@ -190,8 +192,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'cubitus',
     dialFeatures: ['calendar-moonphase'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '45mm 铂金方形（6点表圈镶梯钻），12点位并排双窗瞬跳大日历 + 7点星期与月相同轴 + 4点半偏心小秒盘。',
-    confusion: 'Cubitus 方形系列目前唯一复杂功能款，一眼区隔同门大三针 5821 / 7128；重点核查 6 点位长方钻铂金暗记。',
+    anchor: '45mm 铂金方形（6点表圈镶长方钻），12点位并排双窗瞬跳大日历 + 7点星期与月相同轴 + 4点半偏心小秒盘。',
+    confusion: 'Cubitus 2024 首发瞬跳大日历复杂旗舰（2026 W&W 另新增 45mm 铂金镂空万年历 5840P-001），一眼区隔大三针 5821 / 7128；重点核查 6 点位长方钻铂金暗记。',
     href: '/brands/patek-philippe/cubitus/5822'
   },
   {
@@ -201,12 +203,12 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'cubitus',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '40mm 黄金比例圆角方形 + 3点日历，仅出全 18K 白金蓝灰盘（/1G）与全 18K 玫瑰金棕盘（/1R）。',
+    anchor: '40mm 黄金比例圆角方形 + 3点 18K 金框日历（白金款白金框 / 玫瑰金款玫瑰金框），仅出全 18K 白金蓝灰盘（/1G）与全 18K 玫瑰金棕盘（/1R），配每侧 2mm（合计 2 或 4mm）微调扣。',
     confusion: '易混 5821（45mm 尺寸大一圈，且 5821 仅有精钢绿盘与间金蓝盘）。',
     href: '/brands/patek-philippe/cubitus/7128'
   },
 
-  // 4. 男款手雷 Aquanaut (5款)
+  // 4. 男款 / 中性热卖手雷 Aquanaut (5款)
   {
     ref: 'Ref. 5167',
     title: 'Aquanaut 经典 40.8mm 大三针',
@@ -214,8 +216,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '40.8mm 经典手雷比例，仅精钢黑盘（5167A / 5167/1A）与玫瑰金棕盘（5167R），3点日历取代数字 3。',
-    confusion: '易混 5168G（42.2mm Jumbo 尺寸更大，且 18K 白金独占午夜蓝或卡其绿盘）。',
+    anchor: '40.8mm 经典手雷比例，常规量产仅精钢黑盘（胶带 5167A 在产 / 钢链 5167/1A 已于 2025.2 停产）与玫瑰金棕盘（5167R），另有大展红针限量钢款（新加坡黑盘 -012 / 米兰蓝盘 -014），3点日历取代数字 3。',
+    confusion: '易混 5168G（42.2mm Jumbo 白金独占纯白刻度午夜蓝或卡其绿盘；遇蓝盘时红针红刻度为米兰限量钢款 5167A-014）。',
     href: '/brands/patek-philippe/aquanaut/5167'
   },
   {
@@ -225,8 +227,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '42.2mm 大号手雷表壳，18K 白金独占材质，盘面与胶带仅见渐变午夜蓝（-001）与卡其绿（-010）。',
-    confusion: '易混 5167（40.8mm 精钢黑盘或玫瑰金棕盘，无白金蓝/绿版本）。',
+    anchor: '42.2mm 大号手雷表壳，18K 白金独占材质，盘面与胶带仅见纯白刻度渐变午夜蓝（-001）与卡其绿（-010）。',
+    confusion: '易混 5167（40.8mm 常规精钢黑盘或玫瑰金棕盘，无白金版；另须区隔 2026 米兰限量红针蓝盘钢款 5167A-014）。',
     href: '/brands/patek-philippe/aquanaut/5168'
   },
   {
@@ -236,19 +238,19 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['travel-time'],
     bezelSides: ['side-pushers'],
-    anchor: '表壳左侧带两枚醒目的弧形时区加减凸键，6点位配有标志性“地球经纬线格纹”指针日历盘 + LOCAL/HOME 昼夜窗。',
-    confusion: '易混 5968（计时按键在右侧而非左侧，6点位是八角形计时分盘）与 5269（女款无左侧凸键）。',
+    anchor: '表壳左侧带两枚醒目的弧形时区加减凸键（上 -1h / 下 +1h），6点位配“地球经纬线格纹”指针日历盘 + 圆角方形 LOCAL/HOME 昼夜窗；覆盖已停产精钢 5164A、现役玫瑰金 5164R 与 2024 白金蓝灰盘 5164G。',
+    confusion: '易混 5968（计时按键在右侧而非左侧，6点位是八角形计时分盘）与 5269（女款无左侧凸键）；切忌将 2024 白金 5164G 误报为停产钢款 5164A。',
     href: '/brands/patek-philippe/aquanaut/5164'
   },
   {
     ref: 'Ref. 5261',
-    title: 'Aquanaut 玫瑰金年历月相',
-    series: '男款手雷',
+    title: 'Aquanaut Luce 玫瑰金年历月相',
+    series: '中性手雷（官网归属 Luce）',
     caseGroup: 'aquanaut',
     dialFeatures: ['calendar-moonphase'],
     bezelSides: ['plain-no-pusher'],
-    anchor: '手雷系列首款非计时复杂款：18K 玫瑰金配蓝灰棋盘格盘，12点正上方为大型扇形月相窗，对称分布 9点月份+3点星期+6点日历窗。',
-    confusion: '易混 5164R（无 12 点月相，左侧有双凸键）与 5968（右侧有双计时按键）。',
+    anchor: '手雷系列首款年历腕表（官网归类 Aquanaut Luce，39.9mm 无钻中性热卖）：18K 玫瑰金配蓝灰棋盘格盘，12点正上方为大型扇形月相窗，对称分布 9点月份 + 3点星期 + 6点日历窗。',
+    confusion: '易混 5164R（无 12 点月相，左侧有双凸键）与 5968（右侧有双计时按键）；因官网归属 Luce 系列，二手收售须重点核查胶带是否按女表主手腕剪短。',
     href: '/brands/patek-philippe/aquanaut/5261'
   },
   {
@@ -258,8 +260,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['chronograph'],
     bezelSides: ['side-pushers'],
-    anchor: '42.2mm 壳体右侧带两枚扁平泵式矩形计时按键，6点位为圆角八角形 60 分钟计时盘 + 3点日历窗（精钢橙针/白金蓝绿）。',
-    confusion: '易混 5164（双按键在表壳左侧、6点是指针日历圆盘）。',
+    anchor: '42.2mm 壳体右侧带两枚扁平泵式矩形计时按键，6点位为圆角八角形 60 分钟计时盘 + 3点日历窗（精钢橙针 / 白金蓝绿 / 玫瑰金棕，含 5968A-001 均现役在产）。',
+    confusion: '易混 5164（双按键在表壳左侧、6点是指针日历圆盘）；另注意 5968 表冠仅两档，日历由左侧 8 点隐藏孔快调。',
     href: '/brands/patek-philippe/aquanaut/5968'
   },
 
@@ -271,8 +273,8 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['diamond-bezel'],
-    anchor: '35.6mm 外露传统生耳 + 46 颗钻圈；3点位“无数字 3”直接开日历窗，精钢密底石英跳秒。',
-    confusion: '极易混 5069G（同为银白色壳，但 5069G 是 18K 白金背透机械且 3 点左侧保留数字 3，错报差价巨大）与 5267（38.8mm 一体胶带）。',
+    anchor: '35.6mm 外露传统生耳 + 46 颗钻圈（光壳无耳钻）；3点位无数字 3 直接开日历窗，精钢密底石英跳秒。',
+    confusion: '防误混 5069G（18K 白金全壳满密镶 474–552 钻高珠款、背透机械且保留数字 3，防把原厂满钻 5069G 误判为精钢 5067A 后期改满钻）与 5267（38.8mm 一体胶带）。',
     href: '/brands/patek-philippe/aquanaut/5067'
   },
   {
@@ -282,19 +284,19 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['diamond-bezel'],
-    anchor: '35.6mm 外露生耳 + 46 颗钻圈 + 18K 玫瑰金，最大特征是“3点日历窗左侧完整保留数字 3”，背透自动机械。',
-    confusion: '易混 5268/200R（38.8mm 一体顺滑包覆胶带、48颗钻且 3 点位无数字 3）。',
+    anchor: '35.6mm 外露生耳 + 46 颗钻圈（光壳无耳钻）+ 18K 玫瑰金，3点日历窗左侧完整保留数字 3，背透自动机械（Cal. 324 S C）。',
+    confusion: '易混 5268/200R（同样保留数字 3，需看 38.8mm 一体顺滑包覆胶带、48 颗钻圈、四独立锁扣与停秒 Cal. 26-330 S C 断代）与全壳满钻 5069R。',
     href: '/brands/patek-philippe/aquanaut/5068'
   },
   {
     ref: 'Ref. 5069',
-    title: 'Aquanaut Luce 老代白金自动钻圈',
+    title: 'Aquanaut Luce 老代全壳满密镶高珠自动款',
     series: '女款手雷（老三代）',
     caseGroup: 'aquanaut',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['diamond-bezel'],
-    anchor: '35.6mm 外露生耳 + 46 颗钻圈 + 18K 白金，3点日历窗左侧保留“数字 3”且背透自动机械扫秒，防误报为钢款 5067A。',
-    confusion: '生死防错价：5067A 同为银白色但无数字 3、密底石英；5069G 贵金属机械价值悬殊！',
+    anchor: '35.6mm 外露生耳高珠全壳满密镶自动机械款（含白金 5069G 与玫瑰金 5069R）：表圈/表壳/表耳/护肩/表冠及表扣原厂密镶 474–552 颗圆钻（约 3.82–4.33 ct），3点保留数字 3 且背透机械扫秒。',
+    confusion: '生死防错价：5067A 为光壳 46 钻无数字 3 密底精钢石英；切忌将原厂全壳密镶 5069G 误判为精钢 5067A 后期改满钻，或漏认玫瑰金高珠 5069R！',
     href: '/brands/patek-philippe/aquanaut/5069'
   },
   {
@@ -304,30 +306,30 @@ const watchCatalog: WatchAnchorCard[] = [
     caseGroup: 'aquanaut',
     dialFeatures: ['three-hand-3'],
     bezelSides: ['diamond-bezel'],
-    anchor: '38.8mm 一体顺滑包覆胶带（无外露生耳）+ 48 颗钻圈（/200A），精钢材质配密底石英跳秒，3点日历无数字 3。',
-    confusion: '易混 5067A（35.6mm 外露生耳、46颗钻）与 5268/200R（玫瑰金背透机械）。',
+    anchor: '38.8mm 一体顺滑包覆胶带（无外露生耳）+ 48 颗钻圈（/200A，现行官标约 1.17 ct），精钢密底石英跳秒，3点无数字 3（日历窗外侧保留方形夜光标，白盘 -010 配黑底白字日历）。',
+    confusion: '易混 5067A（35.6mm 外露生耳、46 钻、老压扣）与 5268/200R（玫瑰金背透机械且 3 点保留数字 3）。',
     href: '/brands/patek-philippe/aquanaut/5267'
   },
   {
     ref: 'Ref. 5268',
-    title: 'Aquanaut Luce 新代玫瑰金自动钻圈',
+    title: 'Aquanaut Luce 新代自动机械（钻圈 / 高珠）',
     series: '女款手雷（新三代）',
     caseGroup: 'aquanaut',
-    dialFeatures: ['three-hand-3'],
+    dialFeatures: ['three-hand-3', 'three-hand-nodate'],
     bezelSides: ['diamond-bezel'],
-    anchor: '38.8mm 一体顺滑胶带 + 48 颗钻圈（/200R）+ 18K 玫瑰金，3点日历无数字 3，背透自动机械扫秒。',
-    confusion: '易混 5068R（35.6mm 外露生耳且保留数字 3）与 5269/200R（6点有 HOME 窗且无日历）。',
+    anchor: '38.8mm 一体顺滑胶带 + 背透自动机械扫秒（Cal. 26-330 S C/S）：玫瑰金 48 钻 /200R 在 3 点日历窗左侧完整保留立体数字 3（白盘 -001 已于 2024.2 停产）；另有白金渐变蓝宝石无日历高珠 5268/461G-001。',
+    confusion: '易混 5068R（35.6mm 外露生耳、46 钻且不停秒）与 5269（无日历、6 点设家乡昼夜窗且密底石英）。',
     href: '/brands/patek-philippe/aquanaut/5268'
   },
   {
     ref: 'Ref. 5269',
-    title: 'Aquanaut Luce 新代石英两地时',
+    title: 'Aquanaut 新代玫瑰金石英两地时',
     series: '女款手雷（新三代）',
     caseGroup: 'aquanaut',
     dialFeatures: ['travel-time'],
     bezelSides: ['plain-no-pusher', 'diamond-bezel'],
-    anchor: '38.8mm 一体胶带玫瑰金，6点位带“HOME”昼夜窗且全盘无日历窗，表壳左侧无凸键（表冠直接调时区），分素圈与 48钻圈 /200R。',
-    confusion: '易混 5268/200R（3点有日历、无 HOME 窗、背透机械）与 5164（左侧有两枚突出按键）。',
+    anchor: '38.8mm 一体胶带玫瑰金（厚 8.77mm），全盘无日历窗（3点保留数字 3）+ 中央双时针 + 6点家乡昼夜窗（仅 2024 素圈 5269R-001 印有 HOME 且官名去 Luce；2021 48 钻白盘 5269/200R-001 无 HOME 字样且已于 2024.2 停产），表壳左侧无凸键。',
+    confusion: '易混 5268/200R（3点有日历、无 6 点昼夜窗、背透机械）与 5164（左侧有两枚突出按键）。',
     href: '/brands/patek-philippe/aquanaut/5269'
   }
 ]
