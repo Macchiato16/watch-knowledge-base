@@ -50,9 +50,9 @@ import CraftsmanshipSpectrum from '../../.vitepress/theme/components/animations/
 
 ### 2. 现代精密工业流派：极端一致的规则折射
 
-![劳力士日志型 116334 三角坑纹表圈与蚝式钢打磨实拍](/images/general/craftsmanship/overview/rolex-datejust-116334-fluted-bezel.jpg)
+![劳力士日志型 126334 三角坑纹表圈与蚝式钢打磨实拍](/images/general/craftsmanship/overview/rolex-datejust-116334-fluted-bezel.jpg)
 
-*图：劳力士 Datejust II ref. 116334 实拍。18K 白金三角坑纹表圈（狗牙圈）的每一个棱面均由精密刀具切削成型，呈现极具工业秩序感的锐利反光；表耳全镜面抛光，蚝式表带两侧缎面拉丝与中段镜面抛光分界清晰*
+*图：劳力士 Datejust 41 ref. 126334（蓝盘蚝式板带款）实拍。18K 白金三角坑纹表圈（狗牙圈）的每一个棱面均由精密刀具切削成型，呈现极具工业秩序感的锐利反光；表耳全镜面抛光，三格蚝式表带两侧缎面拉丝与中段镜面抛光（PCL）分界清晰*
 
 ### 3. 先锋微机械工程流派：立体桁架与特种复合材料
 

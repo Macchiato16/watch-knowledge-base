@@ -68,16 +68,16 @@ const referenceCases: RolexReferenceCase[] = [
       }
     ],
     decodable: [
-      '100% 锁定为 2023 年起新款 `Cal. 4131` 迪通拿（带金属包边陶瓷圈与背透外圈结构升级，注：钢款仍为密底）',
+      '100% 锁定为 2023 年起新款 `Cal. 4131` 迪通拿（带金属包边陶瓷圈与对称表耳壳型优化，注：钢款仍为密底）',
       '表壳与蚝式表带材质 100% 为蚝式钢（尾位 `0`），第 5 位 `0` 确认为金属链带款',
       '黑色 Cerachrom 陶瓷测速圈（`LN`），区别于老款钢圈 `116520`',
       '完整目录尾码 `-0001` 对应白色熊猫盘（白盘黑圈，市场溢价显著高于黑盘 `-0002`）'
     ],
     redLines: [
-      '2020 年起新版深绿 NFC 保卡正面只印 `126500LN`，不印 `-0001` 或盘面文字！白盘与黑盘保卡文字完全一致',
+      '2020 年起新版深绿 NFC 保卡背面只印 `126500LN`，不印 `-0001` 或盘面文字！白盘与黑盘保卡文字完全一致',
       '谨防黑盘 `-0002` 后换组装白盘冒充原装熊猫迪：必须检查 White Tag 白色吊牌完整码与盘针微距工艺',
       '8 位乱码序列号无法反推出厂年份，准确保修起算日须以 NFC 保卡机读/手写日期为准',
-      '必须清点蚝式钢带完整表节数（出厂全长通常为 12 节半/13 节含折叠扣微调），缺节按行情扣减'
+      '必须清点蚝式钢带完整表节数（出厂标准满节为 `12` 节全节：12 点侧 7 节 + 6 点侧 5 节，不含头粒及扣内 5mm Easylink 半节），缺节按行情扣减'
     ]
   },
   {
@@ -86,7 +86,8 @@ const referenceCases: RolexReferenceCase[] = [
     category: 'daytona',
     series: '宇宙计型迪通拿 · 黄金胶带迪',
     tag: '隐藏位 1 = 胶带壳',
-    subtitle: '第 5 位变为 1 立即揭秘：出厂必配 Oysterflex 胶带，表耳带一体固定端头绝不可换装全金链带',
+    subtitle: '第 5 位变为 1 立即揭秘：出厂必配 Oysterflex 胶带，表耳间配卡嵌于表圈下方的固定贵金属端片，绝不可换装全金链带',
+    image: '/images/brands/rolex/daytona-of/rolex-daytona-116518ln-0048.png',
     segments: [
       {
         kind: 'family',
@@ -121,7 +122,7 @@ const referenceCases: RolexReferenceCase[] = [
     ],
     decodable: [
       '搭载经典 `Cal. 4130` 自动计时机芯（`1165xx` 世代，区别于 2023 新款 `126518LN`）',
-      '倒数第 2 位 `1` 铁律：原厂必定配备 Oysterflex 胶带（或早期皮带）及一体式固定表耳端头，绝非后改胶带，也无法直接安装 `116508` 全金链带',
+      '倒数第 2 位 `1` 铁律：原厂必定配备 Oysterflex 胶带（或早期皮带）及卡嵌锁固在表圈下方的固定贵金属端片，绝非后改胶带，且因壳耳孔位不同也无法直接安装 `116508` 全金链带',
       '表壳与表扣材质 100% 为 18K 黄金（尾位 `8`），外圈为黑色陶瓷（`LN`）'
     ],
     redLines: [
@@ -168,7 +169,7 @@ const referenceCases: RolexReferenceCase[] = [
         kind: 'config',
         code: '-0013',
         label: '⑤ 配置尾码',
-        meaning: '精确指向标志性「亮绿色太阳纹表盘（绿金迪）」（`-0008` 为香槟盘）'
+        meaning: '精确指向标志性「亮绿色太阳纹表盘（绿金迪）」（`-0014` 为香槟金盘黑眼，`-0008` 为黑盘 8 钻刻）'
       }
     ],
     decodable: [
@@ -189,7 +190,7 @@ const referenceCases: RolexReferenceCase[] = [
     series: '宇宙计型迪通拿 · 950 铂金冰蓝迪',
     tag: '尾位 6 = 950 铂金',
     subtitle: '2023 新款透底冰蓝迪：尾位 6 全品牌专指 950 铂金，-0002 区分梯形方钻时标与普通条钉盘',
-    image: '/images/general/materials/platinum/rolex-daytona-116506-ice-blue.jpg',
+    image: '/images/brands/rolex/daytona-new/rolex-daytona-126506-0002.jpg',
     segments: [
       {
         kind: 'family',
@@ -225,11 +226,11 @@ const referenceCases: RolexReferenceCase[] = [
     ],
     decodable: [
       '100% 锁定为 2023 新款 `Cal. 4131` 950 铂金冰蓝迪（区别于老款密底 `116506`）',
-      '尾位 `6` 全品牌零例外代表 950 铂金，整表沉重压手感极强，底盖带 `Pt950` 贵金属印记',
+      '尾位 `6` 全品牌零例外代表 950 铂金，整表沉重压手感极强，表耳背面带 `Pt950` 贵金属印记',
       '目录尾码 `-0002` 明确区分梯方钻时标高配版与 `-0001` 条钉版'
     ],
     redLines: [
-      '保卡正面同样只印 `126506`，不区分 `-0001` 条钉盘与 `-0002` 梯方钻盘！',
+      '保卡背面同样只印 `126506`，不区分 `-0001` 条钉盘与 `-0002` 梯方钻盘！',
       '严防普通条钉冰蓝迪后改梯方钻盘面，必须通过放大镜核验铂金底座镶嵌工艺与钻石切工',
       '注意 `126506` 标志性的栗棕色陶瓷圈已带铂金包边，若无金属包边则可能是老款 `116506` 混充或换圈'
     ]
@@ -292,7 +293,7 @@ const referenceCases: RolexReferenceCase[] = [
     series: '星期日历型 40 · 元首型链带',
     tag: '2 开头 40mm 旗舰',
     subtitle: '2282xx 锁定 40mm 现代 DD，倒数第 2 位 3 为三角坑纹狗牙圈，尾位 8 为 18K 黄金',
-    image: '/images/general/materials/rolex-day-date-yellow-gold.jpg',
+    image: '/images/brands/rolex/day-date/rolex-day-date-228238-0004.jpg',
     segments: [
       {
         kind: 'family',
@@ -323,7 +324,7 @@ const referenceCases: RolexReferenceCase[] = [
         kind: 'config',
         code: '-0004',
         label: '⑤ 配置尾码',
-        meaning: '对应特定盘面与时标组合（如香槟金/斜纹罗马字或条钉盘面配置）'
+        meaning: '精确指向亮黑色太阳纹表盘配 10 颗梯形方钻时标（俗称“黑冰糖”）'
       }
     ],
     decodable: [
@@ -344,7 +345,7 @@ const referenceCases: RolexReferenceCase[] = [
     series: '日志型 41 · 白色黄金钢',
     tag: '尾位 4 防错重点',
     subtitle: '全品牌最易读错材质码：尾位 4 不是全白金！而是钢壳钢带 + 18K 白金三角坑纹外圈',
-    image: '/images/general/craftsmanship/overview/rolex-datejust-116334-fluted-bezel.jpg',
+    image: '/images/brands/rolex/dj-sub-ym/m126334-0028.jpg',
     segments: [
       {
         kind: 'family',
@@ -386,7 +387,7 @@ const referenceCases: RolexReferenceCase[] = [
     redLines: [
       '同款 `126334` 既可配纪念型五珠带（Jubilee），也可配蚝式三格板带（Oyster），且薄荷绿、温布尔登绿萝、蓝盘、黑盘行情差异巨大，保卡均只印 `126334`',
       '新入行极易将五珠带钢款与贵金属混淆，或将 `4` 误报价为 18K 全白金（全白金尾位应为 `9`）',
-      '须检查狗牙圈棱角是否因过度抛光变圆钝，以及五珠带隐藏/皇冠扣节数'
+      '须检查狗牙圈棱角是否因过度抛光变圆钝，以及五珠带蚝式折迭扣（Oysterclasp，带 5mm Easylink，注意 41mm `126334` 从未配隐形皇冠扣）及完整节数'
     ]
   },
   {
@@ -396,7 +397,7 @@ const referenceCases: RolexReferenceCase[] = [
     series: '潜航者型 41 · 绿水鬼',
     tag: 'LV 法语绿圈',
     subtitle: '41mm 有历潜航者 + LV（Lunette Verte 绿圈）：-0002 对应 2023 年 MK II 嫩绿微调陶瓷圈',
-    image: '/images/general/materials/steel/rolex-submariner-126610ln-steel.jpg',
+    image: '/images/brands/rolex/dj-sub-ym/m126610lv-0002.jpg',
     segments: [
       {
         kind: 'family',
@@ -447,7 +448,7 @@ const referenceCases: RolexReferenceCase[] = [
     series: '格林尼治型 II · 左手雪碧圈',
     tag: '隐藏位 2 = 左撇子',
     subtitle: '倒数第 2 位破例变为 2！专指表冠与日历窗移至左侧 9 点位，VTNR 为绿黑双色陶瓷圈',
-    image: '/images/general/functions/dual-time/rolex-gmt-master-ii-blro.jpg',
+    image: '/images/brands/rolex/gmt-master-ii/126720vtnr-0001.jpg',
     segments: [
       {
         kind: 'family',
@@ -471,7 +472,7 @@ const referenceCases: RolexReferenceCase[] = [
         kind: 'suffix',
         code: 'VTNR',
         label: '④ 法语后缀',
-        meaning: '*Vert / Noir*（绿 / 黑），代表上半圈绿色、下半圈黑色双色 Cerachrom 陶瓷圈'
+        meaning: '*Vert / Noir*（绿 / 黑），代表上半圈黑色（夜间）、下半圈绿色（日间）双色 Cerachrom 陶瓷圈'
       },
       {
         kind: 'config',
@@ -486,7 +487,7 @@ const referenceCases: RolexReferenceCase[] = [
       '尾码 `-0001` 对应蚝式板带（`-0002` 对应五珠带）'
     ],
     redLines: [
-      '保卡正面只写 `126720VTNR`，不写配五珠带还是蚝式板带！两种表带二级市场行情有差价',
+      '保卡背面只写 `126720VTNR`，不写配五珠带还是蚝式板带！两种表带二级市场行情有差价',
       '部分买家习惯将表带拆换，收表需确认当前配带类型是否影响整表原装配置与节数',
       '双色一体成型陶瓷圈的绿黑交界处（6 点与 18 点刻度位）须微距检查过渡自然度，防后换拼色圈'
     ]
@@ -529,7 +530,7 @@ const referenceCases: RolexReferenceCase[] = [
         kind: 'config',
         code: '-0002',
         label: '⑤ 配置尾码',
-        meaning: '对应黑盘（哑光黑盘或亮黑盘配置；镶钻满天星盘另有专属尾码）'
+        meaning: '对应醇黑哑光盘配置（原厂满天星密镶钻盘为专属尾码 `-0005` / `-0004`）'
       }
     ],
     decodable: [
@@ -538,7 +539,7 @@ const referenceCases: RolexReferenceCase[] = [
     ],
     redLines: [
       'Oysterflex 橡胶带两端尺码字母（`C–H`）无法从型号读出，收表必须现场核对两端内侧尺码与表扣延展槽位置',
-      '老款 `116655`（`Cal. 3135` 动储 48h，6 点位无小皇冠）与新款 `126655`（`Cal. 3235` 动储 70h，6 点位带小皇冠）外观极似，必须看准第 1 位 `1` vs `2`（第二位 `1` vs `2`：`116655` vs `126655`）',
+      '老款 `116655`（`Cal. 3135` 动储 48h，6 点位无小皇冠）与新款 `126655`（`Cal. 3235` 动储 70h，6 点位带小皇冠）外观极似，必须看准第 2 位数字 `1` vs `2`（`116655` vs `126655`）',
       '存在原厂满天星密镶钻盘版本，保卡同样仅印 `126655`，务必防后镶钻！'
     ]
   }
@@ -582,7 +583,7 @@ const materialMap: Record<string, string> = {
   '4': '白色黄金钢（钢壳钢带 + 18K 白金圈，非全白金！）',
   '5': '18K 永恒玫瑰金',
   '6': '950 铂金',
-  '7': '14K 金（历史停用编码）',
+  '7': 'RLX 钛金属（5 级钛，如 126067 / 226627；早期古董 4–5 位型号曾代表 14K 黄金）',
   '8': '18K 黄金',
   '9': '18K 白色黄金'
 }
@@ -597,14 +598,19 @@ const bezelSuffixMap: Record<string, string> = {
   CHNR: 'Chocolat / Noir（棕黑双色“沙士圈”）',
   VTNR: 'Vert / Noir（绿黑双色“雪碧圈”）',
   RBOW: 'Rainbow（原厂彩虹渐变蓝宝石圈）',
-  RBR: '原厂圆钻外圈',
-  TBR: '原厂梯形方钻外圈'
+  RBR: 'Ronds Brillants（原厂圆钻外圈）',
+  TBR: 'Tessellé Brillants（原厂梯形方钻外圈）',
+  SARU: 'Saphir / Rubis（原厂红蓝宝石彩宝外圈）',
+  SANR: 'Saphir / Noir（原厂黑蓝宝石彩宝外圈）',
+  SACO: 'Saphir / Cognac（原厂干邑色蓝宝石外圈）',
+  SATS: 'Saphir / Tsavorite（原厂 32 蓝宝 + 8 沙弗莱石 + 1 钻外圈）',
+  GV: 'Glace Verte（原厂绿色蓝宝石水晶表镜，如格磁型 116400GV）'
 }
 
 const liveQuickDecode = computed(() => {
   const raw = searchQuery.value.trim().toUpperCase()
   if (!raw || raw.length < 5) return null
-  const match = raw.match(/^(\d{5,6})([A-Z]{2,4})?(-\d{4})?$/)
+  const match = raw.match(/^M?(\d{5,6})([A-Z]{2,4})?(-\d{4})?$/)
   if (!match) return null
   const baseDigits = match[1]
   const suffix = match[2] || ''
@@ -624,15 +630,18 @@ function selectCase(id: string) {
   selectedId.value = id
 }
 
-function parseInlineCode(text: string): Array<{ text: string; isCode: boolean }> {
+function parseInlineCode(text: string): Array<{ text: string; kind: 'text' | 'code' | 'em' }> {
   return text
-    .split(/(`[^`]+`)/g)
+    .split(/(`[^`]+`|\*[^*]+\*)/g)
     .filter(Boolean)
     .map((part) => {
       if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-        return { text: part.slice(1, -1), isCode: true }
+        return { text: part.slice(1, -1), kind: 'code' }
       }
-      return { text: part, isCode: false }
+      if (part.startsWith('*') && part.endsWith('*') && part.length >= 2) {
+        return { text: part.slice(1, -1), kind: 'em' }
+      }
+      return { text: part, kind: 'text' }
     })
 }
 </script>
@@ -739,7 +748,8 @@ function parseInlineCode(text: string): Array<{ text: string; isCode: boolean }>
           <div class="rlx-seg-code">{{ seg.code }}</div>
           <div class="rlx-seg-meaning">
             <template v-for="(tok, tIdx) in parseInlineCode(seg.meaning)" :key="tIdx">
-              <code v-if="tok.isCode" class="rlx-inline-code">{{ tok.text }}</code>
+              <code v-if="tok.kind === 'code'" class="rlx-inline-code">{{ tok.text }}</code>
+              <em v-else-if="tok.kind === 'em'" class="rlx-inline-em">{{ tok.text }}</em>
               <template v-else>{{ tok.text }}</template>
             </template>
           </div>
@@ -753,7 +763,8 @@ function parseInlineCode(text: string): Array<{ text: string; isCode: boolean }>
           <ul class="rlx-boundary-list">
             <li v-for="(line, idx) in currentCase.decodable" :key="idx">
               <template v-for="(tok, tIdx) in parseInlineCode(line)" :key="tIdx">
-                <code v-if="tok.isCode" class="rlx-inline-code">{{ tok.text }}</code>
+                <code v-if="tok.kind === 'code'" class="rlx-inline-code">{{ tok.text }}</code>
+                <em v-else-if="tok.kind === 'em'" class="rlx-inline-em">{{ tok.text }}</em>
                 <template v-else>{{ tok.text }}</template>
               </template>
             </li>
@@ -765,7 +776,8 @@ function parseInlineCode(text: string): Array<{ text: string; isCode: boolean }>
           <ul class="rlx-boundary-list">
             <li v-for="(line, idx) in currentCase.redLines" :key="idx">
               <template v-for="(tok, tIdx) in parseInlineCode(line)" :key="tIdx">
-                <code v-if="tok.isCode" class="rlx-inline-code">{{ tok.text }}</code>
+                <code v-if="tok.kind === 'code'" class="rlx-inline-code">{{ tok.text }}</code>
+                <em v-else-if="tok.kind === 'em'" class="rlx-inline-em">{{ tok.text }}</em>
                 <template v-else>{{ tok.text }}</template>
               </template>
             </li>
@@ -778,7 +790,7 @@ function parseInlineCode(text: string): Array<{ text: string; isCode: boolean }>
     <div class="rlx-footer-cta">
       <span class="rlx-footer-text">读懂型号后，下一步需现场核验蚝式/五珠/元首表带、Oysterflex 胶带尺码与表扣编码：</span>
       <a :href="withBase('/brands/rolex/bracelets')" class="rlx-next-link">
-        前往《劳力士表带、表扣与配件鉴别》 →
+        前往《劳力士（Rolex）：表带类型专章》 →
       </a>
     </div>
   </div>
@@ -1215,6 +1227,11 @@ function parseInlineCode(text: string): Array<{ text: string; isCode: boolean }>
   color: #fde68a;
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.rlx-inline-em {
+  font-style: italic;
+  color: #f1f5f9;
 }
 
 .rlx-footer-cta {

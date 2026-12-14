@@ -47,8 +47,15 @@ interface RolexAnchorCard {
   href: string
 }
 
+interface ComparisonGuide {
+  title: string
+  refs: string[]
+  requiredAny?: string[]
+  href: string
+}
+
 const bezelOptions: FilterOption<BezelTypeId>[] = [
-  { id: 'all', label: '全部（24款）' },
+  { id: 'all', label: '全部' },
   { id: 'ceramic-tachy', label: '陶瓷测速计外圈（黑陶/栗陶）' },
   { id: 'metal-tachy', label: '18K金镌刻测速计外圈' },
   { id: 'rainbow-gem', label: '36颗渐变蓝宝石彩虹圈 + 钻耳' },
@@ -70,12 +77,74 @@ const dialOptions: FilterOption<DialFunctionId>[] = [
 const braceletOptions: FilterOption<BraceletGenId>[] = [
   { id: 'all', label: '全部' },
   { id: 'oyster-old-1165', label: '三格蚝式链带 · 老代1165xx（一体圈/6点无皇冠）' },
-  { id: 'oyster-new-1265', label: '三格蚝式链带 · 新代1265xx（包边圈/6点小皇冠/透底）' },
+  { id: 'oyster-new-1265', label: '三格蚝式链带 · 新代1265xx（6点小皇冠；陶圈带包边/仅126506透底）' },
   { id: 'oysterflex-old-1165', label: 'Oysterflex胶带 · 老代一体全外露黑陶圈' },
   { id: 'oysterflex-new-1265-ym', label: 'Oysterflex胶带 · 新代金包边迪通拿 / 金游艇' },
   { id: 'president-bracelet', label: '三排半圆元首型表带（总统带 + 隐形皇冠扣）' },
   { id: 'jubilee-bracelet', label: '五排纪念型表带（五珠带）' },
-  { id: 'oyster-sport-32xx', label: '三格蚝式运动链带 · 现行32xx系' }
+  { id: 'oyster-sport-32xx', label: '三格蚝式链带 · 现行32xx系（板带）' }
+]
+
+const comparisonGuides: ComparisonGuide[] = [
+  {
+    title: '钢王新老断代：116500LN vs 126500LN',
+    refs: ['116500LN', '126500LN'],
+    href: '/brands/rolex/comparisons/daytona-steel-116500ln-vs-126500ln'
+  },
+  {
+    title: '胶带金迪矩阵：116518LN vs 126518LN vs 116515LN',
+    refs: ['116515LN', '116518LN', '126518LN'],
+    href: '/brands/rolex/comparisons/daytona-oysterflex-116515ln-116518ln-vs-126518ln'
+  },
+  {
+    title: '全金与铂金迪：116505/08 vs 126505/08 vs 126506',
+    refs: ['116505', '116508', '126505', '126508', '126506'],
+    href: '/brands/rolex/comparisons/daytona-precious-116505-116508-vs-126505-126508-126506'
+  },
+  {
+    title: '两代原厂彩虹迪：116595RBOW vs 126599RBOW',
+    refs: ['116595RBOW', '126599RBOW'],
+    href: '/brands/rolex/comparisons/daytona-rainbow-116595rbow-vs-126599rbow'
+  },
+  {
+    title: '黄金元首双尺寸：36mm 128238 vs 40mm 228238',
+    refs: ['128238', '228238'],
+    href: '/brands/rolex/comparisons/day-date-128238-vs-228238'
+  },
+  {
+    title: '狗牙圈跨系防混：日志型 126334 vs 星期日历型 DD',
+    refs: ['126334', '128238', '228238'],
+    requiredAny: ['126334'],
+    href: '/brands/rolex/comparisons/fluted-dress-datejust-126334-vs-day-date'
+  },
+  {
+    title: '三大旋转外圈运动表：水鬼 vs GMT vs 金游艇',
+    refs: [
+      '126610LN',
+      '126610LV',
+      '126710BLRO',
+      '126710BLNR',
+      '126710GRNR',
+      '126711CHNR',
+      '126715CHNR',
+      '126720VTNR',
+      '126655'
+    ],
+    requiredAny: ['126610LN', '126610LV', '126655'],
+    href: '/brands/rolex/comparisons/rotating-bezel-submariner-vs-gmt-vs-yacht-master'
+  },
+  {
+    title: '格林尼治型 II 六大热门款全矩阵对比',
+    refs: [
+      '126710BLRO',
+      '126710BLNR',
+      '126710GRNR',
+      '126711CHNR',
+      '126715CHNR',
+      '126720VTNR'
+    ],
+    href: '/brands/rolex/comparisons/gmt-master-ii-six-models-matrix'
+  }
 ]
 
 const watchCatalog: RolexAnchorCard[] = [
@@ -114,9 +183,9 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'chrono-3-subdials',
     bracelets: ['oysterflex-old-1165'],
     anchor:
-      '温润粉铜色 18K 永恒玫瑰金壳（一体金属头粒）+ 一体全外露黑陶圈 + Oysterflex 橡胶带配 5mm Easylink 扣 + 6 点无小皇冠（热门 -0059 粉盘黑眼 / -0055 陨石盘）。',
+      '温润粉铜色 18K 永恒玫瑰金壳（固定贵金属端片）+ 一体全外露黑陶圈 + Oysterflex 橡胶带配 5mm Easylink 扣 + 6 点无小皇冠（热门 -0059 粉盘黑眼 / -0055 陨石盘）。',
     confusion:
-      '勿与 18K 黄金款 116518LN 混淆色温；陨石盘 -0055 与普通粉盘价差极大，NFC 保卡不印尾码需严验天然维斯台登纹。',
+      '勿与 18K 黄金款 116518LN 混淆色温；陨石盘 -0055 与普通粉盘价差极大，NFC 保卡不印尾码需严验天然维德曼花纹（Widmanstätten）。',
     href: '/brands/rolex/daytona/116515ln'
   },
   {
@@ -140,7 +209,7 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'chrono-3-subdials',
     bracelets: ['oysterflex-new-1265-ym'],
     anchor:
-      '18K 黄金外框包边黑陶圈 + 6 点带小皇冠 + Oysterflex 表扣全面升级 Glidelock 六格滑动微调（涵盖 -0012 新余文乐、-0014 绿松石蓝漆盘、-0016 陨石盘）。',
+      '18K 黄金外框包边黑陶圈 + 6 点带小皇冠 + Oysterflex 表扣全面升级 Glidelock 滑动微调（6×2.5mm，涵盖 -0012 新余文乐、-0014 绿松石蓝漆盘、-0016 陨石盘）。',
     confusion:
       '2025 绿松石蓝漆盘 -0014 与陨石盘 -0016 二级市场溢价极高，务必核对 White Tag 尾码与原厂漆面/陨石工艺。',
     href: '/brands/rolex/daytona/126518ln'
@@ -166,7 +235,7 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'chrono-3-subdials',
     bracelets: ['oyster-old-1165'],
     anchor:
-      '18K 黄金镌刻测速圈 + 全黄金蚝式链带 + 6 点无小皇冠；传奇 -0013“绿金迪”采用翠绿放射纹主盘配同色全绿子盘。',
+      '18K 黄金镌刻测速圈 + 全黄金蚝式链带 + 6 点无小皇冠；传奇 -0013“绿金迪”采用翠绿放射纹主盘配同色翠绿子盘（外缘细金边、白字内侧绕鲜红细内环）。',
     confusion:
       '区分 2025 新绿金迪 126508-0008（亮绿漆盘配亮金色实心子盘 + 6 点小皇冠）；最高危雷区为普通金盘 116508 换后改假绿盘套利数十万！',
     href: '/brands/rolex/daytona/116508'
@@ -205,7 +274,7 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'chrono-3-subdials',
     bracelets: ['oyster-new-1265'],
     anchor:
-      '尾码 6 锁定 950 铂金（绝非白金！）+ 铂金外框包边栗棕色陶瓷圈 + 专属冰蓝色表盘 + 迪通拿唯一蓝宝石透明表背（露 18K 金镂空摆陀）。',
+      '尾码 6 锁定 950 铂金（绝非白金！）+ 铂金外框包边栗棕色陶瓷圈 + 专属冰蓝色表盘 + 常规公开量产目录唯一蓝宝石透明表背（露 18K 黄金镂空摆陀；目录外勒芒三金与 2026 百年版 126502 除外）。',
     confusion:
       '区分老款 116506（无包边一体栗陶圈 + 实心铂金密底）；内部细分 -0001（夜光条钉）与更高公价的 -0002（11 颗冰糖长阶梯方钻）。',
     href: '/brands/rolex/daytona/126506'
@@ -218,9 +287,9 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'chrono-3-subdials',
     bracelets: ['oyster-old-1165'],
     anchor:
-      '18K 永恒玫瑰金 + 36 颗梯方渐变蓝宝石外圈 + 表耳/护肩 56 颗圆钻 + 粉红金晶子表盘 + 6 点无小皇冠（含黑漆 -0001/-0003、满钻中节钻带顶配 -0002、满钻素带 -0004）。',
+      '18K 永恒玫瑰金 + 36 颗梯方渐变蓝宝石外圈 + 表耳/护肩 56 颗圆钻 + 粉红金晶子表盘 + 实心密底 + 6 点无小皇冠（主流配置：黑漆素带 -0001、满钻盘配中节钻带 -0002［表扣素金］、满钻素带 -0004）。',
     confusion:
-      '千万级生死红线：保卡与壳号第 5 位必为 9 且带 RBOW 后缀！凡保卡写 116505 者 100% 为后打孔副厂假彩虹迪，价差数百万。',
+      '数百万级生死红线：保卡与壳号第 5 位必为 9 且带 RBOW 后缀！凡保卡写 116505 者 100% 为后打孔副厂假彩虹迪，价差数百万。',
     href: '/brands/rolex/daytona/116595rbow'
   },
   {
@@ -231,9 +300,9 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'chrono-3-subdials',
     bracelets: ['oyster-new-1265'],
     anchor:
-      '18K 白色黄金壳带（尾位 9）+ 36 颗梯方渐变蓝宝石圈 + 56 颗表耳护肩圆钻 + 银白金晶子表盘 + 6 点带 SWISS [小皇冠] MADE（Cal. 4131）。',
+      '18K 白色黄金壳带（尾位 9，不镀铑灰白金、实心密底）+ 36 颗梯方渐变蓝宝石圈 + 56 颗表耳护肩圆钻 + 银白金晶子表盘 + 11 颗梯方彩宝时标 + 6 点带 SWISS [小皇冠] MADE（Cal. 4131）。',
     confusion:
-      '区分 2012 初代白金彩虹 116599RBOW（8 颗圆钻时标、无 6 点皇冠）及普通白金迪 116509 / 126509 后镶假彩虹。',
+      '区分 2012 初代白金彩虹 116599RBOW（已配白金晶子盘但为 8 颗圆钻+15/30/45 时标、无 6 点皇冠）及普通白金迪 116509 / 126509 后镶假彩虹。',
     href: '/brands/rolex/daytona/126599rbow'
   },
 
@@ -246,9 +315,9 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'day-date-12-3',
     bracelets: ['president-bracelet'],
     anchor:
-      '首数字 1 锁定 36mm 经典尺寸（表耳宽 20mm）+ 12 点全拼星期窗 + 18K 黄金狗牙圈 + 三排半圆元首带（常规钻刻多为“8 圆钻 + 6/9 梯钻”，独占绿松石镶钻罗马 -0071 与满钻彩虹方宝 -0051）。',
+      '首数字 1 锁定 36mm 经典尺寸（表耳宽 20mm）+ 12 点全拼星期窗 + 18K 黄金狗牙圈 + 三排半圆元首带（常规钻刻多为“8 圆钻 + 6/9 梯钻”，独占绿松石 8 钻条标配 VI/IX 罗马 -0071 与满钻彩虹方宝 -0051）。',
     confusion:
-      '区分 40mm 228238（冰糖款标配 10 颗全长阶梯方钻、多数带微缩罗马字分钟外轨）；严防低价盘换装假绿松石/后镶满钻盘。',
+      '区分 40mm 228238（表耳宽 21mm、冰糖款全系标配 10 颗全长阶梯方钻、常规款为双线铁路轨无微缩罗马字）；严防低价盘换装假绿松石/后镶满钻盘。',
     href: '/brands/rolex/day-date/128238'
   },
   {
@@ -369,9 +438,9 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'gmt-right-crown',
     bracelets: ['oyster-sport-32xx'],
     anchor:
-      '末位 5 锁定全 18K 永恒玫瑰金：棕黑双色陶瓷圈 + 整表壳耳与三排实心蚝式链带 100% 纯永恒玫瑰金（底盖四角镌刻贵金属狗头/750印记）。',
+      '末位 5 锁定全 18K 永恒玫瑰金：棕黑双色陶瓷圈 + 整表壳耳与三排实心蚝式链带 100% 纯永恒玫瑰金（表耳背面四角镌刻 Au750/狗头印记，整表逾 210g）。',
     confusion:
-      '切忌误判成间金 126711CHNR 报低价；收表必验四角贵金属印记、整表沉甸金重与全金带节完整度。',
+      '切忌误判成间金 126711CHNR 报低价（两者共用 • 🅞 • 玫瑰金表冠，不可靠圆点区分）；收表必验表耳背面四角印记、整表沉甸金重与全金带节完整度。',
     href: '/brands/rolex/gmt-master-ii/126715chnr'
   },
   {
@@ -382,9 +451,9 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'gmt-left-crown',
     bracelets: ['oyster-sport-32xx', 'jubilee-bracelet'],
     anchor:
-      '第 5 位变 2 锁定左撇子异形结构：旋入式表冠、护肩与水泡眼日历全部移至左侧 9 点位！配绿黑双色 24h 陶瓷圈 + 亮绿 GMT 针（-0001 配蚝式带）。',
+      '第 5 位变 2 锁定左撇子异形结构：旋入式表冠、护肩与水泡眼日历全部移至左侧 9 点位！配绿黑双色 24h 陶瓷圈 + 亮绿 GMT 针与纯白字（-0001 配蚝式带）。',
     confusion:
-      '劳力士现行全系唯一左 9 点表冠 + 左 9 点日历款，一秒与所有右冠水鬼/GMT 彻底剥离；注意区分蚝式带 -0001 与五珠带 -0002。',
+      '劳力士现行蚝式钢唯一左 9 点表冠 + 左 9 点日历款（2025 年官方另增 18K 白金绿陶盘 126729VTNR；本库 24 款唯一左冠左历），一秒与所有右冠水鬼/GMT 彻底剥离；注意区分板带 -0001 与五珠带 -0002。',
     href: '/brands/rolex/gmt-master-ii/126720vtnr'
   },
 
@@ -397,7 +466,7 @@ const watchCatalog: RolexAnchorCard[] = [
     dial: 'date-3-only',
     bracelets: ['oysterflex-new-1265-ym'],
     anchor:
-      '双向旋转哑光喷砂黑陶圈 + 立体凸起镜面抛光浮雕数字（区别于水鬼/GMT 平滑凹刻圈！）+ 18K 永恒玫瑰金圆润流线表壳 + Oysterflex 胶带配 Glidelock 微调扣。',
+      '双向旋转哑光喷砂黑陶圈 + 立体凸起镜面抛光浮雕数字（区别于水鬼/GMT 平滑凹刻圈！）+ 18K 永恒玫瑰金圆润流线表壳 + Oysterflex 胶带配 Glidelock 微调扣（6×2.5mm）。',
     confusion:
       '区分 37mm 中号款 268655 与 42mm 白金/黄金游艇 226659 / 226658；重点检查立体抛光陶瓷数字有无崩角及两端胶带尺码匹配。',
     href: '/brands/rolex/yacht-master/126655'
@@ -408,17 +477,55 @@ const selectedBezel = ref<BezelTypeId>('all')
 const selectedDial = ref<DialFunctionId>('all')
 const selectedBracelet = ref<BraceletGenId>('all')
 
+function matchesCriteria(
+  watch: RolexAnchorCard,
+  bezel: BezelTypeId,
+  dial: DialFunctionId,
+  bracelet: BraceletGenId
+): boolean {
+  const bezelMatch = bezel === 'all' || watch.bezel === bezel
+  const dialMatch = dial === 'all' || watch.dial === dial
+  const braceletMatch =
+    bracelet === 'all' || watch.bracelets.includes(bracelet)
+  return bezelMatch && dialMatch && braceletMatch
+}
+
 const filteredWatches = computed(() =>
-  watchCatalog.filter((watch) => {
-    const bezelMatch =
-      selectedBezel.value === 'all' || watch.bezel === selectedBezel.value
-    const dialMatch =
-      selectedDial.value === 'all' || watch.dial === selectedDial.value
-    const braceletMatch =
-      selectedBracelet.value === 'all' ||
-      watch.bracelets.includes(selectedBracelet.value)
-    return bezelMatch && dialMatch && braceletMatch
-  })
+  watchCatalog.filter((watch) =>
+    matchesCriteria(
+      watch,
+      selectedBezel.value,
+      selectedDial.value,
+      selectedBracelet.value
+    )
+  )
+)
+
+const bezelOptionsWithCount = computed(() =>
+  bezelOptions.map((opt) => ({
+    ...opt,
+    count: watchCatalog.filter((watch) =>
+      matchesCriteria(watch, opt.id, selectedDial.value, selectedBracelet.value)
+    ).length
+  }))
+)
+
+const dialOptionsWithCount = computed(() =>
+  dialOptions.map((opt) => ({
+    ...opt,
+    count: watchCatalog.filter((watch) =>
+      matchesCriteria(watch, selectedBezel.value, opt.id, selectedBracelet.value)
+    ).length
+  }))
+)
+
+const braceletOptionsWithCount = computed(() =>
+  braceletOptions.map((opt) => ({
+    ...opt,
+    count: watchCatalog.filter((watch) =>
+      matchesCriteria(watch, selectedBezel.value, selectedDial.value, opt.id)
+    ).length
+  }))
 )
 
 const hasActiveFilter = computed(
@@ -427,6 +534,37 @@ const hasActiveFilter = computed(
     selectedDial.value !== 'all' ||
     selectedBracelet.value !== 'all'
 )
+
+const relevantComparisons = computed(() => {
+  if (!hasActiveFilter.value || filteredWatches.value.length <= 1) return []
+  const matchedRefs = new Set(filteredWatches.value.map((watch) => watch.ref))
+  return comparisonGuides.filter((guide) => {
+    const overlapCount = guide.refs.filter((refId) =>
+      matchedRefs.has(refId)
+    ).length
+    if (overlapCount < 2) return false
+    if (
+      guide.requiredAny &&
+      !guide.requiredAny.some((refId) => matchedRefs.has(refId))
+    ) {
+      return false
+    }
+    return true
+  })
+})
+
+function selectBezel(id: BezelTypeId) {
+  selectedBezel.value = selectedBezel.value === id && id !== 'all' ? 'all' : id
+}
+
+function selectDial(id: DialFunctionId) {
+  selectedDial.value = selectedDial.value === id && id !== 'all' ? 'all' : id
+}
+
+function selectBracelet(id: BraceletGenId) {
+  selectedBracelet.value =
+    selectedBracelet.value === id && id !== 'all' ? 'all' : id
+}
 
 function resetFilters() {
   selectedBezel.value = 'all'
@@ -466,14 +604,24 @@ function resetFilters() {
         </div>
         <div class="rlx-vi-chips">
           <button
-            v-for="opt in bezelOptions"
+            v-for="opt in bezelOptionsWithCount"
             :key="opt.id"
             type="button"
             class="rlx-vi-chip"
-            :class="{ active: selectedBezel === opt.id }"
-            @click="selectedBezel = opt.id"
+            :class="{
+              active: selectedBezel === opt.id,
+              'is-empty': opt.id !== 'all' && opt.count === 0 && selectedBezel !== opt.id
+            }"
+            :disabled="opt.id !== 'all' && opt.count === 0 && selectedBezel !== opt.id"
+            :title="
+              opt.id !== 'all' && opt.count === 0 && selectedBezel !== opt.id
+                ? '当前筛选组合下无匹配型号，可点击已选项取消或重置筛选'
+                : undefined
+            "
+            @click="selectBezel(opt.id)"
           >
-            {{ opt.label }}
+            <span>{{ opt.label }}</span>
+            <span class="rlx-vi-chip-count">{{ opt.count }}</span>
           </button>
         </div>
       </section>
@@ -485,14 +633,24 @@ function resetFilters() {
         </div>
         <div class="rlx-vi-chips">
           <button
-            v-for="opt in dialOptions"
+            v-for="opt in dialOptionsWithCount"
             :key="opt.id"
             type="button"
             class="rlx-vi-chip"
-            :class="{ active: selectedDial === opt.id }"
-            @click="selectedDial = opt.id"
+            :class="{
+              active: selectedDial === opt.id,
+              'is-empty': opt.id !== 'all' && opt.count === 0 && selectedDial !== opt.id
+            }"
+            :disabled="opt.id !== 'all' && opt.count === 0 && selectedDial !== opt.id"
+            :title="
+              opt.id !== 'all' && opt.count === 0 && selectedDial !== opt.id
+                ? '当前筛选组合下无匹配型号，可点击已选项取消或重置筛选'
+                : undefined
+            "
+            @click="selectDial(opt.id)"
           >
-            {{ opt.label }}
+            <span>{{ opt.label }}</span>
+            <span class="rlx-vi-chip-count">{{ opt.count }}</span>
           </button>
         </div>
       </section>
@@ -504,17 +662,44 @@ function resetFilters() {
         </div>
         <div class="rlx-vi-chips">
           <button
-            v-for="opt in braceletOptions"
+            v-for="opt in braceletOptionsWithCount"
             :key="opt.id"
             type="button"
             class="rlx-vi-chip"
-            :class="{ active: selectedBracelet === opt.id }"
-            @click="selectedBracelet = opt.id"
+            :class="{
+              active: selectedBracelet === opt.id,
+              'is-empty': opt.id !== 'all' && opt.count === 0 && selectedBracelet !== opt.id
+            }"
+            :disabled="opt.id !== 'all' && opt.count === 0 && selectedBracelet !== opt.id"
+            :title="
+              opt.id !== 'all' && opt.count === 0 && selectedBracelet !== opt.id
+                ? '当前筛选组合下无匹配型号，可点击已选项取消或重置筛选'
+                : undefined
+            "
+            @click="selectBracelet(opt.id)"
           >
-            {{ opt.label }}
+            <span>{{ opt.label }}</span>
+            <span class="rlx-vi-chip-count">{{ opt.count }}</span>
           </button>
         </div>
       </section>
+    </div>
+
+    <div v-if="relevantComparisons.length > 0" class="rlx-vi-compare-bar">
+      <div class="rlx-vi-compare-head">
+        <span class="rlx-vi-compare-tag">多表命中 · 一秒切分专章</span>
+        <span class="rlx-vi-compare-tip">当前组合命中多款易混型号，建议直达对应横向对比专章：</span>
+      </div>
+      <div class="rlx-vi-compare-links">
+        <a
+          v-for="guide in relevantComparisons"
+          :key="guide.href"
+          :href="withBase(guide.href)"
+          class="rlx-vi-compare-btn"
+        >
+          {{ guide.title }} →
+        </a>
+      </div>
     </div>
 
     <div v-if="filteredWatches.length > 0" class="rlx-vi-grid">
@@ -710,6 +895,9 @@ function resetFilters() {
 
 .rlx-vi-chip {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   max-width: 100%;
   padding: 6px 11px;
   border-radius: 8px;
@@ -724,7 +912,7 @@ function resetFilters() {
   overflow-wrap: anywhere;
 }
 
-.rlx-vi-chip:hover {
+.rlx-vi-chip:hover:not(:disabled) {
   border-color: #64748b;
   background: #132330;
 }
@@ -735,6 +923,97 @@ function resetFilters() {
   color: #a7f3d0;
   font-weight: 600;
   box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+}
+
+.rlx-vi-chip:disabled,
+.rlx-vi-chip.is-empty {
+  opacity: 0.36;
+  cursor: not-allowed;
+  border-color: #1e293b;
+  color: #64748b;
+}
+
+.rlx-vi-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.rlx-vi-chip.active .rlx-vi-chip-count {
+  background: rgba(16, 185, 129, 0.28);
+  color: #d1fae5;
+}
+
+.rlx-vi-compare-bar {
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rlx-vi-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rlx-vi-compare-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  color: #6ee7b7;
+}
+
+.rlx-vi-compare-tip {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.rlx-vi-compare-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rlx-vi-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.rlx-vi-compare-btn:hover {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fef3c7;
+  text-decoration: none;
 }
 
 .rlx-vi-grid {
