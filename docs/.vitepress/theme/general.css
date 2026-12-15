@@ -43,10 +43,53 @@
   .general .VPDocFooter .prev-next { grid-template-columns: 1fr; gap: 10px }
   .general .VPDocFooter .pager-link.next { background: var(--vp-c-brand-soft) }
   .general .VPDocFooter .pager-link .title { font-size: var(--reading-font-size) }
-  .resume-notice {
+}
+
+.resume-notice {
     position: fixed; z-index: 25; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%;
     transform: translateX(-50%); padding: 0 14px; white-space: nowrap; font-size: 14px;
     background: var(--vp-c-text-1); color: var(--vp-c-bg); border-radius: 12px
   }
   .resume-notice button { margin-left: 12px; min-height: 44px; font-weight: 600 }
+
+@media (min-width: 768px) {
+  /* Give galleries and tables the available width while keeping paragraphs short. */
+  .general .VPDoc.has-aside .content-container { max-width: 1100px }
+  .general .vp-doc > div > :not(.study-table, .visual),
+  .general .VPDocFooter { max-width: 732px; margin-inline: auto }
+  .general .vp-doc > div > hr:has(+ h2) { display: none }
+  .general .vp-doc h2 { line-height: 1.5 }
+  .general .vp-doc :not(pre) > code { font-size: .93em }
+  .general .vp-doc :is(.visual,.study-table) { scroll-margin-top: 132px }
+  .general .VPDoc .content { min-width: 0 }
+  .general .VPDoc .aside { flex-shrink: 0 }
+  .general .study-tools { display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: var(--vp-c-bg-soft) }
+  .general .study-tools button, .general .study-expand {
+    min-height: 36px; padding: 4px 13px; color: var(--vp-c-text-2); font-size: 14px; border-radius: 8px; white-space: nowrap
+  }
+  .general .study-tools [aria-pressed=true] {
+    color: var(--vp-c-brand-1); background: var(--vp-c-bg-elv); box-shadow: 0 1px 3px #0001; font-weight: 600
+  }
+  .general .study-tools button:hover, .general .study-expand:hover { color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft) }
+  .general .study-expand { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--vp-c-divider) }
+  .general .study-expand svg { width: 16px; height: 16px }
+  .general .vp-doc :is(.visual, .study-table) :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px }
+}
+@media (min-width: 960px) {
+  .general .VPDoc.has-sidebar { padding-inline: 24px }
+  .general .VPDoc.has-sidebar .content { padding-inline: 12px }
+  .general .VPDoc .aside { padding-left: 20px; max-width: 224px }
+  .general .VPDoc .aside :is(.aside-container,.aside-curtain) { width: 204px }
+  .general .VPSidebar:not(:hover):not(:focus-within) .item .text,
+  .general .VPDoc .aside:not(:hover):not(:focus-within) .outline-link:not(.active) { color: var(--vp-c-text-2) }
+  .general .VPSidebar:not(:hover):not(:focus-within) .items .item a:not(.active),
+  .general .aside:not(:hover):not(:focus-within) .outline-link:not(.active) { opacity: .9 }
+  .general .VPSidebar .is-active > .item .text { color: var(--vp-c-brand-1) !important }
+  .general .VPDoc .aside .outline-link.active { font-weight: 600 }
+}
+@media (min-width: 1440px) {
+  .general .VPContent.has-sidebar {
+    padding-right: max(0px, (100vw - 1700px) / 2);
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width))
+  }
 }

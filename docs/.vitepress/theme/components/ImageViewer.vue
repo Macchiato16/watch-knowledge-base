@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const visible = ref(false)
+const viewerHost = ref<HTMLElement | string>('body')
 const currentSrc = ref('')
 const currentAlt = ref('')
 const zoomed = ref(false)
@@ -9,6 +10,7 @@ const zoomed = ref(false)
 let previousOverflow = ''
 
 function openViewer(img: HTMLImageElement) {
+  viewerHost.value = img.closest<HTMLDialogElement>('dialog[open]') || 'body'
   currentSrc.value = img.currentSrc || img.src
   currentAlt.value = img.alt || ''
   zoomed.value = false
@@ -60,7 +62,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="viewerHost">
     <Transition name="iv-fade">
       <div
         v-if="visible"

@@ -4,6 +4,10 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const props = defineProps<{ path: string }>()
 const key = 'wkb-position:' + props.path
 const restored = ref(false)
+function readingLine() {
+  if (media.matches) return 64
+  return window.innerWidth < 1280 ? 128 : 84
+}
 let media: MediaQueryList
 let last = 0
 let timer = 0
@@ -16,21 +20,22 @@ let blocks: HTMLElement[] = []
 let ready = false
 
 function save() {
-  if (!media.matches || !ready || !article?.isConnected) return
+  if (!ready || !article?.isConnected) return
   try {
     if (scrollY < 100) {
       localStorage.removeItem(key)
       return
     }
+    const line = readingLine()
     let index = blocks.length - 1
     while (index >= 0) {
       const el = blocks[index]
-      if (el.offsetHeight && el.getBoundingClientRect().top <= 64) break
+      if (el.offsetHeight && el.getBoundingClientRect().top <= line) break
       index--
     }
     if (index < 0) return
     const block = blocks[index]
-    const offset = (64 - block.getBoundingClientRect().top) / Math.max(1, block.offsetHeight)
+    const offset = (line - block.getBoundingClientRect().top) / Math.max(1, block.offsetHeight)
     localStorage.setItem(key, JSON.stringify({ index, offset }))
   } catch { /* Storage may be unavailable in a private webview. */ }
 }
@@ -48,13 +53,13 @@ function top() {
 
 function restore() {
   ready = true
-  if (!media.matches || location.hash || scrollY > 0) return
+  if (location.hash || scrollY > 0) return
   try {
     const saved = JSON.parse(localStorage.getItem(key) || 'null')
     const target = saved && blocks[saved.index]
     if (!target?.offsetHeight || !Number.isFinite(saved.offset)) return
     const place = () => {
-      last = window.scrollY + target.getBoundingClientRect().top + saved.offset * target.offsetHeight - 64
+      last = window.scrollY + target.getBoundingClientRect().top + saved.offset * target.offsetHeight - readingLine()
       window.scrollTo(0, last)
     }
     place()
@@ -72,9 +77,9 @@ function restore() {
 }
 
 function scroll() {
-  if (!media.matches || !ready) return
+  if (!ready) return
   const y = Math.max(0, window.scrollY)
-  if (Math.abs(y - last) >= 12 || y < 50) {
+  if (media.matches && (Math.abs(y - last) >= 12 || y < 50)) {
     const open = layout?.querySelector('.VPLocalNav button.open, .rt-panel, .VPSidebar.open')
     layout?.classList.toggle('reading-down', !open && y > last && y > 55)
     last = y
