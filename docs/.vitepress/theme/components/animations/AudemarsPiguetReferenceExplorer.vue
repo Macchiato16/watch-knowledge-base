@@ -40,7 +40,7 @@ const referenceCases: ApReferenceCase[] = [
     series: '皇家橡树 41mm 自动上链 · 50周年纪念款',
     tag: '2022 50th 蓝盘',
     subtitle: '15510 锁定 2022 换代薄化壳带，ST 精钢，1320 新链带，.01 锁定 2022 专属 50 YEARS 镂空摆陀蓝盘',
-    image: '/images/brands/audemars-piguet/craftsmanship/ap-50th-anniversary-rotor-caseback.jpg',
+    image: '/images/brands/audemars-piguet/royal-oak/ap-15510st-oo-1320st-01.jpg',
     segments: [
       {
         kind: 'model',
@@ -188,7 +188,8 @@ const referenceCases: ApReferenceCase[] = [
     category: 'offshore-ladies',
     series: '皇家橡树 37mm 原厂镶钻自动腕表',
     tag: '尾奇 1 + .ZZ. = 原厂钻圈',
-    subtitle: '第 5 位由 0 变 1 且第 2 段标 .ZZ.，双重锁死原厂 50 颗圆钻八角表圈，彻底杜绝后镶钻骗局',
+    subtitle: '第 5 位由 0 变 1 且第 2 段标 .ZZ.，双重锁死原厂 40 颗圆钻八角表圈，彻底杜绝后镶钻骗局',
+    image: '/images/brands/audemars-piguet/royal-oak/ap-15551or-zz-1356or-05.jpg',
     segments: [
       {
         kind: 'model',
@@ -206,7 +207,7 @@ const referenceCases: ApReferenceCase[] = [
         kind: 'bezel',
         code: '.ZZ.',
         label: '③ 表圈工艺',
-        meaning: 'ZZ = 原厂明亮式切割圆钻表圈（37mm 款精密镶嵌 50 颗顶级净度圆钻，总重约 1.04 克拉）'
+        meaning: 'ZZ = 原厂明亮式切割圆钻表圈（37mm 款精密镶嵌 40 颗顶级净度圆钻，总重约 0.92 克拉）'
       },
       {
         kind: 'strap',
@@ -237,7 +238,7 @@ const referenceCases: ApReferenceCase[] = [
     series: '皇家橡树 41mm 双摆轮镂空全陶瓷旗舰',
     tag: 'CD = 2025 夜色蓝陶瓷',
     subtitle: '15416 锁定全陶瓷壳双摆轮家族，2025 全新代码 CD 代表“夜色蓝，云 50”高定彩色氧化锆陶瓷',
-    image: '/images/brands/audemars-piguet/materials/ap-15416ce-black-ceramic-openworked.jpg',
+    image: '/images/brands/audemars-piguet/royal-oak/ap-15416cd-oo-1225cd-01.jpg',
     segments: [
       {
         kind: 'model',
@@ -272,11 +273,10 @@ const referenceCases: ApReferenceCase[] = [
     ],
     decodable: [
       '一眼区分爱彼三大彩色陶瓷代码：CE 黑陶瓷、CB 白陶瓷、CD 夜色蓝陶瓷',
-      '搭载 Cal. 3132 专利同轴双摆轮镂空机芯，8 点位正反面清晰可见上下双游丝同频呼吸'
+      '搭载 Cal. 3132 专利同轴双摆轮镂空机芯，7–8 点位正反面清晰可见上下双游丝同频呼吸'
     ],
     redLines: [
-      '全陶瓷壳带虽极耐日常划痕，但抗冲击韧性不及金属——收表必用 10 倍放大镜逐一排查八角折棱与每一节陶瓷链带边角有无微崩口！',
-      '上图示意 15416 黑陶双摆轮同构机芯布局，CD 款通体呈深邃午夜蓝色调'
+      '全陶瓷壳带虽极耐日常划痕，但抗冲击韧性不及金属——收表必用 10 倍放大镜逐一排查八角折棱与每一节陶瓷链带边角有无微崩口！'
     ]
   },
   {
@@ -286,7 +286,7 @@ const referenceCases: ApReferenceCase[] = [
     series: '皇家橡树 41mm 自产飞返计时腕表',
     tag: '26系计时 + DxxxCR鳄鱼皮',
     subtitle: '26 开头锁定计时家族，26240 为 Cal. 4401 透底一体飞返现行主力，D315CR 锁定蓝色鳄鱼皮带',
-    image: '/images/brands/audemars-piguet/overview/ap-royal-oak-26240st-blue.jpg',
+    image: '/images/brands/audemars-piguet/royal-oak/ap-26240or-oo-d315cr-02.jpg',
     segments: [
       {
         kind: 'model',
@@ -298,7 +298,7 @@ const referenceCases: ApReferenceCase[] = [
         kind: 'caseMat',
         code: 'OR',
         label: '② 表壳材质',
-        meaning: 'OR = 18K 玫瑰金表壳与旋入式计时按把/表冠'
+        meaning: 'OR = 18K 玫瑰金表壳与旋入式表冠（计时按把为固定护肩非旋锁直按式）'
       },
       {
         kind: 'bezel',
@@ -353,7 +353,7 @@ const referenceCases: ApReferenceCase[] = [
         kind: 'bezel',
         code: '.OO.',
         label: '③ 表圈工艺',
-        meaning: 'OO = 精钢拉丝八角表圈，下方可见离岸型标志性的外露黑色厚橡胶防水垫圈'
+        meaning: 'OO = 精钢拉丝八角表圈，下方可见与表盘/胶带同色系的卡其绿（军绿）色橡胶防水垫圈'
       },
       {
         kind: 'strap',
@@ -369,7 +369,7 @@ const referenceCases: ApReferenceCase[] = [
       }
     ],
     decodable: [
-      '一眼区分皇家橡树与离岸型潜水表：外露厚黑橡胶圈 + Méga 特大格纹 + 10 点位独立旋入式潜水内圈调节冠',
+      '一眼区分皇家橡树与离岸型潜水表：外露同色系厚橡胶防水垫圈（卡其绿款为卡其绿）+ Méga 特大格纹 + 10 点位独立旋入式潜水内圈调节冠',
       'AxxxCA（A 字头）在现代离岸型中代表支持无需工具按压生耳卡扣秒换表带的快拆系统'
     ],
     redLines: [
@@ -384,6 +384,7 @@ const referenceCases: ApReferenceCase[] = [
     series: '皇家橡树 33mm 女装石英腕表',
     tag: '67系 = 石英 vs 77系 = 自动',
     subtitle: '中小号女装皇家橡树最关键的防错价密码：67xxx 开头必为密底无秒针石英机芯，77xxx 开头才是自动机械！',
+    image: '/images/brands/audemars-piguet/royal-oak/ap-67650or-oo-1261or-01.jpg',
     segments: [
       {
         kind: 'model',
@@ -413,7 +414,7 @@ const referenceCases: ApReferenceCase[] = [
         kind: 'iteration',
         code: '.01',
         label: '⑤ 盘面与批次尾码',
-        meaning: '银白色 Grande Tapisserie 格纹表盘（3 点日历，盘面无 AUTOMATIC 字样）'
+        meaning: '深巧克力棕色 Grande Tapisserie 格纹表盘（3 点日历，盘面无 AUTOMATIC 字样）'
       }
     ],
     decodable: [
@@ -454,7 +455,7 @@ function selectCategory(cat: CategoryKey) {
     <div class="ap-ref-header">
       <div class="ap-ref-badge-row">
         <span class="ap-ref-badge">交互式四段解码器</span>
-        <span class="ap-ref-formula">XXXXXYY . ZZ . WWWWYY . NN</span>
+        <span class="ap-ref-formula">XXXXXYY . BB . WWWWYY . NN</span>
       </div>
       <h3 class="ap-ref-title">爱彼官方四段参考编号实战拆解台</h3>
       <p class="ap-ref-desc">

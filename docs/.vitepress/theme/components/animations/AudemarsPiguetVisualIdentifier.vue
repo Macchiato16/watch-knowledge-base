@@ -45,8 +45,14 @@ interface ApAnchorCard {
   href: string
 }
 
+interface ComparisonGuide {
+  title: string
+  note: string
+  href: string
+}
+
 const bezelOptions: FilterOption<BezelCaseId>[] = [
-  { id: 'all', label: '全部（17款）' },
+  { id: 'all', label: '全部' },
   {
     id: 'ro-smooth',
     label: '皇家橡树 · 纤薄八角无钻圈（精钢/贵金属/霜金/钛BMG）'
@@ -90,7 +96,7 @@ const generationOptions: FilterOption<GenerationId>[] = [
   },
   {
     id: 'legacy-ap12',
-    label: '12点位带 AP 标或长字框 · 前代链带 / 密底传统款'
+    label: '12点位带立体 AP 标或长字框（前代 1220 链带 / 密底 / 离岸 AP 标款）'
   },
   {
     id: 'new-galvanic',
@@ -103,7 +109,7 @@ const generationOptions: FilterOption<GenerationId>[] = [
   },
   {
     id: 'roo-quick',
-    label: '离岸型一键快拆表带系统（胶带/全金/全陶瓷）'
+    label: '离岸型专属结构（含一键快拆表带；全陶 26238CD/CE 与早期 26231ST 为传统连接）'
   }
 ]
 
@@ -117,9 +123,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['two-hand'],
     generations: ['jumbo-ap6'],
     anchor:
-      '39×8.1mm 极致超薄 + 极简双针（无秒针）+ 6 点位立体 AP 标 + 12 点仅有英文无 AP 标 + 窄细老款平头分针，背透搭载 Cal. 2121 整圈环轨镂空摆陀（无瞬跳慢调日历）。',
+      '39×8.1mm 极致超薄 + 极简双针（无秒针）+ 6 点位立体 AP 标 + 12 点仅有印刷英文无 AP 标 + 推拉式表冠无停秒，背透搭载 Cal. 2121 整圈环轨镂空摆陀（无独立 1 档快调日历，需 21:00–01:00 摇摆跳历）。',
     confusion:
-      '极易与 2022 换代 16202 混淆（同为双针 6 点 AP 标），区分看背透 Cal. 2121 轨环摆陀与表冠慢跳日历；950 铂金绿面 15202PT 与玫瑰金款需严查绿卡尾码防后改盘。',
+      '极易与 2022 换代 16202 混淆（同为双针 6 点 AP 标），区分看背透 Cal. 2121 轨环摆陀与无独立 1 档快调日历；950 铂金绿面 15202PT 与玫瑰金款需严查官方电子保卡查档防后改盘。',
     href: '/brands/audemars-piguet/royal-oak/15202'
   },
   {
@@ -130,9 +136,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['two-hand'],
     generations: ['jumbo-ap6'],
     anchor:
-      '39×8.1mm 超薄双针 + 6 点位立体 AP 标 + 升级 Cal. 7121 快调日历机芯与 1240 超薄递减链带；2022 产 .01 批次背透独享 50 YEARS 镂空摆陀（含 16202XT 钛壳配 BMG 镜面表圈）。',
+      '39×8.1mm 超薄双针 + 6 点位立体 AP 标 + 推拉式表冠无停秒，升级 Cal. 7121（52h 动储、双臂横跨摆轮桥、真 1 档快调日历）与 1240 超薄链带；2022 产 .01 批次独享 50-years 镂空摆陀（特例：2023 年底 16202XT.01 为常规 22K 玫瑰金摆陀非周年款）。',
     confusion:
-      '50 周年 .01 纪念摆陀版与 2023+ 常规摆陀 .02/.03 存在独立收藏溢价，绿卡不印四段尾码，收表必翻看背透摆陀与保卡年份；16202XT 勿误当普通钢款低报。',
+      '50 周年 .01 纪念摆陀版与 2023+ 常规摆陀 .02 存在独立收藏溢价（注：16202XT.01 为常规摆陀非周年款），现代绿卡正反面均不印四段尾码，收表必翻看背透摆陀并扫码查档；16202XT 勿误当普通钢款低报。',
     href: '/brands/audemars-piguet/royal-oak/16202'
   },
   {
@@ -143,9 +149,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['three-hand'],
     generations: ['legacy-ap12'],
     anchor:
-      '41×10.5mm + 大三针 + 3 点日历无右侧小短钉 + 12 点位带“立体 AP 标 + 短体英文”+ 较厚实 1220 一体链带（Cal. 4302 透底）。',
+      '41×10.5mm + 大三针 + 3 点日历无右侧小短钉 + 12 点位带“立体 AP 标 + 印刷 AUDEMARS PIGUET”+ 平面外环分钟轨 + 较厚实 1220 一体链带（Cal. 4302 透底，旋入式表冠）。',
     confusion:
-      '与现行 15510 仅差一代但行价有别！一眼辨别：15500 的 12 点位有立体 AP 金属标；严防老款 15500 蓝盘与黑盘换装、及八角棱线过度抛光磨圆天条。',
+      '与现行 15510 仅差一代且同为 10.5mm 厚度但行价有别！一眼辨别：15500 的 12 点位有立体 AP 金属标与平面外环；严防老款 15500 蓝盘与黑盘换装及八角棱线过度抛光磨圆。',
     href: '/brands/audemars-piguet/royal-oak/15500'
   },
   {
@@ -156,9 +162,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['three-hand'],
     generations: ['new-galvanic'],
     anchor:
-      '41×10.5mm 削薄倒角壳 + 12 点位彻底取消 AP 金属标，改为 24K 电铸金连体“AUDEMARS PIGUET”英文 + 更贴腕递减薄化 1320 链带（2022 .01 批次带 50 YEARS 摆陀）。',
+      '41×10.5mm 宽倒角壳 + 12 点位彻底取消 AP 金属标，改为 24K 电铸金连体“AUDEMARS PIGUET”英文 + 分钟刻度直印大格纹 + 递减薄化 1320 链带（精钢 2022 周年 .01–.05 批次带 50-years 摆陀）。',
     confusion:
-      '必核 2022 年 .01 50 周年镂空摆陀与 2023+ 常规摆陀 .06/.07/.08 的价差；电子保卡仅凭手机扫码核验四段码，严防黑/灰盘换装副厂夜色蓝盘。',
+      '必核精钢 2022 周年 .01–.05（如夜色蓝 .01→.06、黑盘 .02→.07）与 2023+ 常规摆陀 .06–.10 的价差；现代绿卡正反面均不印完整四段型号，必扫码核验严防换装夜色蓝盘。',
     href: '/brands/audemars-piguet/royal-oak/15510'
   },
   {
@@ -169,9 +175,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['openworked-db'],
     generations: ['cal3132-db'],
     anchor:
-      '无表盘全镂空架构 + 7–8 点位横跨式金桥板固定专利同轴反相双摆轮（正反面均清晰可见上下双游丝共振）+ 精钢 / 玫瑰金 / 黄金及 18K 白金霜金（BC.GG）一体壳带（Cal. 3132）。',
+      '41×9.9mm（ST）/ 10.1mm（OR/BA/BC.GG）无表盘全镂空 + 7–8 点位横跨式双摆轮桥板（ST/OR/BC.GG 为玫瑰金桥，2024 BA 黄金款为深板岩灰桥板配 18K 白金螺丝）固定同轴反相双摆轮（Cal. 3132）。',
     confusion:
-      '高仿重灾区！真品同轴双游丝由上下两枚对称摆轮共轴反向呼吸，绝非单摆轮假夹板；贵金属款与霜金款（严禁抛光）及精钢款必查八角棱线锐度。',
+      '高仿重灾区！真品 7–8 点同轴双游丝由上下两枚对称摆轮共轴反向呼吸，绝非单摆轮假夹板；贵金属款与霜金款（严禁抛光）及精钢款必查八角棱线锐度。',
     href: '/brands/audemars-piguet/royal-oak/15407'
   },
   {
@@ -182,9 +188,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['openworked-db'],
     generations: ['cal3132-db'],
     anchor:
-      '15416 专属全高科技陶瓷一体壳带（CE 黑陶 / CD 2025 夜色蓝陶 / CB 纯白陶配蓝色砂金石内圈）+ 7–8 点位同轴双摆轮镂空 Cal. 3132 + 钛金属底盖框与扣芯。',
+      '41×9.7mm 全高科技陶瓷一体壳带（CE 黑陶 / CD 2025 夜色蓝陶 / CB 2024.11 限量 30 枚纯白陶配银白铑色桥板与蓝砂金石内圈）+ 7–8 点同轴双摆轮 Cal. 3132 + 8 螺丝锁紧钛底盖框（非旋入式）与钛扣芯。',
     confusion:
-      '陶瓷表壳与链带极耐刮却怕硬磕暗裂！收表必用 10 倍放大镜逐一排查八角棱边与每节陶瓷链带边角有无微崩口；区分 CE 黑陶、CD 夜色蓝陶与 CB 纯白陶。',
+      '陶瓷表壳与链带极耐刮却怕硬磕暗裂！收表必用 10 倍放大镜逐一排查八角棱边与每节 1225 陶瓷链带边角有无微崩口；区分 CE 黑陶、CD 夜色蓝陶与 CB 限量纯白陶。',
     href: '/brands/audemars-piguet/royal-oak/15416'
   },
   {
@@ -195,9 +201,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['chrono-369'],
     generations: ['legacy-ap12'],
     anchor:
-      '3/6/9 横向撞色三眼（3/9 点计时盘大于 6 点小秒盘）+ 4:30 斜向日历 + 12 点带 AP 标 + 实心金属密底（Cal. 2385 非飞返计时机芯）。',
+      '41×11.0mm + 3/6/9 横向撞色大小眼（3 点 30 分/9 点 12h 大于 6 点无数字小秒盘）+ 4:30 斜向日历 + 12 点带 AP 标与 AUTOMATIC + 直按式六角护肩按把 + 8 螺丝实心密底（Cal. 2385 非飞返）。',
     confusion:
-      '与 26239 / 26240 盘面极像，但 26331 为全系唯一实心密底且不支持飞返计时！收表勿错报透底新款行情，八角圈与拉丝面严忌抛圆。',
+      '与 26239 / 26240 盘面极像，但 26331 为 41mm 皇橡计时三代中唯一实心密底且不支持飞返计时！计时按把为非旋锁直按式严禁强拧护肩，收表勿错报透底新款行情。',
     href: '/brands/audemars-piguet/royal-oak/26331'
   },
   {
@@ -208,9 +214,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['chrono-369'],
     generations: ['legacy-ap12'],
     anchor:
-      '首搭自产 Cal. 4401 一体导柱轮飞返计时 + 蓝宝石透底，但盘面仍保留 12 点位“立体 AP 标 + 长体英文”及前代 1220 厚链带（2021 仅产一年即停产过渡）。',
+      '首搭自产 Cal. 4401 一体导柱轮飞返计时 + 蓝宝石透底 + 等大三眼（9 点 30 分/3 点 12h/6 点 60-20-40），盘面仍完整保留 12 点位“立体 AP 标 + 印刷 AUDEMARS PIGUET + AUTOMATIC”及 1220 链带（2021 仅产贵金属过渡，无精钢 26239ST）。',
     confusion:
-      '极具迷惑性的“混血过渡代”：背面看像 26240（透底 Cal. 4401），正面看像 26331（12 点带 AP 标）！勿将 26239 误当 26331 低收或当 26240 高报。',
+      '极具迷惑性的“混血过渡代”：背面看像 26240（透底 Cal. 4401），正面 12 点像 26331（仍带 AP 标与 AUTOMATIC）！正面切分靠等大三眼与 9 点 30 分，勿当 26331 低收或当 26240 高报。',
     href: '/brands/audemars-piguet/royal-oak/26239'
   },
   {
@@ -221,9 +227,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['chrono-369'],
     generations: ['new-galvanic'],
     anchor:
-      '3/6/9 等大匀称三眼 + 4:30 日历 + 12 点无 AP 标仅 24K 电铸金连体英文 + Cal. 4401 透底飞返 + 1320 薄链带（覆盖精钢、玫瑰金及 26240CE 全黑陶）。',
+      '3/6/9 等大匀称三眼（9 点 30 分/3 点 12h）+ 4:30 日历 + 12 点无 AP 标无 AUTOMATIC 仅 24K 电铸金连体英文 + Cal. 4401 透底飞返 + 1320 薄链带（覆盖精钢、贵金属、霜金及 26240CE 全黑陶）。',
     confusion:
-      '三大红线：① 核验 2022 .01 50 周年镂空摆陀；② 严防原配鳄鱼皮带款（DxxxCR）后加副厂金带冒充全金链带款（1320OR）；③ 26240CE 全黑陶严查棱边暗裂。',
+      '三大红线：① 核验 2022 周年 .01–.04（钢/金）与黑陶 .01（配 22K 玫瑰金 50-years 摆陀，非黑色）和常规摆陀价差；② 严防鳄鱼皮带款（DxxxCR）后加副厂金带冒充全金带；③ 26240CE 全黑陶严查暗裂。',
     href: '/brands/audemars-piguet/royal-oak/26240'
   },
   {
@@ -234,9 +240,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['three-hand'],
     generations: ['new-galvanic'],
     anchor:
-      '37×9mm 黄金中性尺寸 + 素净无钻八角表圈（含 15550BA.GG 佛罗伦萨锤击霜金）+ 12 点无 AP 标仅 24K 电铸金英文 + Cal. 5900 透底大三针。',
+      '37×9.1mm 黄金中性尺寸 + 推拉式表冠 + 素净无钻八角表圈（含 2024 年 3 月 15550BA.GG 黄金霜金）+ 12 点无 AP 标仅 24K 电铸金英文（6 点无 AUTOMATIC）+ Cal. 5900（Vaucher 合作）透底大三针。',
     confusion:
-      '奇偶尾位防坑生死线：末位偶数 0 代表原厂无钻圈！严防拿 15550ST.OO / 15550OR.OO 在外坊打孔后镶假钻石冒充原厂钻圈 15551.ZZ（官方拒保）。',
+      '奇偶尾位防坑生死线：末位偶数 0 代表原厂无钻圈（.OO. 或 .GG.）！严防拿 15550ST.OO 后打孔镶假钻冒充原厂 15551.ZZ；2022 钢款夜色蓝周年码为 .02→常规 .06。',
     href: '/brands/audemars-piguet/royal-oak/15550'
   },
   {
@@ -247,9 +253,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['three-hand'],
     generations: ['new-galvanic'],
     anchor:
-      '第 5 位奇数 1 + 第 2 段 .ZZ. 双重锁死原厂 40 颗明亮式圆钻表圈（八角每边精确 5 颗）+ 12 点无 AP 标 24K 电铸金英文 + Cal. 5900 透底大三针。',
+      '37×9.1mm + 推拉式表冠 + 第 5 位奇数 1 配 .ZZ. 原厂 40 颗明亮式圆钻表圈（八角每边精确 5 颗，约 0.92 ct）+ 12 点无 AP 标 24K 电铸金英文（6 点无 AUTOMATIC）+ Cal. 5900 透底大三针。',
     confusion:
-      '收表必扫码核验电子保卡激活型号必须是 15551 + .ZZ.！凡系统显示 15550.OO 而实物带钻者 100% 为后加钻；同时核查每边 5 颗原厂镶爪对称度。',
+      '现代绿卡正反面均不印完整四段型号，收表必凭底盖序列号登录官方 AP Account 查档确认第 5 位为 1 且含 .ZZ.！凡系统显示 15550.OO 而实物带钻者 100% 为后加钻。',
     href: '/brands/audemars-piguet/royal-oak/15551'
   },
   {
@@ -258,11 +264,11 @@ const watchCatalog: ApAnchorCard[] = [
     series: '皇家橡树 · 34mm 陶瓷',
     bezels: ['ro-ceramic'],
     dials: ['three-hand'],
-    generations: ['ceramic-rg-screw'],
+    generations: ['ceramic-rg-screw', 'legacy-ap12', 'new-galvanic'],
     anchor:
-      '34×8.8mm 娇小全高科技陶瓷一体壳带（77350CE 黑陶 / 77350CB 白陶）+ 独树一帜的 8 颗 18K 玫瑰金六角螺丝 + 中央大三针（Cal. 5800 透底）。',
+      '34×8.8mm 全陶瓷一体壳带 + 推拉式表冠 + 8 颗 18K 玫瑰金螺丝 + Cal. 5800 透底：CE 黑陶（2021.07 首发有 AP 标，后期亦换电铸；钛底盖框+钛扣）；CB 白陶（2023.07 无 AP 标电铸长签名；18K 玫瑰金底盖框+黑色抛光精钢扣）。',
     confusion:
-      '切忌与 33mm 石英 67650 混淆（77 开头为自动大三针透底）；陶瓷材质最怕跌落暗裂，验表必用放大镜排查表耳与陶瓷链节边角微崩口。',
+      '切忌与 33mm 石英 67650 混淆（77 系为自动大三针透底）；CE/CB 均无玫瑰金表扣；陶瓷最怕跌落暗裂，验表必用放大镜排查表耳与 1266 陶瓷链节边角微崩口。',
     href: '/brands/audemars-piguet/royal-oak/77350'
   },
   {
@@ -273,9 +279,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['three-hand'],
     generations: ['new-galvanic'],
     anchor:
-      '34mm 77 系自动大三针透底（Cal. 5800）+ 末位奇数 1 配 .ZZ. 原厂 40 颗明亮式美钻圈（每边 5 颗）+ 12 点无 AP 标 24K 电铸金连体英文。',
+      '34×8.8mm 77 系自动大三针透底（Cal. 5800）+ 推拉式表冠 + 末位奇数 1 配 .ZZ. 原厂 40 颗明亮式美钻圈（每边 5 颗，约 0.71–0.73 ct）+ 12 点无 AP 标 24K 电铸金连体英文。',
     confusion:
-      '高危防坑双线：① 防无钻 77450.OO 后镶假钻冒充 77451.ZZ；② 勿把 34mm 自动大三针 77451 误报成 33mm 石英双针钻圈 67651（两者机芯与行价差距悬殊）。',
+      '高危防坑三线：① 防无钻 77450.OO 后镶钻冒充 77451.ZZ；② 勿把 34mm 自动 77451 误报成 33mm 石英钻圈 67651；③ 77451OR.01 仅限 2022 周年摆陀，常规银白盘接替码为 .03。',
     href: '/brands/audemars-piguet/royal-oak/77451'
   },
   {
@@ -286,9 +292,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['two-hand'],
     generations: ['legacy-ap12'],
     anchor:
-      '67xxx 首两位铁律锁定石英机芯（Cal. 2713）+ 33×7mm 纤薄实心密底 + 极简双针（无中央秒针，盘面无 AUTOMATIC 字样）+ 12 点带 AP 标。',
+      '67xxx 首两位铁律锁定石英机芯（Cal. 2713，2.3mm 厚）+ 推拉式表冠 + 33×7.0mm 8 螺丝实心密底 + 极简双针（无中央秒针、无 AUTOMATIC）+ 12 点带 AP 标（OR.01 为深巧克力棕盘）。',
     confusion:
-      '二手看图极易错价重灾区！常被新人错看成 34mm 自动机械 77350 / 77450 报高价；收表必查盘面无秒针且为实心密底，并开盖核查电池仓有无漏液腐蚀。',
+      '二手看图极易错价重灾区！常被新人错看成 34mm 自动机械 77350 / 77450 报高价；收表必查盘面无秒针且为实心密底，开盖核查电池仓有无漏液，快调日历避开 20:00–01:00。',
     href: '/brands/audemars-piguet/royal-oak/67650'
   },
 
@@ -299,11 +305,11 @@ const watchCatalog: ApAnchorCard[] = [
     series: '离岸型 · 42mm 潜水',
     bezels: ['roo-diver'],
     dials: ['three-hand'],
-    generations: ['roo-quick'],
+    generations: ['roo-quick', 'legacy-ap12'],
     anchor:
-      '外露黑色厚橡胶防水圈 + 10 点位独立旋入式黑色陶瓷潜水内圈表冠 + Méga Tapisserie 特大格纹大三针 + 一键快拆橡胶带（Cal. 4308 透底）。',
+      '与盘带同色系的外露厚橡胶防水垫圈（卡其绿款为卡其绿垫圈）+ 8 颗精钢表圈螺丝 + 10 点位独立旋入黑陶潜水内圈表冠（冠顶玫瑰金帽）+ 12 点立体 AP 标 + 一键快拆胶带（Cal. 4308 60h 透底）。',
     confusion:
-      '全套出厂标配附赠第二条黑色快拆替换胶带，收表少一条即需扣价；重点查 3/10 点两颗黑陶表冠棱角有无崩裂及 10 点旋转内影圈啮合顺滑度。',
+      '全套出厂标配附赠第二条黑色快拆替换胶带，收表少一条即需扣价；重点查 3/10 点两颗黑陶表冠棱角有无崩裂、10 点内影圈啮合顺滑度，日历快调须避开 18:00–01:00。',
     href: '/brands/audemars-piguet/royal-oak-offshore/15720'
   },
   {
@@ -314,9 +320,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['chrono-1296'],
     generations: ['roo-quick'],
     anchor:
-      '42mm 外露厚胶圈 + 右侧大块护肩计时按把 + 标志性 12/9/6 纵向“左三眼”布局 + 3 点日历 + 一键快拆表带（含 26238OR 大金砖、26238CD 夜色蓝全陶瓷及 26238BA ALYX 无刻度金盘联名款）。',
+      '42×15.2mm（钢/钛）/ 15.3mm（OR/CD/BA）外露橡胶垫圈 + 大护桥直按计时按把 + 12/9/6 纵向“左三眼”与 3 点日历（OR 凸透镜、CD/BA 平窗）；金属壳款（2000 系）配一键快拆表带附胶带，全陶 26238CD/CE（1300 带）为一体陶瓷带无快拆。',
     confusion:
-      '一秒区分皇家橡树计时（3/6/9 横三眼）与离岸型 42mm 计时（12/9/6 左三眼）；区分老款密底 26470 与现行透底飞返 Cal. 4404 的 26238，全陶款严查暗裂。',
+      '一秒区分皇橡横三眼与离岸左三眼；对比老款密底 26470 看 12/6 副盘互换与透底 Cal. 4404；全陶 26238CD/CE 无快拆且不附副带（严查暗裂）；26238BA 限量 76 枚验摆陀 Nmm 刻字与 6 点移印。',
     href: '/brands/audemars-piguet/royal-oak-offshore/26238'
   },
   {
@@ -327,9 +333,9 @@ const watchCatalog: ApAnchorCard[] = [
     dials: ['chrono-369'],
     generations: ['legacy-ap12', 'roo-quick'],
     anchor:
-      '37mm 离岸型外露橡胶圈 + 原厂 32 颗大颗粒明亮式圆钻表圈（八角每边 4 颗，区别于 RO 37/34mm 的每边 5 颗）+ 3/6/9 三眼计时 + 4:30 日历 + 12 点带 AP 标 + 快拆胶带。',
+      '37mm 离岸型外露橡胶垫圈 + 原厂 32 颗大圆钻圈（每边 4 颗，区别于 RO 每边 5 颗）+ 3/6/9 横三眼密底 Cal. 2385；早期 2018 款（26231ST）为 12 点长字框 + 螺丝表耳无快拆，2023 焕新款（26231OR）为立体 AP 标 + 一键快拆胶带配玫瑰金针扣。',
     confusion:
-      '高危辨伪点：每边 4 颗大钻（共 32 颗）+ 外露橡胶圈才是 26231！严防普通无钻小离岸后打孔镶钻冒充原厂 .ZZ. 钻圈，必核电子保卡尾段与原厂镶工。',
+      '高危辨伪点：每边 4 颗大钻（32 颗）+ 外露橡胶圈才是 26231，且 26231 全系均为原厂宝石圈（无素圈 26231ST.OO）！严防老款无钻小离岸后打孔镶钻，Cal. 2385 无飞返禁运行中归零。',
     href: '/brands/audemars-piguet/royal-oak-offshore/26231'
   }
 ]
@@ -338,18 +344,64 @@ const selectedBezel = ref<BezelCaseId>('all')
 const selectedDial = ref<DialLayoutId>('all')
 const selectedGeneration = ref<GenerationId>('all')
 
+function matchesFilter(
+  watch: ApAnchorCard,
+  bezel: BezelCaseId,
+  dial: DialLayoutId,
+  generation: GenerationId
+): boolean {
+  const bezelMatch = bezel === 'all' || watch.bezels.includes(bezel)
+  const dialMatch = dial === 'all' || watch.dials.includes(dial)
+  const genMatch =
+    generation === 'all' || watch.generations.includes(generation)
+  return bezelMatch && dialMatch && genMatch
+}
+
 const filteredWatches = computed(() =>
-  watchCatalog.filter((watch) => {
-    const bezelMatch =
-      selectedBezel.value === 'all' || watch.bezels.includes(selectedBezel.value)
-    const dialMatch =
-      selectedDial.value === 'all' || watch.dials.includes(selectedDial.value)
-    const genMatch =
-      selectedGeneration.value === 'all' ||
-      watch.generations.includes(selectedGeneration.value)
-    return bezelMatch && dialMatch && genMatch
-  })
+  watchCatalog.filter((watch) =>
+    matchesFilter(
+      watch,
+      selectedBezel.value,
+      selectedDial.value,
+      selectedGeneration.value
+    )
+  )
 )
+
+const bezelCounts = computed<Record<BezelCaseId, number>>(() => {
+  const counts = {} as Record<BezelCaseId, number>
+  for (const opt of bezelOptions) {
+    counts[opt.id] = watchCatalog.filter((watch) =>
+      matchesFilter(watch, opt.id, selectedDial.value, selectedGeneration.value)
+    ).length
+  }
+  return counts
+})
+
+const dialCounts = computed<Record<DialLayoutId, number>>(() => {
+  const counts = {} as Record<DialLayoutId, number>
+  for (const opt of dialOptions) {
+    counts[opt.id] = watchCatalog.filter((watch) =>
+      matchesFilter(
+        watch,
+        selectedBezel.value,
+        opt.id,
+        selectedGeneration.value
+      )
+    ).length
+  }
+  return counts
+})
+
+const generationCounts = computed<Record<GenerationId, number>>(() => {
+  const counts = {} as Record<GenerationId, number>
+  for (const opt of generationOptions) {
+    counts[opt.id] = watchCatalog.filter((watch) =>
+      matchesFilter(watch, selectedBezel.value, selectedDial.value, opt.id)
+    ).length
+  }
+  return counts
+})
 
 const hasActiveFilter = computed(
   () =>
@@ -358,11 +410,144 @@ const hasActiveFilter = computed(
     selectedGeneration.value !== 'all'
 )
 
+function isBezelDisabled(id: BezelCaseId): boolean {
+  return id !== 'all' && bezelCounts.value[id] === 0 && selectedBezel.value !== id
+}
+
+function isDialDisabled(id: DialLayoutId): boolean {
+  return id !== 'all' && dialCounts.value[id] === 0 && selectedDial.value !== id
+}
+
+function isGenerationDisabled(id: GenerationId): boolean {
+  return (
+    id !== 'all' &&
+    generationCounts.value[id] === 0 &&
+    selectedGeneration.value !== id
+  )
+}
+
+function selectBezel(id: BezelCaseId) {
+  if (id !== 'all' && selectedBezel.value === id) {
+    selectedBezel.value = 'all'
+    return
+  }
+  if (isBezelDisabled(id)) return
+  selectedBezel.value = id
+}
+
+function selectDial(id: DialLayoutId) {
+  if (id !== 'all' && selectedDial.value === id) {
+    selectedDial.value = 'all'
+    return
+  }
+  if (isDialDisabled(id)) return
+  selectedDial.value = id
+}
+
+function selectGeneration(id: GenerationId) {
+  if (id !== 'all' && selectedGeneration.value === id) {
+    selectedGeneration.value = 'all'
+    return
+  }
+  if (isGenerationDisabled(id)) return
+  selectedGeneration.value = id
+}
+
 function resetFilters() {
   selectedBezel.value = 'all'
   selectedDial.value = 'all'
   selectedGeneration.value = 'all'
 }
+
+const comparisonGuides = computed<ComparisonGuide[]>(() => {
+  if (!hasActiveFilter.value || filteredWatches.value.length < 2) {
+    return []
+  }
+
+  const refs = new Set(filteredWatches.value.map((w) => w.ref))
+  const guides: ComparisonGuide[] = []
+  const seen = new Set<string>()
+
+  const pushGuide = (guide: ComparisonGuide) => {
+    if (seen.has(guide.href)) return
+    seen.add(guide.href)
+    guides.push(guide)
+  }
+
+  // 桶 1：39mm Jumbo 两代双胞胎
+  if (refs.has('15202') && refs.has('16202')) {
+    pushGuide({
+      title: '15202 vs 16202：Cal. 2121 轨环摆陀与 Cal. 7121 快调日历全拆解 →',
+      note: '同为 39×8.1mm 双针 6 点 AP 标，翻背区分导轨摆陀 vs 双臂桥与 1 档快调日历。',
+      href: '/brands/audemars-piguet/comparisons/royal-oak-jumbo-15202-vs-16202'
+    })
+  }
+
+  // 桶 2：41mm 计时前代/过渡撞脸
+  const roChronoCount = ['26331', '26239', '26240'].filter((r) =>
+    refs.has(r)
+  ).length
+  if (roChronoCount >= 2) {
+    pushGuide({
+      title: '26331 vs 26239 vs 26240：密底大小眼、一年过渡款与现行飞返三代拆解 →',
+      note: '三代均采用直按按把，按密底/透底、大小眼与 3/9 点功能位置、12 点 AP 标一秒切分。',
+      href: '/brands/audemars-piguet/comparisons/royal-oak-chrono-26331-vs-26239-vs-26240'
+    })
+  }
+
+  // 桶 3：41mm vs 37mm 2022 无标大三针（或 15500 vs 15510）
+  if (
+    (refs.has('15510') && refs.has('15550')) ||
+    (refs.has('15500') && refs.has('15510'))
+  ) {
+    pushGuide({
+      title: '15500 vs 15510：12 点 AP 标去留、格纹直印分钟轨与 1220/1320 链带断代 →',
+      note:
+        refs.has('15510') && refs.has('15550')
+          ? '41mm 15510（1320 链带/旋入冠）vs 37mm 15550（1356 链带/推拉冠）请结合表径与表冠类型切分。'
+          : '12 点 AP 标去留、分钟轨位置与 1220/1320 链带厚度一秒断代。',
+      href: '/brands/audemars-piguet/comparisons/royal-oak-41-selfwinding-15500-vs-15510'
+    })
+  }
+
+  // 桶 4：37mm vs 34mm 原厂 40 钻圈 & 中小女装矩阵（含 15510 vs 15550 双直达）
+  const midLadiesCount = ['15550', '15551', '77350', '77451', '67650'].filter(
+    (r) => refs.has(r)
+  ).length
+  if (
+    (refs.has('15551') && refs.has('77451')) ||
+    (refs.has('15510') && refs.has('15550')) ||
+    midLadiesCount >= 2
+  ) {
+    pushGuide({
+      title:
+        '33/34/37mm 中小号与女装防错价矩阵（67 石英 vs 77 自动 & 奇偶钻圈码） →',
+      note: '按表径比例、有无大秒针、推拉表冠与奇偶末位（0 无钻 / 1 原厂 40 钻）一秒防错价。',
+      href: '/brands/audemars-piguet/comparisons/royal-oak-mid-ladies-15550-15551-77350-77451-67650'
+    })
+  }
+
+  // 辅助组 1：双摆轮金属 vs 全陶瓷
+  if (refs.has('15407') && refs.has('15416')) {
+    pushGuide({
+      title: '15407 vs 15416：金属霜金 vs 全陶瓷厚度与双摆轮鉴伪铁律 →',
+      note: '同搭 Cal. 3132（15416 厚 9.7mm / 15407ST 9.9mm / 贵金属 10.1mm），鉴伪盯紧 7–8 点反相双游丝。',
+      href: '/brands/audemars-piguet/comparisons/royal-oak-openworked-15407-vs-15416'
+    })
+  }
+
+  // 辅助组 2：离岸型三主力 / 37mm 钻圈跨系
+  const rooCount = ['15720', '26238', '26231'].filter((r) => refs.has(r)).length
+  if (rooCount >= 2 || (refs.has('26231') && refs.has('15551'))) {
+    pushGuide({
+      title: '皇家橡树 vs 离岸型跨系切分（15720 / 26238 / 26231） →',
+      note: '按外露胶圈、10 点潜水冠、12/9/6 纵三眼与 32 颗 vs 40 颗钻圈切分跨系与快拆例外。',
+      href: '/brands/audemars-piguet/comparisons/royal-oak-vs-offshore-15720-26238-26231'
+    })
+  }
+
+  return guides
+})
 </script>
 
 <template>
@@ -378,7 +563,7 @@ function resetFilters() {
         <h3 class="ap-vi-title">爱彼 17 款热门基础型号三步视觉漏斗</h3>
         <p class="ap-vi-subtitle">
           收到无型号腕表照片时，按「壳型体量与表圈形态 → 盘面针数与计时布局 →
-          12点/6点标与新老断代生死线」依次点选，3 秒锁定基础型号与收售防坑红线。
+          12点/6点标与新老断代生死线」任意顺序点选；实时显示各选项匹配数并自动置灰零匹配组合，再次点击已选项即可取消当前维度。
         </p>
       </div>
       <button
@@ -403,10 +588,16 @@ function resetFilters() {
             :key="opt.id"
             type="button"
             class="ap-vi-chip"
-            :class="{ active: selectedBezel === opt.id }"
-            @click="selectedBezel = opt.id"
+            :class="{
+              active: selectedBezel === opt.id,
+              'is-disabled': isBezelDisabled(opt.id)
+            }"
+            :disabled="isBezelDisabled(opt.id)"
+            :aria-pressed="selectedBezel === opt.id"
+            @click="selectBezel(opt.id)"
           >
-            {{ opt.label }}
+            <span class="ap-vi-chip-label">{{ opt.label }}</span>
+            <span class="ap-vi-chip-count">{{ bezelCounts[opt.id] }}</span>
           </button>
         </div>
       </section>
@@ -422,10 +613,16 @@ function resetFilters() {
             :key="opt.id"
             type="button"
             class="ap-vi-chip"
-            :class="{ active: selectedDial === opt.id }"
-            @click="selectedDial = opt.id"
+            :class="{
+              active: selectedDial === opt.id,
+              'is-disabled': isDialDisabled(opt.id)
+            }"
+            :disabled="isDialDisabled(opt.id)"
+            :aria-pressed="selectedDial === opt.id"
+            @click="selectDial(opt.id)"
           >
-            {{ opt.label }}
+            <span class="ap-vi-chip-label">{{ opt.label }}</span>
+            <span class="ap-vi-chip-count">{{ dialCounts[opt.id] }}</span>
           </button>
         </div>
       </section>
@@ -441,13 +638,39 @@ function resetFilters() {
             :key="opt.id"
             type="button"
             class="ap-vi-chip"
-            :class="{ active: selectedGeneration === opt.id }"
-            @click="selectedGeneration = opt.id"
+            :class="{
+              active: selectedGeneration === opt.id,
+              'is-disabled': isGenerationDisabled(opt.id)
+            }"
+            :disabled="isGenerationDisabled(opt.id)"
+            :aria-pressed="selectedGeneration === opt.id"
+            @click="selectGeneration(opt.id)"
           >
-            {{ opt.label }}
+            <span class="ap-vi-chip-label">{{ opt.label }}</span>
+            <span class="ap-vi-chip-count">{{ generationCounts[opt.id] }}</span>
           </button>
         </div>
       </section>
+    </div>
+
+    <div v-if="comparisonGuides.length > 0" class="ap-vi-guides">
+      <div class="ap-vi-guides-head">
+        <span class="ap-vi-guides-badge">高危易混直达对比</span>
+        <span class="ap-vi-guides-hint">
+          当前候选含外观高度相似型号，建议直接查看对应精悍对比专章完成最终切分：
+        </span>
+      </div>
+      <div class="ap-vi-guides-list">
+        <a
+          v-for="guide in comparisonGuides"
+          :key="guide.href"
+          :href="withBase(guide.href)"
+          class="ap-vi-guide-link"
+        >
+          <span class="ap-vi-guide-title">{{ guide.title }}</span>
+          <span class="ap-vi-guide-note">{{ guide.note }}</span>
+        </a>
+      </div>
     </div>
 
     <div v-if="filteredWatches.length > 0" class="ap-vi-grid">
@@ -478,8 +701,7 @@ function resetFilters() {
     <div v-else class="ap-vi-empty">
       <p class="ap-vi-empty-title">当前特征组合在爱彼 17 款核心型号中无匹配</p>
       <p class="ap-vi-empty-desc">
-        请检查是否误选了跨系列特征组合（例如“离岸型外露胶圈”配“6点位 AP 标超薄
-        Jumbo”，或“极简双针”配“2022 电铸金新世代”），点击下方按钮即可恢复全部 17 款。
+        请点击下方按钮重置筛选，即可恢复全部 17 款爱彼核心型号。
       </p>
       <button type="button" class="ap-vi-empty-btn" @click="resetFilters">
         查看全部 17 款型号
@@ -601,7 +823,7 @@ function resetFilters() {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .ap-vi-step {
@@ -645,8 +867,11 @@ function resetFilters() {
 
 .ap-vi-chip {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   max-width: 100%;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid #2b3d5f;
   background: #0b1220;
@@ -659,7 +884,7 @@ function resetFilters() {
   overflow-wrap: anywhere;
 }
 
-.ap-vi-chip:hover {
+.ap-vi-chip:hover:not(:disabled) {
   border-color: #64748b;
   background: #132038;
 }
@@ -670,6 +895,125 @@ function resetFilters() {
   color: #fde6d2;
   font-weight: 600;
   box-shadow: 0 0 0 1px rgba(232, 168, 124, 0.25);
+}
+
+.ap-vi-chip.is-disabled,
+.ap-vi-chip:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  border-color: #1e293b;
+  background: rgba(11, 18, 32, 0.55);
+  color: #64748b;
+}
+
+.ap-vi-chip-label {
+  min-width: 0;
+}
+
+.ap-vi-chip-count {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+}
+
+.ap-vi-chip.active .ap-vi-chip-count {
+  background: rgba(232, 168, 124, 0.28);
+  color: #fde6d2;
+}
+
+.ap-vi-chip.is-disabled .ap-vi-chip-count,
+.ap-vi-chip:disabled .ap-vi-chip-count {
+  background: rgba(51, 65, 85, 0.35);
+  color: #64748b;
+}
+
+.ap-vi-guides {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(232, 168, 124, 0.12) 0%,
+    rgba(56, 189, 248, 0.08) 100%
+  );
+  border: 1px solid rgba(232, 168, 124, 0.42);
+}
+
+.ap-vi-guides-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ap-vi-guides-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(232, 168, 124, 0.24);
+  border: 1px solid rgba(232, 168, 124, 0.55);
+  color: #fde6d2;
+}
+
+.ap-vi-guides-hint {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.ap-vi-guides-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ap-vi-guide-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(9, 15, 28, 0.84);
+  border: 1px solid rgba(232, 168, 124, 0.28);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.ap-vi-guide-link:hover {
+  border-color: #e8a87c;
+  background: rgba(232, 168, 124, 0.12);
+}
+
+.ap-vi-guide-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f3c4a3;
+  line-height: 1.4;
+}
+
+.ap-vi-guide-link:hover .ap-vi-guide-title {
+  color: #fde6d2;
+  text-decoration: underline;
+}
+
+.ap-vi-guide-note {
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.45;
 }
 
 .ap-vi-grid {
