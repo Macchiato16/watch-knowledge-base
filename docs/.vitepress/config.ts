@@ -16,7 +16,21 @@ export default defineConfig({
   },
 
   head: [
-    ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }]
+    ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }],
+    [
+      'script',
+      {},
+      `(() => {
+        try {
+          const r = document.documentElement;
+          const p = localStorage.getItem('wkb-reading-paper');
+          if (p === 'parchment' || p === 'sage') r.dataset.readingPaper = p;
+          const s = localStorage.getItem('wkb-reading-size');
+          if (s === 'compact' || s === 'large') r.dataset.readingSize = s;
+          if (localStorage.getItem('wkb-reading-focus') === 'true') r.dataset.readingFocus = 'true';
+        } catch {}
+      })();`
+    ]
   ],
 
   vite: {

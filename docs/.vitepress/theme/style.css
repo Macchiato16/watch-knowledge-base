@@ -1,84 +1,370 @@
+/* ==========================================================================
+   腕表业务知识库 · 低视觉疲劳护眼主题（P0 + P1）
+   - 默认亮色：暖纸白（#faf8f4）+ 沉稳表盘蓝灰（#2b547e）+ 中性去蓝代码胶囊
+   - 护眼预设：羊皮纸（parchment）/ 豆沙绿（sage）/ 暗夜暖炭（.dark）
+   - 排版节奏：拉开长列表与段落留白、柔和加粗对比、智能表格换行与暗夜图片防刺眼
+   ========================================================================== */
+
 :root {
   --vp-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
   --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --vp-c-brand-1: #1d4ed8;
-  --vp-c-brand-2: #2563eb;
-  --vp-c-brand-3: #1e40af;
-  --vp-c-brand-soft: rgba(37, 99, 235, 0.12);
+
+  /* 动态阅读字号与行高（由 P1 ReadingToolbar 驱动） */
+  --reading-font-size: 16px;
+  --reading-line-height: 1.88;
+
+  /* 暖纸白默认色板（告别刺眼纯白 #ffffff 与高饱和冷蓝） */
+  --vp-c-bg: #faf8f4;
+  --vp-c-bg-alt: #f3f0e8;
+  --vp-c-bg-elv: #fdfcf9;
+  --vp-c-bg-soft: #f1ede4;
+
+  --vp-c-border: #d5cfc4;
+  --vp-c-divider: #e4dfd5;
+  --vp-c-gutter: #e4dfd5;
+
+  --vp-c-text-1: #2f2e2b;
+  --vp-c-text-2: #625f58;
+  --vp-c-text-3: #8c887f;
+
+  /* 沉稳表盘蓝灰主色（高可读、低蓝光刺激） */
+  --vp-c-brand-1: #2b547e;
+  --vp-c-brand-2: #224468;
+  --vp-c-brand-3: #1b3654;
+  --vp-c-brand-soft: rgba(43, 84, 126, 0.1);
+
+  /* 行内代码彻底“去蓝降噪”，仅保留中性墨灰与浅石纹微底 */
+  --vp-code-color: #3a3d42;
+  --vp-code-bg: rgba(110, 102, 88, 0.085);
+  --vp-code-link-color: var(--vp-c-brand-1);
+  --vp-code-link-hover-color: var(--vp-c-brand-2);
+  --reading-code-border: rgba(110, 102, 88, 0.15);
+
+  /* 柔和粗体墨色、表格斑马纹与配图画框底 */
+  --reading-strong-color: #1f1e1c;
+  --reading-table-stripe: rgba(120, 112, 96, 0.045);
+  --reading-img-surface: #f5f2eb;
+  --reading-img-png-surface: #f4f1ea;
+  --reading-link-underline: rgba(43, 84, 126, 0.34);
 }
 
+/* 护眼纸色预设 2：羊皮纸（暖黄防眩光） */
+html[data-reading-paper="parchment"]:not(.dark) {
+  --vp-c-bg: #f4ecdc;
+  --vp-c-bg-alt: #ebe1cd;
+  --vp-c-bg-elv: #f8f2e6;
+  --vp-c-bg-soft: #eae0cc;
+
+  --vp-c-border: #cfc2aa;
+  --vp-c-divider: #dfd3bc;
+  --vp-c-gutter: #dfd3bc;
+
+  --vp-c-text-1: #362e23;
+  --vp-c-text-2: #665947;
+  --vp-c-text-3: #8d7f6c;
+
+  --vp-c-brand-1: #2e526b;
+  --vp-c-brand-2: #234156;
+  --vp-c-brand-3: #1b3344;
+  --vp-c-brand-soft: rgba(46, 82, 107, 0.11);
+
+  --vp-code-color: #463a2b;
+  --vp-code-bg: rgba(112, 92, 62, 0.09);
+  --reading-code-border: rgba(112, 92, 62, 0.17);
+
+  --reading-strong-color: #241d14;
+  --reading-table-stripe: rgba(112, 92, 62, 0.05);
+  --reading-img-surface: #efe6d4;
+  --reading-img-png-surface: #eee4d1;
+  --reading-link-underline: rgba(46, 82, 107, 0.36);
+}
+
+/* 护眼纸色预设 3：豆沙绿（经典低刺激护眼绿） */
+html[data-reading-paper="sage"]:not(.dark) {
+  --vp-c-bg: #edf3ed;
+  --vp-c-bg-alt: #e3ece3;
+  --vp-c-bg-elv: #f4f8f4;
+  --vp-c-bg-soft: #e1ebe1;
+
+  --vp-c-border: #bfd0c0;
+  --vp-c-divider: #d2e0d3;
+  --vp-c-gutter: #d2e0d3;
+
+  --vp-c-text-1: #263128;
+  --vp-c-text-2: #526256;
+  --vp-c-text-3: #78897c;
+
+  --vp-c-brand-1: #255469;
+  --vp-c-brand-2: #1c4456;
+  --vp-c-brand-3: #153544;
+  --vp-c-brand-soft: rgba(37, 84, 105, 0.11);
+
+  --vp-code-color: #304237;
+  --vp-code-bg: rgba(58, 92, 66, 0.085);
+  --reading-code-border: rgba(58, 92, 66, 0.16);
+
+  --reading-strong-color: #19241b;
+  --reading-table-stripe: rgba(58, 92, 66, 0.05);
+  --reading-img-surface: #e8f0e8;
+  --reading-img-png-surface: #e6efe6;
+  --reading-link-underline: rgba(37, 84, 105, 0.36);
+}
+
+/* 护眼暗色模式：暗夜暖炭（低蓝光、防纯白字散光光晕） */
 .dark {
-  --vp-c-brand-1: #60a5fa;
-  --vp-c-brand-2: #3b82f6;
-  --vp-c-brand-3: #2563eb;
-  --vp-c-brand-soft: rgba(96, 165, 250, 0.16);
+  --vp-c-bg: #1c1b19;
+  --vp-c-bg-alt: #161513;
+  --vp-c-bg-elv: #24221f;
+  --vp-c-bg-soft: #23211e;
+
+  --vp-c-border: #3d3933;
+  --vp-c-divider: #2f2c27;
+  --vp-c-gutter: #11100e;
+
+  --vp-c-text-1: #d9d5cd;
+  --vp-c-text-2: #9d988e;
+  --vp-c-text-3: #716c63;
+
+  --vp-c-brand-1: #82aad4;
+  --vp-c-brand-2: #9abde0;
+  --vp-c-brand-3: #6893c2;
+  --vp-c-brand-soft: rgba(130, 170, 212, 0.14);
+
+  --vp-code-color: #c8c2b7;
+  --vp-code-bg: rgba(217, 213, 205, 0.08);
+  --reading-code-border: rgba(217, 213, 205, 0.13);
+
+  --reading-strong-color: #ece8df;
+  --reading-table-stripe: rgba(217, 213, 205, 0.035);
+  --reading-img-surface: #272521;
+  --reading-img-png-surface: #d6d1c7;
+  --reading-link-underline: rgba(130, 170, 212, 0.38);
+}
+
+/* 字号预设（紧凑 / 标准 / 大字） */
+html[data-reading-size="compact"] {
+  --reading-font-size: 15px;
+  --reading-line-height: 1.82;
+}
+
+html[data-reading-size="normal"] {
+  --reading-font-size: 16px;
+  --reading-line-height: 1.88;
+}
+
+html[data-reading-size="large"] {
+  --reading-font-size: 17.5px;
+  --reading-line-height: 1.94;
 }
 
 /* 防止整页意外横向溢出，保证手机端 375px / 390px / 430px 稳定阅读 */
 html,
 body {
   overflow-x: clip;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
 }
 
-/* 正文配图圆角、居中与点击放大手势 */
-.vp-doc img {
+body,
+.VPNavBar,
+.VPSidebar,
+.VPLocalNav {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ==========================================================================
+   正文排版节奏、降噪行内代码与柔光链接
+   ========================================================================== */
+
+.vp-doc p,
+.vp-doc li {
+  font-size: var(--reading-font-size);
+  line-height: var(--reading-line-height);
+  letter-spacing: 0.015em;
+}
+
+.vp-doc p {
+  margin: 18px 0;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: 18px 0;
+}
+
+/* 拉大长列表项间距（缓解 120–200 字密集条目首尾紧贴） */
+.vp-doc li + li {
+  margin-top: 12px;
+}
+
+.vp-doc li > ul,
+.vp-doc li > ol {
+  margin-top: 8px;
+}
+
+.vp-doc strong {
+  font-weight: 600;
+  color: var(--reading-strong-color);
+}
+
+/* 行内代码轻胶囊化：视觉安静退后，与可点击链接明确分层 */
+.vp-doc :not(pre, h1, h2, h3, h4, h5, h6) > code {
+  font-size: 0.87em;
+  padding: 1.5px 5.5px;
+  border-radius: 5px;
+  color: var(--vp-code-color);
+  background-color: var(--vp-code-bg);
+  border: 1px solid var(--reading-code-border);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.vp-doc a > code {
+  color: var(--vp-code-link-color);
+  border-color: var(--vp-c-brand-soft);
+}
+
+/* 柔和链接下划线：降低密集链接页的线条噪音，悬停清晰加浓 */
+.vp-doc a {
+  text-decoration-color: var(--reading-link-underline);
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  text-decoration-color: var(--vp-c-brand-1);
+}
+
+.vp-doc h1 {
+  letter-spacing: 0.01em;
+  line-height: 1.38;
+}
+
+.vp-doc h2 {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--vp-c-divider);
+  letter-spacing: 0.01em;
+}
+
+.vp-doc h3 {
+  margin-top: 30px;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc hr {
+  border-top-color: var(--vp-c-divider);
+  margin: 28px 0;
+  opacity: 0.7;
+}
+
+.vp-doc .custom-block {
+  border-radius: 10px;
+}
+
+.vp-doc .custom-block p,
+.vp-doc .custom-block li {
+  font-size: calc(var(--reading-font-size) - 1.5px);
+  line-height: 1.76;
+}
+
+/* ==========================================================================
+   正文配图：收敛默认高度、画框托底、暗色柔光防“闪光弹”
+   仅作用于 Markdown 正文图（p > img / figure > img），不干扰交互组件内缩略图
+   ========================================================================== */
+
+.vp-doc p > img,
+.vp-doc figure > img {
   display: block;
-  margin: 18px auto;
+  margin: 22px auto;
   max-width: 100%;
-  max-height: 480px;
+  max-height: 400px;
   object-fit: contain;
   border-radius: 10px;
   border: 1px solid var(--vp-c-divider);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  background-color: var(--reading-img-surface);
+  box-shadow: 0 4px 16px rgba(24, 22, 18, 0.07);
   cursor: zoom-in;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: filter 0.22s ease, box-shadow 0.2s ease;
 }
 
-.vp-doc img:hover {
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+.vp-doc p > img:hover,
+.vp-doc figure > img:hover {
+  box-shadow: 0 8px 24px rgba(24, 22, 18, 0.13);
+}
+
+/* 透明底 PNG 在亮/暗模式下垫入柔和展台底色，防止深色表壳融进暗背景 */
+.vp-doc p > img[src$=".png"],
+.vp-doc p > img[src$=".PNG"],
+.vp-doc figure > img[src$=".png"],
+.vp-doc figure > img[src$=".PNG"] {
+  background-color: var(--reading-img-png-surface);
+  padding: 6px;
+}
+
+/* 暗色模式下轻度压低高白底产品图峰值亮度，悬停还原原色查看细节 */
+.dark .vp-doc p > img,
+.dark .vp-doc figure > img {
+  filter: brightness(0.86) contrast(0.97);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+}
+
+.dark .vp-doc p > img:hover,
+.dark .vp-doc figure > img:hover {
+  filter: brightness(0.96) contrast(1);
 }
 
 /* 紧跟配图下方的斜体图注居中排版 */
 .vp-doc p:has(> img) + p:has(> em:only-child) {
   text-align: center;
-  margin-top: -10px;
-  margin-bottom: 22px;
-  font-size: 14px;
-  line-height: 1.55;
+  margin-top: -12px;
+  margin-bottom: 24px;
+  font-size: calc(var(--reading-font-size) - 2px);
+  line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
-/* 正文舒适行距与字号 */
-.vp-doc p,
-.vp-doc li {
-  line-height: 1.8;
-  font-size: 16px;
-}
+/* ==========================================================================
+   参数与对比表格：柔和斑马纹 + 合理换行减少横向拖拽
+   ========================================================================== */
 
-.vp-doc h2 {
-  margin-top: 36px;
-  padding-top: 20px;
-}
-
-.vp-doc h3 {
-  margin-top: 26px;
-}
-
-/* 宽表格在自身容器内横向滚动，不撑破手机屏幕 */
 .vp-doc table {
   display: block;
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: calc(var(--reading-font-size) - 1.5px);
+  line-height: 1.65;
+  margin: 22px 0;
 }
 
-.vp-doc th,
-.vp-doc td {
+.vp-doc tr {
+  background-color: transparent;
+}
+
+.vp-doc tbody tr:nth-child(2n) {
+  background-color: var(--reading-table-stripe);
+}
+
+.vp-doc th {
   white-space: nowrap;
   padding: 10px 14px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--reading-strong-color);
+  font-weight: 600;
+}
+
+.vp-doc td {
+  padding: 10px 14px;
+  vertical-align: top;
+  white-space: normal;
+  min-width: 110px;
+}
+
+.vp-doc td:first-child {
+  white-space: nowrap;
+  min-width: 96px;
 }
 
 .vp-doc td.wrap-cell,
@@ -87,27 +373,114 @@ body {
   min-width: 180px;
 }
 
+/* ==========================================================================
+   专注阅读模式（由 P1 ReadingToolbar 切换 html[data-reading-focus="true"]）
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  html[data-reading-focus="true"] .VPSidebar,
+  html[data-reading-focus="true"] .VPDoc .aside {
+    display: none !important;
+  }
+
+  html[data-reading-focus="true"] .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar {
+    background-color: var(--vp-nav-bg-color) !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar .wrapper {
+    padding: 0 32px !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar .container {
+    max-width: calc(var(--vp-layout-max-width) - 64px) !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar .title {
+    position: static !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBarTitle.has-sidebar .title {
+    border-bottom-color: transparent !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar .content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar .divider {
+    padding-left: 0 !important;
+  }
+
+  html[data-reading-focus="true"] .VPNavBar.has-sidebar .divider-line {
+    background-color: var(--vp-c-gutter) !important;
+  }
+
+  html[data-reading-focus="true"] .VPDoc .container {
+    display: flex;
+    justify-content: center;
+    max-width: 960px !important;
+  }
+
+  html[data-reading-focus="true"] .VPDoc .content {
+    margin: 0 auto !important;
+    max-width: 780px !important;
+    width: 100%;
+  }
+
+  html[data-reading-focus="true"] .VPDoc .content-container {
+    max-width: 720px !important;
+  }
+}
+
+@media (max-width: 959px) {
+  html[data-reading-focus="true"] .VPLocalNav {
+    display: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   .VPDoc {
-    padding: 20px 16px 64px !important;
+    padding: 20px 16px 76px !important;
   }
 
   .vp-doc h1 {
     font-size: 24px;
-    line-height: 1.35;
+    line-height: 1.38;
   }
 
   .vp-doc h2 {
     font-size: 20px;
-    margin-top: 28px;
+    margin-top: 32px;
   }
 
   .vp-doc h3 {
     font-size: 17px;
   }
+
+  .vp-doc p > img,
+  .vp-doc figure > img {
+    max-height: 320px;
+  }
+
+  .vp-doc td:first-child {
+    white-space: normal;
+  }
 }
 
-/* 左侧全局目录：顶层三大板块（开始阅读 / 通用知识 / 品牌知识）纯标题大字号与分隔线视觉隔离 */
+/* ==========================================================================
+   左侧全局目录：顶层三大板块纯标题大字号与分隔线视觉隔离
+   ========================================================================== */
+
 .VPSidebar .group + .group {
   margin-top: 6px;
   padding-top: 16px !important;
@@ -133,7 +506,7 @@ body {
   color: var(--vp-c-text-1) !important;
 }
 
-/* 二级可折叠分类与品牌项（如 腕表材质 > / 百达翡丽 >）增强清晰层级感 */
+/* 二级可折叠分类与品牌项增强清晰层级感 */
 .VPSidebar .VPSidebarItem.level-1.collapsible > .item > .text {
   font-weight: 600 !important;
   color: var(--vp-c-text-1);
@@ -153,4 +526,16 @@ body {
 .VPSidebar .VPSidebarItem.level-3 .text {
   font-size: 13.5px;
   line-height: 21px;
+}
+
+/* 尊重系统减弱动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .VPNavBar,
+  .VPSidebar,
+  .VPLocalNav,
+  .vp-doc p > img,
+  .vp-doc figure > img {
+    transition: none !important;
+  }
 }
