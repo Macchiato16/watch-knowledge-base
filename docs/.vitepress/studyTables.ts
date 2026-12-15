@@ -2,8 +2,7 @@ import type { MarkdownRenderer } from 'vitepress'
 
 // Leave VitePress in charge of inline markup, links and the original table.
 export function studyTables(md: MarkdownRenderer) {
-  md.core.ruler.after('inline', 'general-tables', ({ tokens, env }) => {
-    if (!env.relativePath?.startsWith('general/')) return
+  md.core.ruler.after('inline', 'study-tables', ({ tokens, env }) => {
     let headers: string[] = []
     let column = 0
     let start = -1
@@ -14,7 +13,7 @@ export function studyTables(md: MarkdownRenderer) {
           start = i
           break
         case 'th_open':
-          headers.push(tokens[i + 1].content)
+          headers.push(tokens[i + 1].content.replace(/[*`]/g, '').replace(/<br\s*\/?>/gi, ' '))
           break
         case 'tr_open':
           column = 0
@@ -38,5 +37,5 @@ export function studyTables(md: MarkdownRenderer) {
     return `<StudyTable :labels="${labels}">\n${table}`
   }
   md.renderer.rules.table_close = (tokens, i, options, env, renderer) =>
-    renderer.renderToken(tokens, i, options) + (env.relativePath?.startsWith('general/') ? '</StudyTable>\n' : '')
+    renderer.renderToken(tokens, i, options) + '</StudyTable>\n'
 }

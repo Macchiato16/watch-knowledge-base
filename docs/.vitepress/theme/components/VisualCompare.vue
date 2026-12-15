@@ -2,10 +2,10 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import StudyPanel from './StudyPanel.vue'
-import { comparisons } from './comparisons'
+import { comparisons, type Lesson } from './comparisons'
 
-const props = defineProps<{ lesson: string }>()
-const lesson = computed(() => comparisons[props.lesson])
+const props = defineProps<{ lesson?: string; study?: Lesson }>()
+const lesson = computed(() => props.study ?? comparisons[props.lesson!])
 const pair = ref(false)
 const zoom = ref(false)
 const magnification = ref(1)
@@ -25,9 +25,26 @@ function framing(x: number, y: number, preset: number) {
     transform: `scale(${scale}) translate(${shift(x)}%, ${shift(y)}%)`
   }
 }
+const focus = ref(0)
+const gmtFeatures = ['表圈与指针', '表冠与日历', '表带与材质']
+const gmtNotes = [
+  ['红蓝圈 · 红针','蓝黑圈 · 蓝针','灰黑圈 · 绿针','绿黑圈 · 绿针','棕黑圈 · 玫瑰金针','棕黑圈 · 玫瑰金针'],
+  ['右冠右历','右冠右历','右冠右历','左冠左历','右冠右历','右冠右历'],
+  ['蚝式钢五珠带','蚝式钢五珠带','蚝式钢五珠带','蚝式钢板带','间金板带','玫瑰金板带']
+]
 const chosen = ref([0, 1])
 const visible = computed(() => {
-  const items = lesson.value.items
+  const items = lesson.value.items.map((item, i) => {
+    if (!lesson.value.gmt) return item
+    const crown = focus.value === 1
+    const strap = focus.value === 2
+    const record = [...item] as typeof item
+    record[3] = gmtNotes[focus.value][i]
+    record[4] = crown ? (i === 3 ? 30 : 70) : 50
+    record[5] = strap ? 80 : 50
+    record[6] = crown ? 2.7 : strap ? 2 : 1.75
+    return record
+  })
   return pair.value ? chosen.value.map((index) => items[index]) : items
 })
 function viewImage(event: MouseEvent) {
@@ -57,7 +74,7 @@ function select(side: number, event: Event) {
       </div>
       <div class="hint">{{ lesson.note }}</div>
       <div class="controls">
-        <div class="study-tools">
+        <div v-if="!lesson.fixedPair" class="study-tools">
           <button :aria-pressed="!pair" @click="pair = false">全部看图</button>
           <button :aria-pressed="pair" @click="pair = true">两款并排</button>
         </div>
@@ -71,7 +88,10 @@ function select(side: number, event: Event) {
           <output>{{ magnification.toFixed(1) }}×</output>
         </label>
       </div>
-      <div class="gallery">
+      <div v-if="lesson.gmt" class="features">
+        <button v-for="(label,i) in gmtFeatures" :key="label" :aria-pressed="focus === i" @click="focus=i;showDetail(true)">{{ label }}</button>
+      </div>
+      <div class="gallery" :class="{two:visible.length===2,four:visible.length===4}">
         <div v-for="([name, model, file, detail, x, y, scale], side) in visible" :key="side">
           <select
             v-if="pair"
@@ -87,11 +107,11 @@ function select(side: number, event: Event) {
             <img
               loading="lazy"
               :alt="model + ' · ' + name"
-              :src="withBase('/images/general/' + lesson.folder + '/' + file)"
+              :src="withBase(file.startsWith('/') ? file : '/images/general/' + lesson.folder + '/' + file)"
               :style="framing(x, y, scale)"
             />
           </button>
-          <div class="detail">{{ detail }}</div>
+          <div v-if="detail" class="detail">{{ detail }}</div><div v-else></div>
         </div>
       </div>
     </section>
@@ -141,5 +161,14 @@ function select(side: number, event: Event) {
 }
 @media (min-width: 768px) and (max-width: 1150px) {
   .expanded:not(.pair) .gallery:has(> :nth-child(6)) { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+.features { display:flex; gap:16px; margin: 8px 0 16px; font-size:.88em }
+.features button { min-height: 40px; border-bottom: 2px solid transparent }
+.features button[aria-pressed=true] { color: var(--vp-c-brand-1); border-color:currentColor; font-weight:600 }
+.gallery > div { min-width:0; overflow-wrap:anywhere }
+.gallery.two { grid-template-columns: repeat(2,minmax(0,1fr)) }
+@media(min-width:768px) {
+  .gallery.four { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .expanded .gallery.four { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
 </style>

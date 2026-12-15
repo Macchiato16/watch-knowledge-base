@@ -38,7 +38,7 @@ function highlight(event: Event) {
 
 <template>
   <StudyPanel class="study-table" :title="labels[0] + '对照表'" v-slot="{ expanded, expand }">
-    <div class="study-body" :class="{ cards: !full, expanded }" :style="columns" @click="highlight">
+    <div class="study-body" :class="{ cards: !full, expanded, simple: labels.length===2 }" :style="columns" @click="highlight">
       <div class="study-bar">
         <div class="study-tools">
           <button :aria-pressed="!full" @click="preference = false">分组阅读</button>
@@ -122,4 +122,9 @@ function highlight(event: Event) {
   .vp-doc .study-body.cards tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px }
   .vp-doc .study-body.cards.expanded tbody { grid-template-columns: repeat(auto-fit,minmax(min(360px,100%),1fr)) }
 }
+.vp-doc .study-body.cards.simple tr td:first-child { background: none; padding:0; color: var(--vp-c-brand-1) }
+.vp-doc .study-body.cards.simple tr td:not(:first-child)::before { display:none }
+.vp-doc .study-body.cards.simple tr td:not(:first-child) { padding:6px 0 12px }
+.vp-doc .study-body.cards.simple tr:has(td:nth-child(2).brief) { display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--vp-c-divider) }
+.vp-doc .study-body.cards.simple tr td.brief:nth-child(2) { border:0; display:block }
 </style>

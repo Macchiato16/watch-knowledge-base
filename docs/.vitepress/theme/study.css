@@ -1,0 +1,109 @@
+@media (max-width: 767px) {
+  /* Keep the native sidebar, outline, search and reader settings in one row. */
+  .Layout.study-layout { --vp-nav-height: 48px }
+  .study-layout .VPNav { position: fixed; left: auto; right: 56px; width: 48px }
+  .study-layout .VPNavBar .wrapper { padding: 0 }
+  .study-layout .VPNavBar .container > .title,
+  .study-layout .VPNavBar .content-body > :not(.search),
+  .study-layout .VPNavBar .divider,
+  .study-layout .rt-trigger-text, .study-layout .rt-trigger-dot, .study-layout .rt-root .rt-focus-row { display: none }
+  .study-layout .VPNavBar .content-body { padding: 0; height: 48px }
+  .study-layout .VPNavBar .search button { width: 48px; height: 48px; padding: 0; justify-content: center }
+  .study-layout .VPLocalNav > .container { padding: 0 112px 0 6px; height: 48px }
+  .study-layout .VPLocalNav .menu, .study-layout .VPLocalNavOutlineDropdown { padding: 0 8px }
+  .study-layout .VPLocalNav button { font-size: 14px; min-height: 44px }
+  .study-layout .VPLocalNavOutlineDropdown .items {
+    position: fixed; top: auto; bottom: 0; max-height: 70vh; overflow: auto;
+    inset-inline: 0; width: 100%; border-radius: 18px 18px 0 0;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)); box-shadow: 0 -6px 32px #0002
+  }
+  .study-layout .VPLocalNav .outline-link { white-space: normal; line-height: 1.5; padding: 10px 0 }
+  .Layout.study-layout .rt-root { z-index: 32; top: 0; right: 8px; bottom: auto; flex-direction: column-reverse; gap: 4px }
+  .Layout.study-layout .rt-root .rt-trigger {
+    width: 46px; height: 48px; justify-content: center; background: none; box-shadow: none; border: 0
+  }
+  .study-layout .rt-trigger .rt-trigger-aa { font-size: 18px }
+  .study-layout .rt-root .rt-panel { max-height: calc(100dvh - 70px); overflow-y: auto }
+  .study-layout.reading-down :is(.VPLocalNav,.VPNav,.rt-root):not(:focus-visible) { top: -56px }
+  .study-layout.reading-down :is(.VPLocalNav,.VPNav,.rt-root):has(:focus-visible) { top: 0 }
+  @media (prefers-reduced-motion: no-preference) {
+    .study-layout :is(.VPLocalNav,.VPNav,.rt-root) { transition: top .17s ease }
+  }
+  .study-layout .VPSidebar .item .text { padding-block: 9px }
+  .study-layout .VPDoc { padding: 24px 18px 48px }
+  .study-layout .vp-doc { overflow-wrap: anywhere }
+  .study-layout .vp-doc h1 { font-size: 24px; line-height: 1.45 }
+  .study-layout .vp-doc h2 { margin-top: 32px; padding-top: 16px; font-size: 20px; line-height: 1.5 }
+  .study-layout .vp-doc hr:has(+ h2) { display: none }
+  .study-layout .vp-doc h3 { margin-top: 24px; font-size: 17px; line-height: 1.6 }
+  .study-layout .vp-doc p { margin: 16px 0 }
+  .study-layout .vp-doc p > img { margin: 18px auto }
+  .study-layout .vp-doc :not(pre) > code { font-size: .94em; white-space: normal; overflow-wrap: anywhere }
+  .study-layout .vp-doc p:has(> img) + p:has(> em:only-child) { font-size: calc(var(--reading-font-size) - 2px); line-height: 1.65 }
+  .study-layout .VPDocFooter .prev-next { grid-template-columns: 1fr; gap: 10px }
+  .study-layout .VPDocFooter .pager-link.next { background: var(--vp-c-brand-soft) }
+  .study-layout .VPDocFooter .pager-link .title { font-size: var(--reading-font-size) }
+}
+
+.resume-notice {
+    position: fixed; z-index: 25; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%); padding: 0 14px; white-space: nowrap; font-size: 14px;
+    background: var(--vp-c-text-1); color: var(--vp-c-bg); border-radius: 12px
+  }
+  .resume-notice button { margin-left: 12px; min-height: 44px; font-weight: 600 }
+
+@media (min-width: 768px) {
+  /* Give galleries and tables the available width while keeping paragraphs short. */
+  .study-layout .VPDoc.has-aside .content-container { max-width: 1100px }
+  .study-layout .vp-doc > div > :not(.study-table, .visual),
+  .study-layout .VPDocFooter { max-width: 732px; margin-inline: auto }
+  .study-layout .vp-doc > div > hr:has(+ h2) { display: none }
+  .study-layout .vp-doc h2 { line-height: 1.5 }
+  .study-layout .vp-doc :not(pre) > code { font-size: .93em }
+  .study-layout .vp-doc :is(.visual,.study-table) { scroll-margin-top: 132px }
+  .study-layout .VPDoc .content { min-width: 0 }
+  .study-layout .VPDoc .aside { flex-shrink: 0 }
+  .study-layout .study-tools { display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: var(--vp-c-bg-soft) }
+  .study-layout .study-tools button, .study-layout .study-expand {
+    min-height: 36px; padding: 4px 13px; color: var(--vp-c-text-2); font-size: 14px; border-radius: 8px; white-space: nowrap
+  }
+  .study-layout .study-tools [aria-pressed=true] {
+    color: var(--vp-c-brand-1); background: var(--vp-c-bg-elv); box-shadow: 0 1px 3px #0001; font-weight: 600
+  }
+  .study-layout .study-tools button:hover, .study-layout .study-expand:hover { color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft) }
+  .study-layout .study-expand { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--vp-c-divider) }
+  .study-layout .study-expand svg { width: 16px; height: 16px }
+  .study-layout .vp-doc :is(.visual, .study-table) :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px }
+}
+@media (min-width: 960px) {
+  .study-layout .VPDoc.has-sidebar { padding-inline: 24px }
+  .study-layout .VPDoc.has-sidebar .content { padding-inline: 12px }
+  .study-layout .VPDoc .aside { padding-left: 20px; max-width: 224px }
+  .study-layout .VPDoc .aside :is(.aside-container,.aside-curtain) { width: 204px }
+  .study-layout .VPSidebar:not(:hover):not(:focus-within) .item .text,
+  .study-layout .VPDoc .aside:not(:hover):not(:focus-within) .outline-link:not(.active) { color: var(--vp-c-text-2) }
+  .study-layout .VPSidebar:not(:hover):not(:focus-within) .items .item a:not(.active),
+  .study-layout .aside:not(:hover):not(:focus-within) .outline-link:not(.active) { opacity: .9 }
+  .study-layout .VPSidebar .is-active > .item .text { color: var(--vp-c-brand-1) !important }
+  .study-layout .VPDoc .aside .outline-link.active { font-weight: 600 }
+}
+@media (min-width: 1440px) {
+  .study-layout .VPContent.has-sidebar {
+    padding-right: max(0px, (100vw - 1700px) / 2);
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width))
+  }
+}
+
+.study-layout .cover-note { margin: 10px auto 18px; color: var(--vp-c-text-2); font-size: .92rem }
+.study-layout .cover-note summary { cursor: pointer; color: var(--vp-c-brand-1); padding-block: 5px }
+.study-layout .vp-doc .cover-note p { font-size: calc(var(--reading-font-size) - 1px); margin: 6px 0 }
+.study-layout .vp-doc .study-body.cards td:first-child code { overflow-wrap: anywhere; white-space: normal }
+.study-layout .vp-doc h1 { text-wrap: pretty; overflow-wrap:anywhere }
+.study-layout .vp-doc .lesson-start :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px }
+
+/* Keep wide reference diagrams scrollable inside the article, including in WeChat. */
+@media (max-width: 767px) {
+  .study-layout .vp-doc div[class*='language-'] { margin-inline: 0; max-width: 100%; border-radius: 10px }
+  .study-layout .vp-doc div[class*='language-'] pre { overflow-x: auto; overscroll-behavior-x: contain }
+  .study-layout .vp-doc div[class*='language-'] code { padding-inline: 14px; font-size: 14px }
+}

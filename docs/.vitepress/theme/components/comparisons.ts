@@ -1,6 +1,6 @@
 // Focal points are percentages of the centred square crop.
 type Example = [name: string, model: string, file: string, detail: string, x: number, y: number, zoom: number]
-type Lesson = { title: string; folder: string; note: string; items: Example[] }
+export type Lesson = { gmt?: boolean; fixedPair?: boolean; title: string; folder: string; note: string; items: Example[] }
 
 export const comparisons: Record<string, Lesson> = {
   materials: {
