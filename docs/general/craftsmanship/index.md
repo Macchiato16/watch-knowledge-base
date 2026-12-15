@@ -18,6 +18,8 @@ import CraftsmanshipSpectrum from '../../.vitepress/theme/components/animations/
 
 这是因为**高级制表从来不是只有“日内瓦手工精修”一条赛道**。在当代腕表工业中，顶级制表早已分化为**三大平起平坐、各擅胜场的工艺流派**——用 19 世纪传统金匠的标准去否定 F1 航空微机械工程，或者用机械耐磨标准去苛责大明火珐琅，都会在客户沟通中闹出笑话。
 
+<VisualCompare lesson="crafts" />
+
 | 对比维度 | 传统手工修饰流派 | 现代精密工业流派 | 先锋微机械工程流派 |
 | --- | --- | --- | --- |
 | **代表品牌** | 百达翡丽（PP）、爱彼（AP） | 劳力士（Rolex） | 理查米尔（Richard Mille） |

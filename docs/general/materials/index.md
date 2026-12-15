@@ -23,6 +23,8 @@ import MaterialComparisonChart from '../../.vitepress/theme/components/animation
 
 本模块采用 **“1 篇总览对比 + 6 篇单材质专章”** 的结构。建议先通过本页建立横向坐标，再按需深入各材质专章：
 
+<VisualCompare lesson="materials" />
+
 | 材质 | 所属阵营 | 一句话核心印象 | 深入专章 |
 | --- | --- | --- | --- |
 | **精钢** | 现代工业金属 | 运动表原教旨基石，日常耐造无负担，热门款硬通货 | [精钢专章](/general/materials/steel) |

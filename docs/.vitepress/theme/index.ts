@@ -1,3 +1,5 @@
+import StudyTable from './components/StudyTable.vue'
+import VisualCompare from './components/VisualCompare.vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
@@ -11,5 +13,7 @@ export default {
   enhanceApp({ app }) {
     app.component('WatchStructure3D', WatchStructure3D)
     app.component('PartFocusButton', PartFocusButton)
+    app.component('StudyTable', StudyTable)
+    app.component('VisualCompare', VisualCompare)
   }
 } satisfies Theme

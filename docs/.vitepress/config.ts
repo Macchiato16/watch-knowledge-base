@@ -1,3 +1,4 @@
+import { studyTables } from './studyTables'
 import { defineConfig } from 'vitepress'
 import markdownItCjkFriendly from 'markdown-it-cjk-friendly'
 
@@ -12,6 +13,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(markdownItCjkFriendly)
+      studyTables(md)
     }
   },
 

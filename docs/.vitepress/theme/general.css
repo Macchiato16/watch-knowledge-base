@@ -1,0 +1,52 @@
+@media (max-width: 767px) {
+  /* Keep the native sidebar, outline, search and reader settings in one row. */
+  .Layout.general { --vp-nav-height: 48px }
+  .general .VPNav { position: fixed; left: auto; right: 56px; width: 48px }
+  .general .VPNavBar .wrapper { padding: 0 }
+  .general .VPNavBar .container > .title,
+  .general .VPNavBar .content-body > :not(.search),
+  .general .VPNavBar .divider,
+  .general .rt-trigger-text, .general .rt-trigger-dot, .general .rt-root .rt-focus-row { display: none }
+  .general .VPNavBar .content-body { padding: 0; height: 48px }
+  .general .VPNavBar .search button { width: 48px; height: 48px; padding: 0; justify-content: center }
+  .general .VPLocalNav > .container { padding: 0 112px 0 6px; height: 48px }
+  .general .VPLocalNav .menu, .general .VPLocalNavOutlineDropdown { padding: 0 8px }
+  .general .VPLocalNav button { font-size: 14px; min-height: 44px }
+  .general .VPLocalNavOutlineDropdown .items {
+    position: fixed; top: auto; bottom: 0; max-height: 70vh; overflow: auto;
+    inset-inline: 0; width: 100%; border-radius: 18px 18px 0 0;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)); box-shadow: 0 -6px 32px #0002
+  }
+  .general .VPLocalNav .outline-link { white-space: normal; line-height: 1.5; padding: 10px 0 }
+  .Layout.general .rt-root { z-index: 32; top: 0; right: 8px; bottom: auto; flex-direction: column-reverse; gap: 4px }
+  .Layout.general .rt-root .rt-trigger {
+    width: 46px; height: 48px; justify-content: center; background: none; box-shadow: none; border: 0
+  }
+  .general .rt-trigger .rt-trigger-aa { font-size: 18px }
+  .general .rt-root .rt-panel { max-height: calc(100dvh - 70px); overflow-y: auto }
+  .general.reading-down :is(.VPLocalNav,.VPNav,.rt-root):not(:focus-visible) { top: -56px }
+  .general.reading-down :is(.VPLocalNav,.VPNav,.rt-root):has(:focus-visible) { top: 0 }
+  @media (prefers-reduced-motion: no-preference) {
+    .general :is(.VPLocalNav,.VPNav,.rt-root) { transition: top .17s ease }
+  }
+  .general .VPSidebar .item .text { padding-block: 9px }
+  .general .VPDoc { padding: 24px 18px 48px }
+  .general .vp-doc { overflow-wrap: anywhere }
+  .general .vp-doc h1 { font-size: 24px; line-height: 1.45 }
+  .general .vp-doc h2 { margin-top: 32px; padding-top: 16px; font-size: 20px; line-height: 1.5 }
+  .general .vp-doc hr:has(+ h2) { display: none }
+  .general .vp-doc h3 { margin-top: 24px; font-size: 17px; line-height: 1.6 }
+  .general .vp-doc p { margin: 16px 0 }
+  .general .vp-doc p > img { margin: 18px auto }
+  .general .vp-doc :not(pre) > code { font-size: .94em; white-space: normal; overflow-wrap: anywhere }
+  .general .vp-doc p:has(> img) + p:has(> em:only-child) { font-size: calc(var(--reading-font-size) - 2px); line-height: 1.65 }
+  .general .VPDocFooter .prev-next { grid-template-columns: 1fr; gap: 10px }
+  .general .VPDocFooter .pager-link.next { background: var(--vp-c-brand-soft) }
+  .general .VPDocFooter .pager-link .title { font-size: var(--reading-font-size) }
+  .resume-notice {
+    position: fixed; z-index: 25; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%); padding: 0 14px; white-space: nowrap; font-size: 14px;
+    background: var(--vp-c-text-1); color: var(--vp-c-bg); border-radius: 12px
+  }
+  .resume-notice button { margin-left: 12px; min-height: 44px; font-weight: 600 }
+}
