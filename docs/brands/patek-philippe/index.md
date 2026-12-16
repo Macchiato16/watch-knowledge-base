@@ -45,6 +45,11 @@
 
 ## 三、五大核心关注系列全景识别
 
+直接进入运动系列的代表款，或从[24 款实图筛选](/brands/patek-philippe/comparisons/#pp-finder)开始练习。
+
+[鹦鹉螺 · 5711](/brands/patek-philippe/nautilus/5711)　[手雷 · 5167](/brands/patek-philippe/aquanaut/5167)　[Cubitus · 5821](/brands/patek-philippe/cubitus/5821)
+
+
 按照公司业务重点，百达翡丽的核心关注内容分为以下五大板块（其中运动表系列与复杂功能系列在二级市场流转频率最高）。本节先帮你建立**第一眼视觉辨识力**，具体单表型号与变种将在后续系列专章展开。
 
 ### 1. Nautilus（鹦鹉螺）

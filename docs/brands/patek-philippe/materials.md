@@ -1,3 +1,7 @@
+<script setup>
+import DiamondGuide from '../../.vitepress/theme/components/animations/patek/DiamondGuide.vue'
+</script>
+
 # 百达翡丽（Patek Philippe）：品牌材质专章
 
 在通用材质模块中，我们已经建立了[精钢](/general/materials/steel)、[黄金](/general/materials/yellow-gold)、[玫瑰金](/general/materials/rose-gold)、[白金](/general/materials/white-gold)与[铂金](/general/materials/platinum)的物理化学性质与消费心理坐标。而在**百达翡丽（Patek Philippe）**的世界里，材质远不只是“用什么金属做表壳”——它直接绑定在**型号字母尾缀、产能配额哲学、专属暗记防伪以及颠覆常理的二级市场稀缺度逻辑**之中。
@@ -68,6 +72,9 @@
 *图：百达翡丽 Nautilus 5711/1P 950 铂金腕表 6 点钟表壳边缘微距特写，清晰可见嵌入式真钻暗记与表耳倒角拉丝工艺*
 
 ### 2. 严谨核查规则与真实例外（防止二手验表误判！）
+
+<DiamondGuide />
+
 新人验表时切忌听信坊间误传或机械套用“铂金必有 6 点位圆钻”，务必牢记以下关键事实与真实例外：
 
 1. **原厂镶钻／镶宝铂金款依然保留 6 点位暗钻（纠偏常见误区！）**：切勿误以为表圈已原厂镶钻或镶宝的铂金表就会省略暗钻——百达翡丽官网明确确认，包括 **`5271P`**（含 `/11P`、`/12P`）、**`5711/110P`**、**`5374/300P`**、**`5073P`** 在内的多款原厂镶钻／镶宝铂金腕表，**依然在 6 点位表壳边缘保留这颗标志性的明亮式切割小圆钻**；

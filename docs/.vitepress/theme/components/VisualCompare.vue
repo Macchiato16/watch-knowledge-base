@@ -15,7 +15,14 @@ function showDetail(detail: boolean) {
 }
 
 // Scale all examples together, keeping each watch's feature inside the frame.
-function framing(x: number, y: number, preset: number) {
+function framing(x: number, y: number, preset: number, crop?: number[]) {
+  if (crop) {
+    const [cx, cy, base] = crop
+    const scale = (zoom.value ? preset : 1) * magnification.value
+    const dx = (50 - cx) * base + (zoom.value ? 50 - x : 0)
+    const dy = (50 - cy) * base + (zoom.value ? 50 - y : 0)
+    return { transform: `scale(${scale}) translate(${dx}%, ${dy}%) scale(${base})` }
+  }
   if (!zoom.value && magnification.value === 1) return {}
   const scale = (zoom.value ? preset : 1) * magnification.value
   const limit = 50 * (1 - 1 / scale)
@@ -32,9 +39,18 @@ const gmtNotes = [
   ['右冠右历','右冠右历','右冠右历','左冠左历','右冠右历','右冠右历'],
   ['蚝式钢五珠带','蚝式钢五珠带','蚝式钢五珠带','蚝式钢板带','间金板带','玫瑰金板带']
 ]
+const feature = ref(-1)
+const examples = computed(() => {
+  return lesson.value.views?.[feature.value]?.items ?? lesson.value.front ?? lesson.value.items
+})
+function selectFeature(i:number){
+ feature.value=i
+ chosen.value=[0,1]
+ showDetail(i>=0)
+}
 const chosen = ref([0, 1])
 const visible = computed(() => {
-  const items = lesson.value.items.map((item, i) => {
+  const items = examples.value.map((item, i) => {
     if (!lesson.value.gmt) return item
     const crown = focus.value === 1
     const strap = focus.value === 2
@@ -91,24 +107,32 @@ function select(side: number, event: Event) {
       <div v-if="lesson.gmt" class="features">
         <button v-for="(label,i) in gmtFeatures" :key="label" :aria-pressed="focus === i" @click="focus=i;showDetail(true)">{{ label }}</button>
       </div>
+      <div v-if="lesson.views" class="features pp-features">
+        <button :aria-pressed="feature === -1" @click="selectFeature(-1)">
+          {{ lesson.front ? '正面对比' : '原图组' }}
+        </button>
+        <button v-for="(view,i) in lesson.views" :key="view.label" :aria-pressed="feature===i" @click="selectFeature(i)">{{view.label}}</button>
+      </div>
       <div class="gallery" :class="{two:visible.length===2,four:visible.length===4}">
-        <div v-for="([name, model, file, detail, x, y, scale], side) in visible" :key="side">
+        <div v-for="([name, model, file, detail, x, y, scale, crop], side) in visible" :key="side">
           <select
             v-if="pair"
             :aria-label="side ? '右侧示例' : '左侧示例'"
             :value="chosen[side]"
             @change="select(side, $event)"
           >
-            <option v-for="([name], i) in lesson.items" :key="i" :value="i">{{ name }}</option>
+            <option v-for="([name], i) in examples" :key="i" :value="i">{{ name }}</option>
           </select>
           <b v-if="!pair">{{ name }}</b>
-          <div class="model">{{ model }}</div>
-          <button class="photo" :aria-label="'放大查看' + model" @click.self="viewImage">
+          <div class="model" :class="{ empty: crop && !model }">{{ model }}
+            <div v-if="lesson.views?.[feature]?.label==='尺寸比例'" class="ruler" :style="{width:name.includes('45')?'100%':'88.89%'}"></div>
+          </div>
+          <button class="photo" :class="{front:crop}" :aria-label="'放大查看' + (model || name)" @click.self="viewImage">
             <img
               loading="lazy"
               :alt="model + ' · ' + name"
               :src="withBase(file.startsWith('/') ? file : '/images/general/' + lesson.folder + '/' + file)"
-              :style="framing(x, y, scale)"
+              :style="framing(x, y, scale, crop)"
             />
           </button>
           <div v-if="detail" class="detail">{{ detail }}</div><div v-else></div>
@@ -132,6 +156,8 @@ function select(side: number, event: Event) {
   .model { margin: 0; font-size: .84em }
   select { width: 100%; appearance: auto; min-height: 44px; font: inherit; background: var(--vp-c-bg-soft); padding: 4px; border-radius: 6px }
   .photo { overflow: hidden; border-radius: 10px; background: white; width: 100%; aspect-ratio: 1; cursor: zoom-in; position: relative }
+  .model.empty { min-height: 0; height: 0 }
+  .photo.front { aspect-ratio: 200/174 }
   .photo img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0 }
   .photo::after { content: '＋'; position: absolute; right: 4px; bottom: 4px; background: #ffffffdc; color: #25415c; border-radius: 50%; width: 24px; pointer-events: none }
   .detail { font-size: .9em; color: var(--vp-c-brand-1) }
@@ -171,4 +197,7 @@ function select(side: number, event: Event) {
   .gallery.four { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .expanded .gallery.four { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
+.pp-features{flex-wrap:wrap;gap:6px 14px}
+.pp-features button{min-height:44px}
+.ruler{height:8px;border:1px solid var(--vp-c-brand-1);border-top:none}
 </style>

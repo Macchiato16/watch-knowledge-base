@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+
+import Photo from './patek/Photo.vue'
+import Quiz from './patek/Quiz.vue'
+import './patek/reader.css'
 
 type SegmentKind = 'base' | 'slash' | 'material' | 'suffix'
 
@@ -13,6 +17,7 @@ interface ReferenceSegment {
 
 interface PatekReferenceCase {
   id: string
+  photo: string
   ref: string
   series: string
   tag: string
@@ -26,6 +31,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5711-1a-010',
     ref: '5711/1A-010',
+    photo: '/images/general/materials/patek-nautilus-5711-steel.jpg',
     series: 'Nautilus 鹦鹉螺',
     tag: '经典钢带运动款',
     subtitle: '现代百达翡丽最标准的四段式精钢链带编码样本',
@@ -71,6 +77,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5726a-001',
     ref: '5726A-001',
+    photo: '/images/brands/patek-philippe/reference-guide/patek-5726a-001-leather.png',
     series: 'Nautilus 鹦鹉螺',
     tag: '无斜杠 · 皮带款',
     subtitle: '无斜杠代表原厂非金属表链——电话报价一秒区分皮带与钢带',
@@ -117,6 +124,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5726-1a-014',
     ref: '5726/1A-014',
+    photo: '/images/brands/patek-philippe/reference-guide/patek-5726-1a-014-bracelet.jpg',
     series: 'Nautilus 鹦鹉螺',
     tag: '带 /1 · 钢带蓝盘',
     subtitle: '与 5726A-001 对比：多出 /1 变成钢链款，且 -014 在此是蓝盘而非绿盘',
@@ -162,6 +170,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5711-1300a-001',
     ref: '5711/1300A-001',
+    photo: '/images/brands/patek-philippe/reference-guide/patek-5711-1300a-001-baguette.jpg',
     series: 'Nautilus 鹦鹉螺',
     tag: '/1 + 300 叠加码',
     subtitle: '钢链（/1）叠加原厂长阶梯方钻圈（300），二手防“后镶钻”核心标本',
@@ -207,6 +216,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5268-200r-010',
     ref: '5268/200R-010',
+    photo: '/images/brands/patek-philippe/aquanaut-luce-modern/patek-5268-200r-010-aquanaut-luce.jpg',
     series: 'Aquanaut Luce 手雷',
     tag: '胶带 + /200 圆钻',
     subtitle: '无 /1 的复合材料橡胶表带 + /200 原厂明亮式圆钻表圈 + 18K 玫瑰金',
@@ -252,6 +262,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5821-1ar-001',
     ref: '5821/1AR-001',
+    photo: '/images/brands/patek-philippe/materials/patek-cubitus-5821-1ar-two-tone.jpg',
     series: 'Cubitus 方形运动',
     tag: '双字母间金 AR',
     subtitle: '2024 年全新方形运动系列：/1 一体式链带 + AR 精钢玫瑰金双色间金',
@@ -297,6 +308,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '6119g-001',
     ref: '6119G-001',
+    photo: '/images/brands/patek-philippe/reference-guide/patek-6119g-001-calatrava.jpg',
     series: 'Calatrava 古典正装',
     tag: '6xxx 经典反例',
     subtitle: '重大避坑：6 开头并非都是超复杂表王！这是手动小三针入门正装 Calatrava',
@@ -343,6 +355,7 @@ const referenceCases: PatekReferenceCase[] = [
   {
     id: '5270-1r-001',
     ref: '5270/1R-001',
+    photo: '/images/brands/patek-philippe/reference-guide/patek-5270-1r-001-bracelet.jpg',
     series: '超级复杂功能时计',
     tag: '全金链带超复杂',
     subtitle: '万年历计时旗舰配 /1 全 18K 玫瑰金一体式“水滴”表链，克重与公价双高',
@@ -404,412 +417,89 @@ function parseInlineCode(text: string): Array<{ isCode: boolean; text: string }>
       return { isCode: false, text: part }
     })
 }
+const mode = ref(0)
+const search = ref('')
+const segment = ref(0)
+const results = computed(() =>
+  referenceCases.filter((x) => x.ref.includes(search.value.toUpperCase().trim()))
+)
+watch(results, (list) => {
+  if (list.length && !list.includes(currentCase.value)) selectedId.value = list[0].id
+})
+const active = computed(() => currentCase.value.segments[segment.value])
+const quiz = referenceCases.map((x) => ({ name: x.ref, src: x.photo, why: x.subtitle }))
+const focus = computed(() => {
+  const item = currentCase.value
+  if (!segment.value) return
+  if (segment.value === 3) return [50, 47, 2]
+  if (segment.value === 2) return [64, 48, 2.2]
+  if (item.ref.includes('/1300')) return [50, 32, 3.2]
+  if (item.ref.includes('/200')) return [36, 44, 3]
+  if (item.ref.startsWith('5270')) return [31, 43, 2.7]
+  return [50, 72, 2.5]
+})
 </script>
-
 <template>
-  <div class="pp-ref-card">
-    <div class="pp-ref-header">
-      <div class="pp-ref-title-wrap">
-        <span class="pp-ref-badge">真实型号分段拆解台</span>
-        <h4 class="pp-ref-heading">8 个代表性百达翡丽型号编码实战剖析</h4>
-      </div>
-      <p class="pp-ref-note">
-        点击切换真实官方型号，对比「单凭编码可读」与「必须查目录/出生纸」的严格边界（不提供无依据的自由文本猜测解码）。
-      </p>
+  <section id="pp-code" class="pp-lab">
+    <div class="pp-nav">
+      <button :aria-pressed="!mode" @click="mode = 0">拆解型号</button>
+      <button :aria-pressed="!!mode" @click="mode = 1">看图选编号</button>
     </div>
-
-    <div class="pp-ref-selector" role="tablist" aria-label="选择百达翡丽真实型号">
-      <button
-        v-for="item in referenceCases"
-        :key="item.id"
-        type="button"
-        role="tab"
-        :aria-selected="selectedId === item.id"
-        class="pp-ref-btn"
-        :class="{ active: selectedId === item.id }"
-        @click="selectedId = item.id"
-      >
-        <span class="pp-ref-btn-code">{{ item.ref }}</span>
-        <span class="pp-ref-btn-tag">{{ item.tag }}</span>
-      </button>
-    </div>
-
-    <div class="pp-ref-stage">
-      <div class="pp-ref-meta">
-        <span class="pp-ref-series">{{ currentCase.series }}</span>
-        <span class="pp-ref-fullcode">{{ currentCase.ref }}</span>
-      </div>
-      <p class="pp-ref-subtitle">{{ currentCase.subtitle }}</p>
-
-      <!-- 四段公式拆解色块 -->
-      <div class="pp-seg-grid">
-        <div
-          v-for="seg in currentCase.segments"
-          :key="seg.label"
-          class="pp-seg-box"
-          :class="[`is-${seg.kind}`, { 'is-empty': seg.isEmptySlash }]"
+    <Quiz v-if="mode" :items="quiz" />
+    <div v-else class="pp-stack">
+      <input
+        v-model="search"
+        type="search"
+        aria-label="搜索八个示例"
+        placeholder="输入部分编号，例如 5726"
+        @input="segment = 0"
+      />
+      <div class="pp-row">
+        <button
+          v-for="r in results"
+          :key="r.id"
+          :aria-pressed="selectedId === r.id"
+          @click="selectedId = r.id; segment = 0"
         >
-          <div class="pp-seg-label">{{ seg.label }}</div>
-          <div class="pp-seg-code">{{ seg.code }}</div>
-          <div class="pp-seg-meaning">
-            <template v-for="(tok, tIdx) in parseInlineCode(seg.meaning)" :key="tIdx">
-              <code v-if="tok.isCode" class="pp-inline-code">{{ tok.text }}</code>
-              <template v-else>{{ tok.text }}</template>
-            </template>
+          {{ r.ref }}
+        </button>
+      </div>
+      <small v-if="!results.length">八个示例中没有匹配项，请更换关键词。</small>
+      <template v-if="results.includes(currentCase)">
+        <div class="pp-split">
+          <Photo :src="currentCase.photo" :label="currentCase.ref" :focus="focus" />
+          <div class="pp-stack">
+            <strong>{{ currentCase.ref }} · {{ currentCase.series }}</strong>
+            <div class="pp-row">
+              <button
+                v-for="(s, i) in currentCase.segments"
+                :key="s.kind"
+                :aria-pressed="segment === i"
+                @click="segment = i"
+              >
+                {{ s.code }}
+              </button>
+            </div>
+            <div class="pp-note" aria-live="polite">
+              <strong>{{ active.label }}</strong>
+              <div>{{ active.meaning.replaceAll('`', '') }}</div>
+            </div>
+            <small>点编号看对应部位。照片只展示该配置，尾码含义需查目录。</small>
           </div>
         </div>
-      </div>
-
-      <!-- 双栏边界结论 -->
-      <div class="pp-boundary-grid">
-        <div class="pp-boundary-box is-ok">
-          <div class="pp-boundary-title">✓ 单凭型号编码可直接确认</div>
-          <ul class="pp-boundary-list">
-            <li v-for="(line, idx) in currentCase.decodable" :key="idx">
-              <template v-for="(tok, tIdx) in parseInlineCode(line)" :key="tIdx">
-                <code v-if="tok.isCode" class="pp-inline-code">{{ tok.text }}</code>
-                <template v-else>{{ tok.text }}</template>
-              </template>
+        <div>{{ currentCase.subtitle }}</div>
+        <details v-for="(list, i) in [currentCase.decodable, currentCase.requiresLookup]" :key="i">
+          <summary>{{ i ? '需要查目录或证书' : '编码可确认的信息' }}</summary>
+          <ul>
+            <li v-for="line in list" :key="line">
+              <template v-for="(tok, j) in parseInlineCode(line)" :key="j"
+                ><code v-if="tok.isCode">{{ tok.text }}</code
+                ><template v-else>{{ tok.text }}</template></template
+              >
             </li>
           </ul>
-        </div>
-
-        <div class="pp-boundary-box is-warn">
-          <div class="pp-boundary-title">⚠ 编码无法体现 · 须查目录/出生纸</div>
-          <ul class="pp-boundary-list">
-            <li v-for="(line, idx) in currentCase.requiresLookup" :key="idx">
-              <template v-for="(tok, tIdx) in parseInlineCode(line)" :key="tIdx">
-                <code v-if="tok.isCode" class="pp-inline-code">{{ tok.text }}</code>
-                <template v-else>{{ tok.text }}</template>
-              </template>
-            </li>
-          </ul>
-        </div>
-      </div>
+        </details>
+      </template>
     </div>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.pp-ref-card {
-  margin: 22px 0;
-  padding: 18px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
-  border: 1px solid #1e293b;
-  color: #e2e8f0;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
-}
-
-.pp-ref-header {
-  margin-bottom: 14px;
-}
-
-.pp-ref-title-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.pp-ref-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  color: #fcd34d;
-}
-
-.pp-ref-heading {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: #f8fafc;
-  line-height: 1.35;
-}
-
-.pp-ref-note {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: #94a3b8;
-}
-
-.pp-ref-selector {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.pp-ref-btn {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  background: #0b1220;
-  color: #cbd5e1;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  min-width: 0;
-}
-
-.pp-ref-btn:hover {
-  border-color: #64748b;
-  background: #131c31;
-}
-
-.pp-ref-btn.active {
-  border-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.14);
-  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
-}
-
-.pp-ref-btn-code {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #f8fafc;
-  overflow-wrap: anywhere;
-}
-
-.pp-ref-btn.active .pp-ref-btn-code {
-  color: #fde68a;
-}
-
-.pp-ref-btn-tag {
-  font-size: 11px;
-  color: #94a3b8;
-  line-height: 1.3;
-}
-
-.pp-ref-btn.active .pp-ref-btn-tag {
-  color: #fcd34d;
-}
-
-.pp-ref-stage {
-  padding: 16px;
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid #1e293b;
-}
-
-.pp-ref-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.pp-ref-series {
-  font-size: 12px;
-  font-weight: 600;
-  color: #93c5fd;
-  letter-spacing: 0.02em;
-}
-
-.pp-ref-fullcode {
-  font-family: var(--vp-font-family-mono);
-  font-size: 18px;
-  font-weight: 800;
-  color: #fde68a;
-  letter-spacing: 0.02em;
-}
-
-.pp-ref-subtitle {
-  margin: 0 0 14px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #cbd5e1;
-}
-
-.pp-seg-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.pp-seg-box {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 11px 10px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  background: #0b1220;
-  min-width: 0;
-}
-
-.pp-seg-box.is-base {
-  border-color: rgba(59, 130, 246, 0.5);
-  background: rgba(30, 58, 138, 0.16);
-}
-
-.pp-seg-box.is-slash {
-  border-color: rgba(245, 158, 11, 0.5);
-  background: rgba(146, 64, 14, 0.16);
-}
-
-.pp-seg-box.is-slash.is-empty {
-  border-style: dashed;
-  border-color: rgba(148, 163, 184, 0.45);
-  background: rgba(30, 41, 59, 0.35);
-}
-
-.pp-seg-box.is-material {
-  border-color: rgba(16, 185, 129, 0.5);
-  background: rgba(6, 78, 59, 0.18);
-}
-
-.pp-seg-box.is-suffix {
-  border-color: rgba(168, 85, 247, 0.5);
-  background: rgba(88, 28, 135, 0.18);
-}
-
-.pp-seg-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: #94a3b8;
-}
-
-.pp-seg-code {
-  font-family: var(--vp-font-family-mono);
-  font-size: 18px;
-  font-weight: 800;
-  color: #f8fafc;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.pp-seg-box.is-empty .pp-seg-code {
-  font-size: 14px;
-  color: #cbd5e1;
-}
-
-.pp-seg-meaning {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #cbd5e1;
-}
-
-.pp-boundary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.pp-boundary-box {
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  min-width: 0;
-}
-
-.pp-boundary-box.is-ok {
-  border-color: rgba(34, 197, 94, 0.4);
-  background: rgba(20, 83, 45, 0.18);
-}
-
-.pp-boundary-box.is-warn {
-  border-color: rgba(245, 158, 11, 0.4);
-  background: rgba(120, 53, 15, 0.18);
-}
-
-.pp-boundary-title {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.pp-boundary-box.is-ok .pp-boundary-title {
-  color: #86efac;
-}
-
-.pp-boundary-box.is-warn .pp-boundary-title {
-  color: #fcd34d;
-}
-
-.pp-boundary-list {
-  margin: 0;
-  padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.pp-boundary-list li {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #e2e8f0;
-  margin: 0;
-}
-
-.pp-inline-code {
-  display: inline-block;
-  padding: 1px 5px;
-  margin: 0 1px;
-  border-radius: 4px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.9em;
-  font-weight: 600;
-  color: #fde68a;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-}
-
-@media (max-width: 820px) {
-  .pp-ref-selector {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pp-seg-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pp-boundary-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .pp-ref-card {
-    padding: 14px 12px;
-  }
-
-  .pp-ref-stage {
-    padding: 12px;
-  }
-
-  .pp-ref-selector {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .pp-ref-btn {
-    padding: 8px;
-  }
-
-  .pp-ref-btn-code {
-    font-size: 12px;
-  }
-
-  .pp-seg-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-</style>

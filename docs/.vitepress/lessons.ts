@@ -1,3 +1,5 @@
+import {patekViews,patekFront} from './patekViews'
+import type {Lesson} from './theme/components/comparisons'
 // Each label matches one captioned photograph, in the order used in the source article.
 type Guide = [string, string, string]
 const basics: Record<string, Guide> = {
@@ -113,8 +115,8 @@ const brands: Record<string, Record<string, string>> = {
   'patek-philippe': {
     index: '机芯印记|鹦鹉螺|手雷|Cubitus|世界时|万年历',
     materials: '精钢|铂金标记|玫瑰金|白金|钢金链带|双色表壳',
-    craftsmanship: '表壳修饰|大明火珐琅|掐丝珐琅|机芯修饰',
-    clasps: '翻盖安全扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
+    craftsmanship: '表壳修饰|巴黎钉纹|大明火珐琅|掐丝珐琅|机芯修饰',
+    clasps: '翻盖安全扣|5740 过渡扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
     'reference-guide': '6119G|5726A|5726/1A|5270/1R|5268/200R|5711/1300A',
     'warranty-evolution': '早期证书|日内瓦印记时期|现代证书|档案摘录'
   },
@@ -226,7 +228,7 @@ const groups: Record<string, Guide> = {
   ],
   'nautilus-5711-5811-5810': [
     '三款鹦鹉螺',
-    '先观察秒针和日期窗，再把两张背面图放在一起看摆陀。',
+    '先观察秒针和日期窗，再切到背透摆陀对照。',
     '5810 正面|5810 背面|5711 正面|5811 正面|5811 背面'
   ],
   'nautilus-5726-5740': [
@@ -322,9 +324,10 @@ export function makeLesson(path: string, src: string) {
     ])
   const names = labels.split('|')
   if (names.length !== photos.length) throw new Error(path + ' 的对照图与标签数量不一致')
-  const items = photos.map(([caption, file], i) => {
+  const items:Lesson["items"] = photos.map(([caption, file], i) => {
     const [model, ...extra] = caption.split(/[，。；]/)
     return [names[i], model, file, extra.filter(Boolean).join('，'), 50, 50, 1.8]
   })
-  return { title, note, items, folder: '', gmt: key === 'gmt-master-ii-six-models-matrix' }
+  const views=brand==='patek-philippe'?patekViews(key,items):undefined
+  return { title, note, items, views, front:views?patekFront(key):undefined, folder: '', gmt: key === 'gmt-master-ii-six-models-matrix' }
 }

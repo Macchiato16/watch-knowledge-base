@@ -43,6 +43,11 @@
 
 ### 2. 第二阶段（2018–2021 过渡）：去外翻盖双按扣与早期摩擦微调
 
+![5740/1G 过渡代折叠扣展开，扣座两侧可见释放按键](/images/brands/patek-philippe/study/5740-clasp.jpg)
+
+*图：2018 年 5740/1G 的折叠扣。先找上下两枚按键，再看左右两组折叠臂。图片来自 [Watch Collecting Lifestyle](https://www.watchcollectinglifestyle.com/home/patek-philippe-nautilus-perpetual-calendar-ref-57401g-001-hands-on-review)。*
+
+
 2018 年，百达翡丽在白金万年历鹦鹉螺 `5740/1G` 上率先砍掉了沿用四十余年的外置翻盖，首次在鹦鹉螺链带上启用专利“**四独立锁扣（Four Independent Catches）**”双侧按压式蝴蝶扣（但此时尚无长度微调机构）。随后自 2019 年起，女装鹦鹉螺 `7118` 系列率先在双按蝴蝶扣内加入**双侧直拉摩擦式 `2 + 2 = 4 mm` 延展结构**，为男款终极表扣的诞生完成了技术铺路。
 
 ### 3. 第三阶段（2022 年 10 月至今终极形态）：四独立锁扣 + 可锁式 4 mm 微调系统
