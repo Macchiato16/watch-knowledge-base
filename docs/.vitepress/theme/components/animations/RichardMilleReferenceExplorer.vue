@@ -251,6 +251,51 @@ const referenceCases: RmReferenceCase[] = [
     ]
   },
   {
+    id: 'rm-61-01-ca-tzp',
+    ref: 'RM 61-01 CA-TZP',
+    series: '61 系列 · 布雷克非对称手动',
+    tag: '非对称壳 + 碳陶双材',
+    subtitle: '两段式编号无前导零：CA 碳纤中壳 + TZP 黑陶瓷前后圈（实表底盖实刻 RM61-01 CA-TZP）',
+    segments: [
+      {
+        kind: 'prefix',
+        code: 'RM',
+        label: '① 品牌前缀',
+        meaning: 'Richard Mille 官方前缀（实表底盖常省空格刻作 `RM61-01`）'
+      },
+      {
+        kind: 'family',
+        code: '61',
+        label: '② 家族编号',
+        meaning: '约翰·布雷克非对称运动手动平台（承袭 `RM 59-01` 陀飞轮非对称人体工学，无 `RM 61-02`）'
+      },
+      {
+        kind: 'generation',
+        code: '-01',
+        label: '③ 代际细分段',
+        meaning: '61 家族唯一正代主编号（2014 年首发至 2020 年终章版均沿用 `RM 61-01`）'
+      },
+      {
+        kind: 'suffix',
+        code: 'CA-TZP',
+        label: '④ 材质/功能码',
+        meaning: '`CA`（NTPT® 碳纤维中层表壳）+ `TZP`（TZP-N 哑光黑陶瓷前圈与底盖）双材质组合'
+      }
+    ],
+    decodable: [
+      '锁定 61 家族非对称拉伸酒桶壳（2–5 点位外延 + 巨型表冠护肩）与双道横跨式悬浮前桥板',
+      '双材质码 `CA-TZP` 明确区分于 2020 年全复合 TPT 终章版（`Quartz TPT® + Carbon TPT®`，无金属包边护肩）',
+      '搭载 Cal. RMUL2 手动上链全镂空机芯（55 小时双发条盒、50 米防水、抗冲击超 5,000 g）',
+      '两段式写作 `RM 61-01` 绝不加前导零，且官方不存在 `RM 61-02`'
+    ],
+    requiresLookup: [
+      '前桥板、内圈与胶带的具体配色版本：同为 `CA-TZP` 材质码，涵盖 2014 牙买加绿黄标准版、Monochrome 黑白 50 枚限量、All Black 100 枚及 All Grey 150 枚限量，二级市场行情差异显著',
+      '是否为专卖店限量版及对应限量编号（须核对原厂保卡与底盖独立编号）',
+      '原装非对称异形胶带（底面压印 `59-01M` 等专用模号）与原厂五级钛表扣是否齐全',
+      'TZP-N 黑陶瓷螺丝孔边有无微崩角及护肩金属包边磕伤情况'
+    ]
+  },
+  {
     id: 'rm-65-01-ca',
     ref: 'RM 65-01 CA',
     series: '65 系列 · 自动双秒追针',
@@ -456,10 +501,10 @@ function parseInlineCode(text: string): Array<{ isCode: boolean; text: string }>
     <div class="rm-ref-header">
       <div class="rm-ref-title-wrap">
         <span class="rm-ref-badge">真实型号分段拆解台</span>
-        <h4 class="rm-ref-heading">9 个代表性理查米尔型号编码实战剖析</h4>
+        <h4 class="rm-ref-heading">10 个代表性理查米尔型号编码实战剖析</h4>
       </div>
       <p class="rm-ref-note">
-        覆盖七大教学分组（07 / 11 / 35 / 55 / 65 / 67 / 72）与两代语法演进。点击切换真实型号，对比「单凭编码可读」与「必须核对保卡/实物」的严格边界。
+        覆盖八大教学分组（07 / 11 / 35 / 55 / 61 / 65 / 67 / 72）与两代语法演进。点击切换真实型号，对比「单凭编码可读」与「必须核对保卡/实物」的严格边界。
       </p>
     </div>
 

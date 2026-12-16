@@ -94,8 +94,8 @@ const comparisonGuides: ComparisonGuide[] = [
     href: '/brands/richard-mille/comparisons/67-rm-67-01-vs-67-02'
   },
   {
-    title: '无侧键镂空三针对比：RM 055 vs 35-01 / 35-02',
-    refs: ['RM 055', 'RM 35-01', 'RM 35-02'],
+    title: '无侧键镂空三针对比：RM 055 vs 61-01 vs 35-01 / 35-02',
+    refs: ['RM 055', 'RM 61-01', 'RM 35-01', 'RM 35-02'],
     href: '/brands/richard-mille/comparisons/skeleton-rm-055-vs-35-series'
   },
   {
@@ -240,8 +240,23 @@ const watchCatalog: WatchAnchorCard[] = [
     anchor:
       '正面 12 颗花键螺丝（经典为 ATZ 纯白喷砂陶瓷前圈 + 白胶高压包覆五级钛中壳与底盖），无任何侧键；机芯大幅内收悬空透肤、无数字无铭牌，黑色碳纤维上法兰配 12 颗夜光点与红尖秒针，RMUL2 手动极简透底。',
     confusion:
-      '与 35-01/35-02 同为无侧键、无阿拉伯数字的纯大三针，但 RM 055 机芯大幅内收悬空可透视手腕皮肤且无 9 点 RAFA 铭牌，背面透底无摆陀。',
+      '与 61-01 / 35-01 / 35-02 同为 12 螺丝无侧键、无小时数字纯大三针：RM 055 为对称壳无巨型护肩无横跨前桥板且透底无摆陀（RM 61-01 非对称壳+巨型护肩+双道前桥板；35-01/02 满铺不透肤且带 9 点 RAFA 铭牌）。',
     href: '/brands/richard-mille/55/rm-055'
+  },
+
+  // 61 系列（1款）
+  {
+    ref: 'RM 61-01',
+    title: '约翰·布雷克非对称运动手动款（“小野兽”）',
+    series: '61 布雷克非对称',
+    screws: ['12-screws'],
+    sidePusher: 'no-pusher',
+    dialLayout: 'three-hand-no-date',
+    anchor:
+      '正面 12 颗花键螺丝、无侧键、无小时数字与日历，但表壳在 2–5 点位显著向右非对称拉伸并配巨型双翼表冠护肩；盘面横跨两道“野兽之爪”彩色/黑白悬浮前桥板，搭载与 055 同源的 RMUL2 手动透底机芯（50m / >5,000g）。',
+    confusion:
+      '同芯 RM 055 为对称壳无巨型护肩无横跨前桥板；兄长 RM 59-01 为 4 爪半透明绿壳陀飞轮；注意区分 2014 TZP-N 绿黄款、Monochrome 50 枚黑白款与 2020 终章 150 枚 Quartz/Carbon TPT 款（无金属包边护肩）。',
+    href: '/brands/richard-mille/61/rm-61-01'
   },
 
   // 65 系列（1款）
@@ -394,7 +409,7 @@ function resetFilters() {
           <span class="rm-vi-badge">看图识表 · 视觉锚点定位器</span>
           <span class="rm-vi-count">当前匹配 {{ filteredWatches.length }} / {{ watchCatalog.length }} 款</span>
         </div>
-        <h3 class="rm-vi-title">理查米尔 14 款核心型号三步视觉漏斗</h3>
+        <h3 class="rm-vi-title">理查米尔 15 款核心型号三步视觉漏斗</h3>
         <p class="rm-vi-subtitle">
           收到无型号腕表照片时，按「正面花键螺丝颗数 → 壳侧按键分布 → 盘面功能与镂空形态」依次点选，3 秒锁定目标型号与防错价警示。
         </p>
@@ -541,12 +556,12 @@ function resetFilters() {
     </div>
 
     <div v-else class="rm-vi-empty">
-      <p class="rm-vi-empty-title">当前特征组合在理查米尔 14 款核心型号中无匹配</p>
+      <p class="rm-vi-empty-title">当前特征组合在理查米尔 15 款核心型号中无匹配</p>
       <p class="rm-vi-empty-desc">
-        请检查是否误选了跨阵营特征（如 8 颗花键螺丝与飞返计时按键组合），或点击下方按钮恢复全部 14 款。
+        请检查是否误选了跨阵营特征（如 8 颗花键螺丝与飞返计时按键组合），或点击下方按钮恢复全部 15 款。
       </p>
       <button type="button" class="rm-vi-empty-btn" @click="resetFilters">
-        查看全部 14 款型号
+        查看全部 15 款型号
       </button>
     </div>
   </div>
