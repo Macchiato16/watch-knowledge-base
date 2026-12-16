@@ -55,7 +55,7 @@
 @media (min-width: 768px) {
   /* Give galleries and tables the available width while keeping paragraphs short. */
   .study-layout .VPDoc.has-aside .content-container { max-width: 1100px }
-  .study-layout .vp-doc > div > :not(.study-table, .visual),
+  .study-layout .vp-doc > div > :not(.study-table, .visual, .material-room),
   .study-layout .VPDocFooter { max-width: 732px; margin-inline: auto }
   .study-layout .vp-doc > div > hr:has(+ h2) { display: none }
   .study-layout .vp-doc h2 { line-height: 1.5 }

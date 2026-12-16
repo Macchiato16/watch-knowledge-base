@@ -38,7 +38,7 @@ function highlight(event: Event) {
 
 <template>
   <StudyPanel class="study-table" :title="labels[0] + '对照表'" v-slot="{ expanded, expand }">
-    <div class="study-body" :class="{ cards: !full, expanded, simple: labels.length===2 }" :style="columns" @click="highlight">
+    <div class="study-body" :class="{ cards: !full, expanded, simple: labels.length===2, 'dimension-rows': dimensionRows }" :style="columns" @click="highlight">
       <div class="study-bar">
         <div class="study-tools">
           <button :aria-pressed="!full" @click="preference = false">分组阅读</button>
@@ -77,7 +77,8 @@ function highlight(event: Event) {
   .vp-doc .study-table :is(th,td) { font-size: inherit; white-space: normal; overflow-wrap: anywhere }
   .vp-doc .study-table td code { font-size: .95em }
   .vp-doc .study-body:not(.cards) :is(td,th):first-child {
-    position: sticky; left: 0; background: var(--vp-c-bg-soft); min-width: 102px; max-width: 120px; box-shadow: 1px 0 var(--vp-c-divider)
+    position: sticky; left: 0; background: var(--vp-c-bg-soft); min-width: 102px; max-width: 120px; box-shadow: 1px 0 var(--vp-c-divider);
+    white-space: normal; overflow-wrap: anywhere; text-wrap: balance
   }
 
   .vp-doc .study-body:not(.cards) .marked td { background: var(--vp-c-brand-soft) }
@@ -113,6 +114,9 @@ function highlight(event: Event) {
   }
   .vp-doc .study-body.expanded:not(.cards) .study-scroll { max-height: calc(90vh - 160px) }
   .vp-doc .study-body:not(.cards) :is(td,th) { border-width: 0 1px 1px 0; padding: 12px 14px; min-width: 138px; line-height: 1.7 }
+  .vp-doc .study-body.dimension-rows:not(.cards) :is(td,th):first-child {
+    width: calc(7em + 32px); min-width: calc(7em + 32px); max-width: none
+  }
   .vp-doc .study-body:not(.cards) th { position: sticky; top: 0; z-index: 2; background: var(--vp-c-bg-soft) }
   .vp-doc .study-body:not(.cards) :is(th,td):last-child { border-right: 0 }
   .vp-doc .study-body:not(.cards) tbody tr:last-child td { border-bottom: 0 }

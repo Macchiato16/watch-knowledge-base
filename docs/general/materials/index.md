@@ -23,8 +23,6 @@ import MaterialComparisonChart from '../../.vitepress/theme/components/animation
 
 本模块采用 **“1 篇总览对比 + 6 篇单材质专章”** 的结构。建议先通过本页建立横向坐标，再按需深入各材质专章：
 
-<VisualCompare lesson="materials" />
-
 | 材质 | 所属阵营 | 一句话核心印象 | 深入专章 |
 | --- | --- | --- | --- |
 | **精钢** | 现代工业金属 | 运动表原教旨基石，日常耐造无负担，热门款硬通货 | [精钢专章](/general/materials/steel) |
@@ -38,7 +36,7 @@ import MaterialComparisonChart from '../../.vitepress/theme/components/animation
 
 ## 二、六大材质多维交互对比台与物理性质总表
 
-点击下方交互对比台，可在 **「单维度横向 PK」** 与 **「双材质正面对决（A vs B）」** 之间切换，直观比较六种材质的客观参数与消费心理标签。
+先选两种材质对照实拍，再到「实验」里比较同体积重量、光泽与损伤。第一次学习，建议从 **白金与铂金**、**精钢与陶瓷** 这两组开始。
 
 <ClientOnly>
   <MaterialComparisonChart />
