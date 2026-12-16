@@ -1,12 +1,15 @@
 import type * as THREEType from 'three'
 import { CASE_OVERALL_SUBPARTS, type PartId } from './partsData'
 
+export type CrownAction = 'wind' | 'time'
 export type PhysicalPartId = Exclude<PartId, 'case-overall'>
 
 const SHELL_PARTS: Set<PhysicalPartId> = new Set([
   'crystal',
   'mid-case',
   'lugs',
+  'spring-bar',
+  'bezel',
   'case-back',
   'strap',
   'clasp'
@@ -22,12 +25,13 @@ interface BaseMatState {
 
 export interface WatchTeachingModel {
   root: THREEType.Group
+  anchors: Record<PhysicalPartId, THREEType.Object3D>
+  spinRotor: (amount: number) => void
+  moveCrown: (action: CrownAction, turn: number, lift: number) => void
+  isolate: (part: PartId | null, macro: boolean) => void
+  section: (active: boolean) => void
   getRaycastTargets: () => THREEType.Object3D[]
-  setState: (opts: {
-    explode: number
-    shellGhost: number
-    selectedPart: PartId | null
-  }) => void
+  setState: (opts: { explode: number; shellGhost: number; selectedPart: PartId | null }) => void
   stepAnimation: (dt: number, advanceMechanism: boolean) => boolean
   resetAnimationPose: () => void
   dispose: () => void
@@ -55,7 +59,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     return mat
   }
 
-  // 共享的高亮轮廓线材质（随呼吸脉冲动态调节不透明度，使选中部件边缘一目了然）
+  // 共享高亮线材质，静止时不需要重绘
   const sharedEdgeMat = new THREE.LineBasicMaterial({
     color: 0xa5f3fc,
     transparent: true,
@@ -64,13 +68,10 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   })
   materials.push(sharedEdgeMat)
 
-  const registerMesh = (
-    partId: PhysicalPartId,
-    mesh: THREEType.Mesh,
-    isHitProxy = false
-  ): THREEType.Mesh => {
+  const registerMesh = (partId: PhysicalPartId, mesh: THREEType.Mesh, isHitProxy = false): THREEType.Mesh => {
     mesh.userData.partId = partId
     mesh.userData.isHitProxy = isHitProxy
+    if (isHitProxy) materials.push(mesh.material as THREEType.Material)
     if (!isHitProxy) {
       const mat = mesh.material as THREEType.MeshStandardMaterial
       const baseState: BaseMatState = {
@@ -109,7 +110,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
 
   const steelBrushedMat = () =>
     createPartMat({
-      color: 0xd4dce6,
+      color: 0x9eacbc,
       metalness: 0.82,
       roughness: 0.26
     })
@@ -131,28 +132,46 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     new THREE.Vector2(1.53, -0.18),
     new THREE.Vector2(1.55, 0.0),
     new THREE.Vector2(1.52, 0.17),
-    new THREE.Vector2(1.42, 0.29),
-    new THREE.Vector2(1.19, 0.3),
+    new THREE.Vector2(1.46, 0.19),
     new THREE.Vector2(1.19, 0.2),
     new THREE.Vector2(1.23, 0.18),
     new THREE.Vector2(1.23, -0.2),
     new THREE.Vector2(1.21, -0.27)
   ]
-  const midCaseBody = new THREE.Mesh(
-    trackGeo(new THREE.LatheGeometry(caseProfile, 64)),
-    steelBrushedMat()
-  )
+  const midCaseBody = new THREE.Mesh(trackGeo(new THREE.LatheGeometry(caseProfile, 64)), steelBrushedMat())
   registerMesh('mid-case', midCaseBody)
   midCaseGroup.add(midCaseBody)
 
-  const bezelHighlight = new THREE.Mesh(
-    trackGeo(new THREE.TorusGeometry(1.31, 0.032, 16, 64)),
-    steelPolishedMat()
-  )
-  bezelHighlight.rotation.x = Math.PI / 2
-  bezelHighlight.position.y = 0.285
-  registerMesh('mid-case', bezelHighlight)
-  midCaseGroup.add(bezelHighlight)
+  // Separate polished and satin bevels create distinct reflections around the case.
+  for (const [r, y, radius] of [
+    [1.51, 0.178, 0.015],
+    [1.532, -0.156, 0.012]
+  ]) {
+    const bevel = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(r, radius, 8, 96)), steelPolishedMat())
+    bevel.rotation.x = Math.PI / 2
+    bevel.position.y = y
+    midCaseGroup.add(registerMesh('mid-case', bevel))
+  }
+  // A separate annular seat and polished bevel leave the crystal aperture open.
+  const bezelGroup = initPartGroup('bezel')
+  const bezelProfile = [
+    [1.185, 0.194],
+    [1.46, 0.194],
+    [1.472, 0.216],
+    [1.41, 0.283],
+    [1.35, 0.315],
+    [1.227, 0.315],
+    [1.205, 0.286],
+    [1.205, 0.246],
+    [1.185, 0.246],
+    [1.185, 0.194]
+  ].map(([r, y]) => new THREE.Vector2(r, y))
+  const ring = new THREE.Mesh(trackGeo(new THREE.LatheGeometry(bezelProfile, 96)), steelPolishedMat())
+  bezelGroup.add(registerMesh('bezel', ring))
+  const satin = new THREE.Mesh(trackGeo(new THREE.RingGeometry(1.244, 1.338, 96)), steelBrushedMat())
+  satin.rotation.x = -Math.PI / 2
+  satin.position.y = 0.32
+  bezelGroup.add(registerMesh('bezel', satin))
 
   const crownTube = new THREE.Mesh(
     trackGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.2, 24)),
@@ -216,10 +235,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
       pairFrame.add(lugHolePin)
 
       // 手机端表耳独立点击热区
-      const lugHit = new THREE.Mesh(
-        lugHitGeo,
-        new THREE.MeshBasicMaterial({ visible: false })
-      )
+      const lugHit = new THREE.Mesh(lugHitGeo, new THREE.MeshBasicMaterial({ visible: false }))
       lugHit.position.set(x, -0.01, 1.68)
       registerMesh('lugs', lugHit, true)
       pairFrame.add(lugHit)
@@ -250,7 +266,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
       metalness: 0.08,
       roughness: 0.06,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.095,
       depthWrite: false
     })
   )
@@ -293,10 +309,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   const notchGeo = trackGeo(new THREE.BoxGeometry(0.11, 0.05, 0.07))
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2
-    const notch = new THREE.Mesh(
-      notchGeo,
-      createPartMat({ color: 0x64748b, metalness: 0.7, roughness: 0.4 })
-    )
+    const notch = new THREE.Mesh(notchGeo, createPartMat({ color: 0x64748b, metalness: 0.7, roughness: 0.4 }))
     notch.position.set(Math.cos(angle) * 1.32, -0.062, Math.sin(angle) * 1.32)
     notch.rotation.y = -angle
     registerMesh('case-back', notch)
@@ -322,6 +335,8 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   // 5. 表冠 (crown)：防滑坑纹旋钮 + 内部上链把芯（柄轴）
   // =========================================================================
   const crownGroup = initPartGroup('crown')
+  const grip = new THREE.Group()
+  crownGroup.add(grip)
   const crownHead = new THREE.Mesh(
     trackGeo(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 32)),
     steelPolishedMat()
@@ -329,7 +344,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   crownHead.rotation.z = Math.PI / 2
   crownHead.position.x = 0.14
   registerMesh('crown', crownHead)
-  crownGroup.add(crownHead)
+  grip.add(crownHead)
 
   const crownCap = new THREE.Mesh(
     trackGeo(new THREE.CylinderGeometry(0.19, 0.23, 0.045, 32)),
@@ -338,19 +353,32 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   crownCap.rotation.z = -Math.PI / 2
   crownCap.position.x = 0.265
   registerMesh('crown', crownCap)
-  crownGroup.add(crownCap)
+  grip.add(crownCap)
 
   const ridgeGeo = trackGeo(new THREE.BoxGeometry(0.205, 0.024, 0.024))
   const ridgeMat = steelBrushedMat()
-  for (let i = 0; i < 18; i++) {
-    const a = (i / 18) * Math.PI * 2
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2
     const ridge = new THREE.Mesh(ridgeGeo, ridgeMat)
     ridge.position.set(0.14, Math.cos(a) * 0.242, Math.sin(a) * 0.242)
-    ridge.rotation.x = -a
+    ridge.rotation.x = a
     registerMesh('crown', ridge)
-    crownGroup.add(ridge)
+    grip.add(ridge)
   }
 
+  const witness = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(0.006, 0.025, 0.146)),
+    createPartMat({ color: 0x103552, metalness: 0.4, roughness: 0.4 })
+  )
+  witness.position.set(0.29, 0, 0.08)
+  grip.add(registerMesh('crown', witness))
+  // A contrasting flute makes rotation legible from the dial side, too.
+  const indexMark = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(0.21, 0.013, 0.035)),
+    createPartMat({ color: 0x12324d, metalness: 0.24, roughness: 0.35 })
+  )
+  indexMark.position.set(0.14, 0.255, 0)
+  grip.add(registerMesh('crown', indexMark))
   const windingStem = new THREE.Mesh(
     trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.62, 16)),
     createPartMat({ color: 0x94a3b8, metalness: 0.85, roughness: 0.22 })
@@ -366,7 +394,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   )
   crownHitProxy.position.x = 0.12
   registerMesh('crown', crownHitProxy, true)
-  crownGroup.add(crownHitProxy)
+  grip.add(crownHitProxy)
 
   // =========================================================================
   // 6. 表带 (strap)：上下两端弧形多节渐变表带 + 生耳栓 + 活动游环（表扣已独立拆分）
@@ -389,16 +417,44 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
       roughness: 0.45
     })
 
-  const buildStrapHalf = (targetGroup: THREEType.Group, zDir: 1 | -1, isTopShortEnd: boolean) => {
-    const springBar = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.045, 0.045, 1.7, 16)),
-      steelPolishedMat()
+  // Keep the spring bars separate from the strap so the tips can retract
+  // before the end links move away from the lug holes.
+  const bars = initPartGroup('spring-bar')
+  const tips: { tip: THREEType.Group; sign: number }[] = []
+  function makeBar() {
+    const bar = new THREE.Group()
+    bars.add(bar)
+    function shaft(parent: THREEType.Group, x: number, r: number, length: number, polished: boolean) {
+      const mesh = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(r, r, length, 24)),
+        polished ? steelPolishedMat() : steelBrushedMat()
+      )
+      mesh.rotation.z = Math.PI / 2
+      mesh.position.x = x
+      parent.add(registerMesh('spring-bar', mesh))
+    }
+    shaft(bar, 0, 0.055, 1.22, false)
+    for (const sign of [-1, 1]) {
+      const tip = new THREE.Group()
+      bar.add(tip)
+      tips.push({ tip, sign })
+      shaft(tip, 0, 0.036, 0.21, true)
+      shaft(tip, sign * 0.076, 0.056, 0.026, false)
+      shaft(tip, sign * 0.032, 0.056, 0.022, true)
+      shaft(tip, sign * 0.145, 0.022, 0.12, true)
+    }
+    const hit = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.115, 0.115, 1.64, 12)),
+      new THREE.MeshBasicMaterial({ visible: false })
     )
-    springBar.rotation.z = Math.PI / 2
-    springBar.position.set(0, -0.02, zDir * 1.72)
-    registerMesh('strap', springBar)
-    targetGroup.add(springBar)
+    hit.rotation.z = Math.PI / 2
+    bar.add(registerMesh('spring-bar', hit, true))
+    return { bar, hit }
+  }
+  const upperBar = makeBar(),
+    lowerBar = makeBar()
 
+  const buildStrapHalf = (targetGroup: THREEType.Group, zDir: 1 | -1, isTopShortEnd: boolean) => {
     const segments = [
       { w: 1.48, len: 0.42, thick: 0.16, y: -0.03, zOff: 1.9, tilt: 0.08 },
       { w: 1.38, len: 0.46, thick: 0.145, y: -0.1, zOff: 2.33, tilt: 0.2 },
@@ -440,10 +496,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
 
     // 12点方向表带游环（Keeper loop）
     if (isTopShortEnd) {
-      const keeper = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(1.34, 0.22, 0.16)),
-        strapAccentMat()
-      )
+      const keeper = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(1.34, 0.22, 0.16)), strapAccentMat())
       keeper.position.set(0, -0.31, zDir * 2.98)
       keeper.rotation.x = zDir * 0.38
       registerMesh('strap', keeper)
@@ -499,10 +552,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   registerMesh('clasp', pinCollar)
   claspLocalFrame.add(pinCollar)
 
-  const bucklePin = new THREE.Mesh(
-    trackGeo(new THREE.BoxGeometry(0.085, 0.045, 0.64)),
-    steelPolishedMat()
-  )
+  const bucklePin = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.085, 0.045, 0.64)), steelPolishedMat())
   bucklePin.position.set(0, 0.055, -0.3)
   bucklePin.rotation.x = 0.09
   registerMesh('clasp', bucklePin)
@@ -569,7 +619,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   )
   const mainplate = new THREE.Mesh(mainplateGeo, plateMat())
   mainplate.rotation.x = -Math.PI / 2
-  mainplate.position.y = -0.045
+  mainplate.position.y = -0.066
   registerMesh('movement', mainplate)
   movementGroup.add(mainplate)
 
@@ -577,57 +627,77 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     trackGeo(new THREE.CylinderGeometry(0.42, 0.42, 0.13, 36)),
     createPartMat({ color: 0xcbd5e1, metalness: 0.82, roughness: 0.25 })
   )
-  barrel.position.set(0.36, 0.01, -0.36)
+  barrel.position.set(0.54, -0.025, -0.46)
   registerMesh('movement', barrel)
   movementGroup.add(barrel)
 
+  // Ratchet and bearing details remain visible when the dial lifts off.
+  const ratchet = new THREE.Group()
+  ratchet.position.set(0.54, 0.05, -0.46)
+  movementGroup.add(ratchet)
+  for (const r of [0.145, 0.29, 0.37]) {
+    const edge = new THREE.Mesh(
+      trackGeo(new THREE.TorusGeometry(r, 0.009, 6, 64)),
+      r < 0.3 ? steelPolishedMat() : brassGearMat()
+    )
+    edge.rotation.x = -Math.PI / 2
+    ratchet.add(registerMesh('movement', edge))
+  }
+  for (let i = 0; i < 6; i++) {
+    const cut = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.105, 0.012, 0.029)), bluedScrewMat())
+    cut.geometry.translate(0.214, 0, 0)
+    cut.rotation.y = (i * Math.PI) / 3
+    ratchet.add(registerMesh('movement', cut))
+  }
   const gearMeshes: Array<{ mesh: THREEType.Group; speed: number }> = []
   const createSpokedGear = (radius: number, teethCount: number) => {
     const g = new THREE.Group()
+    // Cut the teeth and the web from one brass blank per wheel.
+    const shape = new THREE.Shape()
+    for (let i = 0; i < teethCount * 4; i++) {
+      const angle = (i * Math.PI) / (2 * teethCount)
+      const r = radius + (i % 4 < 2 ? 0.019 : -0.019)
+      const x = r * Math.cos(angle),
+        y = r * Math.sin(angle)
+      if (i === 0) shape.moveTo(x, y)
+      else shape.lineTo(x, y)
+    }
+    shape.closePath()
+    const hole = new THREE.Path()
+    hole.absarc(0, 0, radius - 0.049, 0, Math.PI * 2, true)
+    shape.holes.push(hole)
     const rim = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(radius, 0.022, 10, 36)),
+      trackGeo(new THREE.ExtrudeGeometry(shape, { depth: 0.016, bevelEnabled: false })),
       brassGearMat()
     )
-    rim.rotation.x = Math.PI / 2
-    registerMesh('movement', rim)
-    g.add(rim)
-
-    for (let s = 0; s < 4; s++) {
+    rim.rotation.x = -Math.PI / 2
+    rim.position.y = -0.008
+    g.add(registerMesh('movement', rim))
+    for (let i = 0; i < 3; i++) {
       const spoke = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(radius * 1.9, 0.018, 0.028)),
+        trackGeo(new THREE.BoxGeometry(2 * radius - 0.085, 0.014, 0.021)),
         brassGearMat()
       )
-      spoke.rotation.y = (s / 4) * Math.PI
-      registerMesh('movement', spoke)
-      g.add(spoke)
-    }
-
-    const toothGeo = trackGeo(new THREE.BoxGeometry(0.036, 0.022, 0.026))
-    for (let t = 0; t < teethCount; t++) {
-      const a = (t / teethCount) * Math.PI * 2
-      const tooth = new THREE.Mesh(toothGeo, brassGearMat())
-      tooth.position.set(Math.cos(a) * (radius + 0.022), 0, Math.sin(a) * (radius + 0.022))
-      tooth.rotation.y = -a
-      registerMesh('movement', tooth)
-      g.add(tooth)
+      spoke.rotation.y = (i * Math.PI) / 3
+      g.add(registerMesh('movement', spoke))
     }
     return g
   }
 
-  const centerWheel = createSpokedGear(0.28, 18)
-  centerWheel.position.set(0, 0.055, 0)
+  const centerWheel = createSpokedGear(0.28, 20)
+  centerWheel.position.set(0, 0.052, 0)
   movementGroup.add(centerWheel)
   gearMeshes.push({ mesh: centerWheel, speed: 0.35 })
 
-  const thirdWheel = createSpokedGear(0.21, 14)
-  thirdWheel.position.set(-0.46, 0.045, -0.22)
+  const thirdWheel = createSpokedGear(0.196, 14)
+  thirdWheel.position.set(-0.42, 0.052, -0.224)
   movementGroup.add(thirdWheel)
-  gearMeshes.push({ mesh: thirdWheel, speed: -0.55 })
+  gearMeshes.push({ mesh: thirdWheel, speed: (-0.35 * 20) / 14 })
 
-  const fourthWheel = createSpokedGear(0.17, 12)
-  fourthWheel.position.set(0.32, 0.045, 0.42)
+  const fourthWheel = createSpokedGear(0.168, 12)
+  fourthWheel.position.set(-0.76, 0.052, -0.094)
   movementGroup.add(fourthWheel)
-  gearMeshes.push({ mesh: fourthWheel, speed: 0.85 })
+  gearMeshes.push({ mesh: fourthWheel, speed: (0.35 * 20) / 12 })
 
   const upperBridgeShape = new THREE.Shape()
   upperBridgeShape.moveTo(-0.85, 0.08)
@@ -653,92 +723,149 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
 
   const jewelPositions: Array<[number, number]> = [
     [0, 0],
-    [0.36, -0.36],
-    [-0.46, -0.22],
-    [0.32, 0.42]
+    [0.54, -0.46],
+    [-0.42, -0.224],
+    [-0.76, -0.094]
   ]
-  const jewelGeo = trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.16, 16))
+  const jewelGeo = trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.18, 16))
   for (const [jx, jz] of jewelPositions) {
     const jewel = new THREE.Mesh(jewelGeo, rubyMat())
     jewel.position.set(jx, -0.025, jz)
     registerMesh('movement', jewel)
     movementGroup.add(jewel)
+    const setting = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.055, 0.012, 8, 24)), steelPolishedMat())
+    setting.rotation.x = Math.PI / 2
+    setting.position.set(jx, 0.059, jz)
+    movementGroup.add(registerMesh('movement', setting))
   }
 
   const screwPositions: Array<[number, number]> = [
     [-0.68, -0.32],
-    [0.68, -0.18],
-    [0.12, -0.78],
+    [0.9, 0.08],
+    [0.02, -0.85],
     [0.72, 0.45]
   ]
-  const screwGeo = trackGeo(new THREE.CylinderGeometry(0.036, 0.036, 0.15, 14))
+  const screwGeo = trackGeo(new THREE.CylinderGeometry(0.036, 0.036, 0.18, 14))
   for (const [sx, sz] of screwPositions) {
     const screw = new THREE.Mesh(screwGeo, bluedScrewMat())
     screw.position.set(sx, -0.025, sz)
     registerMesh('movement', screw)
     movementGroup.add(screw)
+    const slot = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.064, 0.004, 0.012)), steelPolishedMat())
+    slot.position.y = 0.091
+    slot.rotation.y = sx * 4
+    screw.add(registerMesh('movement', slot))
   }
 
-  const chapterRing = new THREE.Mesh(
-    trackGeo(new THREE.RingGeometry(1.03, 1.17, 64)),
-    createPartMat({
-      color: 0x1e293b,
-      metalness: 0.5,
-      roughness: 0.4,
-      side: THREE.DoubleSide
-    })
+  // A removable sunburst dial, with a printed minute track and applied indexes.
+  const dial = initPartGroup('dial')
+  const hands = initPartGroup('hands')
+  const face = document.createElement('canvas')
+  face.width = face.height = 1024
+  const ctx = face.getContext('2d')!
+  ctx.translate(512, 512)
+  for (let i = 0; i < 4096; i++) {
+    const a = (i * Math.PI) / 2048
+    const l = 23 + 10 * Math.cos(2 * a - 0.95) + 2 * Math.sin(i * 137.5)
+    ctx.fillStyle = 'hsl(205,57%,' + l + '%)'
+    ctx.beginPath()
+    ctx.moveTo(0, 0)
+    ctx.arc(0, 0, 730, a, a + 0.003)
+    ctx.fill()
+  }
+  ctx.strokeStyle = '#d6b881'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.arc(0, 0, 413, 0, Math.PI * 2)
+  ctx.stroke()
+  for (let i = 0; i < 60; i++) {
+    ctx.fillStyle = i % 5 ? '#eff5ff' : '#fcd99c'
+    ctx.fillRect(-2, -498, 4, i % 5 ? 14 : 26)
+    ctx.rotate(Math.PI / 30)
+  }
+  ctx.fillStyle = '#f0ddb7'
+  ctx.textAlign = 'center'
+  ctx.font = '500 29px serif'
+  ctx.fillText('A U T O M A T I C', 0, 226)
+  ctx.font = '48px serif'
+  ctx.fillText('Ⅻ', 0, -338)
+  const faceMap = new THREE.CanvasTexture(face)
+  faceMap.colorSpace = THREE.SRGBColorSpace
+  const faceDisk = new THREE.Mesh(
+    trackGeo(new THREE.RingGeometry(0.046, 1.175, 96)),
+    createPartMat({ map: faceMap, metalness: 0.28, roughness: 0.39, side: THREE.DoubleSide })
   )
-  chapterRing.rotation.x = -Math.PI / 2
-  chapterRing.position.y = 0.095
-  registerMesh('movement', chapterRing)
-  movementGroup.add(chapterRing)
-
-  const markerGeo = trackGeo(new THREE.BoxGeometry(0.032, 0.022, 0.12))
+  faceDisk.rotation.x = -Math.PI / 2
+  faceDisk.position.y = 0.097
+  dial.add(registerMesh('dial', faceDisk))
+  const dialProfile = [
+    [0.046, 0],
+    [1.174, 0],
+    [1.174, 0.024],
+    [0.046, 0.024],
+    [0.046, 0]
+  ].map(([r, y]) => new THREE.Vector2(r, y))
+  const dialBase = new THREE.Mesh(trackGeo(new THREE.LatheGeometry(dialProfile, 96)), steelBrushedMat())
+  dialBase.position.y = 0.068
+  dial.add(registerMesh('dial', dialBase))
+  const markerGeo = trackGeo(new THREE.BoxGeometry(0.043, 0.014, 0.145))
   for (let h = 0; h < 12; h++) {
     const angle = (h / 12) * Math.PI * 2
     if (h === 0) {
       for (const offset of [-0.032, 0.032]) {
         const m12 = new THREE.Mesh(markerGeo, steelPolishedMat())
-        m12.position.set(offset, 0.11, -1.08)
-        registerMesh('movement', m12)
-        movementGroup.add(m12)
+        m12.position.set(offset, 0.106, -1.024)
+        registerMesh('dial', m12)
+        dial.add(m12)
       }
     } else {
       const marker = new THREE.Mesh(markerGeo, steelPolishedMat())
-      marker.position.set(Math.sin(angle) * 1.08, 0.11, -Math.cos(angle) * 1.08)
+      marker.position.set(Math.sin(angle) * 1.024, 0.106, -Math.cos(angle) * 1.024)
       marker.rotation.y = -angle
-      registerMesh('movement', marker)
-      movementGroup.add(marker)
+      registerMesh('dial', marker)
+      dial.add(marker)
     }
   }
 
-  const hourHand = new THREE.Mesh(
-    trackGeo(new THREE.BoxGeometry(0.055, 0.018, 0.62)),
-    steelPolishedMat()
-  )
+  const hourHand = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.055, 0.018, 0.62)), steelPolishedMat())
   hourHand.geometry.translate(0, 0, -0.24)
   hourHand.position.set(0, 0.125, 0)
   hourHand.rotation.y = (Math.PI / 6) * 2
-  registerMesh('movement', hourHand)
-  movementGroup.add(hourHand)
+  registerMesh('hands', hourHand)
+  hands.add(hourHand)
 
-  const minuteHand = new THREE.Mesh(
-    trackGeo(new THREE.BoxGeometry(0.04, 0.018, 0.92)),
-    steelPolishedMat()
-  )
+  const minuteHand = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.04, 0.018, 0.92)), steelPolishedMat())
   minuteHand.geometry.translate(0, 0, -0.38)
   minuteHand.position.set(0, 0.145, 0)
   minuteHand.rotation.y = -(Math.PI / 6) * 2
-  registerMesh('movement', minuteHand)
-  movementGroup.add(minuteHand)
+  registerMesh('hands', minuteHand)
+  hands.add(minuteHand)
 
+  for (const [hand, length] of [
+    [hourHand, 0.39],
+    [minuteHand, 0.61]
+  ] as const) {
+    const lume = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.024, 0.004, length)),
+      createPartMat({ color: 0xfff7cd, roughness: 0.44 })
+    )
+    lume.position.set(0, 0.01, -length / 2 - 0.112)
+    hand.add(registerMesh('hands', lume))
+  }
+  const seconds = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(0.016, 0.008, 1.31)),
+    createPartMat({ color: 0xff7734 })
+  )
+  seconds.geometry.translate(0, 0, -0.4)
+  seconds.position.y = 0.166
+  hands.add(registerMesh('hands', seconds))
   const centerPinion = new THREE.Mesh(
-    trackGeo(new THREE.CylinderGeometry(0.065, 0.065, 0.08, 20)),
+    trackGeo(new THREE.CylinderGeometry(0.059, 0.059, 0.118, 20)),
     brassGearMat()
   )
   centerPinion.position.set(0, 0.13, 0)
-  registerMesh('movement', centerPinion)
-  movementGroup.add(centerPinion)
+  registerMesh('hands', centerPinion)
+  hands.add(centerPinion)
 
   // =========================================================================
   // 9. 摆轮 (balance-wheel)：7点位镂空窗金色往复飞轮 + 砝码钉 + 摆轮夹板
@@ -757,19 +884,13 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
       roughness: 0.18
     })
 
-  const balanceRim = new THREE.Mesh(
-    trackGeo(new THREE.TorusGeometry(0.31, 0.032, 16, 48)),
-    goldBalanceMat()
-  )
+  const balanceRim = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.31, 0.032, 16, 48)), goldBalanceMat())
   balanceRim.rotation.x = Math.PI / 2
   registerMesh('balance-wheel', balanceRim)
   balanceSpinGroup.add(balanceRim)
 
   for (let i = 0; i < 3; i++) {
-    const spoke = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.3, 0.02, 0.03)),
-      goldBalanceMat()
-    )
+    const spoke = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.3, 0.02, 0.03)), goldBalanceMat())
     spoke.geometry.translate(0.15, 0, 0)
     spoke.rotation.y = (i / 3) * Math.PI * 2
     registerMesh('balance-wheel', spoke)
@@ -797,10 +918,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   const balanceBridgeGroup = new THREE.Group()
   balanceGroup.add(balanceBridgeGroup)
 
-  const balanceBridge = new THREE.Mesh(
-    trackGeo(new THREE.BoxGeometry(0.46, 0.032, 0.11)),
-    bridgeMat()
-  )
+  const balanceBridge = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.46, 0.032, 0.11)), bridgeMat())
   balanceBridge.position.set(-0.18, -0.072, 0.12)
   balanceBridge.rotation.y = 0.55
   registerMesh('balance-wheel', balanceBridge)
@@ -864,10 +982,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   hairspringGroup.add(collet)
 
   // 外桩向下延伸锚入摆轮夹板内侧（装配态游丝 y=-0.044，外桩跨 [-0.081, -0.035]，夹板跨 [-0.098, -0.066]）
-  const stud = new THREE.Mesh(
-    trackGeo(new THREE.BoxGeometry(0.042, 0.046, 0.042)),
-    hairspringMat()
-  )
+  const stud = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.042, 0.046, 0.042)), hairspringMat())
   const lastPt = spiralPoints[spiralPoints.length - 1]
   stud.position.set(lastPt.x, -0.014, lastPt.z)
   stud.rotation.y = 0.55
@@ -977,7 +1092,57 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   let currentShellGhost = 0
   let currentSelected: PartId | null = null
   let animElapsed = 0
-  let pulseElapsed = 0
+  let adjustment = 0
+  let rotorVelocity = 0
+  const baseCoil = hairspringTube.geometry.attributes.position.array.slice()
+  function spinRotor(amount: number) {
+    rotorVelocity = THREE.MathUtils.clamp(rotorVelocity + amount, -9, 9)
+  }
+  // turn is the increment since the last frame, in fractions of one operation.
+  function moveCrown(action: CrownAction, turn: number, lift: number) {
+    grip.position.x = 0.18 * lift
+    windingStem.position.x = -0.26 + grip.position.x
+    const rotation = turn * (action === 'wind' ? Math.PI * 1.5 : Math.PI)
+    crownGroup.rotation.x += rotation
+    if (action === 'time') adjustment += turn * 600
+    else ratchet.rotation.y += rotation / 4
+  }
+  const isolate: WatchTeachingModel['isolate'] = (id, macro) => {
+    rotorSpinGroup.visible = !macro
+    balanceBridgeGroup.visible = !macro
+    for (const [part, group] of partGroups)
+      group.visible = !id || id === part || (id === 'case-overall' && CASE_OVERALL_SUBPARTS.includes(part))
+  }
+  const cuttingPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)
+  const section: WatchTeachingModel['section'] = (active) => {
+    for (const mat of materials) {
+      mat.clippingPlanes = active ? [cuttingPlane] : null
+      mat.needsUpdate = true
+    }
+  }
+  function anchor(parent: THREEType.Object3D, x: number, y: number, z: number) {
+    const point = new THREE.Object3D()
+    point.position.set(x, y, z)
+    parent.add(point)
+    return point
+  }
+  const anchors = {
+    'mid-case': anchor(midCaseGroup, -1.48, 0.12, 0.22),
+    bezel: anchor(bezelGroup, -1.19, 0.32, -0.54),
+    'spring-bar': anchor(lowerBar.bar, 0, 0.05, 0),
+    dial: anchor(dial, -0.58, 0.098, 0.47),
+    hands: anchor(minuteHand, 0, 0.015, -0.56),
+    crystal: anchor(crystalGroup, 0.36, 0.058, -0.63),
+    'case-back': anchor(caseBackGroup, -1.09, -0.02, -0.35),
+    crown: anchor(crownHead, 0, -0.07, 0),
+    strap: anchor(strapBottomSub, 0, -0.1, 2.33),
+    clasp: anchor(claspLocalFrame, 0, 0, -0.51),
+    lugs: anchor(lugsBottomSub, 0.86, 0.03, 1.61),
+    movement: anchor(movementGroup, 0.46, 0.055, -0.39),
+    rotor: anchor(rotorSpinGroup, 0.91, 0, 0),
+    'balance-wheel': anchor(balanceGroup, 0.31, 0, 0),
+    hairspring: anchor(hairspringGroup, -0.092, 0, 0.03)
+  }
 
   // 高对比度青蓝自发光 + 亮色提亮，配合未选中部件 X 光透视压暗（opacity 0.17）
   const highlightEmissive = new THREE.Color(0x06b6d4)
@@ -997,10 +1162,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     }
 
     const hasSelection = activeSet.size > 0
-    // 柔和的呼吸光效，使高亮区域极其醒目
-    const pulseWave = 0.5 + 0.5 * Math.sin(pulseElapsed * 4.5)
-    sharedEdgeMat.opacity = 0.72 + 0.28 * pulseWave
-
+    sharedEdgeMat.opacity = 0.42
     for (const [partId, meshes] of partMeshes.entries()) {
       const isSelected = activeSet.has(partId)
       const isShell = SHELL_PARTS.has(partId)
@@ -1012,18 +1174,18 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
         const edgeLines = mesh.userData.edgeLines as THREEType.LineSegments | undefined
 
         if (edgeLines) {
-          edgeLines.visible = isSelected
+          edgeLines.visible = isSelected && mesh !== hairspringTube && partId !== 'hands'
         }
 
         scratchColor.setHex(base.colorHex)
 
         if (isSelected) {
           // 提亮深色材质（如深灰表带、夹板），叠加高亮青色自发光与环境反射增强
-          scratchColor.lerp(selectedTintBoost, 0.34)
+          scratchColor.lerp(selectedTintBoost, 0.13)
           mat.color.copy(scratchColor)
           mat.emissive.copy(highlightEmissive)
-          const baseGlow = base.transparent ? 0.75 : 0.55
-          mat.emissiveIntensity = baseGlow + 0.32 * pulseWave
+          const baseGlow = mesh === faceDisk || partId === 'hands' ? 0 : base.transparent ? 0.46 : 0.13
+          mat.emissiveIntensity = baseGlow
           mat.envMapIntensity = 1.35
 
           const selOpacity = base.transparent ? Math.max(base.opacity, 0.78) : 1
@@ -1064,9 +1226,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
           mat.envMapIntensity = base.envMapIntensity
 
           const targetOpacity =
-            ghostAmount > 0.01
-              ? THREE.MathUtils.lerp(base.opacity, 0.07, ghostAmount)
-              : base.opacity
+            ghostAmount > 0.01 ? THREE.MathUtils.lerp(base.opacity, 0.07, ghostAmount) : base.opacity
           const shouldBeTransparent = base.transparent || ghostAmount > 0.01
           const nextDepthWrite = ghostAmount > 0.2 ? false : base.depthWrite
 
@@ -1082,55 +1242,58 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     }
   }
 
-  const setState = (opts: {
-    explode: number
-    shellGhost: number
-    selectedPart: PartId | null
-  }) => {
+  const setState = (opts: { explode: number; shellGhost: number; selectedPart: PartId | null }) => {
     const t = THREE.MathUtils.clamp(opts.explode, 0, 1)
     currentExplode = t
     currentShellGhost = THREE.MathUtils.clamp(opts.shellGhost, 0, 1)
-    if (opts.selectedPart !== currentSelected) {
-      // 新选中某一部件时从脉冲波峰起步，提供即时醒目的点亮反馈
-      pulseElapsed = Math.PI / (2 * 4.5)
-      currentSelected = opts.selectedPart
+    currentSelected = opts.selectedPart
+    const stage = (start: number, end: number) => THREE.MathUtils.smoothstep(t, start, end)
+    const band = stage(0.035, 0.18),
+      shell = stage(0.16, 0.32),
+      glass = stage(0.28, 0.42)
+    const back = stage(0.5, 0.65),
+      weight = stage(0.63, 0.79),
+      core = stage(0.77, 1)
+    // Hide only the display surfaces in movement view. Keep solo visibility
+    // on the parent groups, which is controlled independently by isolate().
+    for (const group of [dial, hands]) {
+      for (const child of group.children) child.visible = currentShellGhost < 0.5
     }
-
+    dial.position.y = 0.31 * stage(0.46, 0.52)
+    hands.position.y = 0.61 * stage(0.41, 0.49)
     // 按装配关系执行轴向与径向爆炸插值（中壳 -> 表耳 -> 表带 -> 表扣 依次拉开）
-    crystalGroup.position.set(0, THREE.MathUtils.lerp(0.28, 1.88, t), 0)
-    midCaseGroup.position.set(0, THREE.MathUtils.lerp(0, 0.85, t), 0)
+    crystalGroup.position.y = 0.28 + 1.08 * shell + 0.86 * glass
+    bezelGroup.position.y = 1.08 * shell + 0.39 * stage(0.32, 0.42)
+    const contraction = stage(0, 0.035) - stage(0.12, 0.18)
+    for (const { tip, sign } of tips) tip.position.x = sign * (0.65 - 0.15 * contraction)
+    const separation = stage(0.065, 0.18)
+    const barZ = 1.72 + 0.65 * separation + 0.12 * shell
+    bars.position.y = 1.08 * shell - 0.03
+    upperBar.bar.position.z = -barZ
+    lowerBar.bar.position.z = barZ
+    upperBar.hit.visible = lowerBar.hit.visible = separation > 0.5
+    upperBar.bar.visible = currentSelected !== 'spring-bar'
+    midCaseGroup.position.set(0, THREE.MathUtils.lerp(0, 1.08, shell), 0)
 
-    lugsGroup.position.set(0, THREE.MathUtils.lerp(0, 0.85, t), 0)
-    lugsTopSub.position.set(0, 0, THREE.MathUtils.lerp(0, -0.26, t))
-    lugsBottomSub.position.set(0, 0, THREE.MathUtils.lerp(0, 0.26, t))
+    lugsGroup.position.set(0, THREE.MathUtils.lerp(0, 1.08, shell), 0)
+    lugsTopSub.position.set(0, 0, THREE.MathUtils.lerp(0, -0.26, shell))
+    lugsBottomSub.position.set(0, 0, THREE.MathUtils.lerp(0, 0.26, shell))
 
-    strapGroup.position.set(0, THREE.MathUtils.lerp(0, 0.85, t), 0)
-    strapTopSub.position.set(0, 0, THREE.MathUtils.lerp(0, -0.92, t))
-    strapBottomSub.position.set(0, 0, THREE.MathUtils.lerp(0, 0.92, t))
+    strapGroup.position.set(0, THREE.MathUtils.lerp(0, 1.08, shell), 0)
+    strapTopSub.position.set(0, 0, THREE.MathUtils.lerp(0, -1.15, band))
+    strapBottomSub.position.set(0, 0, THREE.MathUtils.lerp(0, 1.15, band))
 
-    claspGroup.position.set(
-      0,
-      THREE.MathUtils.lerp(0, 1.02, t),
-      THREE.MathUtils.lerp(0, -1.5, t)
-    )
+    claspGroup.position.set(0, THREE.MathUtils.lerp(0, 1.02, shell), THREE.MathUtils.lerp(0, -1.6, band))
 
-    crownGroup.position.set(THREE.MathUtils.lerp(1.56, 2.62, t), 0.01, 0)
+    crownGroup.position.set(THREE.MathUtils.lerp(1.56, 2.62, shell), 0.01, 0)
     movementGroup.position.set(0, 0, 0)
 
     // 真实装配层级（由表盘侧至底盖侧）：主夹板 -> 摆轮 -> 游丝与外桩 -> 摆轮夹板 -> 自动陀 -> 底盖
-    balanceGroup.position.set(
-      BALANCE_X,
-      THREE.MathUtils.lerp(-0.01, -0.34, t),
-      BALANCE_Z
-    )
-    balanceBridgeGroup.position.set(0, THREE.MathUtils.lerp(0, -0.408, t), 0)
-    hairspringGroup.position.set(
-      BALANCE_X,
-      THREE.MathUtils.lerp(-0.044, -0.58, t),
-      BALANCE_Z
-    )
-    rotorGroup.position.set(0, THREE.MathUtils.lerp(-0.155, -1.12, t), 0)
-    caseBackGroup.position.set(0, THREE.MathUtils.lerp(-0.285, -1.85, t), 0)
+    balanceGroup.position.set(BALANCE_X, THREE.MathUtils.lerp(-0.01, -0.34, core), BALANCE_Z)
+    balanceBridgeGroup.position.set(0, THREE.MathUtils.lerp(0, -0.408, core), 0)
+    hairspringGroup.position.set(BALANCE_X, THREE.MathUtils.lerp(-0.044, -0.58, core), BALANCE_Z)
+    rotorGroup.position.set(0, THREE.MathUtils.lerp(-0.155, -1.12, weight), 0)
+    caseBackGroup.position.set(0, THREE.MathUtils.lerp(-0.285, -1.85, back), 0)
 
     applyHighlightVisuals()
   }
@@ -1149,35 +1312,50 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
     if (advanceMechanism) {
       animElapsed += clampedDt
 
-      const swingPhase = Math.sin(animElapsed * 5.3)
-      balanceSpinGroup.rotation.y = swingPhase * 0.68
-
-      const breathScale = 1 + swingPhase * 0.09
-      hairspringBreathGroup.scale.set(breathScale, 1, breathScale)
-      hairspringBreathGroup.rotation.y = swingPhase * 0.15
-
-      rotorSpinGroup.rotation.y =
-        DEFAULT_ROTOR_ANGLE + animElapsed * 0.65 + Math.sin(animElapsed * 1.2) * 0.35
-
+      const swingPhase = Math.sin(animElapsed * Math.PI * 6)
+      balanceSpinGroup.rotation.y = swingPhase * 2.1
+      // Twist the tube around its collet, fixing the stud at the outer end.
+      const vertices = hairspringTube.geometry.attributes.position
+      for (let i = 0; i < vertices.count; i += 9) {
+        const t = Math.floor(i / 9) / 160
+        const twist = balanceSpinGroup.rotation.y * (1 - t)
+        const scale = 1 - 0.05 * swingPhase * Math.sin(t * Math.PI)
+        const c = Math.cos(twist) * scale,
+          s = Math.sin(twist) * scale
+        for (let j = i; j < i + 9; j++) {
+          const x = baseCoil[3 * j],
+            z = baseCoil[3 * j + 2]
+          vertices.setXYZ(j, x * c + z * s, baseCoil[3 * j + 1], z * c - x * s)
+        }
+      }
+      vertices.needsUpdate = true
+      rotorVelocity +=
+        (-3.5 * Math.sin(rotorSpinGroup.rotation.y - DEFAULT_ROTOR_ANGLE) - 1.3 * rotorVelocity) * clampedDt
+      rotorSpinGroup.rotation.y += rotorVelocity * clampedDt
+      ratchet.rotation.y += Math.abs(rotorVelocity) * clampedDt * 0.16
       for (const g of gearMeshes) {
         g.mesh.rotation.y += clampedDt * g.speed
       }
       changed = true
     }
 
-    // 当有部件被选中高亮时，持续更新呼吸描边亮度，保证暂停运转时选中态依然醒目
-    if (currentSelected !== null) {
-      pulseElapsed += clampedDt
-      applyHighlightVisuals()
-      changed = true
-    }
-
+    const elapsed = 36638 + animElapsed
+    const clock = elapsed + adjustment
+    seconds.rotation.y = (-elapsed * Math.PI) / 30
+    minuteHand.rotation.y = (-clock * Math.PI) / 1800
+    hourHand.rotation.y = (-clock * Math.PI) / 21600
     return changed
   }
 
   const resetAnimationPose = () => {
     animElapsed = 0
-    pulseElapsed = 0
+    adjustment = 0
+    rotorVelocity = 0
+    moveCrown('wind', 0, 0)
+    crownGroup.rotation.x = ratchet.rotation.y = 0
+    hairspringTube.geometry.attributes.position.array.set(baseCoil)
+    hairspringTube.geometry.attributes.position.needsUpdate = true
+
     balanceSpinGroup.rotation.y = 0
     hairspringBreathGroup.scale.set(1, 1, 1)
     hairspringBreathGroup.rotation.y = 0
@@ -1189,6 +1367,7 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
   }
 
   const dispose = () => {
+    faceMap.dispose()
     for (const g of geometries) g.dispose()
     for (const m of materials) m.dispose()
     allPickables.length = 0
@@ -1200,6 +1379,11 @@ export function createWatchTeachingModel(THREE: typeof THREEType): WatchTeaching
 
   return {
     root,
+    anchors,
+    spinRotor,
+    moveCrown,
+    isolate,
+    section,
     getRaycastTargets,
     setState,
     stepAnimation,

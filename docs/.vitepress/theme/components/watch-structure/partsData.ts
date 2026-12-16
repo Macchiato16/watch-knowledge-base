@@ -2,7 +2,11 @@ export type PartId =
   | 'case-overall'
   | 'mid-case'
   | 'lugs'
+  | 'spring-bar'
+  | 'bezel'
   | 'crystal'
+  | 'dial'
+  | 'hands'
   | 'case-back'
   | 'crown'
   | 'strap'
@@ -44,8 +48,7 @@ export const WATCH_PARTS: WatchPartInfo[] = [
       '表壳是容纳并保护机芯、表盘的外部壳体总成概念，通常由上方的表镜及外圈固定结构、中间的中壳（含延伸出的表耳）、背面的底盖共同配合密封组成。',
     relationNote:
       '注意区分「表壳整体」与「中壳」「表耳」：日常说“精钢表壳、玫瑰金表壳”指整个外壳总成；具体讨论磕碰或打磨位置时，则细分为中壳、表耳、表圈、底盖等部位。',
-    businessTip:
-      '二手评估时整体观察壳形线条是否饱满对称、倒角与拉丝工艺是否一致，判断是否存在重度抛光翻新。',
+    businessTip: '二手评估时整体观察壳形线条是否饱满对称、倒角与拉丝工艺是否一致，判断是否存在重度抛光翻新。',
     focusCamera: {
       position: [3.2, 2.35, 3.35],
       target: [0, 0.05, 0]
@@ -60,8 +63,7 @@ export const WATCH_PARTS: WatchPartInfo[] = [
     anchor: '#part-mid-case',
     summary:
       '表壳整体的主干骨架，内部车削出容纳机芯的腔体，向上承接表镜（及表圈），向下锁合底盖，右侧开孔安装表冠把管，上下衔接四只表耳。',
-    relationNote:
-      '中壳属于「表壳整体」的核心承重结构，负责把前、后、侧向的密封与操作部件连成一体。',
+    relationNote: '中壳属于「表壳整体」的核心承重结构，负责把前、后、侧向的密封与操作部件连成一体。',
     businessTip:
       '中壳9点位光面或拉丝侧壁最易在日常佩戴中留下磕印与划痕，也是观察原厂壳身线条厚薄的关键区域。',
     focusCamera: {
@@ -88,6 +90,33 @@ export const WATCH_PARTS: WatchPartInfo[] = [
     }
   },
   {
+    id: 'spring-bar',
+    name: '生耳',
+    alias: '弹簧杆 / 弹簧栓',
+    category: 'exterior',
+    categoryLabel: '表带连接件',
+    anchor: '#part-spring-bar',
+    summary: '看两只表耳之间的横杆。生耳穿过表带端部，两端的弹簧针顶入表耳孔，把表带和表头连接起来。',
+    relationNote:
+      '表耳是中壳两端的支座，生耳是横跨支座的连接杆。模型拉开表带，方便看清套管、台肩和两端的细针。',
+    businessTip:
+      '核对杆身粗细和两端针径是否适配，留意弯曲、锈蚀和回弹不良。部分表款使用螺丝杆或专用快拆结构。',
+    focusCamera: { position: [0.1, 2.8, 3], target: [0, 0, 2.36] }
+  },
+  {
+    id: 'bezel',
+    name: '表圈',
+    alias: '外圈 / 圈口',
+    category: 'exterior',
+    categoryLabel: '表壳结构',
+    anchor: '#part-bezel',
+    summary: '沿透明表镜的边缘看一圈，外面这道金属环就是表圈。模型采用固定式光圈，展开后位于表镜和中壳之间。',
+    relationNote:
+      '表镜是覆盖盘面的透明片，表圈围绕它。部分运动腕表使用带刻度的旋转表圈，圈上还可能嵌有独立圈片。',
+    businessTip: '分别描述外缘的磕痕和圈片的崩口。遇到固定圈、潜水计时圈或两地时圈，先核对具体型号的设计。',
+    focusCamera: { position: [0.1, 4, 1.7], target: [0, 0.28, 0] }
+  },
+  {
     id: 'crystal',
     name: '表镜',
     alias: '表蒙 / 蓝宝石镜面',
@@ -96,14 +125,38 @@ export const WATCH_PARTS: WatchPartInfo[] = [
     anchor: '#part-crystal',
     summary:
       '装配在腕表正上方、紧密封合于表壳前侧的透明防护片，既保证清晰读时，又阻隔灰尘与水汽进入盘面和机芯。',
-    relationNote:
-      '现代高端机械腕表普遍采用合成蓝宝石水晶玻璃表镜，借助密封圈压入并固定在表壳上口。',
+    relationNote: '现代高端机械腕表普遍采用合成蓝宝石水晶玻璃表镜，借助密封圈压入并固定在表壳上口。',
     businessTip:
       '蓝宝石表镜硬度高、耐磨但具脆性，受硬物撞击易在边缘产生细微“崩口”；查验时需侧光或借助放大镜沿表镜外缘一圈仔细检视。',
     focusCamera: {
       position: [2.2, 2.9, 2.5],
       target: [0, 0.35, 0]
     }
+  },
+  {
+    id: 'dial',
+    name: '表盘',
+    alias: '盘面 / 字面 / 面盘',
+    category: 'exterior',
+    categoryLabel: '读时显示',
+    anchor: '#part-dial',
+    summary: '指针下方的蓝色圆盘就是表盘。观察 12 点位的双时标、外缘的分钟刻度和从中心向外延伸的放射纹。',
+    relationNote: '表镜在上方保护盘面，表盘提供读时刻度。机芯的指针轴穿过盘面中心孔，带动指针沿刻度移动。',
+    businessTip:
+      '描述盘面时，分开记录底色、纹理、时标和印字。换角度观察，区分表镜上的反光、划痕与盘面本身的斑点。',
+    focusCamera: { position: [0, 4, 0.35], target: [0, 0.48, 0] }
+  },
+  {
+    id: 'hands',
+    name: '指针',
+    alias: '表针 / 时针、分针、秒针',
+    category: 'exterior',
+    categoryLabel: '读时显示',
+    anchor: '#part-hands',
+    summary: '模型用短而宽的时针、较长的分针和橙色细秒针显示时间。点「单独看」可观察三针如何共用一个中心。',
+    relationNote: '从侧面看，时针靠近表盘，分针在它上方，中央秒针位于最上层。三针随各自的轴以不同速度转动。',
+    businessTip: '观察指针边缘、夜光填充和表面氧化情况。将指针造型和颜色与具体型号及年代的资料对照。',
+    focusCamera: { position: [0, 4, 0.35], target: [0, 0.82, 0] }
   },
   {
     id: 'case-back',
@@ -114,8 +167,7 @@ export const WATCH_PARTS: WatchPartInfo[] = [
     anchor: '#part-case-back',
     summary:
       '封闭表壳背面的盖板部件，按透光性分为全金属封闭的「密底」与镶嵌蓝宝石玻璃的「背透（透底）」两类，常见旋入式、螺丝固定式或压入式锁紧。',
-    relationNote:
-      '本教学模型采用背透式底盖示意，以便直接从背面观察内部的自动陀、机芯夹板、摆轮与游丝。',
+    relationNote: '本教学模型采用背透式底盖示意，以便直接从背面观察内部的自动陀、机芯夹板、摆轮与游丝。',
     businessTip:
       '底盖外圈常刻有品牌标识、贵金属印记或编号，开盖槽口与螺丝口是否有滑牙划伤，是判断腕表是否被非规范拆修的重要线索。',
     focusCamera: {
@@ -132,8 +184,7 @@ export const WATCH_PARTS: WatchPartInfo[] = [
     anchor: '#part-crown',
     summary:
       '位于中壳外侧（最常见于 3 点位）、表面带有防滑坑纹的旋钮部件，通过内部的把芯（上链柄轴）伸入机芯，承担手动上链及拔出挡位调校日历、时间的功能。',
-    relationNote:
-      '表冠连接外部操作与内部机芯，是表壳防水结构的关键通道，运动款常配旋入式锁把设计。',
+    relationNote: '表冠连接外部操作与内部机芯，是表壳防水结构的关键通道，运动款常配旋入式锁把设计。',
     businessTip:
       '实操时感受上链手感是否顺滑、拔挡是否清晰；若为旋入式表冠，调校完毕务必轻压旋紧，否则极易导致日常进水受潮。',
     focusCamera: {
@@ -259,4 +310,4 @@ export const WATCH_PARTS_MAP: Record<PartId, WatchPartInfo> = Object.fromEntries
 ) as Record<PartId, WatchPartInfo>
 
 /** 「表壳整体」在三维模型中对应高亮的组成部件集合 */
-export const CASE_OVERALL_SUBPARTS: PartId[] = ['mid-case', 'lugs', 'crystal', 'case-back']
+export const CASE_OVERALL_SUBPARTS: PartId[] = ['mid-case', 'lugs', 'bezel', 'crystal', 'case-back']
