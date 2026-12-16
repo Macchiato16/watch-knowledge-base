@@ -1,4 +1,5 @@
 <script setup>
+import { withBase } from 'vitepress'
 import MaterialComparisonChart from '../../.vitepress/theme/components/animations/MaterialComparisonChart.vue'
 </script>
 
@@ -109,7 +110,27 @@ import MaterialComparisonChart from '../../.vitepress/theme/components/animation
 
 *图：百达翡丽 5960P-001 铂金年历计时腕表，表壳镜面冷冽厚重，6 点钟两表耳间底缘镶嵌标志性小钻石（注：6 点位表耳间的标志性小钻石位于表壳下侧边缘，正面平视被表带遮挡）*
 
-1. **看印记（最硬核依据）**：贵金属在表壳背面、表耳内侧或表扣内侧必有法定印记——18K 白金标 **`Au750`** 或 **`750`**，铂金标 **`Pt950`** 或 **`950`**（瑞士自 1995 年 8 月 1 日起强制配圣伯纳犬头国家印记，出口款常并附维也纳公约天平秤印记）；精钢无贵金属印记。
+1. **看印记（最硬核依据）**：先检查表壳背面、表耳内侧与表扣内侧。18K 金（含白金）常标 `Au750`、`750` 或 `18K`，铂金常标 `Pt950` 或 `950`；精钢没有贵金属印记。**注意：客户发来的照片里拍不到印记，绝不能直接按精钢判断**（常被拍摄角度或表带遮挡）。
+
+   <div class="hallmark-guide" id="hallmarks">
+     <figure>
+       <img :src="withBase('/images/general/materials/hallmark-caseback.jpg')" width="720" height="518" loading="lazy" alt="江诗丹顿铂金表背，红圈标出上方壳缘紧挨的三枚贵金属印记（含 PT 950），一旁可见型号 47292 与序列号">
+       <figcaption><strong>先找位置</strong>沿底盖外缘或表耳背面细看。图中红圈内三枚小印记紧挨着，注意别和一旁的型号、序列号混淆。</figcaption>
+     </figure>
+     <figure>
+       <img :src="withBase('/images/general/materials/hallmark-750.jpg')" width="720" height="551" loading="lazy" alt="18K 金印记特写：中央上下两行为 18K 与 750，右上为 1995 年前瑞士赫尔维蒂亚女神头像，右下为双圆弧框公约天平，左侧带 12 号钥匙为表壳厂印记">
+       <figcaption><strong>18K 金 · 750</strong>中央 18K / 750 表示含金 75%（黄、玫瑰、白金通用）；右下是双圆弧框公约天平，左侧带号钥匙为表壳厂印记。</figcaption>
+     </figure>
+     <figure>
+       <img :src="withBase('/images/general/materials/hallmark-pt950.jpg')" width="720" height="519" loading="lazy" alt="铂金表背特写：从左上到右下依次为 Pt950、瑞士圣伯纳犬头印记与铂金专属菱形框公约天平印记">
+       <figcaption><strong>铂金 · Pt950</strong>左上 Pt950 表示含铂 95%；往右下依次是瑞士圣伯纳犬头印记，以及铂金专属的菱形框公约天平。</figcaption>
+     </figure>
+   </div>
+
+   <p class="hallmark-note">点击任意图片可放大查看印记细节。</p>
+
+   **留意年代与常见误区**：瑞士自 1995 年 8 月 1 日起统一采用[圣伯纳犬头印记](https://www.bazg.admin.ch/en/precious-metal-control-watch-cases)。对照两张特写，18K 金图右上角是 1995 年前的**赫尔维蒂亚女神头像**，铂金图中央则是现代**圣伯纳犬头**。犬头通用于金、铂、钯等多种贵金属，分辨白金还是铂金仍必须以 `750` / `Pt950` 成色标记为准。
+
 2. **掂分量（最直观体感）**：同款同尺寸腕表，精钢（`~7.9–8.0 g/cm³`）明显轻于 18K 白金（`~15.5–16.5 g/cm³`），而 `Pt950` 铂金（`~20.0–20.8 g/cm³`，主流钌铂约 `20.7 g/cm³`）比白金还要再沉出一截，坠手感极强。
 3. **观暗记与色温**：如百达翡丽后缀 `A` 为钢、`G` 为白金、`P` 为铂金且自 1999 年起通常在 6 点位表耳间/下壳缘嵌有小钻石（2024 年 Cubitus `5822P` 破例镶于 6 点表圈正面）；劳力士铂金款常配专属“冰蓝盘”。传统镀铑白金久戴磨薄后隐约透出一丝暖白微黄底色，免镀铑高钯白金（如劳力士）呈柔和微暖银灰本色，而铂金则终生天然冷白。
 
@@ -142,3 +163,46 @@ import MaterialComparisonChart from '../../.vitepress/theme/components/animation
 ::: tip 下一步阅读
 想逐一深入单个材质的工艺、历史与验表细节，可点击左侧目录进入 [精钢](/general/materials/steel) 等 6 篇单材质专章，或继续学习下一大模块 [腕表功能](/general/functions/basic/date)。
 :::
+
+<style scoped>
+.hallmark-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 20px 16px;
+  margin-top: 14px;
+  scroll-margin-top: 96px;
+}
+.hallmark-guide figure {
+  margin: 0;
+}
+.hallmark-guide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 8px;
+}
+.dark .hallmark-guide figure > img {
+  filter: brightness(0.96);
+}
+.dark .hallmark-guide figure > img:hover {
+  filter: brightness(1);
+}
+.hallmark-guide figcaption {
+  font-size: 0.92em;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+.hallmark-guide strong {
+  display: block;
+  margin: 9px 0 3px;
+  color: var(--vp-c-text-1);
+}
+.hallmark-note {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vp-c-text-3);
+}
+</style>
