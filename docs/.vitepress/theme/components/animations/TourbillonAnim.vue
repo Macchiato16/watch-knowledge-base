@@ -1,305 +1,308 @@
 <template>
-  <div ref="containerRef" class="tourbillon-card">
-    <div class="tb-header">
-      <div class="tb-title-group">
-        <span class="tb-badge">2D 机械原理交互</span>
-        <h4 class="tb-title">陀飞轮调速系统与重力方位均摊演示</h4>
+  <FunctionLab lesson="tourbillon">
+    <div ref="containerRef" class="tourbillon-card">
+      <div class="tb-header">
+        <div class="tb-mode-switch" role="group" aria-label="运行模式切换">
+          <button
+            type="button"
+            class="tb-mode-btn"
+            :class="{ active: mode === 'tourbillon' }"
+            :aria-pressed="mode === 'tourbillon'"
+            @click="setMode('tourbillon')"
+          >
+            旋转笼架
+          </button>
+          <button
+            type="button"
+            class="tb-mode-btn"
+            :class="{ active: mode === 'fixed' }"
+            :aria-pressed="mode === 'fixed'"
+            @click="setMode('fixed')"
+          >
+            固定擒纵
+          </button>
+        </div>
       </div>
-      <div class="tb-mode-switch" role="tablist" aria-label="运行模式切换">
-        <button
-          type="button"
-          class="tb-mode-btn"
-          :class="{ active: mode === 'tourbillon' }"
-          @click="setMode('tourbillon')"
+
+      <DiagramWindow>
+        <svg
+          viewBox="0 0 540 370"
+          class="tb-svg"
+          role="img"
+          aria-label="陀飞轮固定四轮、三臂旋转笼架、行星公转擒纵轮与摆轮游丝原理动画"
         >
-          陀飞轮旋转均摊模式
-        </button>
-        <button
-          type="button"
-          class="tb-mode-btn"
-          :class="{ active: mode === 'fixed' }"
-          @click="setMode('fixed')"
-        >
-          普通固定擒纵对照模式
-        </button>
-      </div>
-    </div>
+          <defs>
+            <radialGradient id="tb-bg-glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#090d16" />
+            </radialGradient>
+            <linearGradient id="tb-cage-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e2e8f0" />
+              <stop offset="50%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#64748b" />
+            </linearGradient>
+            <linearGradient id="tb-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a" />
+              <stop offset="55%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#92400e" />
+            </linearGradient>
+            <marker
+              id="tb-gravity-arrow"
+              viewBox="0 0 10 10"
+              refX="5"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <marker
+              id="tb-torque-arrow-pos"
+              viewBox="0 0 10 10"
+              refX="5"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
+            </marker>
+            <marker
+              id="tb-torque-arrow-neg"
+              viewBox="0 0 10 10"
+              refX="5"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+          </defs>
 
-    <div class="tb-stage">
-      <svg
-        viewBox="0 0 540 370"
-        class="tb-svg"
-        role="img"
-        aria-label="陀飞轮固定四轮、三臂旋转笼架、行星公转擒纵轮与摆轮游丝原理动画"
-      >
-        <defs>
-          <radialGradient id="tb-bg-glow" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stop-color="#1e293b" />
-            <stop offset="100%" stop-color="#090d16" />
-          </radialGradient>
-          <linearGradient id="tb-cage-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e2e8f0" />
-            <stop offset="50%" stop-color="#94a3b8" />
-            <stop offset="100%" stop-color="#64748b" />
-          </linearGradient>
-          <linearGradient id="tb-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde68a" />
-            <stop offset="55%" stop-color="#d97706" />
-            <stop offset="100%" stop-color="#92400e" />
-          </linearGradient>
-          <marker
-            id="tb-gravity-arrow"
-            viewBox="0 0 10 10"
-            refX="5"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-          </marker>
-          <marker
-            id="tb-torque-arrow-pos"
-            viewBox="0 0 10 10"
-            refX="5"
-            refY="5"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
-          </marker>
-          <marker
-            id="tb-torque-arrow-neg"
-            viewBox="0 0 10 10"
-            refX="5"
-            refY="5"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-          </marker>
-        </defs>
+          <!-- 背景底板 -->
+          <rect x="0" y="0" width="540" height="370" rx="12" fill="url(#tb-bg-glow)" />
 
-        <!-- 背景底板 -->
-        <rect x="0" y="0" width="540" height="370" rx="12" fill="url(#tb-bg-glow)" />
+          <!-- 方位角参考虚线圆 -->
+          <g transform="translate(245, 185)">
+            <circle r="150" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="0" y1="-155" x2="0" y2="155" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="-155" y1="0" x2="155" y2="0" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4" />
 
-        <!-- 方位角参考虚线圆 -->
-        <g transform="translate(245, 185)">
-          <circle r="150" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4 4" />
-          <line x1="0" y1="-155" x2="0" y2="155" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4" />
-          <line x1="-155" y1="0" x2="155" y2="0" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4" />
+            <!-- 四方位刻度文字 -->
+            <text x="0" y="-162" text-anchor="middle" class="tb-deg-label" @click="snapToDegree(0)">0° (12点)</text>
+            <text x="162" y="4" text-anchor="start" class="tb-deg-label" @click="snapToDegree(90)">90°</text>
+            <text x="0" y="174" text-anchor="middle" class="tb-deg-label" @click="snapToDegree(180)">180° (6点)</text>
+            <text x="-162" y="4" text-anchor="end" class="tb-deg-label" @click="snapToDegree(270)">270°</text>
 
-          <!-- 四方位刻度文字 -->
-          <text x="0" y="-162" text-anchor="middle" class="tb-deg-label">0° (12点)</text>
-          <text x="162" y="4" text-anchor="start" class="tb-deg-label">90°</text>
-          <text x="0" y="174" text-anchor="middle" class="tb-deg-label">180° (6点)</text>
-          <text x="-162" y="4" text-anchor="end" class="tb-deg-label">270°</text>
+            <!-- 1. 外圈：静止的固定四轮内齿圈（2D 展开示意，60齿，分度圆 R=120，齿顶 R=116.8，齿根 R=123.2） -->
+            <g class="fixed-fourth-wheel">
+              <circle r="130" fill="#0f172a" stroke="#334155" stroke-width="2" />
+              <path :d="fixedWheelPath" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+              <circle r="120" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.55" />
+            </g>
 
-          <!-- 1. 外圈：静止的固定四轮内齿圈（2D 展开示意，60齿，分度圆 R=120，齿顶 R=116.8，齿根 R=123.2） -->
-          <g class="fixed-fourth-wheel">
-            <circle r="130" fill="#0f172a" stroke="#334155" stroke-width="2" />
-            <path :d="fixedWheelPath" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
-            <circle r="120" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.55" />
+            <!-- 2. 陀飞轮旋转笼架总成 -->
+            <g :transform="`rotate(${cageAngle.toFixed(2)})`">
+              <!-- 笼架外环（半径 R=96，恰好穿过行星擒纵轮轴心） -->
+              <circle r="96" fill="none" stroke="url(#tb-cage-metal)" stroke-width="3.5" opacity="0.88" />
+              <!-- 笼架三臂支撑桥 -->
+              <g v-for="arm in [0, 120, 240]" :key="arm" :transform="`rotate(${arm})`">
+                <path
+                  d="M -6 0 L -4 -96 L 4 -96 L 6 0 Z"
+                  fill="url(#tb-cage-metal)"
+                  opacity="0.72"
+                />
+                <circle cx="0" cy="-96" r="4" fill="#cbd5e1" stroke="#334155" stroke-width="1" />
+              </g>
+
+              <!-- 3. 与固定四轮内齿真实啮合的行星擒纵轮（12齿，分度圆 r=24，齿顶 r=26.8，轴心位于 120° 臂 R=96 处） -->
+              <g transform="translate(83.14, 48.00)">
+                <circle r="24" fill="#0b1120" stroke="#475569" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.7" />
+                <g :transform="`rotate(${escapeWheelAngle.toFixed(2)})`">
+                  <path :d="escapeWheelPath" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round" />
+                  <circle r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1" />
+                  <line x1="-19" y1="0" x2="19" y2="0" stroke="#fbbf24" stroke-width="1.2" />
+                  <line x1="0" y1="-19" x2="0" y2="19" stroke="#fbbf24" stroke-width="1.2" />
+                </g>
+                <circle r="3" fill="#e11d48" stroke="#fda4af" stroke-width="0.8" />
+              </g>
+
+              <!-- 4. 笼架重心偏置点 Δm (位于 0° 臂 R=82 处) -->
+              <g transform="translate(0, -82)">
+                <circle r="6" fill="#f97316" stroke="#fff7ed" stroke-width="1.5" />
+                <text
+                  x="11"
+                  y="4"
+                  class="tb-mass-label"
+                  :transform="`rotate(${(-cageAngle).toFixed(2)})`"
+                >
+                  Δm
+                </text>
+              </g>
+
+              <!-- 5. 高频往复呼吸的摆轮与阿基米德螺旋游丝 -->
+              <g :transform="`rotate(${balanceAngle.toFixed(2)})`">
+                <!-- 摆轮圆环与配重螺钉 -->
+                <circle r="59" fill="none" stroke="url(#tb-gold)" stroke-width="4.8" />
+                <line x1="-57" y1="0" x2="57" y2="0" stroke="url(#tb-gold)" stroke-width="3" />
+                <line x1="0" y1="-57" x2="0" y2="57" stroke="url(#tb-gold)" stroke-width="3" />
+                <g v-for="screw in [0, 45, 90, 135, 180, 225, 270, 315]" :key="screw" :transform="`rotate(${screw})`">
+                  <rect x="-2" y="-64" width="4" height="4" rx="1" fill="#fde68a" />
+                </g>
+              </g>
+
+              <!-- 阿基米德螺旋游丝（随摆轮摆动呼吸伸缩） -->
+              <path :d="hairspringPath" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" />
+
+              <!-- 中心红宝石轴承 -->
+              <circle r="7" fill="#e11d48" stroke="#fda4af" stroke-width="1.5" />
+              <circle r="2.2" fill="#e2e8f0" />
+            </g>
+
+            <!-- 6. 偏置点 Δm 所受瞬时切向重力分量箭头 Ft = g·sin(θ)·t̂（严格沿圆周切线方向，长度随 |sin(θ)| 实时缩放） -->
+            <g v-if="Math.abs(tangentialBias) > 0.08" :transform="`translate(${massX.toFixed(1)}, ${massY.toFixed(1)})`">
+              <line
+                x1="0"
+                y1="0"
+                :x2="tangentialVecX.toFixed(1)"
+                :y2="tangentialVecY.toFixed(1)"
+                :stroke="tangentialBias >= 0 ? '#f97316' : '#38bdf8'"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                :marker-end="tangentialBias >= 0 ? 'url(#tb-torque-arrow-pos)' : 'url(#tb-torque-arrow-neg)'"
+              />
+            </g>
           </g>
 
-          <!-- 2. 陀飞轮旋转笼架总成 -->
-          <g :transform="`rotate(${cageAngle.toFixed(2)})`">
-            <!-- 笼架外环（半径 R=96，恰好穿过行星擒纵轮轴心） -->
-            <circle r="96" fill="none" stroke="url(#tb-cage-metal)" stroke-width="3.5" opacity="0.88" />
-            <!-- 笼架三臂支撑桥 -->
-            <g v-for="arm in [0, 120, 240]" :key="arm" :transform="`rotate(${arm})`">
-              <path
-                d="M -6 0 L -4 -96 L 4 -96 L 6 0 Z"
-                fill="url(#tb-cage-metal)"
-                opacity="0.72"
-              />
-              <circle cx="0" cy="-96" r="4" fill="#cbd5e1" stroke="#334155" stroke-width="1" />
-            </g>
+          <!-- 右侧图例与恒定重力指示 -->
+          <g transform="translate(432, 36)">
+            <!-- 恒定重力箭头 g -->
+            <rect x="0" y="0" width="96" height="86" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+            <text x="48" y="18" text-anchor="middle" class="tb-legend-title">恒定重力方向</text>
+            <line
+              x1="48"
+              y1="28"
+              x2="48"
+              y2="68"
+              stroke="#38bdf8"
+              stroke-width="2.6"
+              marker-end="url(#tb-gravity-arrow)"
+            />
+            <text x="64" y="54" class="tb-gravity-text">g ↓</text>
 
-            <!-- 3. 与固定四轮内齿真实啮合的行星擒纵轮（12齿，分度圆 r=24，齿顶 r=26.8，轴心位于 120° 臂 R=96 处） -->
-            <g transform="translate(83.14, 48.00)">
-              <circle r="24" fill="#0b1120" stroke="#475569" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.7" />
-              <g :transform="`rotate(${escapeWheelAngle.toFixed(2)})`">
-                <path :d="escapeWheelPath" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round" />
-                <circle r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1" />
-                <line x1="-19" y1="0" x2="19" y2="0" stroke="#fbbf24" stroke-width="1.2" />
-                <line x1="0" y1="-19" x2="0" y2="19" stroke="#fbbf24" stroke-width="1.2" />
-              </g>
-              <circle r="3" fill="#e11d48" stroke="#fda4af" stroke-width="0.8" />
-            </g>
+            <!-- 零件颜色图例 -->
+            <g transform="translate(0, 102)">
+              <rect x="0" y="0" width="96" height="196" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="10" y="20" class="tb-legend-title">核心构件</text>
 
-            <!-- 4. 笼架重心偏置点 Δm (位于 0° 臂 R=82 处) -->
-            <g transform="translate(0, -82)">
-              <circle r="6" fill="#f97316" stroke="#fff7ed" stroke-width="1.5" />
-              <text
-                x="11"
-                y="4"
-                class="tb-mass-label"
-                :transform="`rotate(${(-cageAngle).toFixed(2)})`"
-              >
-                Δm
+              <circle cx="14" cy="40" r="4" fill="none" stroke="#64748b" stroke-width="2" />
+              <text x="24" y="44" class="tb-legend-item">固定四轮(内齿)</text>
+
+              <rect x="10" y="61" width="8" height="4" rx="1" fill="#cbd5e1" />
+              <text x="24" y="67" class="tb-legend-item">旋转笼架(60s)</text>
+
+              <circle cx="14" cy="88" r="4" fill="none" stroke="#fbbf24" stroke-width="2" />
+              <text x="24" y="92" class="tb-legend-item">行星擒纵轮</text>
+
+              <circle cx="14" cy="112" r="4" fill="none" stroke="#d97706" stroke-width="2" />
+              <text x="24" y="116" class="tb-legend-item">往复摆轮</text>
+
+              <circle cx="14" cy="136" r="4" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+              <text x="24" y="140" class="tb-legend-item">螺旋游丝</text>
+
+              <circle cx="14" cy="160" r="4" fill="#f97316" />
+              <text x="24" y="164" class="tb-legend-item">重心偏置 Δm</text>
+
+              <text x="10" y="185" class="tb-legend-sub">
+                {{ mode === 'tourbillon' ? '状态: 笼架公转' : '状态: 笼架锁死' }}
               </text>
             </g>
-
-            <!-- 5. 高频往复呼吸的摆轮与阿基米德螺旋游丝 -->
-            <g :transform="`rotate(${balanceAngle.toFixed(2)})`">
-              <!-- 摆轮圆环与配重螺钉 -->
-              <circle r="59" fill="none" stroke="url(#tb-gold)" stroke-width="4.8" />
-              <line x1="-57" y1="0" x2="57" y2="0" stroke="url(#tb-gold)" stroke-width="3" />
-              <line x1="0" y1="-57" x2="0" y2="57" stroke="url(#tb-gold)" stroke-width="3" />
-              <g v-for="screw in [0, 45, 90, 135, 180, 225, 270, 315]" :key="screw" :transform="`rotate(${screw})`">
-                <rect x="-2" y="-64" width="4" height="4" rx="1" fill="#fde68a" />
-              </g>
-            </g>
-
-            <!-- 阿基米德螺旋游丝（随摆轮摆动呼吸伸缩） -->
-            <path :d="hairspringPath" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" />
-
-            <!-- 中心红宝石轴承 -->
-            <circle r="7" fill="#e11d48" stroke="#fda4af" stroke-width="1.5" />
-            <circle r="2.2" fill="#e2e8f0" />
           </g>
+        </svg>
+      </DiagramWindow>
 
-          <!-- 6. 偏置点 Δm 所受瞬时切向重力分量箭头 Ft = g·sin(θ)·t̂（严格沿圆周切线方向，长度随 |sin(θ)| 实时缩放） -->
-          <g v-if="Math.abs(tangentialBias) > 0.08" :transform="`translate(${massX.toFixed(1)}, ${massY.toFixed(1)})`">
-            <line
-              x1="0"
-              y1="0"
-              :x2="tangentialVecX.toFixed(1)"
-              :y2="tangentialVecY.toFixed(1)"
-              :stroke="tangentialBias >= 0 ? '#f97316' : '#38bdf8'"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              :marker-end="tangentialBias >= 0 ? 'url(#tb-torque-arrow-pos)' : 'url(#tb-torque-arrow-neg)'"
-            />
-          </g>
-        </g>
-
-        <!-- 右侧图例与恒定重力指示 -->
-        <g transform="translate(432, 36)">
-          <!-- 恒定重力箭头 g -->
-          <rect x="0" y="0" width="96" height="86" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
-          <text x="48" y="18" text-anchor="middle" class="tb-legend-title">恒定重力方向</text>
-          <line
-            x1="48"
-            y1="28"
-            x2="48"
-            y2="68"
-            stroke="#38bdf8"
-            stroke-width="2.6"
-            marker-end="url(#tb-gravity-arrow)"
-          />
-          <text x="64" y="54" class="tb-gravity-text">g ↓</text>
-
-          <!-- 零件颜色图例 -->
-          <g transform="translate(0, 102)">
-            <rect x="0" y="0" width="96" height="196" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
-            <text x="10" y="20" class="tb-legend-title">核心构件</text>
-
-            <circle cx="14" cy="40" r="4" fill="none" stroke="#64748b" stroke-width="2" />
-            <text x="24" y="44" class="tb-legend-item">固定四轮(内齿)</text>
-
-            <rect x="10" y="61" width="8" height="4" rx="1" fill="#cbd5e1" />
-            <text x="24" y="67" class="tb-legend-item">旋转笼架(60s)</text>
-
-            <circle cx="14" cy="88" r="4" fill="none" stroke="#fbbf24" stroke-width="2" />
-            <text x="24" y="92" class="tb-legend-item">行星擒纵轮</text>
-
-            <circle cx="14" cy="112" r="4" fill="none" stroke="#d97706" stroke-width="2" />
-            <text x="24" y="116" class="tb-legend-item">往复摆轮</text>
-
-            <circle cx="14" cy="136" r="4" fill="none" stroke="#38bdf8" stroke-width="1.6" />
-            <text x="24" y="140" class="tb-legend-item">螺旋游丝</text>
-
-            <circle cx="14" cy="160" r="4" fill="#f97316" />
-            <text x="24" y="164" class="tb-legend-item">重心偏置 Δm</text>
-
-            <text x="10" y="185" class="tb-legend-sub">
-              {{ mode === 'tourbillon' ? '状态: 笼架公转' : '状态: 笼架锁死' }}
-            </text>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <!-- 实时方位偏差仪 -->
-    <div class="tb-telemetry">
-      <div class="tb-metric">
-        <span class="tb-metric-label">笼架方位角</span>
-        <strong class="tb-metric-value">{{ Math.round(cageAngle) }}°</strong>
-      </div>
-      <div class="tb-metric">
-        <span class="tb-metric-label">瞬时重力偏置</span>
-        <strong class="tb-metric-value" :class="biasClass">{{ biasLabel }}</strong>
-      </div>
-      <div class="tb-metric tb-metric-wide">
-        <div class="tb-bar-header">
-          <span class="tb-metric-label">累积方位走时偏差</span>
-          <span class="tb-bar-readout">
-            {{ mode === 'tourbillon' ? '周期正负均摊抵消' : '固定方位单向持续累积' }}
-          </span>
+      <!-- 实时方位偏差仪 -->
+      <!-- 控制栏 -->
+      <div class="tb-controls">
+        <div class="tb-ctrl-group">
+          <button type="button" class="tb-btn tb-btn-primary" @click="togglePlay">
+            {{ isPlaying ? '暂停' : '播放' }}
+          </button>
+          <button type="button" class="tb-btn" @click="resetAnim">重置</button>
         </div>
-        <div class="tb-bar-track">
-          <div class="tb-bar-center"></div>
-          <div
-            class="tb-bar-fill"
-            :class="{ danger: mode === 'fixed' && Math.abs(cumulativeDrift) > 35 }"
-            :style="driftBarStyle"
-          ></div>
+
+        <div class="tb-ctrl-group" aria-label="播放速度">
+          <span class="tb-ctrl-label">倍速</span>
+          <button
+            v-for="s in speeds"
+            :key="s.value"
+            type="button"
+            class="tb-btn"
+            :class="{ active: speed === s.value }"
+            :aria-pressed="speed === s.value"
+            @click="speed = s.value"
+          >
+            {{ s.label }}
+          </button>
+        </div>
+
+        <div class="tb-ctrl-group" aria-label="四方位定格检查">
+          <span class="tb-ctrl-label">定格</span>
+          <button
+            v-for="deg in [0, 90, 180, 270]"
+            :key="deg"
+            type="button"
+            class="tb-btn"
+            :class="{ active: !isPlaying && Math.round(cageAngle) === deg }"
+            :aria-pressed="!isPlaying && Math.round(cageAngle) === deg"
+            @click="snapToDegree(deg)"
+          >
+            {{ deg }}°
+          </button>
+        </div>
+      </div>
+      <div class="tb-telemetry">
+        <div class="tb-metric">
+          <span class="tb-metric-label">笼架方位角</span>
+          <strong class="tb-metric-value">{{ Math.round(cageAngle) }}°</strong>
+        </div>
+        <div class="tb-metric">
+          <span class="tb-metric-label">瞬时重力偏置</span>
+          <strong class="tb-metric-value" :class="biasClass">{{ biasLabel }}</strong>
+        </div>
+        <div class="tb-metric tb-metric-wide">
+          <div class="tb-bar-header">
+            <span class="tb-metric-label">累积方位走时偏差</span>
+            <span class="tb-bar-readout">
+              {{ mode === 'tourbillon' ? '周期正负均摊抵消' : '固定方位单向持续累积' }}
+            </span>
+          </div>
+          <div class="tb-bar-track">
+            <div class="tb-bar-center"></div>
+            <div
+              class="tb-bar-fill"
+              :class="{ danger: mode === 'fixed' && Math.abs(cumulativeDrift) > 35 }"
+              :style="driftBarStyle"
+            ></div>
+          </div>
         </div>
       </div>
     </div>
-
-    <!-- 控制栏 -->
-    <div class="tb-controls">
-      <div class="tb-ctrl-group">
-        <button type="button" class="tb-btn tb-btn-primary" @click="togglePlay">
-          {{ isPlaying ? '暂停' : '播放' }}
-        </button>
-        <button type="button" class="tb-btn" @click="resetAnim">重置</button>
-      </div>
-
-      <div class="tb-ctrl-group" aria-label="播放速度">
-        <span class="tb-ctrl-label">倍速</span>
-        <button
-          v-for="s in speeds"
-          :key="s.value"
-          type="button"
-          class="tb-btn"
-          :class="{ active: speed === s.value }"
-          @click="speed = s.value"
-        >
-          {{ s.label }}
-        </button>
-      </div>
-
-      <div class="tb-ctrl-group" aria-label="四方位定格检查">
-        <span class="tb-ctrl-label">定格</span>
-        <button
-          v-for="deg in [0, 90, 180, 270]"
-          :key="deg"
-          type="button"
-          class="tb-btn"
-          :class="{ active: !isPlaying && Math.round(cageAngle) === deg }"
-          @click="snapToDegree(deg)"
-        >
-          {{ deg }}°
-        </button>
-      </div>
-    </div>
-  </div>
+  </FunctionLab>
 </template>
 
 <script setup lang="ts">
+import FunctionLab from './functions/FunctionLab.vue'
+import DiagramWindow from './functions/DiagramWindow.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 type AnimMode = 'tourbillon' | 'fixed'
 
 const containerRef = ref<HTMLElement | null>(null)
 const mode = ref<AnimMode>('tourbillon')
-const isPlaying = ref(true)
+const isPlaying = ref(false)
 const speed = ref<number>(1)
 
 const speeds = [
@@ -503,6 +506,7 @@ function scheduleTick() {
 }
 
 onMounted(() => {
+  isPlaying.value = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (typeof IntersectionObserver !== 'undefined' && containerRef.value) {
     observer = new IntersectionObserver(
       (entries) => {
@@ -535,181 +539,37 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.tourbillon-card {
-  margin: 22px 0;
-  padding: 16px;
-  border-radius: 14px;
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  color: #e2e8f0;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
-}
-
-.tb-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.tb-title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.tb-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-}
-
-.tb-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: #f8fafc;
-}
-
-.tb-mode-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tb-mode-btn {
-  appearance: none;
-  border: 1px solid #334155;
-  background: #0f172a;
-  color: #94a3b8;
-  font-size: 12px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.tb-mode-btn.active {
-  background: #1d4ed8;
-  border-color: #3b82f6;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.tb-stage {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 10px;
-  border: 1px solid #1e293b;
-}
-
-.tb-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .tb-deg-label {
   fill: #64748b;
   font-size: 11px;
   font-family: var(--vp-font-family-mono);
 }
-
 .tb-mass-label {
   fill: #fdba74;
   font-size: 12px;
   font-weight: 700;
   font-family: var(--vp-font-family-mono);
 }
-
 .tb-legend-title {
   fill: #94a3b8;
   font-size: 10.5px;
   font-weight: 600;
 }
-
 .tb-gravity-text {
   fill: #38bdf8;
   font-size: 12px;
   font-weight: 700;
   font-family: var(--vp-font-family-mono);
 }
-
 .tb-legend-item {
   fill: #cbd5e1;
   font-size: 10px;
 }
-
 .tb-legend-sub {
   fill: #fbbf24;
   font-size: 10px;
   font-weight: 600;
 }
-
-.tb-telemetry {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #0f172a;
-  border: 1px solid #1e293b;
-}
-
-.tb-metric {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.tb-metric-wide {
-  grid-column: 1 / -1;
-}
-
-.tb-metric-label {
-  font-size: 11px;
-  color: #94a3b8;
-}
-
-.tb-metric-value {
-  font-size: 14px;
-  font-family: var(--vp-font-family-mono);
-  color: #f8fafc;
-}
-
-.tb-metric-value.is-pos {
-  color: #fb923c;
-}
-
-.tb-metric-value.is-neg {
-  color: #38bdf8;
-}
-
-.tb-metric-value.is-neutral {
-  color: #4ade80;
-}
-
-.tb-bar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.tb-bar-readout {
-  font-size: 11px;
-  color: #cbd5e1;
-}
-
 .tb-bar-track {
   position: relative;
   height: 8px;
@@ -717,7 +577,6 @@ onBeforeUnmount(() => {
   background: #1e293b;
   overflow: hidden;
 }
-
 .tb-bar-center {
   position: absolute;
   left: 50%;
@@ -728,7 +587,6 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   z-index: 2;
 }
-
 .tb-bar-fill {
   position: absolute;
   top: 0;
@@ -736,81 +594,7 @@ onBeforeUnmount(() => {
   background: #38bdf8;
   transition: background-color 0.2s ease;
 }
-
 .tb-bar-fill.danger {
   background: #ef4444;
-}
-
-.tb-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.tb-ctrl-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.tb-ctrl-label {
-  font-size: 11px;
-  color: #94a3b8;
-  margin-right: 2px;
-}
-
-.tb-btn {
-  appearance: none;
-  border: 1px solid #334155;
-  background: #1e293b;
-  color: #cbd5e1;
-  font-size: 12px;
-  padding: 5px 10px;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.tb-btn:hover {
-  background: #334155;
-  color: #ffffff;
-}
-
-.tb-btn.active {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.tb-btn-primary {
-  background: #2563eb;
-  border-color: #3b82f6;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.tb-btn-primary:hover {
-  background: #1d4ed8;
-}
-
-@media (max-width: 480px) {
-  .tourbillon-card {
-    padding: 12px;
-  }
-
-  .tb-title {
-    font-size: 14px;
-  }
-
-  .tb-btn,
-  .tb-mode-btn {
-    padding: 4px 8px;
-    font-size: 11.5px;
-  }
 }
 </style>
