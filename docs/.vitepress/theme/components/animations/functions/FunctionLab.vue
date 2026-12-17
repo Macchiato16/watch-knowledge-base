@@ -2,11 +2,11 @@
 import { ref } from 'vue'
 import { withBase } from 'vitepress'
 import StudyPanel from '../../StudyPanel.vue'
-import { lessons } from './lessons'
+import { lessons, type Lesson } from './lessons'
 import './lab.css'
 
 const props = defineProps<{ lesson: keyof typeof lessons }>()
-const data = lessons[props.lesson]
+const data: Lesson = lessons[props.lesson]
 const mode = ref(0)
 const selected = ref<number>()
 const mechanism = ref(false)
@@ -29,7 +29,7 @@ const mechanism = ref(false)
       <div v-if="mode === 1" class="lab-photos">
         <figure v-for="[file,label,detail] in data.photos" :key="file">
           <button class="lab-photo" :aria-label="'放大查看'+label" @click.self="($event.currentTarget as HTMLElement).querySelector('img')?.click()">
-            <img :src="withBase('/images/general/functions/'+lesson+'/'+file)" :alt="label" />
+            <img :src="withBase(file.startsWith('/') ? file : '/images/general/functions/'+(data.folder ?? lesson)+'/'+file)" :alt="label" />
           </button>
           <figcaption><strong>{{ label }}</strong>{{ detail }}</figcaption>
         </figure>

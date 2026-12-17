@@ -1,112 +1,169 @@
 <script setup>
-import AstronomicalAnim from '../../../../.vitepress/theme/components/animations/AstronomicalAnim.vue'
+import { withBase } from 'vitepress'
 </script>
 
-# 天文星象（专题总览与分类入口）
+# 天文星象总览
 
-**天文星象（Astronomical Complications）** 并非某一项单一的机械结构，而是高级制表师将**月球公转盈亏、地球椭圆轨道与自转轴倾角带来的时差、北半球星空恒星运转**等宏大天体周期，微缩进方寸表盘的一整族殿堂级复杂功能统称。
+看天文腕表时，先找盘面上最特别的显示，再问它记录的是月亮、太阳还是星空的变化。下面四篇都配有实表照片、交互演示和随堂练习。
 
-::: info 专题定位与扩展说明
-本页作为「通用知识 → 腕表功能 → 超级复杂功能 → 天文星象」的**专题分类入口与通用原理总览**，先系统梳理四大核心天文子项的机械逻辑与盘面识别方法。具体超复杂表款（如多盘叠加苍穹图、双面天文表王）的专有实现与拆解，将在后续品牌型号或子专题中单独展开，不预设以单一动画涵盖全部天文功能。
-:::
+## 一、从盘面特征进入专题
 
----
+第一次学习，建议从月相开始。手边有实表时，可以按最像的盘面直接选一篇。
 
-## 一、四大核心天文星象功能拆解
+<div class="astro-cards">
+  <a class="astro-card" :href="withBase('/general/functions/grand-complications/astronomical/moonphase')">
+    <figure>
+      <img :src="withBase('/images/general/functions/astronomical/rolex-cellini-50535-moonphase.jpg')" alt="劳力士切利尼月相型 50535 蓝珐琅陨石月相盘" loading="lazy" data-no-zoom />
+      <figcaption>
+        <span class="astro-badge">01　月亮</span>
+        <strong>月相盈亏与月龄</strong>
+        <p>看拱窗里的月亮形状，再读指针指向的月龄天数。</p>
+      </figcaption>
+    </figure>
+  </a>
 
-### 1. 月相盈亏显示（Moon Phase）
+  <a class="astro-card" :href="withBase('/general/functions/grand-complications/astronomical/equation-of-time')">
+    <figure>
+      <img :src="withBase('/images/general/functions/astronomical/breguet-5887-running-eot.jpg')" alt="宝玑航海系列 Marine 5887 行进式时间等式双分针" loading="lazy" data-no-zoom />
+      <figcaption>
+        <span class="astro-badge">02　太阳</span>
+        <strong>时间等式</strong>
+        <p>找带正负号的分钟刻度，或带太阳标记的第二根分针。</p>
+      </figcaption>
+    </figure>
+  </a>
 
-月相是大多数人接触天文复杂功能的**入门桥梁**，常与年历、万年历等历法模块成对出现。
+  <a class="astro-card" :href="withBase('/general/functions/grand-complications/astronomical/celestial-chart')">
+    <figure>
+      <img :src="withBase('/images/general/functions/astronomical/patek-6102r-celestial.jpg')" alt="百达翡丽 Celestial 苍穹图 Ref. 6102R 星空表盘" loading="lazy" data-no-zoom />
+      <figcaption>
+        <span class="astro-badge">03　星空</span>
+        <strong>恒星时与旋转苍穹星图</strong>
+        <p>找星图上的椭圆框，观察同一颗星每天怎样移动。</p>
+      </figcaption>
+    </figure>
+  </a>
 
-- **真实天文周期**：月球绕地球公转的**朔望月**（Synodic Month）平均周期约为 **`29 天 12 小时 44 分 2.8 秒`**（约 `29.53059` 天）。
-- **圆月亮如何变出弯月牙**：经典月相并非把月亮做成会变形的机关，而是在表盘下方放置一枚印有**两个相距 180° 的金色圆月亮**的圆盘；表盘上方则开出一扇**扇形拱窗**，底部边缘由两段圆弧构成凸起的“云朵/拱桥遮罩”。月相盘每走完一个朔望月只旋转**半圈**（180°），当圆月亮依次滑过左右圆弧边缘时，就自然遮挡出新月、上弦月、满月、下弦月的连续变化。
-- **59 齿 vs 135 齿齿轮精度对比**：
-
-| 月相轮规格 | 机械周期近似值 | 误差累积速度 | 常见应用场景 |
-| --- | --- | --- | --- |
-| **59 齿传统月相轮** | 每日推 1 齿，两枚月亮共 `59 ÷ 2 = 29.5` 天 | 每周期快约 44 分，约 **`2 年 7 个半月`** 累积 1 天误差 | 传统入门月相表、早期经典机械月相 |
-| **135 齿高精度月相轮** | 通过减速齿轮精密分度，机械周期为 `29.53125` 天 | 每周期慢约 57 秒，约 **`122 年`** 才累积 1 天误差 | **百达翡丽现代月相/年历/万年历标配**（部分顶级表款更达千年误差 1 天） |
-
-![劳力士切利尼月相型 50535 蓝珐琅陨石月相盘](/images/general/functions/astronomical/rolex-cellini-50535-moonphase.jpg)
-
-*图：劳力士切利尼月相型（Cellini Moonphase Ref. 50535）。6 点位深蓝珐琅月相盘采用圆盘旋转指示，上方固定三角指针指示当前月相，其中满月由真实陨石片镶嵌制成，新月则以银色圆环标示。*
-
----
-
-### 2. 时间等式（Equation of Time，真太阳时 vs 平太阳时）
-
-日常腕表每天固定走满 24 小时，这叫**平太阳时（Mean Solar Time）**；而自然界中太阳连续两次到达正午最高点的时间间隔并非每天相等，由此测得的实际日照时间叫**真太阳时（True / Apparent Solar Time）**。
-
-- **为什么会有时间差**：由**地球绕太阳公转轨道呈椭圆形**（近日点公转更快、远日点更慢）以及**地球自转轴约 23.44° 的黄赤交角**共同造成。
-- **全年波动范围**：按国际天文标准定义（**真太阳时 − 平太阳时**），全年存在 **`-14 分 15 秒`**（2 月 11–12 日前后）至 **`+16 分 25 秒`**（11 月 3–4 日前后）的动态差值（即 **`-14m ~ +16m`**；注：少数表厂盘面刻度采用“平太阳时 − 真太阳时”的相反方向标示）；一年之中**仅有 4 天**两者完全重合（差值为 0，大约在 **4 月 15 日、6 月 13–14 日、9 月 1 日、12 月 25 日**）。
-- **肾形凸轮机械原理**：机芯内部设有一枚**每年仅旋转一圈的肾形凸轮**（Kidney-shaped Cam），其边缘轮廓按照全年 365 天的时间等式曲线精密铣削；一根带弹簧的**采样探针**（Feeler）贴合凸轮边缘滑动，将半径的高低起伏转化为扇形指针或同轴太阳指针的左右摆动，实时读出当天的分钟差。
-
-![宝玑经典时间等式万年历腕表扇形指示盘](/images/general/functions/astronomical/breguet-eot-perpetual.jpg)
-
-*图：宝玑（Breguet）经典系列时间等式万年历腕表（No. 627）。观察表盘右上方 1–2 点位扇形刻度区（`15 10 5 + 0 - 5 10 15`），即用于实时指示真太阳时与平太阳时的分钟差；左侧 10–11 点位为扇形动力存储，6 点位与 9 点位分别为指针式日期与四年闰年指示。*
-
----
-
-### 3. 恒星时（Sidereal Time）与旋转苍穹星图（Celestial Chart）
-
-普通手表追踪的是地球相对太阳的自转，而天文星图腕表追踪的是地球相对遥远**恒星**的真实自转周期。
-
-- **平太阳日 vs 恒星日**：平太阳日固定为 `24 小时`；而地球在自转的同时也在绕太阳公转，因此同一颗恒星连续两次经过同一子午线的时间间隔——**恒星日（Sidereal Day）**——只有 **`23 小时 56 分 4.09 秒`**。这意味着**同一颗恒星每天都会比前一天提前约 `3 分 56 秒` 升起**。
-- **多层蓝宝石水晶圆盘叠加**：以百达翡丽苍穹图为例，表盘并非一张静止的星空印花，而是由**多层透明蓝宝石水晶圆盘**按不同天文周期叠合而成——底层圆盘按**恒星日**（`23 小时 56 分 4.09 秒`）逆时针旋转，还原北半球实时夜空星群与银河轨迹；另两层圆盘分别按**太阴日**（Lunar Day，约 `24 小时 50 分 28 秒`）与**朔望月**（`29.53 天`）运转，精确指示月亮的角运动轨迹与月相盈亏；最上层表镜内侧则绘有**椭圆框线**，精确界定佩戴者所在城市（如日内瓦）肉眼可见的当前地平线星空范围，并可读取**天狼星（Sirius）中天时刻**。
-
-![百达翡丽 6102R 苍穹图星空表盘](/images/general/functions/astronomical/patek-6102r-celestial.jpg)
-
-*图：百达翡丽复杂功能时计 Celestial 苍穹图（Ref. 6102R-001 玫瑰金款）。表盘中央多层旋转星图清晰呈现银河星带、椭圆形地平线视窗、S/E/N/W 方位标识与圆形月相视窗；外圈为 1–31 日日期刻度，由带红色新月尖端的中心指针指示，右侧双表冠分别用于上链调时与调校苍穹星图及月相。*
+  <a class="astro-card" :href="withBase('/general/functions/grand-complications/astronomical/sunrise-sunset')">
+    <figure>
+      <img :src="withBase('/images/general/functions/astronomical/krayon-anywhere-sunrise-sunset.jpg')" alt="Krayon Anywhere Magnolia 24 小时昼夜弧线表盘" loading="lazy" data-no-zoom />
+      <figcaption>
+        <span class="astro-badge">04　昼夜</span>
+        <strong>日出日落与昼夜长短</strong>
+        <p>看昼夜双色环的交界，试着读出日出和日落时刻。</p>
+      </figcaption>
+    </figure>
+  </a>
+</div>
 
 ---
 
-### 4. 日出日落时间与昼夜长短显示（Sunrise & Sunset）
+## 二、四类天文功能怎么区分
 
-部分大复杂天文腕表还会在盘面左右两侧设置日出、日落时间指示或可开合扇形昼夜视窗。
+判断功能时，把盘面特征和读数单位放在一起看。
 
-- **为什么必须按城市纬度原厂定制**：太阳直射点在南北回归线之间往返移动时，地球上**不同地理纬度**的昼夜长短变化幅度完全不同（高纬度地区夏至极昼、冬至极夜，赤道地区全年昼夜几乎等长）。
-- **机械凸轮无法通用**：因此，控制日出日落指针的**一对专用凸轮**无法做成“全球通用件”，必须在客户下单时根据其常驻城市的**地理纬度**由原厂单独计算并切削凸轮轮廓；这也是为什么此类表款在表背或证书上通常会标注定制城市名称。
-
----
-
-## 二、核心天文周期 2D 交互演示
-
-::: tip 演示范围说明
-为避免用一张拥挤画面混杂所有天文机构，本演示聚焦最核心的两个通用原理模块，请通过上方标签页切换体验：
-
-1. **月相双月盘遮罩**：透视表盘下方旋转的 **180° 双月亮圆盘** 与上方 **双圆弧拱窗遮罩**，直观对比 **59 齿** 与 **135 齿** 月相轮的精度差异；
-2. **时间等式与肾形凸轮**：联动演示 **一年一圈的肾形凸轮 + 采样探针** 如何将国际标准（真太阳时 − 平太阳时）全年 **`-14m ~ +16m` 双峰曲线**（极值约 `-14m15s` 至 `+16m25s`）转化为表盘扇形指针读数，并标注全年四个零差日。
-:::
-
-<ClientOnly>
-  <AstronomicalAnim />
-</ClientOnly>
+| 天文功能 | 追踪的天体周期 | 盘面第一眼识别特征 | 读数时先问 | 核心代表表款 | 专章直达 |
+| --- | --- | --- | --- | --- | --- |
+| **月相与月龄** | 朔望月（29.53 天） | 6 点或偏心拱形扇窗、蓝色星月圆盘，或 0–29.5 指针小盘 | 显示月亮的形状，还是距上次新月的天数？ | 百达翡丽 `5712` / `5205` / `5740` / `5002P`、劳力士 `50535` | [进入学习](/general/functions/grand-complications/astronomical/moonphase) |
+| **时间等式** | 地球椭圆公转 + 23.44° 倾角（1 年） | `-15 ~ +15` 扇形刻度窗，或同轴双分针（一根带太阳尖端） | 今天真太阳时比平太阳时快还是慢？ | 宝玑 `Ref. 3470/3477` / `Marine 5887`、爱彼 `2120/2808` | [进入学习](/general/functions/grand-complications/astronomical/equation-of-time) |
+| **恒星时与苍穹星图** | 恒星日（23h 56m 04s）与太阴日 | 深蓝银河星群盘面、`S/E/N/W` 方位字样、椭圆地平线框、双表冠 | 哪些星体在椭圆框内？ | 百达翡丽 `5102` / `6102` / `5002` / `6002` | [进入学习](/general/functions/grand-complications/astronomical/celestial-chart) |
+| **日出日落与昼夜** | 太阳赤纬与当地地理纬度（1 年） | `SUNRISE / SUNSET` 弧形刻度、双副盘或 24 小时可伸缩双色昼夜环 | 这枚表按哪个地点设定？ | `Krayon Anywhere`、爱彼时间等式、江诗丹顿 `Solaria` | [进入学习](/general/functions/grand-complications/astronomical/sunrise-sunset) |
 
 ---
 
-## 三、重点品牌代表作与二手业务认知
+## 三、延伸阅读
 
-### 1. 重点品牌代表作梳理
+在极少数博物馆级孤品或大复杂天文表王（如江诗丹顿 `Celestia`、`Solaria` 及梵克雅宝天象系列）上，还会见到以下衍生天文显示：
 
-- **百达翡丽（Patek Philippe）——天文星象领域的绝对标杆**：
-  - **纯正星空代表**：**Ref. 5102 / 6102 Celestial（苍穹图）**，将北半球实时星图、银河、月行轨迹与天狼星中天浓缩于正面表盘（6102 在 5102 基础上增加了外圈新月尖端日期指针，也是二手市场辨识度极高的超级复杂功能代表）。
-  - **双面殿堂级表王**：**Sky Moon Tourbillon（Ref. 5002 / 6002）**，正面集结万年历（逆跳日期）、教堂音簧三问与陀飞轮，背面则是完整独立的**北半球旋转苍穹星图 + 24 小时恒星时 + 月相轨迹**。
-  - **日常高频流通款**：如 **Ref. 5205、5726、5146** 等年历月相，以及 **Ref. 5320、5236、5740** 等万年历月相，均标配 **135 齿高精度月相轮**（122 年误差 1 天）。
-- **劳力士（Rolex）**：虽然主力运动款以实用功能为主，但在正装切利尼系列推出了 **Cellini Moonphase Ref. 50535**，以蓝色珐琅圆盘搭配真实**陨石片**表现满月，是劳力士现代腕表中罕见的天文月相代表作。
-- **理查米尔（Richard Mille）与爱彼（Audemars Piguet）**：
-  - **理查米尔**：极少制作传统复古扇形月相，更多在镂空钛合金/碳纤维表壳中结合大日历、年历或定制星象陀飞轮呈现现代表达；
-  - **爱彼**：在皇家橡树万年历及少数超级复杂功能表款中搭载高精度天文月相与时间等式（部分款搭配日出日落指示），属于品牌高阶藏品序列。
+- **黄道十二宫与四季节气（Zodiac & Seasons）**：用指针或圆盘标示太阳当前在黄道带上的位置，以及春分、夏至、秋分、冬至四个节点。
+- **潮汐显示（Tide Indicator）**：利用太阳与月球引力叠加（新月、满月为大潮，上弦、下弦为小潮），同步月相周期指示涨潮、落潮与潮差强度。
+- **机械太阳系仪（Orrery / Planétarium）**：在表盘上用微型宝石球体按真实公转周期绕太阳运转（例如土星绕表盘一周需约 29.5 年），属于极具观赏性的机械天体微缩艺术。
 
-![百达翡丽 5002P Sky Moon Tourbillon 正反双面对比](/images/general/functions/astronomical/patek-5002p-6002-skymoon.webp)
-
-*图：百达翡丽双面表王 Sky Moon Tourbillon（Ref. 5002P 铂金款）正反面实拍对照。右侧正面展示逆跳指针式万年历与 6 点位指针式月龄显示（Age of the Moon，后继 Ref. 6002 才将正面 6 点位改为传统月相视窗）；左侧背面则呈现完整的深蓝旋转苍穹星图、24 小时恒星时外圈刻度与月行轨道椭圆框。*
-
-### 2. 二手业务实操与沟通常识
-
-1. **月相基准调校方法（农历十五法）**：
-   - 收售或交付月相腕表时，最稳妥的核对方式是先查**最近一次农历十五**（满月）的公历日期；将表冠或调校孔按步推进，使圆月亮**正对扇形拱窗正中央**（满月位置），再按“满月日至今相隔的天数”逐格向前微调即可。
-   - **严禁夜间换历禁区操作**：带有月相的年历/万年历腕表，切勿在**晚上 20:00 至次日凌晨 03:00** 之间捅按表壳侧面的月相调校孔（此时历法与月相推进拨爪正在啮合），以免损伤齿轮或导致日历卡滞。
-2. **定制城市纬度天文表的跨国流转提醒**：
-   - 遇到**日出日落时间**或**特定城市时间等式 / 苍穹星图**表款（部分百达翡丽、爱彼等大复杂款）在二手市场流转时，务必向买家**如实核对并告知表款原厂凸轮/星图所对应的定制城市名称与纬度**（通常记录在原厂档案或底盖铭文内）。若买家居住城市与原厂定制纬度相差较大，日出日落时间显示将不再对应当地实际天象，需提前沟通清楚避免售后争议。
-3. **苍穹图与双表冠功能区分**：
-   - 检查百达翡丽 **6102 / 5102** 等双表冠天文表时，注意向客户说明：**2 点位表冠**负责常规上链与调校平太阳时（时、分针）；**4 点位表冠**专门用于独立调校苍穹星图与月相轨迹，切勿混淆用力拧拉；而 **Ref. 6102 的外圈指针式日期**并非通过 2 点表冠快调，而是由表壳左侧 **9 点位隐藏式快调孔** 配合原厂调校笔按压独立调校（须严守 **22:00 至次日 02:00** 换历禁区）。
+<style scoped>
+.astro-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 8px;
+}
+.vp-doc a.astro-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--vp-c-bg-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.astro-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+.astro-card figure {
+  margin: 0;
+}
+.vp-doc .astro-card img {
+  box-shadow: none;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+.dark .astro-card figure > img {
+  filter: brightness(0.95);
+}
+.dark .astro-card:hover figure > img {
+  filter: brightness(1);
+}
+.astro-card figcaption {
+  padding: 14px 16px 16px;
+}
+.astro-badge {
+  display: inline-block;
+  font-size: max(14px, .85em);
+  line-height: 1.3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.astro-card strong {
+  display: block;
+  font-size: 1.05em;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+  margin-bottom: 6px;
+}
+.astro-card p {
+  margin: 0;
+  font-size: max(14px, .92em);
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+@media (max-width: 680px) {
+  .astro-card figure {
+    display:grid;
+    grid-template-columns: 32% minmax(0,1fr);
+    align-items:center;
+  }
+  .vp-doc .astro-card img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 128px;
+  }
+  .astro-card figcaption {padding: 10px 12px}
+  .astro-badge {margin-bottom: 5px}
+  .astro-card strong {margin-bottom: 3px}
+  .astro-cards {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

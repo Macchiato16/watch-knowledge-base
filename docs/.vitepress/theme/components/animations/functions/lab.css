@@ -197,3 +197,24 @@
   .function-lab :is(.fb-views,.ss-views) { gap: 18px }
   .function-lab :is(.fb-panel-head,.ss-panel-head) { padding-inline: 5px }
 }
+
+/* Keep each set of controls together when the reading column narrows. */
+.function-lab .astro-card small { color:var(--lab-muted); font-size:var(--lab-size) }
+.function-lab .astro-equationoftime .preset-row { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.function-lab .astro-sunrisesunset .city-row { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@container (max-width:619px) {
+  .function-lab .astro-card .astro-controls {gap: 8px}
+  .function-lab .astro-card:not(.astro-sunrisesunset) .playback-row {order: -1}
+  .function-lab .astro-card .city-row {order: -2}
+  .function-lab .astro-card .lab-result {line-height:1.5}
+  .function-lab .astro-moonphase .astro-toolbar {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .function-lab .astro-moonphase .btn-group:first-child {grid-column:1 / -1}
+  .function-lab .astro-moonphase .btn-group:last-of-type {grid-column:span 2}
+  .function-lab .astro-moonphase .preset-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .function-lab .astro-moonphase .playback-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .function-lab .astro-sunrisesunset .playback-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .function-lab .astro-sunrisesunset .playback-row button:first-child {grid-column:1/-1}
+}

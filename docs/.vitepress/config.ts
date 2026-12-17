@@ -156,7 +156,17 @@ export default defineConfig({
                   { text: '双秒追针计时', link: '/general/functions/grand-complications/split-seconds' },
                   { text: '陀飞轮', link: '/general/functions/grand-complications/tourbillon' },
                   { text: '三问', link: '/general/functions/grand-complications/minute-repeater' },
-                  { text: '天文星象', link: '/general/functions/grand-complications/astronomical/' }
+                  {
+                    text: '天文星象',
+                    collapsed: true,
+                    items: [
+                      { text: '天文星象总览', link: '/general/functions/grand-complications/astronomical/' },
+                      { text: '月相盈亏与月龄显示', link: '/general/functions/grand-complications/astronomical/moonphase' },
+                      { text: '时间等式', link: '/general/functions/grand-complications/astronomical/equation-of-time' },
+                      { text: '恒星时与旋转苍穹星图', link: '/general/functions/grand-complications/astronomical/celestial-chart' },
+                      { text: '日出日落与昼夜长短', link: '/general/functions/grand-complications/astronomical/sunrise-sunset' }
+                    ]
+                  }
                 ]
               }
             ]
