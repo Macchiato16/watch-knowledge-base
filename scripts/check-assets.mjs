@@ -94,7 +94,15 @@ for (const [path, item] of entries) if (!disk.has(path)) errors.push(item.where 
 const references = new Set()
 for (const file of files('docs')) {
   if (!/\.(md|vue|[cm]?[jt]sx?|s?css|html)$/i.test(file)) continue
-  for (const match of read(file).matchAll(
+  const source = read(file)
+  // WatchBrief and the catalog both take the first Markdown image.
+  if (/^docs\/brands\/[^/]+\/(?!comparisons\/)[^/]+\/[^/]+\.md$/.test(file)) {
+    const cover = source.match(/^!\[.*?\]\((\/images\/[^)]+)\)/m)?.[1]
+    if (!cover || entries.get('docs/public' + cover)?.type !== '正面') {
+      errors.push(file + ' 首图须使用登记为「正面」的完整单表照片，请核对图片和图注 ' + (cover ?? ''))
+    }
+  }
+  for (const match of source.matchAll(
     /(?:^|[\s"'`(=\[])((?:\/images\/)?[^\s"'`()?#<>]+?\.(?:png|jpe?g|webp|gif|svg|avif|bmp|ico))(?=$|[\s"'`)#?\]])/gim,
   )) {
     references.add(match[1])

@@ -68,8 +68,14 @@ function jump(index: number) {
   margin: 0 !important;
   width: 100%;
   height: clamp(190px, 27vw, 300px);
+  object-fit: contain;
+  object-position: center;
   background: white;
   box-shadow: none;
+}
+.watch-brief .cover :deep(p img[src*="/richard-mille/"][src$="-front.png"]) {
+  background: #000;
+  padding: 0;
 }
 .copy,
 nav {
@@ -127,7 +133,7 @@ nav > *:hover,
 }
 @media (max-width: 580px) {
   .watch-brief {
-    grid-template-columns: 36% 1fr;
+    grid-template-columns: 42% 1fr;
     gap: 10px;
     font-size: min(16px, var(--reading-font-size));
   }
@@ -150,6 +156,14 @@ nav > *:hover,
   nav a {
     font-size: 13px;
     min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .watch-brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cover :deep(p img) {
+    height: clamp(215px, 63vw, 280px);
   }
 }
 </style>
