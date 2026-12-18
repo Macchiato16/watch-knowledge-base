@@ -1,3 +1,7 @@
+<script setup>
+import FunctionPractice from '../../../.vitepress/theme/components/animations/functions/FunctionPractice.vue'
+</script>
+
 # 动力存储
 
 **动力存储（Power Reserve）** 是机械腕表业务沟通中使用频率最高的概念之一。新人首先需要分清“**满链走时时长**”与“**盘面动力存储显示功能**”两个关联但不同的概念，再学会通过表盘上的“油表/电量表”快速判断机芯当前的上链状态。
@@ -27,6 +31,8 @@
 ![百达翡丽 Nautilus 5712/1R 扇形动力存储显示](/images/general/functions/power-reserve/patek-5712-1r-power-reserve.jpg)
 
 *图：百达翡丽 Nautilus Ref. 5712/1R-001 玫瑰金腕表。观察表盘左上角 10–11 点钟位置，可见清晰的扇形动力存储指示（刻度由 `48`、`36`、`12` 延伸至红色低动力警示圆点）；同时注意 7 点位副盘还集成了指针式日历与月相功能。*
+
+<FunctionPractice mode="动力存储" guide="先点「补满动力」，记下指针指向的小时数。再点「经过 6 小时」，看看还剩多少小时。" />
 
 ### 2. 理查米尔盘面弧形 / 镂空动储显示
 

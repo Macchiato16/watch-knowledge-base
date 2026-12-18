@@ -1,4 +1,5 @@
 <script setup>
+import FunctionPractice from '../../../.vitepress/theme/components/animations/functions/FunctionPractice.vue'
 import FlybackChronographAnim from '../../../.vitepress/theme/components/animations/FlybackChronographAnim.vue'
 </script>
 
@@ -70,11 +71,15 @@ import FlybackChronographAnim from '../../../.vitepress/theme/components/animati
 
 ### 3. 交互对比演示：飞返计时 vs 普通计时
 
-点击下方组件切换「**飞返计时模式**」与「**普通计时模式**」，可亲手测试走时中直接按 4 点位时，两种机芯离合器与心形凸轮的截然不同响应：
+<div id="animation" style="scroll-margin-top: 82px">
+
+先点「自动演示」，观察中央计时针归零后如何重新起跑。再点「重置」，自己点「2点位 启动」，按住「4点位 按住飞返」后松开。
 
 <ClientOnly>
   <FlybackChronographAnim />
 </ClientOnly>
+
+</div>
 
 ### 4. 三类计时功能核心差异速查
 
@@ -109,6 +114,8 @@ import FlybackChronographAnim from '../../../.vitepress/theme/components/animati
 ![百达翡丽 Cal. CH 28-520 自动飞返机芯背透](/images/general/functions/flyback-chronograph/patek-ch28-520-back.jpg)
 
 *图：百达翡丽 Aquanaut Ref. 5968A 蓝宝石透底视图。左侧夹板清晰刻有 28-520 机芯编号与百达翡丽 PP 印记，右侧配备带卡拉卓华十字雕花的 21K 金中央摆陀，下方可见 Gyromax 摆轮（导柱轮与计时杠杆位于上方景深处，碟形垂直离合器则隐藏集成于夹板之下，背透不可直见）。*
+
+<FunctionPractice mode="飞返计时" guide="先点「加 10 分」，看下方小盘里哪根针转得更多。再点「启动」，等几秒后点「飞返」，观察计时指针如何重新起跑。" />
 
 ### 3. 劳力士与爱彼的代际边界
 

@@ -1,3 +1,7 @@
+<script setup>
+import FunctionPractice from '../../../.vitepress/theme/components/animations/functions/FunctionPractice.vue'
+</script>
+
 # 双时区（Dual Time / GMT）
 
 **双时区**（英文常称 **Dual Time** 或 **GMT**）功能用于在一只腕表上**同时显示两个不同时区的时间**：一个是佩戴者当前所处的**所在地时间（当地时间）**，另一个是常驻地或常用联络地的**第二时区时间（家乡时间）**。对于经常跨国出差、旅行或需要与海外市场实时沟通的佩戴者而言，无需反复心算时差，抬腕即可同时确认两地时刻。
@@ -39,6 +43,8 @@
 ![百达翡丽 Calatrava Pilot Travel Time 5524R，可见实心当地时间时针与镂空家乡时间时针、LOCAL/HOME 日夜显示窗及表壳左侧两枚带旋转安全锁的时区快调按钮](/images/general/functions/dual-time/patek-calatrava-travel-time.jpg)
 
 *图：百达翡丽 Calatrava Pilot Travel Time 5524R，可见实心当地时间时针与镂空家乡时间时针、LOCAL / HOME 日夜显示窗及表壳左侧 8 点（+1h）/ 10 点（-1h）两枚带专利旋转安全锁的时区快调按钮*
+
+<FunctionPractice mode="两地时" guide="两根时针起初重合。点两次「+1 小时」，看实心针越过午夜。留意家乡时针和当地日期，哪一个跟着变了？" />
 
 ### 3. 独立副盘第二时区
 

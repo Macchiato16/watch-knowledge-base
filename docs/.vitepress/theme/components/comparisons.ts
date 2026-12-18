@@ -27,13 +27,14 @@ export const comparisons: Record<string, Lesson> = {
     ]
   },
   date: {
-    title: '三种日期显示',
+    title: '四种日期显示',
     folder: 'functions/date',
-    note: '先找日期的位置，再看数字上方有无凸透镜、十位和个位之间有无分界。',
+    note: '先分清日期是从窗口读数字，还是沿着指针读刻度。再看窗口上方有没有凸透镜，数字中间有没有分界。',
     items: [
       ['单日历窗', '百达翡丽 5711', 'patek-5711-date.jpg', '3 点位的小窗与盘面齐平。', 70, 42, 3.6],
       ['凸透镜日历', '劳力士日志型', 'rolex-datejust-cyclops.jpg', '留意日期上方凸透镜的轮廓和反光。', 64, 59, 4],
-      ['大日历', '双转盘日期显示', 'big-date-panomatic.jpg', '看盘面右下方并排的两位数字。', 66, 63, 3.5]
+      ['大日历', '双转盘日期显示', 'big-date-panomatic.jpg', '看盘面右下方并排的两位数字。', 66, 63, 3.5],
+      ['指针式日历', '百达翡丽 5712/1R-001', '/images/general/functions/power-reserve/patek-5712-1r-power-reserve.jpg', '沿银色短针看外圈，17 和 19 之间的小圆点是 18 日。', 64, 70, 2.75]
     ]
   }
 }

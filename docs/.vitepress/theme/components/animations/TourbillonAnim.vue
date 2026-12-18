@@ -506,7 +506,6 @@ function scheduleTick() {
 }
 
 onMounted(() => {
-  isPlaying.value = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (typeof IntersectionObserver !== 'undefined' && containerRef.value) {
     observer = new IntersectionObserver(
       (entries) => {

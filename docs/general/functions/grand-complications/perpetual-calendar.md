@@ -71,11 +71,15 @@ import PerpetualCalendarAnim from '../../../.vitepress/theme/components/animatio
 - **闰年 2 月 29 天（次深凹槽）**：48 个月中仅此 1 格，探针深入更多，月末一次推进 **3 格**（29 → 1）。
 - **平年 2 月 28 天（最深凹槽）**：48 个月中共有 3 格，探针落至最深处，杠杆释放最大行程，午夜一口气推进 **4 格**（28 → 1）。
 
-下面的 2D 交互动画完整拆解了这四个零件如何协同完成月末跨跳。你可以点击顶部四个典型月末场景，再用「**单步拆解**」逐帧观察探针落槽深度如何决定跨跳格数：
+<div id="animation" style="scroll-margin-top: 82px">
+
+先选平年 2 月 28 日，逐次点「单步拆解」，数一数日期轮跳了几格。再换成闰年 2 月 29 日，比较探针落下的深度。
 
 <ClientOnly>
   <PerpetualCalendarAnim />
 </ClientOnly>
+
+</div>
 
 ### 机构驱动方式的三类常见分支
 

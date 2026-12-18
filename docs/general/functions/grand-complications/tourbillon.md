@@ -51,11 +51,7 @@ import TourbillonAnim from '../../../.vitepress/theme/components/animations/Tour
 
 ## 三、跨品牌通用机械原理
 
-无论各品牌外观如何变化，经典一分钟陀飞轮的底层机械传动逻辑完全相通，可通过下方 2D 交互动画直观观察其“行星绕转”与“重力偏置均摊”过程：
-
-<ClientOnly>
-  <TourbillonAnim />
-</ClientOnly>
+先分清两个动作。笼架绕中心公转，笼架内的摆轮同时来回摆动。
 
 ### 1. 四步拆解行星传动链
 
@@ -63,6 +59,12 @@ import TourbillonAnim from '../../../.vitepress/theme/components/animations/Tour
 2. **输入轮驱动笼架公转**：发条盒动力经中心轮、过轮传递到陀飞轮笼架底部齿轮，驱动**整个旋转陀飞轮笼架**（Tourbillon Cage）以每分钟 1 圈（60 秒/圈）的匀速连续公转；
 3. **擒纵轮行星式绕转**：装在笼架偏心位置上的**擒纵轮小齿轴**（Escape Pinion）与固定四轮齿圈保持啮合——笼架带着它公转时，小齿轴在真实机芯中被迫沿固定四轮外缘外齿像行星一样**一边公转、一边高速自转**（上方 2D 示意图中因将固定四轮展开为外环内齿，擒纵轮相应沿内齿圈反向自转）；
 4. **驱动摆轮与游丝振荡均摊误差**：自转的擒纵轮每走过一齿，就推动擒纵叉驱动[摆轮](/general/structure/#part-balance-wheel)与[游丝](/general/structure/#part-hairspring)高频往复振荡切割时间；同时，整个调速系统的重心偏置点在每 60 秒内均匀遍历 `0°~360°` 全部垂直方位角，使单向重力拖曳在周期内正负相互抵消。
+
+点「播放」，先看笼架绕中心转动，再看笼架里的摆轮来回摆动。点「暂停」，找出始终不动的固定四轮。
+
+<ClientOnly>
+  <TourbillonAnim />
+</ClientOnly>
 
 ### 2. 常见演进形态对比
 
