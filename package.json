@@ -6,7 +6,10 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "assets:check": "node scripts/check-assets.mjs",
+    "assets:sync": "node scripts/check-assets.mjs --sync",
+    "predocs:build": "npm run assets:check"
   },
   "dependencies": {
     "three": "0.187.0"

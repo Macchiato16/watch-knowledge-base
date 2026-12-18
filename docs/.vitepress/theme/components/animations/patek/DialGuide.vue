@@ -10,6 +10,9 @@ import './reader.css'
 const { model } = defineProps<{ model: string }>()
 const flagship = model === '5990'
 const { angles, pairs, models, quiz, second, order } = study(model)
+// Keep the five standard views together and give close-ups their own row.
+const angleButtons = angles.map((v, i) => ({ name: v.name, i }))
+const angleRows = angles.length > 5 ? [angleButtons.slice(0, 5), angleButtons.slice(5)] : [angleButtons]
 const tabs = ['看部位', '对比 ' + models[1], '识图练习']
 const mode = ref(0)
 const angle = ref(0)
@@ -175,15 +178,18 @@ function zoom(id: string, group: number) {
             {{ spot ? '↙ 全貌' : pins ? '隐藏标注' : '显示标注' }}
           </button>
         </div>
-        <div
-          v-if="mode === 0"
-          class="angles"
-          :style="{ gridTemplateColumns: `repeat(${angles.length}, 1fr)` }"
-        >
-          <button v-for="(v, i) in angles" :key="v.name" :aria-pressed="i === angle" @click="openAngle(i)">
-            {{ v.name }}
-          </button>
-        </div>
+        <template v-if="mode === 0">
+          <div
+            v-for="row in angleRows"
+            :key="row[0].i"
+            class="angles"
+            :style="{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }"
+          >
+            <button v-for="{ name, i } in row" :key="i" :aria-pressed="i === angle" @click="openAngle(i)">
+              {{ name }}
+            </button>
+          </div>
+        </template>
       </div>
       <div v-if="mode === 0" class="pp-stack info">
         <div class="options">
@@ -205,19 +211,7 @@ function zoom(id: string, group: number) {
           <template v-else>
             <b>{{ view.name }} · {{ view.spots.length }} 处观察点</b>
             <div>
-              {{
-                flagship
-                  ? [
-                      '先看上下两个副盘，再找左右昼夜窗。点编号放大细节。',
-                      '先找护耳中间的分缝，再沿着上缘看表圈。',
-                      '照片左端朝向 12 点。先找中间的表冠，再看两侧计时键。',
-                      '先看大面积金色摆陀，再找右侧的摆轮。',
-                      '沿着十字标志找扣盖接缝，再看两边链节的明暗变化。',
-                    ][angle]
-                  : 'intro' in view
-                    ? view.intro
-                    : ''
-              }}
+              {{ view.intro }}
             </div>
           </template>
         </div>
