@@ -14,7 +14,7 @@ function reset() {
 }
 </script>
 <template>
-  <section class="pp-lab rm rotor" aria-label="RM 35-02 可变几何摆陀">
+  <section id="rm-lab" class="pp-lab rm rotor" aria-label="RM 35-02 可变几何摆陀">
     <div class="pp-between">
       <strong>RM 35-02 · 可变几何摆陀</strong><button @click="reset">重新开始</button>
     </div>

@@ -133,7 +133,7 @@ function crown(e: MouseEvent) {
 }
 </script>
 <template>
-  <section class="pp-lab rm" :aria-label="'RM ' + model + ' 功能演示'">
+  <section id="rm-lab" class="pp-lab rm" :aria-label="'RM ' + model + ' 功能演示'">
     <div class="pp-between">
       <strong>RM {{ model }} · 操作练习</strong><button @click="restart">重新开始</button>
     </div>

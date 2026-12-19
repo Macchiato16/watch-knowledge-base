@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, defineAsyncComponent } from 'vue'
 import { withBase } from 'vitepress'
 import VisualCompare from './VisualCompare.vue'
 import type { Lesson } from './comparisons'
 import { data, type Watch } from '../catalog.data'
 
 const props = defineProps<{ brand: string; brands: Record<string, string> }>()
+const RmCompare = defineAsyncComponent(() => import('./animations/richard-mille/RmCompare.vue'))
 const pool = computed(() => data.filter((w) => !props.brand || w.brand === props.brand))
 const text = ref('')
 const quiz = ref(false)
@@ -105,7 +106,10 @@ function toggle() {
   <section class="finder" aria-label="表款检索和自测">
     <div class="line">
       <b>{{ quiz ? '看图选型号' : '表款速查' }} · {{ pool.length }} 款</b>
-      <button @click="toggle">{{ quiz ? '返回速查' : '看图自测 →' }}</button>
+      <a v-if="brand === 'richard-mille'" :href="withBase('/brands/richard-mille/comparisons/#rm-quiz')">
+        看图练习 →
+      </a>
+      <button v-else @click="toggle">{{ quiz ? '返回速查' : '看图自测 →' }}</button>
     </div>
     <template v-if="!quiz">
       <input
@@ -138,7 +142,8 @@ function toggle() {
         </div>
       </div>
       <div v-if="pair.length === 2 && !text.trim()">
-        <VisualCompare :study="comparison" />
+        <RmCompare v-if="pair.every((w) => w.brand === 'richard-mille')" :ids="pair.map((w) => w.ref.slice(3))" />
+        <VisualCompare v-else :study="comparison" />
         <label class="difference"><input type="checkbox" v-model="different" /> 只看参数差异</label>
         <div class="compare-row" v-for="row in rows" :key="row.label">
           <span>{{ row.values[0] }}</span><small>{{ row.label }}</small

@@ -11,9 +11,10 @@ const { model, catalog } = defineProps<{ model: string; catalog?: StudyCatalog }
 const dials = catalog?.dials ?? patekDials
 const flagship = model === '5990'
 const { angles, pairs, models, quiz, second, order } = study(model, catalog)
-// Keep the five standard views together and give close-ups their own row.
+// Keep short angle labels together. Patek close-ups follow the five standard views.
 const angleButtons = angles.map((v, i) => ({ name: v.name, i }))
-const angleRows = angles.length > 5 ? [angleButtons.slice(0, 5), angleButtons.slice(5)] : [angleButtons]
+const compact = catalog && angles.length === 6 && angles.every((angle) => angle.name.length <= 2)
+const angleRows = angles.length > 5 && !compact ? [angleButtons.slice(0, 5), angleButtons.slice(5)] : [angleButtons]
 const tabs = ['看部位', '对比 ' + models[1], '识图练习']
 const mode = ref(0)
 const angle = ref(0)

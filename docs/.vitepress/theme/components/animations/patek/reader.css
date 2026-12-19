@@ -61,6 +61,7 @@
 .pp-lab .pp-nav {
   margin-bottom: 14px;
 }
+.pp-lab.pp-stack,
 .pp-lab :is(.pp-stack, .pp-split, .pp-grid, .pp-pair) {
   display: grid;
   gap: 12px;

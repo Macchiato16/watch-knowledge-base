@@ -342,13 +342,15 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: '看图识表总纲（15款定位器）', link: '/brands/richard-mille/comparisons/' },
-                { text: '07-01 vs 07-04 · 女装优雅与超轻运动', link: '/brands/richard-mille/comparisons/07-rm-07-01-vs-07-04' },
-                { text: '011 vs 11-03 vs 11-05 · 大号飞返三代', link: '/brands/richard-mille/comparisons/11-rm-011-vs-11-03-vs-11-05' },
-                { text: '035 vs 35-01 · 手动密底小牛前两代', link: '/brands/richard-mille/comparisons/35-manual-rm-035-vs-35-01' },
-                { text: '35-02 vs 35-03 · 自动透底纳达尔双主力', link: '/brands/richard-mille/comparisons/35-auto-rm-35-02-vs-35-03' },
-                { text: '67-01 vs 67-02 · 超薄酒桶双生花', link: '/brands/richard-mille/comparisons/67-rm-67-01-vs-67-02' },
-                { text: '055 vs 61-01 vs 35 · 无侧键镂空三针', link: '/brands/richard-mille/comparisons/skeleton-rm-055-vs-35-series' },
-                { text: '11-03 vs 72-01 vs 65-01 · 现代计时三旗舰', link: '/brands/richard-mille/comparisons/chrono-rm-11-03-vs-72-01-vs-65-01' }
+                { text: '07-01 / 07-04 · 饰片与选择键', link: '/brands/richard-mille/comparisons/07-rm-07-01-vs-07-04' },
+                { text: '011 / 11-03 / 11-05 · 按把与 GMT', link: '/brands/richard-mille/comparisons/11-rm-011-vs-11-03-vs-11-05' },
+                { text: '35 系列 · 四款演进时间线', link: '/brands/richard-mille/comparisons/35-timeline' },
+                { text: '035 / 35-01 · 手动款的表圈与底盖', link: '/brands/richard-mille/comparisons/35-manual-rm-035-vs-35-01' },
+                { text: '35-01 / 35-02 · 黑碳款如何区分', link: '/brands/richard-mille/comparisons/35-carbon-rm-35-01-vs-35-02' },
+                { text: '35-02 / 35-03 · 两种自动摆陀', link: '/brands/richard-mille/comparisons/35-auto-rm-35-02-vs-35-03' },
+                { text: '67-01 / 67-02 · 日期与彩绘桥板', link: '/brands/richard-mille/comparisons/67-rm-67-01-vs-67-02' },
+                { text: '055 / 61-01 / 35 · 镂空三针', link: '/brands/richard-mille/comparisons/skeleton-rm-055-vs-35-series' },
+                { text: '11-03 / 72-01 / 65-01 · 飞返与追针', link: '/brands/richard-mille/comparisons/chrono-rm-11-03-vs-72-01-vs-65-01' }
               ]
             }
           ]

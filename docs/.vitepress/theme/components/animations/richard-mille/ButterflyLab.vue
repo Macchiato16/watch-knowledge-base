@@ -36,7 +36,7 @@ function reset() {
 }
 </script>
 <template>
-  <section class="pp-lab rm butterfly" aria-label="RM 35-03 功能演示">
+  <section id="rm-lab" class="pp-lab rm butterfly" aria-label="RM 35-03 功能演示">
     <div class="pp-between"><strong>RM 35-03 · 操作练习</strong><button @click="reset">重新开始</button></div>
     <small>点左下运动键看摆陀开合。点右上换档，再点表冠旋转。</small>
     <div class="pp-split">
