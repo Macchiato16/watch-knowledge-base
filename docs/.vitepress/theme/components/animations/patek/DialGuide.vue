@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { study, series } from './modelStudy'
+import { study, series, type StudyCatalog } from './modelStudy'
 import { type Spot } from './nautilus5990'
-import { dials, framing } from './dials'
+import { dials as patekDials, framing } from './dials'
 import Photo from './Photo.vue'
 import './reader.css'
 
-const { model } = defineProps<{ model: string }>()
+const { model, catalog } = defineProps<{ model: string; catalog?: StudyCatalog }>()
+const dials = catalog?.dials ?? patekDials
 const flagship = model === '5990'
-const { angles, pairs, models, quiz, second, order } = study(model)
+const { angles, pairs, models, quiz, second, order } = study(model, catalog)
 // Keep the five standard views together and give close-ups their own row.
 const angleButtons = angles.map((v, i) => ({ name: v.name, i }))
 const angleRows = angles.length > 5 ? [angleButtons.slice(0, 5), angleButtons.slice(5)] : [angleButtons]
@@ -93,15 +94,20 @@ function switchMode(i: number) {
 }
 function zoom(id: string, group: number) {
   const [x, y, z] = dials[id].crop
+  if (catalog && group) {
+    const [a, b] = dials[id].points[group - 1]
+    return [x + (a / 2 - 50) / z, y + (b / 1.74 - 50) / z, z * 2]
+  }
   const item = pairs[group]
   return [x + (item.x - 50) / z, y + (item.y - 50) / z, z * item.z]
 }
 </script>
 <template>
-  <section id="pp-dial" class="pp-lab atlas" :aria-label="model + ' 多角度识表'">
+  <section :id="catalog ? 'rm-dial' : 'pp-dial'" class="pp-lab atlas" :aria-label="model + ' 多角度识表'">
     <div class="pp-between heading">
-      <strong>{{ dials[model].code }}</strong
-      ><small>{{ series(model).toUpperCase() }} · 视觉图鉴</small>
+      <strong>{{ dials[model].code }}</strong><small
+        >{{ catalog?.brand ?? series(model).toUpperCase() }} · 视觉图鉴</small
+      >
     </div>
     <div class="pp-nav">
       <button v-for="(name, i) in tabs" :key="name" :aria-pressed="mode === i" @click="switchMode(i)">

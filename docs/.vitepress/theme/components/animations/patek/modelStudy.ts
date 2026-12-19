@@ -1,4 +1,4 @@
-import { dials } from './dials'
+import { dials as patekDials, type Dial } from './dials'
 import { angles, pairs, type Spot } from './nautilus5990'
 
 export const series = (id: string) =>
@@ -9,7 +9,7 @@ export const series = (id: string) =>
       : 'Nautilus'
 
 // Compare the photographed configurations. The third entry is the visual clue for the quiz.
-const match: Record<string, [string, string, string]> = {
+const patekMatch: Record<string, [string, string, string]> = {
   5067: ['5069', '光面表耳衔接胶带，钻石集中在表圈。', '表耳保留光面，黑色胶带配银色外壳'],
   5068: ['5069', '白盘配暖金色表壳，表耳保留光面。', '白盘配暖金色光面表耳'],
   5069: ['5067', '从钻圈往上看，钻石一直延伸到表耳。', '钻石从表圈延伸到表耳'],
@@ -37,7 +37,7 @@ const match: Record<string, [string, string, string]> = {
 }
 
 type Detail = [name: string, file: string, scale: number, ...points: [string, number, number, string][]]
-const extra: Record<string, Detail[]> = {
+const patekExtra: Record<string, Detail[]> = {
   5067: [
     [
       '斜侧',
@@ -418,7 +418,15 @@ const extra: Record<string, Detail[]> = {
   ],
 }
 
-export function study(id: string) {
+export interface StudyCatalog {
+  dials: Record<string, Dial>
+  match: typeof patekMatch
+  extra: typeof patekExtra
+  brand: string
+}
+
+export function study(id: string, catalog?: StudyCatalog) {
+  const { dials, match, extra } = catalog ?? { dials: patekDials, match: patekMatch, extra: patekExtra }
   const [other, summary, clue] = match[id]
   const dial = dials[id]
   const models = [id, other]
@@ -458,35 +466,44 @@ export function study(id: string) {
   ]
   const comparisons = [
     { name: '全貌', x: 50, y: 50, z: 1, notes: [summary, match[other][1]] },
-    ...(
-      [
-        ['上部', 50, 27],
-        ['3 点', 73, 50],
-        ['6 点', 50, 74],
-      ] as const
-    ).map(([name, x, y]) => ({
-      name,
-      x,
-      y,
-      z: 2,
-      notes: models.map((m) => {
-        const point = dials[m].points.find(
-          ([a, b]) => Math.abs(a / 2 - x) < 20 && Math.abs(b / 1.74 - y) < 20,
-        )
-        return (
-          point?.[3] ??
-          (name === '上部'
-            ? '从 12 点向两边看表圈和时标。'
-            : name === '3 点'
-              ? '沿右侧时标找日期或昼夜显示。'
-              : '从 6 点向下看表带与表壳的连接。')
-        )
-      }),
-    })),
+    ...(catalog
+      ? ['上部', '壳侧', '盘面'].map((name, index) => ({
+          name,
+          x: 50,
+          y: 50,
+          z: 2,
+          notes: models.map((m) => dials[m].points[index][3]),
+        }))
+      : (
+          [
+            ['上部', 50, 27],
+            ['3 点', 73, 50],
+            ['6 点', 50, 74],
+          ] as const
+        ).map(([name, x, y]) => ({
+          name,
+          x,
+          y,
+          z: 2,
+          notes: models.map((m) => {
+            const point = dials[m].points.find(
+              ([a, b]) => Math.abs(a / 2 - x) < 20 && Math.abs(b / 1.74 - y) < 20,
+            )
+            return (
+              point?.[3] ??
+              (name === '上部'
+                ? '从 12 点向两边看表圈和时标。'
+                : name === '3 点'
+                  ? '沿右侧时标找日期或昼夜显示。'
+                  : '从 6 点向下看表带与表壳的连接。')
+            )
+          }),
+        }))),
   ]
-  const target = Number(id) % dial.points.length
+  const seed = Number(id.replace(/\D/g, ''))
+  const target = seed % dial.points.length
   const second = (target + 1) % dial.points.length
-  const reverse = Number(id) % 2 === 0
+  const reverse = seed % 2 === 0
   const order = reverse ? [other, id] : models
   const quiz = [
     {
