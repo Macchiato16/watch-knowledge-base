@@ -246,15 +246,19 @@ export default defineConfig({
               text: '关联型号与对比记忆',
               collapsed: true,
               items: [
-                { text: '看图识表总纲（24款定位器）', link: '/brands/patek-philippe/comparisons/' },
-                { text: '5711 vs 5811 vs 5810 · 鹦鹉螺极简三代', link: '/brands/patek-philippe/comparisons/nautilus-5711-5811-5810' },
-                { text: '5726 vs 5740 · 年历与万年历月相双雄', link: '/brands/patek-philippe/comparisons/nautilus-5726-5740' },
-                { text: '5980 vs 5990 · 鹦鹉螺飞返计时两代', link: '/brands/patek-philippe/comparisons/nautilus-5980-5990' },
-                { text: '7010 vs 7118 · 女款鹦鹉螺双姝', link: '/brands/patek-philippe/comparisons/nautilus-ladies-7010-7118' },
-                { text: '5821 vs 7128 · 方形大三针大小号', link: '/brands/patek-philippe/comparisons/cubitus-5821-7128' },
-                { text: '5167 vs 5168 · 男款大三针手雷双雄', link: '/brands/patek-philippe/comparisons/aquanaut-5167-5168' },
-                { text: '5067 vs 5068 vs 5069 · 初代女手雷防错价', link: '/brands/patek-philippe/comparisons/aquanaut-luce-5067-5068-5069' },
-                { text: '5267 vs 5268 vs 5269 · 现代女手雷与断代', link: '/brands/patek-philippe/comparisons/aquanaut-luce-5267-5268-5269' }
+                { text: '看图识表与练习 · 24 款', link: '/brands/patek-philippe/comparisons/' },
+                { text: '5711 / 5811 / 5810 · 秒针、日期与表扣', link: '/brands/patek-philippe/comparisons/nautilus-5711-5811-5810' },
+                { text: '5726 / 5740 · 年历与万年历', link: '/brands/patek-philippe/comparisons/nautilus-5726-5740' },
+                { text: '5980 / 5990 · 飞返与两地时', link: '/brands/patek-philippe/comparisons/nautilus-5980-5990' },
+                { text: '7010 / 7118 · 日期位置与秒针', link: '/brands/patek-philippe/comparisons/nautilus-ladies-7010-7118' },
+                { text: '5712 / 5726 / 5740 · 月相与小盘布局', link: '/brands/patek-philippe/comparisons/nautilus-5712-5726-5740' },
+                { text: '5167 / 5168 · 尺寸、表耳与胶带', link: '/brands/patek-philippe/comparisons/aquanaut-5167-5168' },
+                { text: '5067 / 5068 / 5069 · 表耳镶嵌', link: '/brands/patek-philippe/comparisons/aquanaut-luce-5067-5068-5069' },
+                { text: '5267 / 5268 / 5269 · 数字 3 与昼夜窗', link: '/brands/patek-philippe/comparisons/aquanaut-luce-5267-5268-5269' },
+                { text: '5164 / 5261 / 5968 · 手雷的三种复杂功能', link: '/brands/patek-philippe/comparisons/aquanaut-5164-5261-5968' },
+                { text: '5821 / 7128 · 方壳尺寸与链带', link: '/brands/patek-philippe/comparisons/cubitus-5821-7128' },
+                { text: '5821 / 7128 / 5822 · 瞬跳大日历', link: '/brands/patek-philippe/comparisons/cubitus-5821-7128-5822' },
+                { text: '5164 / 5269 / 5990 · 跨系列两地时', link: '/brands/patek-philippe/comparisons/travel-time-5164-5269-5990' }
               ]
             }
           ]

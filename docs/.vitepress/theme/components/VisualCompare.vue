@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, defineAsyncComponent } from 'vue'
 import { withBase } from 'vitepress'
 import StudyPanel from './StudyPanel.vue'
 import { comparisons, type Lesson } from './comparisons'
 
-const props = defineProps<{ lesson?: string; study?: Lesson }>()
+import type { ComparisonSet } from './modelCompare'
+
+const ModelCompare = defineAsyncComponent(() => import('./ModelCompare.vue'))
+const props = defineProps<{ lesson?: string; study?: Lesson; collection?: ComparisonSet }>()
 const lesson = computed(() => props.study ?? comparisons[props.lesson!])
 const pair = ref(false)
 const zoom = ref(false)
@@ -41,11 +44,17 @@ const gmtNotes = [
 ]
 const feature = ref(-1)
 const examples = computed(() => {
-  return lesson.value.views?.[feature.value]?.items ?? lesson.value.front ?? lesson.value.items
+  return lesson.value.views?.[feature.value]?.items ?? lesson.value.items
 })
 function selectFeature(i:number){
+ const names = chosen.value.map(index => examples.value[index][0])
  feature.value=i
- chosen.value=[0,1]
+ // Match by caption if the same example is present in another gallery.
+ const next = names.map(name => examples.value.findIndex(item => item[0] === name))
+ for (const side of [0,1]) {
+   if (next[side] < 0) next[side] = next[1-side] === 0 ? 1 : 0
+ }
+ chosen.value=next
  showDetail(i>=0)
 }
 const chosen = ref([0, 1])
@@ -77,7 +86,8 @@ function select(side: number, event: Event) {
 </script>
 
 <template>
-  <StudyPanel class="visual" :title="lesson.title" v-slot="{ expanded, expand }">
+  <ModelCompare v-if="collection" :collection="collection" />
+  <StudyPanel v-else class="visual" :title="lesson.title" v-slot="{ expanded, expand }">
     <section :class="{ pair, expanded }" :aria-label="lesson.title">
       <div class="heading">
         <strong v-if="!expanded">{{ lesson.title }}</strong>
@@ -109,7 +119,7 @@ function select(side: number, event: Event) {
       </div>
       <div v-if="lesson.views" class="features pp-features">
         <button :aria-pressed="feature === -1" @click="selectFeature(-1)">
-          {{ lesson.front ? '正面对比' : '原图组' }}
+          原图组
         </button>
         <button v-for="(view,i) in lesson.views" :key="view.label" :aria-pressed="feature===i" @click="selectFeature(i)">{{view.label}}</button>
       </div>

@@ -1,4 +1,4 @@
-import {patekViews,patekFront} from './patekViews'
+import {patekViews} from './patekViews'
 import type {Lesson} from './theme/components/comparisons'
 // Each label matches one captioned photograph, in the order used in the source article.
 type Guide = [string, string, string]
@@ -235,46 +235,6 @@ const groups: Record<string, Guide> = {
     '离岸型表壳与盘面',
     '查看第二表冠、计时按键、橡胶部件和副盘布局。',
     '26231 钢款|26231 金款|15720 潜水|26238 玫瑰金|26238 蓝陶瓷|26238 黄金'
-  ],
-  'nautilus-ladies-7010-7118': [
-    '女款鹦鹉螺',
-    '观察秒针、时标、表圈和链带，避免仅凭盘色判断。',
-    '7010 复合带|7010 链带|7118 素圈|7118 钻圈'
-  ],
-  'nautilus-5711-5811-5810': [
-    '三款鹦鹉螺',
-    '先观察秒针和日期窗，再切到背透摆陀对照。',
-    '5810 正面|5810 背面|5711 正面|5811 正面|5811 背面'
-  ],
-  'nautilus-5726-5740': [
-    '年历与万年历',
-    '从星期和月份的显示方式入手，再确认闰年指示和壳侧厚度。',
-    '5726 年历|5740 万年历|5740 侧面'
-  ],
-  'nautilus-5980-5990': [
-    '计时与旅行时间',
-    '比较 12 点位、6 点位和壳侧按键，找出第二时区的提示。',
-    '5980|5990'
-  ],
-  'aquanaut-5167-5168': [
-    '两种尺寸的手雷',
-    '比较表耳与胶带连接、表圈比例与不同配色。',
-    '5167 黑灰|5168 卡其|5168 午夜蓝|5167 特别版'
-  ],
-  'aquanaut-luce-5067-5068-5069': [
-    '早期 Aquanaut Luce',
-    '从表圈镶嵌、壳色和盘面显示切入，结合机芯规格确认。',
-    '5068R|5067A 黑盘|5069G-001|5067A-011|5069G-011'
-  ],
-  'aquanaut-luce-5267-5268-5269': [
-    '新一代 Aquanaut Luce',
-    '先找第二时针和昼夜显示，再比较镶钻与素圈。',
-    '5267|5268|5269 镶钻|5269 素圈'
-  ],
-  'cubitus-5821-7128': [
-    '方形表壳的尺寸与配色',
-    '比较盘面与表圈宽度、表耳和链节衔接。照片没有统一比例尺。',
-    '5821 钢款|5821 间金|7128 白金|7128 玫瑰金'
   ]
 }
 
@@ -309,5 +269,5 @@ export function makeLesson(path: string, src: string) {
     return [names[i], model, file, extra.filter(Boolean).join('，'), 50, 50, 1.8]
   })
   const views=brand==='patek-philippe'?patekViews(key,items):undefined
-  return { title, note, items, views, front:views?patekFront(key):undefined, folder: '', gmt: key === 'gmt-master-ii-six-models-matrix' }
+  return { title, note, items, views, folder: '', gmt: key === 'gmt-master-ii-six-models-matrix' }
 }

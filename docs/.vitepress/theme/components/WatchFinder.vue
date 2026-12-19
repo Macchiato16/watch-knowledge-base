@@ -6,6 +6,7 @@ import type { Lesson } from './comparisons'
 import { data, type Watch } from '../catalog.data'
 
 const props = defineProps<{ brand: string; brands: Record<string, string> }>()
+const PatekCompare = defineAsyncComponent(() => import('./animations/patek/PatekCompare.vue'))
 const RmCompare = defineAsyncComponent(() => import('./animations/richard-mille/RmCompare.vue'))
 const pool = computed(() => data.filter((w) => !props.brand || w.brand === props.brand))
 const text = ref('')
@@ -109,6 +110,9 @@ function toggle() {
       <a v-if="brand === 'richard-mille'" :href="withBase('/brands/richard-mille/comparisons/#rm-quiz')">
         看图练习 →
       </a>
+      <a v-else-if="brand === 'patek-philippe'" :href="withBase('/brands/patek-philippe/comparisons/#pp-quiz')">
+        看图练习 →
+      </a>
       <button v-else @click="toggle">{{ quiz ? '返回速查' : '看图自测 →' }}</button>
     </div>
     <template v-if="!quiz">
@@ -142,7 +146,8 @@ function toggle() {
         </div>
       </div>
       <div v-if="pair.length === 2 && !text.trim()">
-        <RmCompare v-if="pair.every((w) => w.brand === 'richard-mille')" :ids="pair.map((w) => w.ref.slice(3))" />
+        <PatekCompare v-if="pair.every((w) => w.brand === 'patek-philippe')" :ids="pair.map((w) => w.ref)" />
+        <RmCompare v-else-if="pair.every((w) => w.brand === 'richard-mille')" :ids="pair.map((w) => w.ref.slice(3))" />
         <VisualCompare v-else :study="comparison" />
         <label class="difference"><input type="checkbox" v-model="different" /> 只看参数差异</label>
         <div class="compare-row" v-for="row in rows" :key="row.label">

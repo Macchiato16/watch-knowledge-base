@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { withBase } from 'vitepress'
-import RmPhoto from './RmPhoto.vue'
-import { allIds, clues, detail, labIds, landmark, point, root, type Target } from './comparison'
+import PhotoPractice, { type Drill } from '../../PhotoPractice.vue'
+import { allIds, clues, detail, labIds, landmark, point, photo, root } from './comparison'
 import { richardMille } from './study'
 import { groups, related, groupPath } from './groups'
-import '../patek/reader.css'
-
-// The first choice is correct. Shuffle on starting a question, never during SSR.
-type Drill = [find: string, question: string, answer: string, other: string, reason: string]
 const bank: Record<string, Drill> = {
   '07-01': [
     '中央实心饰片',
@@ -99,297 +93,28 @@ const bank: Record<string, Drill> = {
   '72-01': ['7 点日期窗', '哪一侧的按把用于飞返？', '右下方', '左上方', '右下按把可在计时中归零重启。'],
 }
 const props = defineProps<{ group?: string }>()
+const dark = props.group === 'carbon'
 const ids = props.group ? groups[props.group].ids : allIds
-const titles = ['正面认型号', '局部认型号', '找不同', '功能判断']
-type Task = { id: string; kind: number }
-type Stats = { total: number; correct: number; missed: string[] }
-const key = 'rm-practice-v1'
-const stats = ref<Stats>({ total: 0, correct: 0, missed: [] })
-const persistent = ref(true)
-const signature = (t: Task) => t.id + '/' + t.kind
-const wrong = computed(() =>
-  stats.value.missed
-    .map((token) => {
-      const [id, kind] = token.split('/')
-      return { id, kind: Number(kind) }
-    })
-    .filter((t) => ids.includes(t.id) && titles[t.kind]),
-)
-onMounted(() => {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (
-      saved &&
-      Array.isArray(saved.missed) &&
-      Number.isInteger(saved.total) &&
-      Number.isInteger(saved.correct)
-    )
-      stats.value = saved
-  } catch {
-    persistent.value = false
-  }
-})
-const round = ref<Task[]>([]),
-  index = ref(0),
-  score = ref(0),
-  attempted = ref(false)
-const options = ref<string[]>([]),
-  shown = ref<string[]>([]),
-  answer = ref(''),
-  correct = ref('')
-const now = computed(() => round.value[index.value])
-const item = computed(() => bank[now.value.id])
-const darkCase = computed(() => props.group === 'carbon')
-const box = ref<HTMLElement>()
-const shuffle = <T,>(list: T[]) => {
-  const copy = list.slice()
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
-  }
-  return copy
-}
-function start(review = false) {
-  const kinds = shuffle([0, 1, 2, 3])
-  const models = shuffle(ids)
-  round.value = review
-    ? shuffle(wrong.value)
-    : Array.from({ length: props.group ? 4 : ids.length }, (_, i) => ({
-        id: models[i % models.length],
-        kind: kinds[i % 4],
-      }))
-  score.value = index.value = 0
-  prepare()
-}
-const spots = ref<{ pos: Target; number: string }[][]>([])
-function prepare() {
-  answer.value = ''
-  attempted.value = false
-  if (!now.value) return
-  const { id, kind } = now.value
-  const pool = props.group ? ids : related([id])[0]?.ids || ids
-  const other = pool.includes(richardMille.match[id][0])
-    ? richardMille.match[id][0]
-    : shuffle(pool.filter((o) => o !== id))[0]
-  shown.value = kind === 2 ? shuffle([id, other]) : [id]
-  if (kind === 2) {
-    spots.value = shown.value.map((name, i) => {
-      const location = point(name, landmark[name], darkCase.value)!
-      const [far] = richardMille.dials[name].points
-        .map((_, n) => point(name, n, darkCase.value)!)
-        .sort((a, b) => distance(b, location) - distance(a, location))
-      return shuffle([location, far]).map((pos, j) => {
-        const number = String(i * 2 + j + 1)
-        if (name === id && pos === location) correct.value = number
-        return { pos, number }
-      })
-    })
-  } else if (kind === 3) {
-    options.value = shuffle(item.value.slice(2, 4))
-    correct.value = item.value[2]
-  } else {
-    options.value = shuffle([id, ...shuffle(pool.filter((o) => o !== id)).slice(0, 3)]).map((o) => 'RM ' + o)
-    correct.value = 'RM ' + id
-  }
-}
-function distance([x, y]: Target, [a, b]: Target) {
-  return Math.hypot(x - a, y - b)
-}
-function check(value: string) {
-  if (answer.value) return
-  answer.value = value
-  const ok = value === correct.value
-  const token = signature(now.value)
-  if (!attempted.value) {
-    stats.value.total++
-    if (ok) {
-      score.value++
-      stats.value.correct++
-    }
-    if (ok) stats.value.missed = stats.value.missed.filter((x) => x !== token)
-    else if (!stats.value.missed.includes(token)) stats.value.missed.push(token)
-    attempted.value = true
-    try {
-      localStorage.setItem(key, JSON.stringify(stats.value))
-    } catch {
-      persistent.value = false
-    }
-  }
-}
-function next() {
-  index.value++
-  prepare()
-  if (box.value && box.value.getBoundingClientRect().top < 65) box.value.scrollIntoView({ block: 'start' })
-}
+const targets = (id: string) => richardMille.dials[id].points.map((_, n) => point(id, n, dark)!)
+const single = (id: string, op: boolean) => detail(id) + (op && labIds.includes(id) ? '#rm-lab' : '#rm-dial')
 </script>
 <template>
-  <section ref="box" class="pp-lab pp-stack rm-practice" aria-label="识图练习">
-    <div class="pp-between">
-      <b>{{ group ? '本组练习' : '15 款混合练习' }}</b><small v-if="stats.total"
-        >累计首答 {{ stats.correct }} / {{ stats.total }} ·
-        {{ Math.round((stats.correct / stats.total) * 100) }}%</small
-      >
-    </div>
-    <template v-if="!now">
-      <div v-if="round.length" class="pp-note">
-        这轮首答正确 {{ score }} / {{ round.length }}，正确率
-        {{ Math.round((score / round.length) * 100) }}%。
-      </div>
-      <div v-else>练习包括正面认型号、局部识图、找不同和功能判断。每轮 {{ group ? 4 : ids.length }} 题。</div>
-      <div class="pp-row">
-        <button @click="start()">{{ round.length ? '再练一轮' : '开始练习' }}</button><button
-          v-if="wrong.length"
-          @click="start(true)"
-        >
-          复习错题（{{ wrong.length }}）
-        </button>
-      </div>
-      <small
-        >{{
-          persistent ? '成绩和错题只保存在当前浏览器。' : '当前浏览器无法保存成绩。'
-        }}当场重试不计分，下次首答正确后移出错题。</small
-      >
-    </template>
-    <template v-else>
-      <div class="pp-between">
-        <b>{{ index + 1 }} / {{ round.length }} · {{ titles[now.kind] }}</b
-        ><button @click="round = []">结束练习</button>
-      </div>
-      <strong>{{
-        now.kind === 2 ? '点出' + item[0] + '所在的编号。' : now.kind === 3 ? item[1] : '图中是哪款表？'
-      }}</strong>
-      <div class="quiz" :class="{ 'pp-pair': now.kind === 2 }">
-        <RmPhoto
-          v-for="(id, i) in shown"
-          :key="id"
-          :model="id"
-          :focus="now.kind === 1 ? landmark[id] : undefined"
-          :dark-case="darkCase"
-          alt="识图题照片"
-          hide-mark
-        >
-          <template v-if="now.kind === 2">
-            <button
-              v-for="spot in spots[i]"
-              :key="spot.number"
-              class="pp-pin spot"
-              :class="{ below: spot.pos[1] < 60 }"
-              :style="{ left: spot.pos[0] / 2 + '%', top: spot.pos[1] / 1.74 + '%' }"
-              :disabled="!!answer"
-              :aria-pressed="answer === spot.number"
-              @click="check(spot.number)"
-            >
-              <span>{{ spot.number }}</span>
-            </button>
-          </template>
-        </RmPhoto>
-      </div>
-      <div v-if="now.kind !== 2" class="pp-pair">
-        <button
-          v-for="option in options"
-          :key="option"
-          :disabled="!!answer"
-          :aria-pressed="answer === option"
-          @click="check(option)"
-        >
-          {{ option }}
-        </button>
-      </div>
-      <template v-if="answer">
-        <div class="pp-note" role="status">
-          <strong
-            >{{ answer === correct ? '答对了' : '再看这里' }} ·
-            {{ now.kind === 2 ? '位置 ' + correct : correct }}</strong
-          >
-          <div class="evidence">
-            <RmPhoto :model="now.id" :focus="landmark[now.id]" :dark-case="darkCase" />
-            <div>RM {{ now.id }}<br />{{ clues[now.id] }}。</div>
-          </div>
-          <div>{{ item[4] }}</div>
-          <a
-            :href="
-              withBase(detail(now.id) + (now.kind === 3 && labIds.includes(now.id) ? '#rm-lab' : '#rm-dial'))
-            "
-            >回单表核对</a
-          >
-          <a v-if="!group && related([now.id]).length" :href="withBase(groupPath(related([now.id])[0]))">
-            · 查看对比</a
-          >
-        </div>
-        <div class="pp-row">
-          <button v-if="answer !== correct" @click="answer = ''">重试这题</button
-          ><button @click="next">{{ index + 1 === round.length ? '查看成绩' : '下一题 →' }}</button>
-        </div>
-      </template>
-    </template>
-    <a v-if="group && !now" :href="withBase(root + 'comparisons/#rm-quiz')">去练全部 15 款 →</a>
-  </section>
+  <PhotoPractice
+    class="rm-practice"
+    :ids="ids"
+    :count="allIds.length"
+    :bank="bank"
+    :landmark="landmark"
+    :scoped="!!group"
+    storage-key="rm-practice-v1"
+    :all-url="root + 'comparisons/#rm-quiz'"
+    :pool="(id) => related([id])[0]?.ids || allIds"
+    :prefer="(id) => richardMille.match[id][0]"
+    :frame="(id, focus) => photo(id, focus, dark)"
+    :targets="targets"
+    :label="(id) => 'RM ' + id"
+    :clue="(id) => clues[id] + '。'"
+    :single="single"
+    :compare="(id) => (related([id]).length ? groupPath(related([id])[0]) : '')"
+  />
 </template>
-<style scoped>
-.rm-practice {
-  scroll-margin-top: 90px;
-}
-.quiz {
-  width: 100%;
-  max-width: 310px;
-  margin: auto;
-}
-.quiz.pp-pair {
-  max-width: 640px;
-  gap: 6px;
-}
-.rm-practice .spot {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-content: center;
-  background: none;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-}
-.rm-practice .spot[aria-pressed='true'] {
-  opacity: 1;
-  color: white;
-  background: none;
-}
-.spot::after {
-  content: '';
-  display: block;
-  position: absolute;
-  inset: 24%;
-  border-radius: 50%;
-  border: 2px solid #ffd056;
-  box-shadow: 0 0 0 1px #523a13;
-}
-.spot span {
-  position: absolute;
-  bottom: 66%;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  width: 20px;
-  line-height: 20px;
-  background: #173e58;
-  color: white;
-  z-index: 1;
-  box-shadow: 0 0 0 1px white;
-}
-.spot.below span {
-  top: 66%;
-  bottom: auto;
-}
-.spot[aria-pressed='true'] span {
-  background: #854c11;
-}
-.evidence {
-  display: grid;
-  grid-template-columns: minmax(90px, 36%) 1fr;
-  align-items: center;
-  gap: 10px;
-  margin: 8px 0;
-  max-width: 560px;
-}
-</style>

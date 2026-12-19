@@ -34,6 +34,7 @@
 | `docs/public/images/brands/patek-philippe/study/5069_1.jpg` | 微距 | David & Sons · 5069G-001 · 微距（上表耳） | David & Sons | [David & Sons · 5069G-001](<https://www.davidandsonstimepieces.com/products/patek-philippe-pre-owned-aquanaut-black-dial-diamond-bezel-5069g-001>) | [原图](<https://www.davidandsonstimepieces.com/cdn/shop/files/IMG_1750.jpg?v=1748625390>) |
 | `docs/public/images/brands/patek-philippe/study/5069_7.jpg` | 侧面 | David & Sons · 5069G-001 · 侧面（表冠与铺镶） | David & Sons | [David & Sons · 5069G-001](<https://www.davidandsonstimepieces.com/products/patek-philippe-pre-owned-aquanaut-black-dial-diamond-bezel-5069g-001>) | [原图](<https://www.davidandsonstimepieces.com/cdn/shop/files/IMG_1754.jpg?v=1748562164>) |
 | `docs/public/images/brands/patek-philippe/study/5069_4.jpg` | 表扣 | David & Sons · 5069G-001 · 表扣（十字标志） | David & Sons | [David & Sons · 5069G-001](<https://www.davidandsonstimepieces.com/products/patek-philippe-pre-owned-aquanaut-black-dial-diamond-bezel-5069g-001>) | [原图](<https://www.davidandsonstimepieces.com/cdn/shop/files/IMG_1753.jpg?v=1748561916>) |
+| `docs/public/images/brands/patek-philippe/study/5069g-back.jpg` | 背面 | 5069G 黑胶带款，背透、金色自动陀与铺镶壳侧 | 1stDibs | [1stDibs · 5069](<https://www.1stdibs.com/jewelry/watches/wrist-watches/patek-philippe-5069g-aquanaut-white-gold-automatic-ladies-watch/id-j_19861232/>) | [原图](<https://a.1stdibscdn.com/patek-philippe-5069g-aquanaut-stainless-steel-automatic-ladies-watch-for-sale-picture-6/j_8143/j_198612321689620851639/W4143_4_master.jpg>) |
 
 ## Ref. 5164
 

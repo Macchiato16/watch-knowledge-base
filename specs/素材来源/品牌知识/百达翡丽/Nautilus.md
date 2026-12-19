@@ -16,6 +16,7 @@
 | `docs/public/images/brands/patek-philippe/study/5711-back.jpg` | 背面 | Hodinkee · 5711 · 背透（中央自动陀） | Hodinkee | [Hodinkee · 5711](<https://www.hodinkee.com/articles/a-collectors-guide-to-the-patek-philippe-nautilus-5711>) | [原图](<https://hodinkee.imgix.net/uploads/images/25743f8f-e98d-4ae2-9272-c141a760387f/PatekPhilippeNautilus-9600.jpg>) |
 | `docs/public/images/brands/patek-philippe/study/5711_5.jpg` | 侧面 | SwissWatchExpo · 5711/1A-010 · 斜侧（表冠护肩） | SwissWatchExpo | [SwissWatchExpo · 5711/1A-010](<https://www.swisswatchexpo.com/watches/patek-philippe-nautilus-steel-mens-watch-5711-5711a-papers-73239/>) | [原图](<https://cdn.swisswatchexpo.com/productphotos/9/9/patek-philippe-nautilus-steel-mens-watch-5711-5711a-papers-73239_cc8e3.jpg>) |
 | `docs/public/images/brands/patek-philippe/study/5711_8.jpg` | 表带 | SwissWatchExpo · 5711/1A-010 · 链带（链节） | SwissWatchExpo | [SwissWatchExpo · 5711/1A-010](<https://www.swisswatchexpo.com/watches/patek-philippe-nautilus-steel-mens-watch-5711-5711a-papers-73239/>) | [原图](<https://cdn.swisswatchexpo.com/productphotos/9/9/patek-philippe-nautilus-steel-mens-watch-5711-5711a-papers-73239_eb7ac.jpg>) |
+| `docs/public/images/brands/patek-philippe/study/5711-1a-010-clasp.jpg` | 表扣 | 5711/1A-010 钢链外置翻盖及扣盖十字标志 | The Watch Club | [The Watch Club · 5711](<https://www.watchclub.com/patek-philippe/nautilus/box-and-certificate-ref-5711-1a-010-year-2017>) | [原图](<https://www.watchclub.com/upload/watches/originali/watch-club-patek-philippe-nautilus-complete-set-ref-5711-1a-010-year-2017-13360-wb.jpgwbwbwbwbwb5.jpg>) |
 
 ## Ref. 5712
 
@@ -64,6 +65,8 @@
 | `docs/public/images/brands/patek-philippe/study/5810-1g-001-front.png` | 正面 | 5810-1g-001 · 正面（中央双针、无日历、链带、双时标） | 百达翡丽 | [5810-1g-001](<https://www.patek.com/en/collection/nautilus/5810-1g-001>) | [原图](<https://patek-res.cloudinary.com/media/448571/51891>) |
 | `docs/public/images/brands/patek-philippe/study/5810_1.jpg` | 侧面 | 5810-1g-001 · 侧面（表冠） | 百达翡丽 | [5810-1g-001](<https://www.patek.com/en/collection/nautilus/5810-1g-001>) | [原图](<https://patek-res.cloudinary.com/media/446354/51882>) |
 | `docs/public/images/brands/patek-philippe/study/5810_2.jpg` | 微距 | 5810-1g-001 · 微距（双针） | 百达翡丽 | [5810-1g-001](<https://www.patek.com/en/collection/nautilus/5810-1g-001>) | [原图](<https://patek-res.cloudinary.com/media/446358/51882>) |
+| `docs/public/images/brands/patek-philippe/study/5810-1g-rotor.jpg` | 背面 | 5810/1G-001 偏心珍珠陀与 50 周年刻字 | 百达翡丽 | [百达翡丽 · 5810](<https://www.patek.com/en/collection/nautilus/5810-1g-001>) | [原图](<https://patek-res.cloudinary.com/media/446357/51882>) |
+| `docs/public/images/brands/patek-philippe/study/5810-1g-bracelet.jpg` | 侧面 | 5810/1G-001 链带侧面、首节与中节 | 百达翡丽 | [百达翡丽 · 5810](<https://www.patek.com/en/collection/nautilus/5810-1g-001>) | [原图](<https://patek-res.cloudinary.com/media/446399/51882>) |
 
 ## Ref. 5811
 
