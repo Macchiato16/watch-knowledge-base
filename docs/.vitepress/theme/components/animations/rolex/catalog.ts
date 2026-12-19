@@ -248,6 +248,14 @@ export const profiles: Record<string, Profile> = {
   ),
 }
 type Point = Dial['points'][number]
+// Locate the print on each photographed dial, just above the rehaut.
+const printY: Record<string, number> = {
+  '116500ln': 139,
+  '116508': 139,
+  '116518ln': 139,
+  '116595rbow': 135,
+  '126599rbow': 139,
+}
 function points(id: string): Point[] {
   const p = profiles[id]
   const band: Point = [gmt(id) && id.endsWith('chnr') ? 77 : 100, 161, '表带接口', p.band]
@@ -265,12 +273,12 @@ function points(id: string): Point[] {
   ]
   if (daytona(id))
     return [
-      [144, 39, rainbow(id) ? '渐变宝石' : '外圈边缘', p.bezel],
+      rainbow(id) ? [144, 39, '渐变宝石', p.bezel] : [146, 36, '外圈边缘', p.bezel],
       [126, 85, '分钟累计', p.face + ' 3 点小盘累计 30 分钟。'],
       band,
       [
         100,
-        140,
+        printY[id] ?? 137,
         '6 点印字',
         old(id)
           ? '看 SWISS 和 MADE 之间的留白。与新款对照时还要看时标。'
@@ -352,7 +360,7 @@ for (const id of models) {
   const m = photos[id],
     p = profiles[id]
   const face = points(id)
-  dials[id] = { code: m.code, crop: m.crop, src: m.src, points: face }
+  dials[id] = { code: m.code, ...m.front, points: face }
   landmark[id] = p.focus
   match[id] = [p.other, p.bezel + ' ' + p.face, p.find]
   const variant = m.variant ? '同型号另一个配置（' + m.variant + '）。' : ''

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import WatchFilter, { type Profile, type Step } from '../WatchFilter.vue'
 import RolexCompare from './rolex/RolexCompare.vue'
-import { dials, profiles, link, leather, gmt, diver, yacht, daytona, dd, old } from './rolex/catalog'
+import { profiles, link, leather, gmt, diver, yacht, daytona, dd, old } from './rolex/catalog'
+import { photos } from './rolex/photos'
 const bezel: Record<string, string> = {
   '126710blro': '蓝红圈',
   '126710blnr': '黑蓝圈',
@@ -103,10 +104,10 @@ const rows: Profile[] = [
     :steps="steps"
     :profiles="rows"
     :refine="refine"
-    :dials="dials"
+    :dials="photos"
     :guide="link"
-    :sample="(id, step, i) => (step === 2 && i === 4 ? leather : dials[id])"
-    :photo="(id, answers) => (answers[2] === 4 ? leather : dials[id])"
+    :sample="(id, step, i) => (step === 2 && i === 4 ? leather : photos[id])"
+    :photo="(id, answers) => (answers[2] === 4 ? leather : photos[id])"
     :hint="
       (id, answers) =>
         answers[2] === 4

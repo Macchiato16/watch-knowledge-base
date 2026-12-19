@@ -56,40 +56,37 @@ type View = ComparisonSet['views'][number]
 // Only straight-on photos belong in these alternate dial views.
 const variants: Record<string, Observation> = {
   '128238': {
-    frame: { src: '/images/brands/rolex/day-date/rolex-day-date-128238-0069.jpg', crop: [50, 50, 2.45] },
+    frame: { src: '/images/brands/rolex/study/128238-0069-front.jpg', crop: [50, 50, 2.45] },
     variant: '128238-0069',
     caption: '渐变绿盘的 6 点和 9 点为方钻，其他位置以圆钻为主。',
   },
   '228238': {
-    frame: { src: '/images/brands/rolex/day-date/rolex-day-date-228238-0069.jpg', crop: [50, 50, 2.45] },
+    frame: { src: '/images/brands/rolex/study/228238-0069-front.jpg', crop: [50, 50, 2.45] },
     variant: '228238-0069',
     caption: '同为渐变绿盘，刻度换成立体罗马数字，12 点保留星期窗。',
   },
   '126334': {
-    frame: { src: '/images/brands/rolex/dj-sub-ym/m126334-0022.jpg', crop: [50, 50, 2.45] },
+    frame: { src: '/images/brands/rolex/study/126334-0022-front.jpg', crop: [50, 50, 2.45] },
     variant: '126334-0022',
     caption: '灰盘配绿色罗马数字。看 12 点的皇冠和 9 点的条形时标。',
   },
   '116515ln': {
-    frame: { src: '/images/brands/rolex/daytona-of/rolex-daytona-116515ln-0059.jpg', crop: [51, 51, 1.75] },
+    frame: { src: '/images/brands/rolex/study/116515ln-0059-front.jpg', crop: [49, 50, 1.01] },
     variant: '116515LN-0059',
     caption: '粉色盘搭配黑色小盘，表耳和端件也是暖粉色。',
   },
   '116518ln': {
-    frame: { src: '/images/brands/rolex/daytona-of/rolex-daytona-116518ln-0047.png', crop: [50, 42, 1.95] },
+    frame: { src: '/images/brands/rolex/study/116518ln-0047-front.jpg', crop: [49, 50, 1.01] },
     variant: '116518LN-0047',
     caption: '同一代黄金款也有黑底金色小盘，继续核对陶瓷圈外缘。',
   },
   '126518ln': {
-    frame: { src: '/images/brands/rolex/daytona-of/rolex-daytona-126518ln-0014.jpg', crop: [50, 50, 2.45] },
+    frame: { src: '/images/brands/rolex/study/126518ln-0014-front.jpg', crop: [50, 50, 2.6] },
     variant: '126518LN-0014',
     caption: '亮蓝色漆面与黑色小盘形成反差。外圈仍有黄金细边。',
   },
   '116595rbow': {
-    frame: {
-      src: '/images/brands/rolex/daytona-rbow/rolex-daytona-116595rbow-0004-pave.png',
-      crop: [50, 41, 1.95],
-    },
+    frame: { src: '/images/brands/rolex/study/116595rbow-0004-front.jpg', crop: [50, 46.3, 2.12] },
     variant: '116595RBOW-0004',
     caption: '密镶钻石的主盘，表耳下方仍能看见玫瑰金链节。',
   },
@@ -136,22 +133,16 @@ export function collection(ids: string[], title: string): ComparisonSet {
       add('同看黑盘', 2, (id) =>
         id === '116500ln'
           ? {
-              frame: {
-                src: '/images/brands/rolex/daytona-of/rolex-daytona-116500ln-0002.png',
-                crop: [50, 42, 1.95],
-              },
+              frame: { src: '/images/brands/rolex/study/116500ln-0002-front.jpg', crop: [48.5, 49, 1] },
               variant: '116500LN-0002',
               caption: '黑盘版本仍要看较宽的副盘环。',
-              point: [126, 85],
+              point: [138, 86],
             }
           : {
-              frame: {
-                src: '/images/brands/rolex/daytona-of/rolex-daytona-126500ln-0002.jpg',
-                crop: [50, 50, 2.45],
-              },
+              frame: { src: '/images/brands/rolex/study/126500ln-0002-front.jpg', crop: [49, 50.4, 1.01] },
               variant: '126500LN-0002',
               caption: '黑盘配较细的浅色副盘环，继续核对圈口亮边。',
-              point: [126, 85],
+              point: [138, 86],
             },
       )
     }

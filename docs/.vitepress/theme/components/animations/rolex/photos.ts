@@ -1,10 +1,13 @@
+import type { Frame } from '../../modelCompare'
+
+// Keep the lighter full-length images for thumbnails. The interactive front has
+// its own crop so the dial and hotspots stay aligned when the source changes.
 // Photos of a different configuration carry an explicit label. See specs/素材来源/品牌知识/劳力士.
 export type Angle = 'side' | 'macro' | 'back' | 'movement' | 'clasp'
-type PhotoSet = {
+type PhotoSet = Frame & {
   dir: string
-  src: string
   code: string
-  crop: number[]
+  front: Frame
   variant: string
   photos: Partial<Record<Angle, string>>
 }
@@ -13,6 +16,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-rbow/rolex-daytona-116505-0016-sundust.png',
     code: '116505-0016',
+    front: { src: '/images/brands/rolex/study/116505-0016-front.jpg', crop: [49, 50, 1.01] },
     crop: [50, 42, 1.95],
     variant: '',
     photos: {
@@ -26,6 +30,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/general/materials/yellow-gold/rolex-daytona-116508-green-gold.jpg',
     code: '116508',
+    front: { src: '/images/brands/rolex/study/116508-front.jpg', crop: [49.4, 50.4, 1] },
     crop: [50, 50, 2.07],
     variant: '',
     photos: {
@@ -39,6 +44,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'datejust',
     src: '/images/brands/rolex/dj-sub-ym/m126334-0028.jpg',
     code: '126334-0028',
+    front: { src: '/images/brands/rolex/study/126334-0028-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -52,6 +58,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'yacht-master',
     src: '/images/brands/rolex/dj-sub-ym/m126655-0002.jpg',
     code: '126655-0002',
+    front: { src: '/images/brands/rolex/study/126655-0002-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -65,6 +72,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'day-date',
     src: '/images/brands/rolex/day-date/rolex-day-date-128238-0008.jpg',
     code: '128238-0008',
+    front: { src: '/images/brands/rolex/study/128238-0008-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '香槟条形时标',
     photos: {
@@ -77,6 +85,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'day-date',
     src: '/images/brands/rolex/day-date/rolex-day-date-228238-0004.jpg',
     code: '228238-0004',
+    front: { src: '/images/brands/rolex/study/228238-0004-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '黑色斜纹盘、条形时标',
     photos: {
@@ -90,6 +99,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'submariner',
     src: '/images/brands/rolex/dj-sub-ym/m126610ln-0001.jpg',
     code: '126610LN-0001',
+    front: { src: '/images/brands/rolex/study/126610ln-0001-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -103,6 +113,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'submariner',
     src: '/images/brands/rolex/dj-sub-ym/m126610lv-0002.jpg',
     code: '126610LV-0002',
+    front: { src: '/images/brands/rolex/study/126610lv-0002-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -116,6 +127,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'gmt-master-ii',
     src: '/images/brands/rolex/gmt-master-ii/126710blro-0001.jpg',
     code: '126710BLRO-0001',
+    front: { src: '/images/brands/rolex/study/126710blro-0001-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -129,6 +141,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'gmt-master-ii',
     src: '/images/brands/rolex/gmt-master-ii/126710blnr-0002.jpg',
     code: '126710BLNR-0002',
+    front: { src: '/images/brands/rolex/study/126710blnr-0002-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -142,6 +155,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'gmt-master-ii',
     src: '/images/brands/rolex/gmt-master-ii/126710grnr-0003.jpg',
     code: '126710GRNR-0003',
+    front: { src: '/images/brands/rolex/study/126710grnr-0003-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '三排蚝式链',
     photos: {
@@ -155,6 +169,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'gmt-master-ii',
     src: '/images/brands/rolex/gmt-master-ii/126711chnr-0002.jpg',
     code: '126711CHNR-0002',
+    front: { src: '/images/brands/rolex/study/126711chnr-0002-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -168,6 +183,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'gmt-master-ii',
     src: '/images/brands/rolex/gmt-master-ii/126715chnr-0001.jpg',
     code: '126715CHNR-0001',
+    front: { src: '/images/brands/rolex/study/126715chnr-0001-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -181,6 +197,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-of/rolex-daytona-116500ln-0001.png',
     code: '116500LN-0001',
+    front: { src: '/images/brands/rolex/study/116500ln-0001-front.jpg', crop: [49.4, 50.4, 1] },
     crop: [50, 42, 1.95],
     variant: '',
     photos: {
@@ -194,6 +211,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-of/rolex-daytona-116515ln-0055.png',
     code: '116515LN-0055',
+    front: { src: '/images/brands/rolex/study/116515ln-0055-front.jpg', crop: [48.3, 49.9, 1] },
     crop: [50, 42, 1.95],
     variant: '黑盘',
     photos: {
@@ -207,6 +225,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'gmt-master-ii',
     src: '/images/brands/rolex/gmt-master-ii/126720vtnr-0001.jpg',
     code: '126720VTNR-0001',
+    front: { src: '/images/brands/rolex/study/126720vtnr-0001-front.jpg', crop: [50, 50, 2.45] },
     crop: [50, 50, 2.45],
     variant: '五珠链',
     photos: {
@@ -220,6 +239,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-of/rolex-daytona-116518ln-0048.png',
     code: '116518LN-0048',
+    front: { src: '/images/brands/rolex/study/116518ln-0048-front.jpg', crop: [48.4, 50, 1.01] },
     crop: [48, 42, 1.95],
     variant: '同色小盘',
     photos: {
@@ -233,6 +253,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-of/rolex-daytona-126500ln-0001.jpg',
     code: '126500LN-0001',
+    front: { src: '/images/brands/rolex/study/126500ln-0001-front.jpg', crop: [49.6, 49.4, 1.01] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -246,6 +267,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-of/rolex-daytona-126518ln-0012.jpg',
     code: '126518LN-0012',
+    front: { src: '/images/brands/rolex/study/126518ln-0012-front.jpg', crop: [50, 50, 2.6] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -258,6 +280,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-new/rolex-daytona-126505-0003.jpg',
     code: '126505-0003',
+    front: { src: '/images/brands/rolex/study/126505-0003-front.jpg', crop: [50, 50, 2.6] },
     crop: [50, 50, 2.45],
     variant: '黑盘',
     photos: {
@@ -271,6 +294,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-new/rolex-daytona-126506-0001.jpg',
     code: '126506-0001',
+    front: { src: '/images/brands/rolex/study/126506-0001-front.jpg', crop: [50, 50, 2.6] },
     crop: [50, 50, 2.45],
     variant: '',
     photos: {
@@ -284,6 +308,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-new/rolex-daytona-126508-0008.jpg',
     code: '126508-0008',
+    front: { src: '/images/brands/rolex/study/126508-0008-front.jpg', crop: [50, 50, 2.6] },
     crop: [50, 50, 2.45],
     variant: '黑盘',
     photos: {
@@ -297,6 +322,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-rbow/rolex-daytona-116595rbow-0001-black.png',
     code: '116595RBOW-0001',
+    front: { src: '/images/brands/rolex/study/116595rbow-0001-front.jpg', crop: [50, 47.3, 2.12] },
     crop: [50, 41, 1.95],
     variant: '',
     photos: {
@@ -309,6 +335,7 @@ export const photos: Record<string, PhotoSet> = {
     dir: 'daytona',
     src: '/images/brands/rolex/daytona-rbow/rolex-daytona-126599rbow-front.png',
     code: '126599RBOW',
+    front: { src: '/images/brands/rolex/study/126599rbow-front.png', crop: [50, 48, 1.83] },
     crop: [50, 48, 1.83],
     variant: '',
     photos: {
