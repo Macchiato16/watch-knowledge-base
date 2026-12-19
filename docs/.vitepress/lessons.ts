@@ -166,46 +166,6 @@ const topic: Record<string, Guide> = {
 }
 
 const groups: Record<string, Guide> = {
-  'gmt-master-ii-six-models-matrix': [
-    '六款 GMT 看图辨认',
-    '先观察圈色，再找表冠与日历，最后比较表链的材质和结构。',
-    '百事圈|国米圈|皮蛋圈|左手雪碧圈|间金沙士圈|全金沙士圈'
-  ],
-  'daytona-steel-116500ln-vs-126500ln': [
-    '钢迪的两代外观',
-    '按相同盘色配对，比较陶瓷圈金属包边、副盘环宽度及 6 点位标记。',
-    '老款白盘|新款白盘|老款黑盘|新款黑盘'
-  ],
-  'day-date-128238-vs-228238': [
-    '星期日历型的两种尺寸',
-    '比较表圈与盘面比例、时标造型。照片显示大小不代表实物直径。',
-    '36 烟熏绿|40 黑冰糖|36 绿松石|40 绿罗马'
-  ],
-  'daytona-oysterflex-116515ln-116518ln-vs-126518ln': [
-    '胶带迪通拿',
-    '按壳色与外圈边缘分组，再看相同材质下的新老盘面。',
-    '116515LN|116518LN|126518LN 黄金|126518LN 蓝盘'
-  ],
-  'daytona-precious-116505-116508-vs-126505-126508-126506': [
-    '贵金属迪通拿',
-    '先按玫瑰金、铂金和黄金配对，再观察外圈、时标与底盖。',
-    '126505|126506 正面|126506 背面|116508|126508|116505'
-  ],
-  'daytona-rainbow-116595rbow-vs-126599rbow': [
-    '彩虹迪的壳色与镶嵌',
-    '沿表圈看宝石的色阶，再比较表耳、盘面与链节镶嵌。',
-    '玫瑰金黑盘|玫瑰金满钻|白金彩虹迪|镶嵌特写'
-  ],
-  'fluted-dress-datejust-126334-vs-day-date': [
-    '坑纹圈与日期窗',
-    '先看 12 点位有无星期窗，再比较链节排列。',
-    '薄荷绿日志|星期日历|绿萝日志'
-  ],
-  'rotating-bezel-submariner-vs-gmt-vs-yacht-master': [
-    '旋转外圈的三种读法',
-    '读出外圈数字与刻度，再比对第四根指针和浮雕数字。',
-    '黑水鬼|绿水鬼|百事圈|游艇名仕'
-  ],
   'royal-oak-41-selfwinding-15500-vs-15510': [
     '41 mm 自动款',
     '先并排比较两枚黑盘的 12 点标志、分钟刻度与日期位置。',
@@ -257,11 +217,6 @@ export function makeLesson(path: string, src: string) {
       '皇家橡树 16202XT 钛金属与块状金属玻璃',
       '/images/brands/audemars-piguet/materials/ap-16202xt-titanium-bmg.jpg'
     ])
-  if (key.startsWith('daytona-precious'))
-    photos.push([
-      '劳力士迪通拿 116505-0016 玫瑰金链带',
-      '/images/brands/rolex/daytona-rbow/rolex-daytona-116505-0016-sundust.png'
-    ])
   const names = labels.split('|')
   if (names.length !== photos.length) throw new Error(path + ' 的对照图与标签数量不一致')
   const items:Lesson["items"] = photos.map(([caption, file], i) => {
@@ -269,5 +224,5 @@ export function makeLesson(path: string, src: string) {
     return [names[i], model, file, extra.filter(Boolean).join('，'), 50, 50, 1.8]
   })
   const views=brand==='patek-philippe'?patekViews(key,items):undefined
-  return { title, note, items, views, folder: '', gmt: key === 'gmt-master-ii-six-models-matrix' }
+  return { title, note, items, views, folder: '' }
 }

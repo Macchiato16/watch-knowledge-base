@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import { computed, ref, nextTick } from 'vue'
-import { withBase } from 'vitepress'
 import { dials } from './patek/dials'
-import FocusPhoto from '../FocusPhoto.vue'
 import { clues, guide } from './patek/compareData'
 import PatekCompare from './patek/PatekCompare.vue'
-import './patek/reader.css'
-
-type Choice = [name: string, sample: string]
-type Step = { name: string; title: string; options: Choice[] }
+import WatchFilter, { type Step } from '../WatchFilter.vue'
 const steps: Step[] = [
   {
     name: '壳形',
@@ -100,188 +94,27 @@ const noDate: Record<string, { src: string; crop: number[] }> = {
     crop: [50, 50, 1.25],
   },
 }
-const answers = ref(steps.map(() => -1)),
-  step = ref(0)
-const selected = ref<string[]>([])
-const expanded = ref(false),
-  comparing = ref(false)
-const panel = ref<HTMLElement>(),
-  results = ref<HTMLElement>(),
-  comparison = ref<HTMLElement>()
-const options = computed(() => steps[step.value].options)
-function matched(filter: number[]) {
-  return [
-    ...new Set(profiles.filter((p) => filter.every((v, k) => v < 0 || p[k + 1] === v)).map((p) => p[0])),
-  ]
-}
-const ids = computed(() => matched(answers.value))
-function count(i: number) {
-  const probe = answers.value.slice()
-  probe[step.value] = i
-  return matched(probe).length
-}
-const visible = computed(() => (expanded.value ? ids.value : ids.value.slice(0, 4)))
-function jump(el?: HTMLElement) {
-  el?.scrollIntoView({ block: 'start' })
-}
-async function choose(i: number) {
-  answers.value[step.value] = i
-  expanded.value = comparing.value = false
-  selected.value = ids.value.length <= 3 ? ids.value.slice(0, 2) : []
-  const next = answers.value.indexOf(-1)
-  if (next >= 0) step.value = next
-  await nextTick()
-  if (next === -1) jump(results.value)
-  else if (panel.value && panel.value.getBoundingClientRect().top < 65) jump(panel.value)
-}
-function reset() {
-  answers.value.fill(-1)
-  step.value = 0
-  selected.value = []
-  expanded.value = comparing.value = false
-  jump(panel.value)
-}
-function toggle(id: string) {
-  selected.value = selected.value.includes(id)
-    ? selected.value.filter((v) => v !== id)
-    : [...selected.value.slice(-1), id]
-  comparing.value = false
-}
-async function compare() {
-  comparing.value = true
-  await nextTick()
-  jump(comparison.value)
-}
 </script>
 <template>
-  <section id="pp-finder" class="pp-lab pp-stack" ref="panel" aria-label="百达翡丽看图筛选">
-    <div class="pp-between">
-      <strong aria-live="polite">符合 {{ ids.length }} / 24 款</strong
-      ><button @click="reset">重置筛选</button>
-    </div>
-    <div class="steps">
-      <button v-for="(s, i) in steps" :key="s.name" :aria-pressed="step === i" @click="step = i">
-        {{ i + 1 }} {{ s.name
-        }}<small>{{ answers[i] === -1 ? '待选' : s.options[answers[i]]?.[0] || '已跳过' }}</small>
-      </button>
-    </div>
-    <strong>{{ steps[step].title }}</strong>
-    <div class="options" :class="{ many: options.length > 4 }">
-      <button
-        v-for="([name, id], i) in options"
-        :key="name"
-        :aria-pressed="answers[step] === i"
-        :disabled="!count(i)"
-        @click="choose(i)"
+  <WatchFilter
+    anchor="pp-finder"
+    brand="百达翡丽"
+    :steps="steps"
+    :profiles="profiles"
+    :dials="dials"
+    :guide="guide"
+    :sample="(id, step, i) => (step === 1 && i === 6 ? noDate[id] : dials[id])"
+    :photo="(id, answers) => (answers[1] === 6 ? noDate[id] : dials[id])"
+    :hint="(id, answers) => (answers[1] === 6 ? '特殊镶嵌款，省略了常规版的日期窗。' : clues[id])"
+  >
+    <template #step="{ step }">
+      <small v-if="step === 1">5990 同时有两地时和计时功能，两项都能找到它。三针无日历含特殊镶嵌款。</small>
+    </template>
+    <template #note="{ answers }">
+      <small v-if="answers[1] === 6 || answers[3] === 1"
+        >按基础型号列出不同配置，正面对照以图鉴代表款为准。镶嵌范围、日期窗可能随版本不同。</small
       >
-        <FocusPhoto :frame="step === 1 && i === 6 ? noDate[id] : dials[id]" alt="" />
-        {{ name }}<small>{{ count(i) }} 款</small>
-      </button>
-    </div>
-    <small v-if="step === 1">5990 同时有两地时和计时功能，两项都能找到它。三针无日历含特殊镶嵌款。</small>
-    <div class="pp-row">
-      <button @click="choose(-2)">看不清，跳过</button
-      ><button @click="jump(results)">看 {{ ids.length }} 款结果 ↓</button>
-    </div>
-    <div ref="results" class="pp-between">
-      <strong>候选型号 · {{ ids.length }}</strong
-      ><button v-if="ids.length > 1" :disabled="selected.length !== 2" @click="compare">
-        两款对照 {{ selected.length }} / 2
-      </button>
-    </div>
-    <small v-if="ids.length > 1"
-      >点图选两款，点型号进图鉴。{{ selected.length ? '已选 ' + selected.join('、') : '' }}</small
-    >
-    <small v-if="answers[1] === 6 || answers[3] === 1"
-      >按基础型号列出不同配置，正面对照以图鉴代表款为准。镶嵌范围、日期窗可能随版本不同。</small
-    >
-    <div class="candidates">
-      <div v-for="id in visible" :key="id" class="card">
-        <button
-          v-if="ids.length > 1"
-          :aria-label="'选择 ' + id"
-          :aria-pressed="selected.includes(id)"
-          @click="toggle(id)"
-        >
-          <FocusPhoto :frame="answers[1] === 6 ? noDate[id] : dials[id]" alt="" /><span class="badge">{{
-            selected.includes(id) ? '✓' : '+'
-          }}</span>
-        </button>
-        <a v-else :href="withBase(guide(id))"
-          ><FocusPhoto :frame="answers[1] === 6 ? noDate[id] : dials[id]" :alt="id"
-        /></a>
-        <div>
-          <a :href="withBase(guide(id))">{{ id }} ↗</a
-          ><small>{{ answers[1] === 6 ? '特殊镶嵌款，省略了常规版的日期窗。' : clues[id] }}</small>
-        </div>
-      </div>
-    </div>
-    <button v-if="ids.length > 4" @click="expanded = !expanded">
-      {{ expanded ? '收起候选' : '展开其余 ' + (ids.length - 4) + ' 款' }}
-    </button>
-    <div v-if="expanded || !answers.includes(-1)" class="pp-row">
-      <button @click="reset">重新筛选</button
-      ><button v-if="selected.length === 2" @click="compare">对比所选两款</button>
-    </div>
-  </section>
-  <div ref="comparison" class="destination"><PatekCompare v-if="comparing" :ids="selected" /></div>
+    </template>
+    <template #default="{ ids }"><PatekCompare :ids="ids" /></template>
+  </WatchFilter>
 </template>
-<style scoped>
-#pp-finder,
-.destination,
-.pp-between {
-  scroll-margin-top: 90px;
-}
-.steps,
-.options,
-.card,
-.candidates {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-}
-.steps {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-#pp-finder .steps button,
-#pp-finder .options button {
-  padding: 5px 3px;
-}
-.options .focus-frame {
-  max-width: 162px;
-  margin: 0 auto 6px;
-}
-.options.many {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.card {
-  align-items: center;
-  grid-template-columns: 86px minmax(0, 1fr);
-}
-#pp-finder .card button {
-  position: relative;
-  padding: 4px;
-}
-.badge {
-  position: absolute;
-  right: 1px;
-  bottom: 1px;
-  background: var(--vp-c-brand-1);
-  color: var(--vp-c-bg);
-  border-radius: 15px;
-  width: 23px;
-  line-height: 23px;
-}
-@container (max-width:540px) {
-  .candidates {
-    grid-template-columns: 1fr;
-  }
-}
-@container (min-width:560px) {
-  .options:has(> :nth-child(4)),
-  .options.many {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-</style>

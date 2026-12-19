@@ -1,6 +1,12 @@
+<script setup>
+import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
+</script>
+
 # 劳力士品牌导览与热门系列全览
 
-**劳力士（Rolex）** 是公司二手业务中的**重要流通基石**。与百达翡丽、理查米尔的高客单价稀缺路线不同，劳力士凭借庞大的二级市场成交体量、极快的周转速度与高度透明的全球行情，成为新人建立市场定价认知、成色定级标准与附件核查规范的核心参照系。本章先建立品牌级的工业护城河、超卓天文台认证、六大核心系列第一眼识别框架与二手交易基础认知；材质、工艺、型号编码、表带类型与保卡演变细节将在后续五篇基础必修专章中逐一拆解，并可结合已全量上线的 24 款核心单表专章与 8 组关联型号对比记忆体系贯通实战。
+**劳力士（Rolex）** 是公司二手业务中常见的品牌。初次接触时，先学会辨认六大系列，再练习核对盘面、表带、型号和随表附件。
+
+已有实物照片，可以直接进入 [24 款看图筛选](/brands/rolex/comparisons/#rolex-filter)。容易把相近型号记混，可以从 [12 组对比专题](/brands/rolex/comparisons/#rolex-topics) 开始。
 
 ---
 
@@ -45,7 +51,7 @@
 
 ## 三、六大核心关注系列全景识别（第一眼视觉锚点与业务焦点）
 
-结合公司日常收售频率与培训重点，劳力士的核心业务聚焦以下六大系列。本节先帮你建立**第一眼视觉锚点与主力型号轮廓**（具体材质、工艺、编码、表带与保卡细节将在后续五篇基础必修专章展开，6 大系列共 24 款核心单表专章及 8 组关联型号对比记忆亦已全量上线）。
+观察下面六个系列时，先遮住型号，试着说出外圈的用途、盘面上的窗口和表链的排数。再对照图注检查遗漏的细节。
 
 ### 1. 宇宙计型迪通拿（Cosmograph Daytona）
 
@@ -200,12 +206,42 @@
 
 ---
 
+## 看图练习 {#rolex-basics}
+
+点选符合题意的照片，答题后查看判断依据。
+
+<RolexBasics chapter="index" />
+
 ## 下一步学习
 
-掌握劳力士品牌护城河、超卓天文台认证、六大核心系列轮廓与二手实务规则后，请继续按顺序完成其余五篇基础必修专章（全站已全量上线 6 篇基础必修专章 + 24 款核心单表专章 + 8 组关联型号对比记忆）：
+接下来按顺序学习材质、工艺、型号、表带与保卡。每篇末尾有三道看图练习。
 - 下一篇：**[劳力士品牌材质](/brands/rolex/materials)**（深入 904L 蚝式钢、永恒玫瑰金、间金 Rolesor 编码后缀与 Cerachrom 陶瓷圈）
 - 工艺核心：**[劳力士品牌工艺](/brands/rolex/craftsmanship)**（拆解太阳纹/陨石面盘面工艺、Parachrom 与 Chronergy 机芯工程及表壳打磨拉丝翻新红线）
 - 编码实战：**[劳力士型号解读](/brands/rolex/reference-guide)**（彻底破译 4/5/6 位参考编号、倒数第二位表圈代码、末位材质代码与字母后缀）
 - 专属专章：**[劳力士表带类型](/brands/rolex/bracelets)**（一文分清蚝式带、五珠带、元首带、Oysterflex 胶带及 Easylink / Glidelock 微调扣）
 - 保卡风控：**[劳力士保卡演变](/brands/rolex/warranty-evolution)**（拉通打孔出世纸、第一代无磁条绿金塑料卡、第二代 838/888 白绿磁条卡与 2020 深绿 NFC 芯片卡换代时间及紫外/微缩字鉴真）
-- 横向通关：**[看图识表总纲与 8 组关联型号对比记忆](/brands/rolex/comparisons/)**（24 款三步交互定位器 + 新老钢迪/胶带迪/绿金迪/彩虹迪/DD双尺寸/三大旋转圈横向防错价）
+
+## 关联型号与对比记忆
+
+[24 款看图筛选](/brands/rolex/comparisons/#rolex-filter) · [全系列练习和错题复习](/brands/rolex/comparisons/#rolex-quiz)
+
+### 迪通拿
+
+- [116500LN / 126500LN · 两代钢迪](/brands/rolex/comparisons/daytona-steel-116500ln-vs-126500ln)
+- [胶带迪 · 金色、端件与外圈](/brands/rolex/comparisons/daytona-oysterflex-116515ln-116518ln-vs-126518ln)
+- [贵金属迪通拿 · 五款看圈口和盘色](/brands/rolex/comparisons/daytona-precious-116505-116508-vs-126505-126508-126506)
+- [116508 / 126508 · 两代绿金迪](/brands/rolex/comparisons/daytona-green-116508-126508)
+- [彩虹迪 · 玫瑰金与白色黄金](/brands/rolex/comparisons/daytona-rainbow-116595rbow-vs-126599rbow)
+
+### 日志型与星期日历型
+
+- [128238 / 228238 · 星期日历型 36 与 40](/brands/rolex/comparisons/day-date-128238-vs-228238)
+- [三角坑纹圈 · 日志型与星期日历型](/brands/rolex/comparisons/fluted-dress-datejust-126334-vs-day-date)
+
+### 旋转外圈与多时区
+
+- [126610LN / 126610LV · 黑圈与绿圈](/brands/rolex/comparisons/submariner-126610ln-126610lv)
+- [黑色分钟圈 · 潜航者与游艇名仕](/brands/rolex/comparisons/submariner-126610ln-yacht-master-126655)
+- [旋转外圈 · 潜航者、格林尼治与游艇](/brands/rolex/comparisons/rotating-bezel-submariner-vs-gmt-vs-yacht-master)
+- [GMT-Master II · 六款圈色、表冠与表链](/brands/rolex/comparisons/gmt-master-ii-six-models-matrix)
+- [沙士圈 · 间金与全金](/brands/rolex/comparisons/gmt-126711chnr-126715chnr)

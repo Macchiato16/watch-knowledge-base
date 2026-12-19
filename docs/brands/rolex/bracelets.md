@@ -1,3 +1,7 @@
+<script setup>
+import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
+</script>
+
 # 劳力士（Rolex）：表带类型专章
 
 在劳力士的日常收售与客户沟通中，**表带绝非腕表的附属配件**——它不仅直接决定了整表的气场风格、舒适度与型号归属（例如元首带只配贵金属、同款日志型或格林尼治 II 五珠带二级市场价格显著高于板带、胶带迪通拿表壳结构无法直接换装原厂全金表带），一条原装 18K 贵金属链带或原装折叠扣本身的残值就高达**数万至十余万元人民币**。
@@ -152,5 +156,11 @@
 ---
 
 ::: info 下一步学习
-完成前五篇劳力士基础必修专章（[品牌导览](/brands/rolex/) → [品牌材质](/brands/rolex/materials) → [品牌工艺](/brands/rolex/craftsmanship) → [型号解读](/brands/rolex/reference-guide) → 本篇表带专章）后，请继续阅读基础收官篇**[劳力士保卡演变](/brands/rolex/warranty-evolution)**，随后即可进入已全量上线的 **24 款核心单表专章**与**[8 组关联型号对比记忆](/brands/rolex/comparisons/)**深化实战估价，或返回[品牌知识导览](/brands/)梳理跨品牌学习进度。
+完成前五篇劳力士基础必修专章（[品牌导览](/brands/rolex/) → [品牌材质](/brands/rolex/materials) → [品牌工艺](/brands/rolex/craftsmanship) → [型号解读](/brands/rolex/reference-guide) → 本篇表带专章）后，请继续阅读基础收官篇**[劳力士保卡演变](/brands/rolex/warranty-evolution)**，随后即可进入已全量上线的 **24 款核心单表专章**与**[12 组关联型号对比](/brands/rolex/comparisons/)**深化实战估价，或返回[品牌知识导览](/brands/)梳理跨品牌学习进度。
 :::
+
+## 看图练习 {#rolex-basics}
+
+点选符合题意的照片，答题后查看判断依据。
+
+<RolexBasics chapter="bracelets" />

@@ -1,3 +1,7 @@
+<script setup>
+import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
+</script>
+
 # 劳力士（Rolex）：品牌工艺专章
 
 在通用工艺模块中，我们已经通过[工艺总览与流派对比](/general/craftsmanship/)以及[表壳加工与表面打磨](/general/craftsmanship/case-finishing)、[表盘制作与艺术装饰](/general/craftsmanship/dial-crafts)、[机芯修饰与现代表面工程](/general/craftsmanship/movement-finishing)、[宝石镶嵌工艺](/general/craftsmanship/gem-setting)四篇子专章，建立了三大制表工艺流派的坐标系。作为**现代精密工业流派**的绝对代表，**劳力士（Rolex）**并不以传统日内瓦手工内角倒角取胜，而是将**微米级工业公差一致性、全天候极端耐操结构、盘针质感与原厂严选镶嵌**推向量产腕表的天花板。
@@ -177,6 +181,12 @@
 | **5. LEC 微雕与内影刻字** | 侧光寸镜查 6 点位 152 点激光皇冠；核对 12 点皇冠、6 点序列号及 `R`/`X` 布局 | **正视即见死白大皇冠必为假表镜**；售后换镜带 `S` 标；内影序列号必须与保卡“三码合一” |
 
 ---
+
+## 看图练习 {#rolex-basics}
+
+点选符合题意的照片，答题后查看判断依据。
+
+<RolexBasics chapter="craftsmanship" />
 
 ## 下一步学习
 

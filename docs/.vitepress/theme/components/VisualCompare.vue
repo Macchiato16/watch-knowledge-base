@@ -35,13 +35,6 @@ function framing(x: number, y: number, preset: number, crop?: number[]) {
     transform: `scale(${scale}) translate(${shift(x)}%, ${shift(y)}%)`
   }
 }
-const focus = ref(0)
-const gmtFeatures = ['表圈与指针', '表冠与日历', '表带与材质']
-const gmtNotes = [
-  ['红蓝圈 · 红针','蓝黑圈 · 蓝针','灰黑圈 · 绿针','绿黑圈 · 绿针','棕黑圈 · 玫瑰金针','棕黑圈 · 玫瑰金针'],
-  ['右冠右历','右冠右历','右冠右历','左冠左历','右冠右历','右冠右历'],
-  ['蚝式钢五珠带','蚝式钢五珠带','蚝式钢五珠带','蚝式钢板带','间金板带','玫瑰金板带']
-]
 const feature = ref(-1)
 const examples = computed(() => {
   return lesson.value.views?.[feature.value]?.items ?? lesson.value.items
@@ -59,17 +52,7 @@ function selectFeature(i:number){
 }
 const chosen = ref([0, 1])
 const visible = computed(() => {
-  const items = examples.value.map((item, i) => {
-    if (!lesson.value.gmt) return item
-    const crown = focus.value === 1
-    const strap = focus.value === 2
-    const record = [...item] as typeof item
-    record[3] = gmtNotes[focus.value][i]
-    record[4] = crown ? (i === 3 ? 30 : 70) : 50
-    record[5] = strap ? 80 : 50
-    record[6] = crown ? 2.7 : strap ? 2 : 1.75
-    return record
-  })
+  const items = examples.value
   return pair.value ? chosen.value.map((index) => items[index]) : items
 })
 function viewImage(event: MouseEvent) {
@@ -113,9 +96,6 @@ function select(side: number, event: Event) {
           <input type="range" min="1" max="2.5" step="0.1" v-model.number="magnification" />
           <output>{{ magnification.toFixed(1) }}×</output>
         </label>
-      </div>
-      <div v-if="lesson.gmt" class="features">
-        <button v-for="(label,i) in gmtFeatures" :key="label" :aria-pressed="focus === i" @click="focus=i;showDetail(true)">{{ label }}</button>
       </div>
       <div v-if="lesson.views" class="features pp-features">
         <button :aria-pressed="feature === -1" @click="selectFeature(-1)">

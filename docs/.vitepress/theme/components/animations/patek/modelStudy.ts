@@ -431,6 +431,8 @@ export interface StudyCatalog {
   match: typeof patekMatch
   extra: typeof patekExtra
   brand: string
+  anchor?: string
+  pairLabels?: string[]
 }
 
 export function study(id: string, catalog?: StudyCatalog) {
@@ -475,7 +477,7 @@ export function study(id: string, catalog?: StudyCatalog) {
   const comparisons = [
     { name: '全貌', x: 50, y: 50, z: 1, notes: [summary, match[other][1]] },
     ...(catalog
-      ? ['上部', '壳侧', '盘面'].map((name, index) => ({
+      ? (catalog.pairLabels ?? ['上部', '壳侧', '盘面']).map((name, index) => ({
           name,
           x: 50,
           y: 50,
@@ -530,7 +532,7 @@ export function study(id: string, catalog?: StudyCatalog) {
     {
       title: '猜型号',
       ask: '这张正面照对应哪个型号？',
-      options: models,
+      options: models.map(id=>id.toUpperCase()),
       correct: reverse ? 0 : 1,
       why: match[order[1]][1],
     },

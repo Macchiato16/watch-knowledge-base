@@ -1,4 +1,5 @@
 <script setup>
+import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
 import RolexReferenceExplorer from '../../.vitepress/theme/components/animations/RolexReferenceExplorer.vue'
 </script>
 
@@ -197,3 +198,9 @@ import RolexReferenceExplorer from '../../.vitepress/theme/components/animations
 <ClientOnly>
   <RolexReferenceExplorer />
 </ClientOnly>
+
+## 看图练习 {#rolex-basics}
+
+点选符合题意的照片，答题后查看判断依据。
+
+<RolexBasics chapter="reference-guide" />

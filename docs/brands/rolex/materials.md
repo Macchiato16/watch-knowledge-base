@@ -1,3 +1,7 @@
+<script setup>
+import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
+</script>
+
 # 劳力士（Rolex）：品牌材质专章
 
 在通用材质模块中，我们已经系统建立了[精钢](/general/materials/steel)、[陶瓷](/general/materials/ceramic)、[黄金](/general/materials/yellow-gold)、[玫瑰金](/general/materials/rose-gold)、[白金](/general/materials/white-gold)与[铂金](/general/materials/platinum)的密度、硬度与消费心理坐标。而在**劳力士（Rolex）**的体系里，材质绝不只是“外包采购金属来车削表壳”——位于日内瓦**普朗莱乌特（Plan-les-Ouates）**的自有铸造所，让劳力士成为极少数从金属熔炼、合金配方研发到陶质字圈烧结全部闭环自研的制表巨头。在二手业务中，材质更直接锁死在**型号末位数字代码、盘面独占规则与收售定价红线**之中。
@@ -162,3 +166,9 @@
 ---
 
 **下一步学习**：掌握了劳力士自有铸造所的金属与陶瓷壁垒后，请继续阅读[劳力士品牌工艺](/brands/rolex/craftsmanship)，深入拆解蚝式表壳防水结构、表冠圆点横杠材质密码与 `-2/+2 秒/日` 超卓天文台认证标准。
+
+## 看图练习 {#rolex-basics}
+
+点选符合题意的照片，答题后查看判断依据。
+
+<RolexBasics chapter="materials" />

@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
-import { type ComparisonSet } from './modelCompare'
+import { chooseWatch, type ComparisonSet } from './modelCompare'
 import FocusPhoto from './FocusPhoto.vue'
 import StudyPanel from './StudyPanel.vue'
 import './animations/patek/reader.css'
 
 const props = defineProps<{ collection: ComparisonSet }>()
 const ids = computed(() => props.collection.models.map((m) => m.id))
-const pair = ref(ids.value.slice(0, 2))
+const selection = defineModel<string[]>('selection')
+const pair = computed(() => selection.value ?? ids.value.slice(0, 2))
 const narrow = ref(false)
 const pairChoice = ref<boolean>()
 const onlyTwo = computed(() => ids.value.length > 2 && (pairChoice.value ?? narrow.value))
@@ -39,9 +40,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => observer?.disconnect())
 function select(i: number, e: Event) {
-  const id = (e.target as HTMLSelectElement).value
-  if (pair.value.includes(id)) pair.value.reverse()
-  else pair.value[i] = id
+  selection.value = chooseWatch(pair.value, i, e)
 }
 function switchView(i: number) {
   active.value = i
@@ -59,7 +58,7 @@ function cycle() {
 watch(
   () => ids.value.join('/'),
   () => {
-    pair.value = ids.value.slice(0, 2)
+    selection.value = ids.value.slice(0, 2)
     pairChoice.value = undefined
     switchView(0)
   },
@@ -86,7 +85,7 @@ watch(
             :value="id"
             @change="select(i, $event)"
           >
-            <option v-for="option in ids" :key="option" :value="option">{{ option }}</option>
+            <option v-for="option in ids" :key="option" :value="option">{{ option.toUpperCase() }}</option>
           </select>
         </div>
         <div class="features pp-features">
@@ -99,7 +98,7 @@ watch(
             {{ feature.label }}
           </button>
         </div>
-        <div class="gallery" :style="{ '--count': cards.length }" aria-live="polite">
+        <div class="gallery" :style="{ '--count': Math.min(3,cards.length) }" aria-live="polite">
           <div v-for="card in cards" :key="card.id" class="column">
             <template v-if="card.item">
               <button
@@ -135,7 +134,7 @@ watch(
         <small>点照片可看大图。各图按表壳取景，尺寸请以标称数据为准。</small>
         <div class="links">
           <div v-for="card in cards" :key="card.id">
-            <a :href="withBase(card.guide)">{{ card.id }} 图鉴</a> <a :href="withBase(card.lab)">操作演示</a>
+            <a :href="withBase(card.guide)">{{ card.id.toUpperCase() }} 图鉴</a> <a :href="withBase(card.lab)">操作演示</a>
           </div>
         </div>
         <dialog ref="dialog" aria-label="放大观察" @click.self="dialog?.close()">

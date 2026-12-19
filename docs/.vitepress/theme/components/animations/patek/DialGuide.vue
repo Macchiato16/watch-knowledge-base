@@ -15,7 +15,7 @@ const { angles, pairs, models, quiz, second, order } = study(model, catalog)
 const angleButtons = angles.map((v, i) => ({ name: v.name, i }))
 const compact = catalog && angles.length === 6 && angles.every((angle) => angle.name.length <= 2)
 const angleRows = angles.length > 5 && !compact ? [angleButtons.slice(0, 5), angleButtons.slice(5)] : [angleButtons]
-const tabs = ['看部位', '对比 ' + models[1], '识图练习']
+const tabs = ['看部位', '对比 ' + models[1].toUpperCase(), '识图练习']
 const mode = ref(0)
 const angle = ref(0)
 const active = ref(-1)
@@ -104,7 +104,7 @@ function zoom(id: string, group: number) {
 }
 </script>
 <template>
-  <section :id="catalog ? 'rm-dial' : 'pp-dial'" class="pp-lab atlas" :aria-label="model + ' 多角度识表'">
+  <section :id="catalog?.anchor ?? (catalog ? 'rm-dial' : 'pp-dial')" class="pp-lab atlas" :aria-label="model + ' 多角度识表'">
     <div class="pp-between heading">
       <strong>{{ dials[model].code }}</strong><small
         >{{ catalog?.brand ?? series(model).toUpperCase() }} · 视觉图鉴</small
