@@ -433,6 +433,7 @@ export interface StudyCatalog {
   brand: string
   anchor?: string
   pairLabels?: string[]
+  quizBack?: Record<string, string>
 }
 
 export function study(id: string, catalog?: StudyCatalog) {
@@ -531,14 +532,14 @@ export function study(id: string, catalog?: StudyCatalog) {
     },
     {
       title: '猜型号',
-      ask: '这张正面照对应哪个型号？',
+      ask: catalog?.quizBack ? '观察表背的摆陀和桥板，对应哪款？' : '这张正面照对应哪个型号？',
       options: models.map(id=>id.toUpperCase()),
       correct: reverse ? 0 : 1,
       why: match[order[1]][1],
     },
     {
       title: '辨区别',
-      ask: '哪一张符合「' + clue + '」？',
+      ask: catalog?.quizBack ? '哪张表背对应「' + summary + '」？' : '哪一张符合「' + clue + '」？',
       options: ['左图', '右图'],
       correct: reverse ? 1 : 0,
       why: summary,

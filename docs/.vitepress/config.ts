@@ -510,7 +510,13 @@ export default defineConfig({
                 { text: '15407 vs 15416 · 同轴双摆轮金属与全陶瓷', link: '/brands/audemars-piguet/comparisons/royal-oak-openworked-15407-vs-15416' },
                 { text: '26331 vs 26239 vs 26240 · 41mm 计时三代', link: '/brands/audemars-piguet/comparisons/royal-oak-chrono-26331-vs-26239-vs-26240' },
                 { text: '33/34/37mm 矩阵 · 石英与原厂钻圈防错价', link: '/brands/audemars-piguet/comparisons/royal-oak-mid-ladies-15550-15551-77350-77451-67650' },
-                { text: '皇橡 vs 离岸型 · 15720/26238/26231 切分', link: '/brands/audemars-piguet/comparisons/royal-oak-vs-offshore-15720-26238-26231' }
+                { text: '离岸型 · 双冠潜水、纵排与横排计时', link: '/brands/audemars-piguet/comparisons/royal-oak-vs-offshore-15720-26238-26231' },
+                { text: '15550 / 15551 · 同尺寸的素圈与钻圈', link: '/brands/audemars-piguet/comparisons/royal-oak-37-15550-vs-15551' },
+                { text: '三款钻圈 · 先数钻石还是先量表径', link: '/brands/audemars-piguet/comparisons/diamond-bezels-15551-77451-26231' },
+                { text: '15510 / 15550 · 41 与 37 毫米大三针', link: '/brands/audemars-piguet/comparisons/selfwinding-15510-vs-15550' },
+                { text: '双针有历 · 石英与两代超薄机械', link: '/brands/audemars-piguet/comparisons/two-hands-67650-15202-16202' },
+                { text: '26240 / 26238 · 飞返计时横排与纵排', link: '/brands/audemars-piguet/comparisons/flyback-26240-vs-26238' },
+                { text: '26331 / 26231 · 同用 2385 的两款计时', link: '/brands/audemars-piguet/comparisons/calibre-2385-26331-vs-26231' }
               ]
             }
           ]

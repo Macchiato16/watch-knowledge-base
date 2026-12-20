@@ -22,6 +22,7 @@ const props = defineProps<{
   targets: (id: string) => Target[]
   label: (id: string) => string
   clue: (id: string) => string
+  context?: (id: string) => string
   single: (id: string, operation: boolean) => string
   compare: (id: string) => string
 }>()
@@ -197,6 +198,7 @@ function next() {
       <strong>{{
         now.kind === 2 ? '点出' + item[0] + '所在的编号。' : now.kind === 3 ? item[1] : '图中是哪款表？'
       }}</strong>
+      <small v-if="context && now.kind < 2">{{ context(now.id) }}</small>
       <div class="quiz" :class="{ 'pp-pair': now.kind === 2 }">
         <FocusPhoto
           v-for="(id, i) in shown"
@@ -221,6 +223,9 @@ function next() {
             </button>
           </template>
         </FocusPhoto>
+      </div>
+      <div v-if="context && now.kind === 2" class="pp-pair">
+        <small v-for="id in shown" :key="id">{{ context(id) }}</small>
       </div>
       <div v-if="now.kind !== 2" class="pp-pair">
         <button

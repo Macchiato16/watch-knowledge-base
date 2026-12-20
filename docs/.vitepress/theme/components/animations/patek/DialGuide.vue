@@ -150,9 +150,9 @@ function zoom(id: string, group: number) {
           >
             <img
               data-no-zoom
-              :src="withBase(dials[id].src)"
+              :src="withBase(catalog?.quizBack?.[id] ?? dials[id].src)"
               alt="待辨认的腕表细节"
-              :style="framing(flagship ? zoom(id, question - 1) : dials[id].crop)"
+              :style="catalog?.quizBack ? {} : framing(flagship ? zoom(id, question - 1) : dials[id].crop)"
             />
           </div>
         </div>

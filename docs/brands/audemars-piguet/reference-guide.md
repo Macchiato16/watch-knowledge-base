@@ -1,4 +1,5 @@
 <script setup>
+import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
 import AudemarsPiguetReferenceExplorer from '../../.vitepress/theme/components/animations/AudemarsPiguetReferenceExplorer.vue'
 </script>
 
@@ -159,7 +160,7 @@ import AudemarsPiguetReferenceExplorer from '../../.vitepress/theme/components/a
 
 ## 五、交互式型号逐段拆解器
 
-下方互动工具内置多款爱彼热门实表型号（覆盖 50 周年纪念款、Jumbo、霜金、原厂钻圈、全陶瓷与离岸型），点击任一预设案例或切换分段，即可逐段拆解其表款、材质、表圈、表带与批次含义：
+用完整编号或部分字符查找本库 58 个配置。第一段拆成基础型号与表壳材质，再依次查看表圈、表带和尾码。点击代码可在实表图中定位对应部位。
 
 <ClientOnly>
   <AudemarsPiguetReferenceExplorer />
@@ -181,3 +182,11 @@ import AudemarsPiguetReferenceExplorer from '../../.vitepress/theme/components/a
 3. **盲区 3：表带剩余节数、胶带长度与原装表扣无法从型号读出！**
    完整型号 `15510ST.OO.1320ST.01` 只能说明出厂配有 `1320ST` 精钢链带，却**无法告诉你当前二手表还剩几节表链、是否缺少半节、或快拆橡胶带是否为对应手腕尺寸的短带/长带**。金表（`OR` / `BA` / `BC` / `PT`）缺一节表链即对应数千元乃至上万元成本折损，收表必须现场逐节清点并核对表扣内侧刻字！
 :::
+
+## 看图自测
+
+两张照片选一张。答完看依据，再进入下一题。
+
+<ApBasics chapter="reference-guide" />
+
+[继续练习：爱彼 17 款看图识表](/brands/audemars-piguet/comparisons/)

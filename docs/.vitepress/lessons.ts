@@ -165,46 +165,12 @@ const topic: Record<string, Guide> = {
   bracelets: ['表带结构', '沿横向数链节，比较中节反光，再观察表带如何连接表耳。', '']
 }
 
-const groups: Record<string, Guide> = {
-  'royal-oak-41-selfwinding-15500-vs-15510': [
-    '41 mm 自动款',
-    '先并排比较两枚黑盘的 12 点标志、分钟刻度与日期位置。',
-    '15500 黑盘|15510 黑盘|15510 蓝盘|15510 玫瑰金'
-  ],
-  'royal-oak-chrono-26331-vs-26239-vs-26240': [
-    '皇家橡树计时款',
-    '依次比较小秒盘位置、日期窗和各副盘的比例。',
-    '26331OR|26239OR|26240OR|26240CE'
-  ],
-  'royal-oak-jumbo-15202-vs-16202': [
-    'Jumbo 的两代机芯',
-    '先看双针与 6 点标志，再结合背面图核对摆陀结构。',
-    '15202ST|16202ST|16202XT|7121 机芯'
-  ],
-  'royal-oak-mid-ladies-15550-15551-77350-77451-67650': [
-    '小尺寸皇家橡树',
-    '比较有无秒针、表圈镶嵌和盘面比例。实物尺寸请以参数为准。',
-    '67650|77350|77451|15551|15550'
-  ],
-  'royal-oak-openworked-15407-vs-15416': [
-    '双摆轮镂空款',
-    '对照桥板和表壳质感，区分金属霜金表面与不同颜色的陶瓷。',
-    '15407 精钢|15407 霜金|15416 黑陶|15416 蓝陶|15416 白陶'
-  ],
-  'royal-oak-vs-offshore-15720-26238-26231': [
-    '离岸型表壳与盘面',
-    '查看第二表冠、计时按键、橡胶部件和副盘布局。',
-    '26231 钢款|26231 金款|15720 潜水|26238 玫瑰金|26238 蓝陶瓷|26238 黄金'
-  ]
-}
-
 export function makeLesson(path: string, src: string) {
   const parts = path.replace(/\.md$/, '').split('/')
   const key = parts.at(-1)!
-  const [root, brand, category] = parts
+  const [root, brand] = parts
   let guide: Guide | undefined
   if (root === 'general') guide = basics[key === 'index' ? parts.at(-2)! : key]
-  else if (category === 'comparisons') guide = groups[key]
   else if (parts.length === 3 && brands[brand]?.[key]) {
     guide = [...topic[key]]
     guide[2] = brands[brand][key]

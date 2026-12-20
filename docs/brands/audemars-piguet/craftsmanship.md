@@ -1,3 +1,7 @@
+<script setup>
+import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
+</script>
+
 # 爱彼品牌工艺：Tapisserie 格纹、霜金锤击与双摆轮微机械美学
 
 在通用工艺模块中，我们已经通过[工艺总览与流派对比](/general/craftsmanship/)以及[表壳加工与表面打磨](/general/craftsmanship/case-finishing)、[表盘制作与艺术装饰](/general/craftsmanship/dial-crafts)、[机芯修饰与现代表面工程](/general/craftsmanship/movement-finishing)、[宝石镶嵌工艺](/general/craftsmanship/gem-setting)四篇专章，建立了跨品牌的工艺原理坐标系。落到**爱彼（Audemars Piguet）**身上，这个诞生于汝山谷布拉苏丝（Le Brassus）的百年独立家族表厂，将传统金工与现代钢表几何美学熔于一炉——无论是皇家橡树标志性的“拉丝撞镜面”锐利棱线、古董缩放仪车床雕出的立体格纹盘，还是源自佛罗伦萨的微米级霜金锤击与同轴双摆轮镂空，都是二级市场鉴别真伪、评估翻新损耗与决定估值的核心硬指标。
@@ -150,3 +154,11 @@
 - 正常原厂装配与正规售后保养，**正面螺丝槽口内壁应当干净光洁、无任何金属翻边或起子滑脱崩痕**；
 - 若发现正面一字槽口有明显拧花、卷边甚至六角孔壁被撑伤的痕迹，说明曾有不懂结构的维修工试图从正面强拧螺丝，极易伴随内部螺纹或密封结构损伤，务必果断避坑或压低估值深度复检。
 :::
+
+## 看图自测
+
+两张照片选一张。答完看依据，再进入下一题。
+
+<ApBasics chapter="craftsmanship" />
+
+[继续练习：爱彼 17 款看图识表](/brands/audemars-piguet/comparisons/)

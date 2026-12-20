@@ -1,3 +1,7 @@
+<script setup>
+import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
+</script>
+
 # 爱彼品牌材质：从精钢传奇、高定彩色陶瓷到 BMG 金属玻璃
 
 在通用材质模块中，我们已经系统建立了[精钢](/general/materials/steel)、[陶瓷](/general/materials/ceramic)、[黄金](/general/materials/yellow-gold)、[玫瑰金](/general/materials/rose-gold)、[白金](/general/materials/white-gold)与[铂金](/general/materials/platinum)的物理性质与市场定位。而在**爱彼（Audemars Piguet）**的制表体系中，材质的价值逻辑极具颠覆性——1972 年皇家橡树（Royal Oak）以精钢卖出贵金属价格，打破了传统正装金表的阶级壁垒；半个世纪后的今天，爱彼更将高定彩色烧结陶瓷与自研 **BMG 块状金属玻璃**推向了比肩甚至超越贵金属的溢价高地。
@@ -150,3 +154,11 @@
 ---
 
 **下一步学习**：掌握了爱彼九大材质代码与陶瓷/BMG 物理壁垒后，请继续阅读[爱彼品牌工艺](/brands/audemars-piguet/craftsmanship)，深入拆解皇家橡树八角手工拉丝倒角、霜金（Frosted Gold）锤击工艺与 Grande Tapisserie 格纹表盘制造密码。
+
+## 看图自测
+
+两张照片选一张。答完看依据，再进入下一题。
+
+<ApBasics chapter="materials" />
+
+[继续练习：爱彼 17 款看图识表](/brands/audemars-piguet/comparisons/)

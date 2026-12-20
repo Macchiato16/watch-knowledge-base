@@ -202,7 +202,8 @@ watch(
 .photo b {
   display: block;
   font-size: 0.94em;
-  min-height: 2em;
+  min-height: 2lh;
+  text-wrap: balance;
   font-variant-numeric: tabular-nums;
 }
 .photo span {

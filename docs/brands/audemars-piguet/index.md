@@ -1,3 +1,7 @@
+<script setup>
+import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
+</script>
+
 # 爱彼品牌导览与热门系列全览
 
 **爱彼（Audemars Piguet，简称 AP）** 是瑞士高级制表“三驾马车（Holy Trinity）”之一，也是公司二手业务中极具高客单价与强收藏属性的**补充关注品牌**。在百达翡丽之外，爱彼以“皇家橡树”开创了现代一体式豪华运动腕表体系，日常收售几乎高度聚焦于**皇家橡树（Royal Oak）**与**皇家橡树离岸型（Royal Oak Offshore）**两大运动支柱。本章先帮你建立品牌家族基因、两大系列第一眼全景切分，以及爱彼二手交易专属的保卡、50 周年摆陀与翻新避坑实务认知。
@@ -97,6 +101,12 @@
 
 - **一体式链带余节（Links）必数清总节数**：爱彼一体式递减链带与手腕严丝合缝，**原装表节极难单配且价格高昂**——精钢余节单节通常千元级，而 **18K 玫瑰金、黄金或全陶瓷链带的单节余节价值可达数千至上万元人民币**。收表清点附件时，务必核实整表链节总数是否足节、螺丝孔位是否滑丝，缺节必须在收表价中直接扣除对应配件成本。
 
+## 看图自测
+
+两张照片选一张。答完看依据，再进入下一题。
+
+<ApBasics chapter="index" />
+
 ---
 
 ## 下一步学习
@@ -106,4 +116,4 @@
 - 进阶必读：**[爱彼品牌工艺](/brands/audemars-piguet/craftsmanship)**（深入 `Petite / Grande / Méga Tapisserie` 格纹机刻工艺、霜金 Hammered Gold、拉丝与镜面倒角及八角棱线鉴定）
 - 编码实战：**[爱彼型号解读](/brands/audemars-piguet/reference-guide)**（彻底理清四段式编码结构、`ST / OR / BC / CE / TI` 材质代码、`50 周年 .01` 与常规摆陀尾码顺延规律）
 - 保卡风控：**[爱彼保卡演变](/brands/audemars-piguet/warranty-evolution)**（拆解老保修本、深绿二维码电子卡“不印尾码”核验铁律及二手“扣卡”博弈）
-- 看图识表：**[爱彼看图识表总纲与 6 组对比记忆](/brands/audemars-piguet/comparisons/)**（通过 17 款三步特征锚点定位器与新老断代/防后镶钻对比，锁死一线收售易混红线）
+- [看图筛选、12 组实表对比与操作练习](/brands/audemars-piguet/comparisons/)

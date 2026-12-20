@@ -6,6 +6,7 @@ import type { Lesson } from './comparisons'
 import { data, type Watch } from '../catalog.data'
 
 const props = defineProps<{ brand: string; brands: Record<string, string> }>()
+const ApCompare = defineAsyncComponent(() => import('./animations/audemars-piguet/ApCompare.vue'))
 const RolexCompare = defineAsyncComponent(() => import('./animations/rolex/RolexCompare.vue'))
 const PatekCompare = defineAsyncComponent(() => import('./animations/patek/PatekCompare.vue'))
 const RmCompare = defineAsyncComponent(() => import('./animations/richard-mille/RmCompare.vue'))
@@ -114,6 +115,7 @@ function toggle() {
       <a v-else-if="brand === 'patek-philippe'" :href="withBase('/brands/patek-philippe/comparisons/#pp-quiz')">
         看图练习 →
       </a>
+      <a v-else-if="brand === 'audemars-piguet'" :href="withBase('/brands/audemars-piguet/comparisons/#ap-quiz')">看图练习 →</a>
       <a v-else-if="brand === 'rolex'" :href="withBase('/brands/rolex/comparisons/#rolex-quiz')">看图练习 →</a>
       <button v-else @click="toggle">{{ quiz ? '返回速查' : '看图自测 →' }}</button>
     </div>
@@ -149,6 +151,7 @@ function toggle() {
       </div>
       <div v-if="pair.length === 2 && !text.trim()">
         <PatekCompare v-if="pair.every((w) => w.brand === 'patek-philippe')" :ids="pair.map((w) => w.ref)" />
+        <ApCompare v-else-if="pair.every((w) => w.brand === 'audemars-piguet')" :ids="pair.map((w) => w.ref)" />
         <RolexCompare v-else-if="pair.every((w) => w.brand === 'rolex')" :ids="pair.map((w) => w.ref.toLowerCase())" />
         <RmCompare v-else-if="pair.every((w) => w.brand === 'richard-mille')" :ids="pair.map((w) => w.ref.slice(3))" />
         <VisualCompare v-else :study="comparison" />
