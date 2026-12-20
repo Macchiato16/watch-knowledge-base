@@ -12,6 +12,7 @@ export interface Observation {
   variant?: string
 }
 export interface ComparisonSet {
+  hint?: string
   title: string
   models: { id: string; code: string; guide: string; lab: string }[]
   views: { label: string; photos: Record<string, Observation>; zoom: number }[]

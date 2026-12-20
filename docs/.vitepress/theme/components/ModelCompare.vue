@@ -131,7 +131,7 @@ watch(
           </button>
           <button @click="zoom = 1">全貌</button>
         </div>
-        <small>点照片可看大图。各图按表壳取景，尺寸请以标称数据为准。</small>
+        <small>{{ collection.hint || '点照片可看大图。各图按表壳取景，尺寸请以标称数据为准。' }}</small>
         <div class="links">
           <div v-for="card in cards" :key="card.id">
             <a :href="withBase(card.guide)">{{ card.id.toUpperCase() }} 图鉴</a> <a :href="withBase(card.lab)">操作演示</a>

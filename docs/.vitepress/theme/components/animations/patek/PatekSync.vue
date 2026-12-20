@@ -5,6 +5,7 @@ import SyncDial from './SyncDial.vue'
 import { useChronograph, clock } from '../functions/useChronograph'
 import './reader.css'
 const props = defineProps<{
+  calendarHint?: string
   topic: string
   mode: 'calendar' | 'chrono' | 'seconds' | 'size' | 'travel' | 'mixed'
 }>()
@@ -85,7 +86,8 @@ function rewind(i: number) {
         <button @click="rewind(month)">重新演示</button
         ><button @click="step++" :disabled="today.getUTCDate() === 1">推进一天</button>
       </div>
-      <small
+      <small v-if="calendarHint">{{ calendarHint }}</small>
+      <small v-else
         >只演示月末是否需要校正。「待校正」表示需要人工介入，略去机芯过渡读数。校正按钮仅用于练习。</small
       >
     </template>

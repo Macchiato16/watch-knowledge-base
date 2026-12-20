@@ -1,3 +1,5 @@
+import { course } from './brandCourse'
+import { basics, exam, trade } from './patekCourse'
 import { studyPages } from './studyPages'
 import { studyTables } from './studyTables'
 import { defineConfig } from 'vitepress'
@@ -178,6 +180,7 @@ export default defineConfig({
         text: '品牌知识',
         items: [
           { text: '品牌知识导览', link: '/brands/' },
+          { text: '四品牌综合考核与错题', link: '/brands/exam' },
           {
             text: '百达翡丽',
           collapsed: true,
@@ -185,14 +188,7 @@ export default defineConfig({
             {
               text: '基础必修',
               collapsed: true,
-              items: [
-                { text: '品牌导览与系列全览', link: '/brands/patek-philippe/' },
-                { text: '品牌材质', link: '/brands/patek-philippe/materials' },
-                { text: '品牌工艺', link: '/brands/patek-philippe/craftsmanship' },
-                { text: '型号解读', link: '/brands/patek-philippe/reference-guide' },
-                { text: '表扣换代与演进', link: '/brands/patek-philippe/clasps' },
-                { text: '保卡演变', link: '/brands/patek-philippe/warranty-evolution' }
-              ]
+              items: [...basics, exam]
             },
             {
               text: 'Nautilus（鹦鹉螺）',
@@ -260,6 +256,11 @@ export default defineConfig({
                 { text: '5821 / 7128 / 5822 · 瞬跳大日历', link: '/brands/patek-philippe/comparisons/cubitus-5821-7128-5822' },
                 { text: '5164 / 5269 / 5990 · 跨系列两地时', link: '/brands/patek-philippe/comparisons/travel-time-5164-5269-5990' }
               ]
+            },
+            {
+              text: '二手收售实务',
+              collapsed: true,
+              items: trade
             }
           ]
         },
@@ -270,13 +271,9 @@ export default defineConfig({
             {
               text: '基础必修',
               collapsed: true,
-              items: [
-                { text: '品牌导览与系列全览', link: '/brands/richard-mille/' },
-                { text: '品牌材质', link: '/brands/richard-mille/materials' },
-                { text: '品牌工艺', link: '/brands/richard-mille/craftsmanship' },
-                { text: '型号解读', link: '/brands/richard-mille/reference-guide' },
-                { text: '保卡演变', link: '/brands/richard-mille/warranty-evolution' }
-              ]
+              items: [...course('richard-mille').basics, course('richard-mille').exam]
+            },
+            {text:'二手收售实务', collapsed:true, items:course('richard-mille').trade
             },
             {
               text: '07 系列（女装主力与运动）',
@@ -366,14 +363,9 @@ export default defineConfig({
             {
               text: '基础必修',
               collapsed: true,
-              items: [
-                { text: '品牌导览与系列全览', link: '/brands/rolex/' },
-                { text: '品牌材质', link: '/brands/rolex/materials' },
-                { text: '品牌工艺', link: '/brands/rolex/craftsmanship' },
-                { text: '型号解读', link: '/brands/rolex/reference-guide' },
-                { text: '表带类型', link: '/brands/rolex/bracelets' },
-                { text: '保卡演变', link: '/brands/rolex/warranty-evolution' }
-              ]
+              items: [...course('rolex').basics, course('rolex').exam]
+            },
+            {text:'二手收售实务', collapsed:true, items:course('rolex').trade
             },
             {
               text: '宇宙计型迪通拿（Daytona）',
@@ -463,13 +455,9 @@ export default defineConfig({
             {
               text: '基础必修',
               collapsed: true,
-              items: [
-                { text: '品牌导览与系列全览', link: '/brands/audemars-piguet/' },
-                { text: '品牌材质', link: '/brands/audemars-piguet/materials' },
-                { text: '品牌工艺', link: '/brands/audemars-piguet/craftsmanship' },
-                { text: '型号解读', link: '/brands/audemars-piguet/reference-guide' },
-                { text: '保卡演变', link: '/brands/audemars-piguet/warranty-evolution' }
-              ]
+              items: [...course('audemars-piguet').basics, course('audemars-piguet').exam]
+            },
+            {text:'二手收售实务', collapsed:true, items:course('audemars-piguet').trade
             },
             {
               text: '皇家橡树（Royal Oak）',

@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import { computed, ref, defineAsyncComponent } from 'vue'
+import { useData, withBase } from 'vitepress'
+import { find } from './recognition'
+import './course.css'
+const ButterflyLab = defineAsyncComponent(() => import('../animations/richard-mille/ButterflyLab.vue'))
+const RichardMilleLab = defineAsyncComponent(() => import('../animations/richard-mille/RichardMilleLab.vue'))
+const ApLab = defineAsyncComponent(() => import('../animations/audemars-piguet/ApLab.vue'))
+const RolexLab = defineAsyncComponent(() => import('../animations/rolex/RolexLab.vue'))
+
+const [, brand, file] = useData().page.value.relativePath.split('/')
+const movements: Record<string, [string, string, string, string][]> = {
+  'richard-mille': [
+    ['RM 35-01', 'RMUL3', 'study-rm/rm-35-01-back.png', '手动上链。透过桥板找轮系。'],
+    ['RM 35-02', 'RMAL1', '35-auto/rm-35-02-rmal1-caseback.jpg', '看中央自动陀和下面的镂空桥板。'],
+    ['RM 35-03', 'RMAL2', '35-auto/rm-35-03-rotor-parts.jpg', '分开看左右两片翼和中央转轴。'],
+    ['RM 11-03', 'RMAC3', 'study-rm/rm-11-03-back.png', '翻过来看中央自动陀与计时结构。'],
+    ['RM 72-01', 'CRMC1', 'study-rm/rm-72-01-back.png', '对照正面三枚副盘，再看背面机芯。'],
+  ],
+  rolex: [
+    ['126334', '3235', 'study/126334-movement.jpg', '与潜航者 126610LN 使用相同的日历机芯。'],
+    ['228238', '3255', 'study/228238-movement.jpg', '星期、日期两项显示。'],
+    ['126710BLRO', '3285', 'study/126710blro-movement.jpg', '本地时针可独立跳调。'],
+    ['116500LN', '4130', 'study/116500ln-movement.jpg', '前代钢迪，对照自动陀与计时机芯。'],
+    ['126500LN', '4131', 'study/126500ln-movement.jpg', '新一代迪通拿，找自动陀的镂空位置。'],
+  ],
+  'audemars-piguet': [
+    ['15202', '2121', 'study/15202-back.jpg', '双针日历。对照摆陀边缘和夹板。'],
+    ['16202', '7121', 'royal-oak/ap-16202-cal7121-caseback.jpg', '新一代 Jumbo，可快调日期。'],
+    ['15510', '4302', 'study/15510-back.jpg', '三针日历，观察自动陀与桥板。'],
+    ['15407', '3132', 'study/15407-movement.jpg', '在开口中看同轴双摆轮。'],
+    ['26240', '4401', 'study/26240-back.jpg', '背透能看到自动陀与飞返计时机芯。'],
+  ],
+}
+const models: Record<string, string[]> = {
+  'richard-mille': ['35-03', '65-01', '72-01'],
+  rolex: ['126610ln', '126710blro', '126500ln'],
+  'audemars-piguet': ['26331', '26240', '15720', '15407'],
+}
+const list = movements[brand]
+const n = ref(0),
+  zoom = ref(false),
+  row = computed(() => list[n.value]),
+  id = computed(() => models[brand][n.value])
+function change(i: number) {
+  n.value = i
+  zoom.value = false
+}
+</script>
+<template>
+  <div v-if="file === 'movements.md'" class="pp-lab pp-stack academy">
+    <div class="pp-row">
+      <button v-for="([ref], i) in list" :key="i" :aria-pressed="n === i" @click="change(i)">
+        {{ ref }}
+      </button>
+    </div>
+    <div class="twins">
+      <button
+        v-for="(url, k) in [find(row[0]).photo, '/images/brands/' + brand + '/' + row[2]]"
+        :key="k"
+        class="frame pp-photo"
+        @click="zoom = !zoom"
+        aria-label="同步切换细节"
+      >
+        <img
+          :style="{ transform: zoom ? 'scale(1.8)' : 'none' }"
+          :src="withBase(url)"
+          :alt="row[0] + (k ? '图鉴' : '正面')"
+        />
+      </button>
+    </div>
+    <div class="pp-note">
+      <b>{{ row[1] }}</b>　{{ row[3] }}
+    </div>
+    <a :href="withBase(find(row[0]).url)">查看 {{ row[0] }} 专章 →</a>
+  </div>
+  <div v-else>
+    <div class="pp-lab pp-row">
+      <button v-for="(model, i) in models[brand]" :key="model" :aria-pressed="n === i" @click="n = i">
+        {{ model.toUpperCase() }}
+      </button>
+    </div>
+    <ButterflyLab v-if="id === '35-03'" />
+    <RichardMilleLab v-else-if="brand === 'richard-mille'" :key="id" :model="id === '65-01' ? '65-01' : '72-01'" />
+    <RolexLab v-else-if="brand === 'rolex'" :key="id" :model="id" />
+    <ApLab v-else :key="id" :model="id" />
+  </div>
+</template>

@@ -1,0 +1,139 @@
+@import '../animations/patek/reader.css';
+.academy {
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 84px;
+}
+.academy .twins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+}
+.academy .stack {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.academy :is(.twins, .stack) > * {
+  min-width: 0;
+}
+.academy :is(select, input) {
+  width: 100%;
+  max-width: 100%;
+}
+.academy .frame {
+  display: grid;
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 380px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: white;
+  align-items: center;
+  justify-items: center;
+  margin: auto;
+  border: 1px solid var(--vp-c-divider);
+}
+.academy .frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: none;
+  margin: 0;
+  transition:
+    transform 0.5s,
+    transform-origin 0.5s;
+  pointer-events: none;
+}
+.academy .stack > .frame {
+  width: min(100%, 360px);
+}
+.academy .area {
+  position: absolute;
+  translate: -50% -50%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 2px #95591c,
+    0 0 0 350px #0c161e45;
+  pointer-events: none;
+}
+.academy .pp-row button,
+.academy .pp-nav button {
+  flex: 1 1 auto;
+}
+.academy .hint {
+  font-size: max(0.88em, 14px);
+  color: var(--vp-c-text-2);
+}
+.academy .pp-note:empty {
+  display: none;
+}
+.academy :is(svg, canvas) {
+  border-radius: 10px;
+  display: block;
+  width: 100%;
+}
+.academy .stage {
+  background: #ece8df;
+  color: #233647;
+}
+.academy :is(svg text) {
+  font: 600 15px system-ui;
+  fill: currentColor;
+}
+.academy .mark {
+  position: absolute;
+  border: 2px solid #fff;
+  background: #204665;
+  color: white;
+  box-shadow: 0 2px 5px #16263166;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 650;
+}
+.academy .mark::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.academy .mark[aria-pressed='true'] {
+  background: #904019;
+}
+.academy .slim {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 10px;
+}
+.academy .ring {
+  accent-color: var(--vp-c-brand-1);
+  padding: 0;
+}
+@container (max-width:420px) {
+  .academy .pp-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .academy .pp-nav button:first-child:nth-last-child(3) {
+    grid-column: span 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.vp-doc [id='lab'],
+.vp-doc [id='drill'] {
+  scroll-margin-top: 84px;
+}

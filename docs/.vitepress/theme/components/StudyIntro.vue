@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as watches } from '../catalog.data'
+import CourseNav from './animations/patek/CourseNav.vue'
 import WatchFinder from './WatchFinder.vue'
 
 const { page } = useData()
@@ -9,6 +10,7 @@ const path = page.value.relativePath
 const home = path === 'index.md'
 const guide = path === 'brands/index.md'
 const brand = path.split('/')[1]
+const coursePage = path.startsWith('brands/') && path.split('/').length === 3
 const landing = path === 'brands/' + brand + '/index.md'
 const identifier = path === 'brands/' + brand + '/comparisons/index.md'
 const brands: Record<string, string> = {
@@ -71,6 +73,7 @@ function openIdentifier() {
       </button>
     </div>
     <small v-if="localOnly">当前浏览器无法保存学习记录。</small>
+    <nav v-if="guide" class="actions"><a :href="withBase('/brands/exam')">四品牌综合考核 →</a><a :href="withBase('/brands/exam#review')">错题中心</a><a :href="withBase('/brands/exam#materials')">材质对照</a></nav>
     <WatchFinder v-if="home || guide" :brands="brands" brand="" />
     <template v-if="home">
       <nav class="start-links">
@@ -103,7 +106,8 @@ function openIdentifier() {
         <a :href="withBase('/brands/' + key + '/comparisons/')">看图识表 →</a>
       </div>
     </nav>
-    <nav v-if="landing || identifier" class="actions topics">
+    <CourseNav v-if="coursePage" />
+    <nav v-else-if="landing || identifier" class="actions topics">
       <button v-if="identifier" @click="openIdentifier">进入特征筛选 ↓</button>
       <a v-else :href="withBase('/brands/' + brand + '/comparisons/')">看图识表</a>
       <a
@@ -118,7 +122,11 @@ function openIdentifier() {
         >{{ name }}</a
       >
     </nav>
-    <WatchFinder v-if="landing || identifier" :brand="brand" :brands="brands" />
+    <details v-if="landing && coursePage" class="quick-finder">
+      <summary>表款速查与看图自测</summary>
+      <WatchFinder :brand="brand" :brands="brands" />
+    </details>
+    <WatchFinder v-else-if="landing || identifier" :brand="brand" :brands="brands" />
   </div>
 </template>
 <style scoped>
@@ -127,6 +135,7 @@ function openIdentifier() {
   margin: 12px 0 18px;
   line-height: 1.55;
 }
+.quick-finder summary { padding: 10px 0; cursor: pointer; color: var(--vp-c-brand-1); }
 .lesson-start a {
   text-decoration: none;
 }

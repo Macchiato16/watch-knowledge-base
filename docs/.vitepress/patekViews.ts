@@ -23,13 +23,18 @@ export function patekViews(key: string, originals: Sample[]) {
           : root + (file.includes('/') ? '' : 'study/') + file
     return [name, '', path, cue, x, y, scale]
   }
+  function strap(id: '5726' | '5167' | '5726A', name: string, cue: string): Sample {
+    const leather = id === '5726A'
+    const src = leather ? root + 'reference-guide/patek-5726a-001-leather.png' : dials[id].src
+    return [name, '', src, cue, 50, 77, 2, [50, 50, leather ? 1 : 1.13]]
+  }
   const views: Record<string, () => View[]> = {
     index: () => [
       [
         '三种运动表',
         front('5711', '横纹与两侧护耳。', 50, 50, 1),
-        image('手雷', '5167_1.png', '圆角八边形轮廓与格纹盘。', 50, 50, 1.8),
-        image('Cubitus', '5821_5.png', '方形表壳，四角收圆。', 50, 50, 1.8)
+        front('5167', '圆角八边形轮廓与格纹盘。', 50, 50, 1),
+        front('5821', '方形表壳，四角收圆。', 50, 50, 1)
       ],
       [
         '辨认复杂功能',
@@ -37,7 +42,30 @@ export function patekViews(key: string, originals: Sample[]) {
         image('并排万年历', 5, '看星期、日期与月份视窗。', 48, 44, 1.25)
       ]
     ],
+    'reference-guide': () => [
+      [
+        '有无 /1',
+        strap('5726A', '5726A-001', 'A 前面没有 /1，留意皮带与表壳的连接。'),
+        strap('5726', '5726/1A-014', '同是精钢，/1 对应一体式钢链带。')
+      ],
+      [
+        '圆钻与方钻',
+        front('5268', '圆钻之间能看见固定钻石的镶爪。', 50, 25, 2.2),
+        ['5711/1300A-001', '', originals[5][2], '长方形钻石沿八角形表圈排列。', 50, 23, 2.2, [50, 50, 1.7]]
+      ],
+      [
+        '白金与玫瑰金',
+        image('6119G-001', 0, 'G 对应白金，配皮带。', 50, 70, 1.45),
+        image('5270/1R-001', 3, 'R 对应玫瑰金，/1 对应金属链带。', 50, 70, 1.45)
+      ]
+    ],
     clasps: () => [
+      [
+        '三种表带',
+        strap('5726', '5726/1A · 钢链', '抛光中节与拉丝外链节相间。'),
+        strap('5167', '5167A · 胶带', '格纹从表盘延续到胶带。'),
+        strap('5726A', '5726A · 皮带', '看两侧缝线与皮革纹路。')
+      ],
       [
         '翻盖 → 双按',
         image('早期 · 翻盖', 0, '看扣盖上的十字。', 50, 79, 3),
@@ -59,6 +87,11 @@ export function patekViews(key: string, originals: Sample[]) {
         image('老款压扣', 5, '侧面没有释放按钮。', 50, 75, 2.7),
         image('双侧按钮', 6, '扣盖旁可见侧键。', 50, 50, 1.6),
         image('展开', '5168_5.jpg', '观察扣臂的开合位置。', 50, 50, 1.1)
+      ],
+      [
+        '皮带表扣',
+        image('5227J · 针扣', 7, '看横梁中间的扣针。', 50, 50, 1.35),
+        image('5320G · 灯笼扣', 8, '看十字镂空与内侧折叠臂。', 50, 50, 1.35)
       ]
     ],
     materials: () => [
@@ -139,7 +172,8 @@ export function patekViews(key: string, originals: Sample[]) {
     'warranty-evolution': () => [
       [
         '新老证书',
-        image('早期版式', 1, '看标题和中段的资料排布。', 50, 50, 1),
+        image('1970 年代', 0, '先看纸色与折痕。', 50, 50, 1),
+        image('1990 年代', 1, '看标题和中段的资料排布。', 50, 50, 1),
         image('现代版式', 2, '比较边框与分栏。', 50, 50, 1)
       ],
       [

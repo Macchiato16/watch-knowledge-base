@@ -4,10 +4,13 @@ import { withBase } from 'vitepress'
 import VisualCompare from '../../VisualCompare.vue'
 import { topics, collection, related, path } from './compareData'
 import { views } from './views'
-const props = defineProps<{ topic?: string; ids?: string[] }>()
+const props = defineProps<{ topic?: string; ids?: string[]; hint?: string }>()
 const key = computed(() => props.topic || related(props.ids!)[0]?.[0])
 const group = computed(() => topics[key.value])
-const set = computed(() => collection(props.ids || group.value.ids, views[key.value], group.value?.title))
+const set = computed(() => ({
+  ...collection(props.ids || group.value.ids, views[key.value], group.value?.title),
+  hint: props.hint,
+}))
 </script>
 <template>
   <VisualCompare :collection="set" />

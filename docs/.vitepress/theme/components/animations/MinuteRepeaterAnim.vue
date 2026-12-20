@@ -3,28 +3,15 @@ import FunctionLab from './functions/FunctionLab.vue'
 import DiagramWindow from './functions/DiagramWindow.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-type StrikeTone = 'low' | 'high'
-type StrikePhase = 'hour' | 'quarter' | 'minute'
+import { strikes, useGongs, type StrikeTone } from './functions/chimes'
 
-interface StrikeStep {
-  index: number
-  phase: StrikePhase
-  tone: StrikeTone
-  label: string
-  groupIndex: number
-  groupTotal: number
-  delayAfterMs: number
-}
-
+const {soundEnabled,audioSupported,ensureAudioContext,playGongTone}=useGongs()
 const rootEl = ref<HTMLElement | null>(null)
 const selectedHour = ref<number>(10)
 const selectedMinute = ref<number>(38)
 
 const isPlaying = ref<boolean>(false)
 const isPaused = ref<boolean>(false)
-const soundEnabled = ref<boolean>(true)
-const audioSupported = ref<boolean>(true)
-
 const currentStepIdx = ref<number>(-1)
 const slideProgress = ref<number>(0) // 0 = 顶部待机, 1 = 推到底
 const lowHammerAngle = ref<number>(0)
@@ -34,7 +21,6 @@ const highGongPulse = ref<number>(0)
 const governorAngle = ref<number>(0)
 const lastToneText = ref<string>('点击滑杆或「推杆报时」开始演示')
 
-let audioCtx: AudioContext | null = null
 let strikeTimer: number | null = null
 let rafId: number | null = null
 let lastRafTime = 0
@@ -57,58 +43,7 @@ const formattedTime = computed(() => {
   return `${hh}:${mm}`
 })
 
-const strikeSequence = computed<StrikeStep[]>(() => {
-  const steps: StrikeStep[] = []
-  let idx = 0
-
-  for (let h = 1; h <= hourCount.value; h++) {
-    steps.push({
-      index: idx++,
-      phase: 'hour',
-      tone: 'low',
-      label: `报时 · 第 ${h}/${hourCount.value} 声（咚）`,
-      groupIndex: h,
-      groupTotal: hourCount.value,
-      delayAfterMs: h === hourCount.value && (quarterCount.value > 0 || minuteCount.value > 0) ? 560 : 400,
-    })
-  }
-
-  for (let q = 1; q <= quarterCount.value; q++) {
-    steps.push({
-      index: idx++,
-      phase: 'quarter',
-      tone: 'high',
-      label: `报刻 · 第 ${q}/${quarterCount.value} 组（叮）`,
-      groupIndex: q,
-      groupTotal: quarterCount.value,
-      delayAfterMs: 250,
-    })
-    steps.push({
-      index: idx++,
-      phase: 'quarter',
-      tone: 'low',
-      label: `报刻 · 第 ${q}/${quarterCount.value} 组（咚）`,
-      groupIndex: q,
-      groupTotal: quarterCount.value,
-      delayAfterMs: q === quarterCount.value && minuteCount.value > 0 ? 560 : 450,
-    })
-  }
-
-  for (let m = 1; m <= minuteCount.value; m++) {
-    steps.push({
-      index: idx++,
-      phase: 'minute',
-      tone: 'high',
-      label: `报分 · 第 ${m}/${minuteCount.value} 声（叮）`,
-      groupIndex: m,
-      groupTotal: minuteCount.value,
-      delayAfterMs: 370,
-    })
-  }
-
-  return steps
-})
-
+const strikeSequence = computed(() => strikes(selectedHour.value, selectedMinute.value))
 const totalStrikes = computed(() => strikeSequence.value.length)
 
 const currentStep = computed(() => {
@@ -181,73 +116,6 @@ const hourSnailPath = computed(() => buildSteppedSnailPath(1, 12, 21, 9.5))
 const quarterSnailPath = computed(() => buildSteppedSnailPath(1, 4, 20, 9.5))
 // 4 叶 × 15 级（0 分外弧 + 14 级凹阶）分钟蜗形轮（每小时 1 圈，每叶对应 15 分钟）
 const minuteSnailPath = computed(() => buildSteppedSnailPath(4, 15, 20, 9.5))
-
-function ensureAudioContext(): AudioContext | null {
-  if (typeof window === 'undefined') return null
-  const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-  if (!Ctor) {
-    audioSupported.value = false
-    return null
-  }
-  if (!audioCtx) {
-    try {
-      audioCtx = new Ctor()
-    } catch {
-      audioSupported.value = false
-      return null
-    }
-  }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {})
-  }
-  return audioCtx
-}
-
-function playGongTone(tone: StrikeTone) {
-  if (!soundEnabled.value) return
-  const ctx = ensureAudioContext()
-  if (!ctx) return
-
-  try {
-    const now = ctx.currentTime
-    // 低音簧（咚）：约 Eb4 (311.13Hz) 搭配泛音；高音簧（叮）：约 C5 (523.25Hz) 搭配清脆泛音
-    const baseFreq = tone === 'low' ? 311.13 : 523.25
-    const partials =
-      tone === 'low'
-        ? [
-            { ratio: 1, gain: 0.32, decay: 1.05 },
-            { ratio: 2.0, gain: 0.14, decay: 0.65 },
-            { ratio: 3.01, gain: 0.06, decay: 0.35 },
-          ]
-        : [
-            { ratio: 1, gain: 0.28, decay: 0.85 },
-            { ratio: 2.0, gain: 0.13, decay: 0.5 },
-            { ratio: 3.02, gain: 0.05, decay: 0.28 },
-          ]
-
-    const masterGain = ctx.createGain()
-    masterGain.gain.setValueAtTime(0.85, now)
-    masterGain.connect(ctx.destination)
-
-    for (const p of partials) {
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.type = 'sine'
-      osc.frequency.setValueAtTime(baseFreq * p.ratio, now)
-
-      gain.gain.setValueAtTime(0.0001, now)
-      gain.gain.linearRampToValueAtTime(p.gain, now + 0.006)
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay)
-
-      osc.connect(gain)
-      gain.connect(masterGain)
-      osc.start(now)
-      osc.stop(now + p.decay + 0.03)
-    }
-  } catch {
-    // 平滑降级为纯视觉声波，不抛出异常
-  }
-}
 
 function clearStrikeTimer() {
   if (strikeTimer !== null) {
@@ -424,10 +292,6 @@ onBeforeUnmount(() => {
   if (observer) {
     observer.disconnect()
     observer = null
-  }
-  if (audioCtx) {
-    audioCtx.close().catch(() => {})
-    audioCtx = null
   }
 })
 </script>

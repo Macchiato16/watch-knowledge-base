@@ -169,7 +169,7 @@ const dark = computed(() => props.id.startsWith('5') && !['5068', '5261', '5268'
     <div v-if="travel && !simple">
       当地 {{ display }}<br />{{ id === '5269' ? '无日期' : date + ' 日 · ' + (day ? '昼' : '夜') }}
     </div>
-    <div v-else-if="simple">{{ id === '5810' ? '无秒针' : quartz ? '石英 · 跳秒' : '机械 · 扫秒' }}</div>
+    <div v-else-if="simple"><slot>{{ id === '5810' ? '无秒针' : quartz ? '石英 · 跳秒' : '机械 · 扫秒' }}</slot></div>
     <div v-else-if="id === '5261'">15 日 · 年历</div>
   </div>
 </template>

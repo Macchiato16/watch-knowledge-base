@@ -16,7 +16,7 @@ export default createContentLoader('brands/audemars-piguet/royal*/*.md', {
         return Array.from(src.matchAll(/^### \d+\. Ref\. ([\w.]+)（(.+)）$/gm), ([, ref, name]) => {
           const image = files.find((f) => f.includes('ap-' + ref.toLowerCase().replaceAll('.', '-') + '.'))
           if (!image) throw new Error(url + ' 缺少配置图 ' + ref)
-          return { ref, name, image }
+          return { ref, name: name.replace(/谢幕王炸|稀有|入门钢王|钢王|主力/g, ''), image }
         })
       })
       .sort((a, b) => a.ref.localeCompare(b.ref))

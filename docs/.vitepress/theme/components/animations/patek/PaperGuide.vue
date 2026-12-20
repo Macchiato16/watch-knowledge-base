@@ -1,78 +1,140 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { withBase } from 'vitepress'
 import './reader.css'
+const src = withBase('/images/brands/patek-philippe/warranty/pp-modern-pp-seal-certificate-5524r.jpg')
 const fields = [
-  ['Référence', '型号', '核对完整编号，包括斜杠、材质字母与配置尾码。'],
-  ['Mouvement', '机芯号', '对应这一枚机芯的独立编号。机芯型号是另一项信息。'],
-  ['Boîte', '表壳号', '对应表壳的编号，与机芯号分别记录。缺少某一项时先核对年代和版式。'],
-  ['Cadran', '盘面', '核对盘色、时标和镶嵌描述，注意不同年份的用词。'],
-  ['Date', '日期', '区分销售日期与档案摘录签发日期。'],
-  ['Détaillant', '经销商', '核对销售方、签章及凭证信息是否一致。']
-]
+  ['Référence', '完整型号', 52, 39.4, '从 5524 读到 R，再读到最后的 -001。'],
+  [
+    'Mouvement / Boîte',
+    '机芯号与表壳号',
+    50,
+    42,
+    '这张出生纸把两组编号印在同一行，左边是机芯号，右边是表壳号。',
+  ],
+  ['Calibre', '机芯型号', 53, 44.3, '324 S C FUS 是机芯型号，上一行才是这枚机芯的独立编号。'],
+  ['Cadran / Dial', '盘面', 54, 52.9, 'BRUN DEGRADE 是渐变棕色，后面的 ARABES 指阿拉伯数字时标。'],
+  ['Boîtier / Case', '表壳材质', 49, 54.5, 'OR ROSE 18 C. 指 18K 玫瑰金，对应型号里的 R。'],
+  ['Bracelet / Strap', '表带', 48, 56, 'VEAU 是小牛皮。把这行和上面的表壳材质分开读。'],
+  ['Détaillant', '经销商', 42, 75.8, '找经销商签章区的 TIFFANY & CO. 字样。'],
+  ['Date de la vente', '售出日期', 40, 81.2, '看左下角手写的售出日期，再核对下方店章。'],
+] as const
 const current = ref(0)
 const test = ref(false)
-const target = ref(1)
 const choice = ref(-1)
+const field = computed(() => fields[current.value])
+const zoom = computed(() => (field.value[0] === 'Cadran / Dial' ? 2.9 : 3.4))
+function set(i: number) {
+  current.value = i
+  choice.value = -1
+}
+function toggle(value: boolean) {
+  test.value = value
+  set(value ? 1 : 0)
+}
 </script>
 <template>
   <section class="pp-lab" aria-label="证书字段识读">
     <div class="pp-nav">
-      <button :aria-pressed="!test" @click="test = false">字段释义</button>
-      <button
-        :aria-pressed="test"
-        @click="test = true; choice = -1"
-      >
-        找字段练习
-      </button>
+      <button :aria-pressed="!test" @click="toggle(false)">字段释义</button>
+      <button :aria-pressed="test" @click="toggle(true)">找字段练习</button>
     </div>
     <div class="pp-split">
-      <div class="paper">
-        <b>字段示意 · 教学样本</b>
-        <button
-          v-for="([label], i) in fields"
-          :key="label"
-          :aria-pressed="(test ? choice : current) === i"
-          @click="test ? (choice = i) : (current = i)"
-        >
-          {{ label }} <span>••••••</span>
-        </button>
-      </div>
-      <div aria-live="polite">
-        <template v-if="test">
-          <strong>请指出「{{ fields[target][1] }}」所在行</strong>
-          <div v-if="choice !== -1">
-            {{ choice === target ? '答对了。' : '你选的是' + fields[choice][1] + '，再试一次。' }}
-            {{ fields[choice][2] }}
-          </div>
+      <button class="pp-photo sheet" aria-label="放大查看出生纸">
+        <img :src="src" alt="5524R-001 原产地证书" loading="lazy" />
+        <span
+          v-if="!test || choice === current"
+          :style="{ left: field[2] + '%', top: field[3] + '%' }"
+        ></span>
+      </button>
+      <div class="pp-stack">
+        <strong v-if="test">哪一栏记录{{ field[1] }}？</strong>
+        <div class="fields">
           <button
-            v-if="choice === target"
-            @click="target = (target + 1) % fields.length; choice = -1"
+            v-for="([name, label], i) in fields"
+            :key="name"
+            :aria-pressed="(test ? choice : current) === i"
+            @click="test ? (choice = i) : set(i)"
           >
-            下一题
+            {{ test ? name : label }}
           </button>
-        </template>
-        <template v-else
-          ><strong>{{ fields[current][1] }}</strong>
-          <div>{{ fields[current][2] }}</div></template
-        >
-        <small>示意位置不代表固定版式。单项特征无法证明文件真伪。</small>
+        </div>
       </div>
+    </div>
+    <div v-if="!test || choice === current" class="pp-split result" role="status">
+      <div class="lens">
+        <img
+          :src="src"
+          data-no-zoom
+          :alt="field[0]"
+          :style="{ width: zoom * 100 + '%', transform: 'translate(-' + field[2] + '%,-' + field[3] + '%)' }"
+        />
+      </div>
+      <div class="pp-note">
+        <strong>{{ test ? '答对了 · ' : '' }}{{ field[0] }}</strong>
+        <div>{{ field[4] }}</div>
+        <button v-if="test" @click="set((current + 1) % fields.length)">下一题</button>
+      </div>
+    </div>
+    <div v-else-if="choice >= 0" role="status" class="pp-note">
+      选中的是{{ fields[choice][1] }}，再找一找{{ field[1] }}。
     </div>
   </section>
 </template>
 <style scoped>
-.paper {
-  border: 4px double var(--vp-c-divider);
-  padding: 10px;
+.fields {
   display: grid;
-  gap: 4px;
-  text-align: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
-.paper button {
-  text-align: left;
+.sheet,
+.lens {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: auto;
 }
-.paper span {
-  float: right;
-  opacity: 0.5;
+.sheet {
+  cursor: zoom-in;
+  aspect-ratio: 1;
+}
+.sheet img,
+.lens img {
+  width: 100%;
+  margin: 0;
+  max-width: none;
+}
+.sheet span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34%;
+  height: 3.3%;
+  border: 2px solid #a84811;
+  box-shadow: 0 0 0 1px white;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+.result {
+  margin-top: 12px;
+}
+.lens {
+  aspect-ratio: 4;
+}
+.lens img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition:
+    transform 0.35s,
+    width 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet span,
+  .lens img {
+    transition: none;
+  }
 }
 </style>

@@ -1,45 +1,31 @@
 # 品牌知识导览
 
-品牌知识板块按照公司实际业务比重组织内容，承接通用知识中的结构、材质与功能框架，深入讲解各品牌特有的材质应用、型号编码规则、代表系列腕表（含同款配置变种）以及关联型号对比。
+新人先从百达翡丽、理查米尔学起。熟悉看图辨款和附件核对后，再到劳力士与爱彼练习同款不同配置。已经有客户照片的，直接从上方搜索型号或俗称。
 
----
+## 一、选品牌，从哪一篇开始？
 
-## 一、四大关注品牌的业务侧重阶梯
+| 品牌 | 第一组练习 | 快速入口 |
+| --- | --- | --- |
+| [百达翡丽](./patek-philippe/) | 两只 5726，怎么从编号分出皮带与钢链？ | [比编号](./patek-philippe/reference-guide#lab) · [读出生纸](./patek-philippe/warranty-evolution#lab) |
+| [理查米尔](./richard-mille/) | 同样的白色表圈，怎样分陶瓷和石英纤维？ | [看层纹](./richard-mille/materials#lab) · [试摆陀](./richard-mille/functions#lab) |
+| [劳力士](./rolex/) | 黑圈、绿圈、双色圈，分别怎样读？ | [认系列](./rolex/#lab) · [试表扣](./rolex/bracelets#lab) |
+| [爱彼](./audemars-piguet/) | 同是八角圈，Jumbo 和大三针有什么不同？ | [看盘面](./audemars-piguet/#lab) · [看装配](./audemars-piguet/craftsmanship#lab) |
 
-在公司日常收售与客户沟通中，四大关注品牌并非平均分配精力，而是形成清晰的**三层业务侧重阶梯**：
+## 二、八篇必修怎么学？
 
-1. **核心重点品牌：百达翡丽（Patek Philippe）、理查米尔（Richard Mille）**
-   高客单价、高复杂度与强圈层稀缺属性兼备，是公司核心利润与专业壁垒所在。知识库对这两大品牌投入最深的篇幅，覆盖品牌导览、独门材质、完整型号解码与核心系列。
-2. **重要流通基石：劳力士（Rolex）**
-   二级市场成交体量最大、流通速度最快、价格透明度最高，是新人建立市场行情认知与成色定级标准的基础参照系（并单设「表带类型」专章）。
-3. **补充关注品牌：爱彼（Audemars Piguet）**
-   业务中少量涉及，主要围绕皇家橡树（Royal Oak）及皇家橡树离岸型（Royal Oak Offshore）等热门运动表款，不与前三大品牌平均分配内容。
+先认系列、读编号。第三、四篇从实物看材质和工艺。第五、六篇把机芯和功能放在一起学。最后两篇看表带、表扣和随表资料。
 
----
+每篇顶部可以直达操作和小测。从题目回到相应知识点，复习后再答一次。
 
-## 二、品牌专题统一学习路径
-
-无论学习哪个品牌，均建议按照以下**七步统一路径**循序推进：
-
-1. **品牌导览**　了解品牌历史、标志性技术与主要系列。
-2. **品牌材质**　对照常用合金、复合材料与材质后缀。
-3. **品牌工艺**　观察表壳、盘面和机芯修饰，了解品相变化。
-4. **型号解读**　拆解参考编号，明确哪些信息还需核对实物或资料。
-5. **保卡演变**　对照历代保卡、原始证书与附件。
-6. **表款专章**　从主图和参数入手，再看同款的不同配置。
-7. **看图识表**　并排比较相近款，完成一组自测后回看错题对应的专章。
-
----
-
-## 三、各品牌内容范围与建设进度
-
-| 品牌 | 业务侧重 | 规划系列／教学分组范围 | 品牌通用章节与直达入口 |
+| 品牌 | 章节考核 | 看图识表 | 二手收售 |
 | --- | --- | --- | --- |
-| **百达翡丽（Patek Philippe）** | **核心重点** | Nautilus（鹦鹉螺）、Aquanaut（手雷）、Cubitus（方形运动系列）、复杂功能时计、超级复杂功能时计 | [百达翡丽品牌导览](/brands/patek-philippe/) · [品牌材质](/brands/patek-philippe/materials) · [品牌工艺](/brands/patek-philippe/craftsmanship) · [型号解读](/brands/patek-philippe/reference-guide) · [表扣换代与演进](/brands/patek-philippe/clasps) · [保卡演变](/brands/patek-philippe/warranty-evolution) · **[看图识表与特征锚点对比](/brands/patek-philippe/comparisons/)**<br>已上线 24 款核心型号专章：鹦鹉螺（如 [5711](/brands/patek-philippe/nautilus/5711) / [5811](/brands/patek-philippe/nautilus/5811) / [5810](/brands/patek-philippe/nautilus/5810) / [5712](/brands/patek-philippe/nautilus/5712) / [5740](/brands/patek-philippe/nautilus/5740)）、Cubitus 方形运动系列（[5821](/brands/patek-philippe/cubitus/5821) / [5822](/brands/patek-philippe/cubitus/5822) / [7128](/brands/patek-philippe/cubitus/7128)）及男女款手雷（如 [5167](/brands/patek-philippe/aquanaut/5167) / [5164](/brands/patek-philippe/aquanaut/5164) / [5261](/brands/patek-philippe/aquanaut/5261) / [5267](/brands/patek-philippe/aquanaut/5267) / [5268](/brands/patek-philippe/aquanaut/5268)） |
-| **理查米尔（Richard Mille）** | **核心重点** | 07、11、35、55、61、65、67、72 | [理查米尔品牌导览](/brands/richard-mille/) · [品牌材质](/brands/richard-mille/materials) · [品牌工艺](/brands/richard-mille/craftsmanship) · [型号解读](/brands/richard-mille/reference-guide) · [保卡演变](/brands/richard-mille/warranty-evolution) · **[看图识表总纲与 7 组对比记忆](/brands/richard-mille/comparisons/)**<br>已上线八大教学分组共 15 款核心型号专章：07 系列（[RM 07-01](/brands/richard-mille/07/rm-07-01) / [RM 07-04](/brands/richard-mille/07/rm-07-04)）、11 系列（[RM 011](/brands/richard-mille/11/rm-011) / [RM 11-03](/brands/richard-mille/11/rm-11-03) / [RM 11-05](/brands/richard-mille/11/rm-11-05)）、35 系列（[RM 035](/brands/richard-mille/35/rm-035) / [RM 35-01](/brands/richard-mille/35/rm-35-01) / [RM 35-02](/brands/richard-mille/35/rm-35-02) / [RM 35-03](/brands/richard-mille/35/rm-35-03)）、55 系列（[RM 055](/brands/richard-mille/55/rm-055)）、61 系列（[RM 61-01](/brands/richard-mille/61/rm-61-01)）、65 系列（[RM 65-01](/brands/richard-mille/65/rm-65-01)）、67 系列（[RM 67-01](/brands/richard-mille/67/rm-67-01) / [RM 67-02](/brands/richard-mille/67/rm-67-02)）、72 系列（[RM 72-01](/brands/richard-mille/72/rm-72-01)） |
-| **劳力士（Rolex）** | **流通基石** | 迪通拿、星期日历、日志、潜航者、格林尼治 II、游艇名仕 | [劳力士品牌导览](/brands/rolex/) · [品牌材质](/brands/rolex/materials) · [品牌工艺](/brands/rolex/craftsmanship) · [型号解读](/brands/rolex/reference-guide) · [表带类型](/brands/rolex/bracelets) · [保卡演变](/brands/rolex/warranty-evolution) · **[看图识表与 12 组对比](/brands/rolex/comparisons/)**<br>已上线六大热门系列共 24 款核心型号专章：迪通拿（如 [116500LN](/brands/rolex/daytona/116500ln) / [126500LN](/brands/rolex/daytona/126500ln) / [116518LN](/brands/rolex/daytona/116518ln) / [116508](/brands/rolex/daytona/116508) / [126506](/brands/rolex/daytona/126506) / [116595RBOW](/brands/rolex/daytona/116595rbow)）、星期日历（[128238](/brands/rolex/day-date/128238) / [228238](/brands/rolex/day-date/228238)）、日志（[126334](/brands/rolex/datejust/126334)）、潜航者（[126610LN](/brands/rolex/submariner/126610ln) / [126610LV](/brands/rolex/submariner/126610lv)）、格林尼治 II（[126710BLRO](/brands/rolex/gmt-master-ii/126710blro) / [126710BLNR](/brands/rolex/gmt-master-ii/126710blnr) / [126710GRNR](/brands/rolex/gmt-master-ii/126710grnr) / [126711CHNR](/brands/rolex/gmt-master-ii/126711chnr) / [126715CHNR](/brands/rolex/gmt-master-ii/126715chnr) / [126720VTNR](/brands/rolex/gmt-master-ii/126720vtnr)）、游艇名仕（[126655](/brands/rolex/yacht-master/126655)） |
-| **爱彼（Audemars Piguet）** | **少量涉及** | 皇家橡树、皇家橡树离岸型 | [爱彼品牌导览](/brands/audemars-piguet/) · [品牌材质](/brands/audemars-piguet/materials) · [品牌工艺](/brands/audemars-piguet/craftsmanship) · [型号解读](/brands/audemars-piguet/reference-guide) · [保卡演变](/brands/audemars-piguet/warranty-evolution) · **[看图识表与 12 组对比练习](/brands/audemars-piguet/comparisons/)**<br>已上线两大系列共 17 款核心型号专章（覆盖 58 个四段式 SKU）：皇家橡树（如 [15202](/brands/audemars-piguet/royal-oak/15202) / [16202](/brands/audemars-piguet/royal-oak/16202) / [15500](/brands/audemars-piguet/royal-oak/15500) / [15510](/brands/audemars-piguet/royal-oak/15510) / [15407](/brands/audemars-piguet/royal-oak/15407) / [15416](/brands/audemars-piguet/royal-oak/15416) / [26331](/brands/audemars-piguet/royal-oak/26331) / [26239](/brands/audemars-piguet/royal-oak/26239) / [26240](/brands/audemars-piguet/royal-oak/26240) / [15550](/brands/audemars-piguet/royal-oak/15550) / [15551](/brands/audemars-piguet/royal-oak/15551) / [77350](/brands/audemars-piguet/royal-oak/77350) / [77451](/brands/audemars-piguet/royal-oak/77451) / [67650](/brands/audemars-piguet/royal-oak/67650)）与皇家橡树离岸型（[15720](/brands/audemars-piguet/royal-oak-offshore/15720) / [26238](/brands/audemars-piguet/royal-oak-offshore/26238) / [26231](/brands/audemars-piguet/royal-oak-offshore/26231)） |
+| 百达翡丽 | [16 题](./patek-philippe/exam) | [24 款](./patek-philippe/comparisons/) | [收表实务](./patek-philippe/trade-condition) |
+| 理查米尔 | [16 题](./richard-mille/exam) | [15 款](./richard-mille/comparisons/) | [收表实务](./richard-mille/trade-condition) |
+| 劳力士 | [16 题](./rolex/exam) | [24 款](./rolex/comparisons/) | [收表实务](./rolex/trade-condition) |
+| 爱彼 | [16 题](./audemars-piguet/exam) | [17 款](./audemars-piguet/comparisons/) | [收表实务](./audemars-piguet/trade-condition) |
 
-::: tip 阅读建议
-如尚未学习通用基础，建议先完成「通用知识 → [认识腕表结构](/general/structure/)、[腕表材质](/general/materials/)、[腕表工艺](/general/craftsmanship/)、[腕表行业生态](/general/ecosystem/)」，再进入 **[百达翡丽品牌导览](/brands/patek-philippe/)** 开始系统学习。
-:::
+## 三、拿到照片，怎样追问？
+
+先试一轮[四品牌综合考核](./exam)。每只表从正面开始，认完型号再选需要补拍的部位。如果容易混淆银白色表壳，先回到[跨品牌材质对照](./exam#materials)，做过的错题到[错题中心](./exam#review)复习。
+
+[通用基础 · 认识腕表结构](../general/structure/) · [开始第一篇](./patek-philippe/)

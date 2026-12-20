@@ -39,7 +39,9 @@ export function studyPages(md: MarkdownRenderer) {
       // Put model comparisons first. Keep the original 3D introduction and animations.
       const table = tokens.findIndex((t) => t.type === 'table_open')
       const firstSection = tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h2')
-      if (path.includes('/comparisons/')) intro.push(comparison)
+      const inline = tokens.findIndex((t) => t.type === 'html_block' && t.content.trim() === '<!-- study-compare -->')
+      if (inline > start) tokens.splice(inline, 1, comparison)
+      else if (path.includes('/comparisons/')) intro.push(comparison)
       else if (path.startsWith('general/') && table > start) tokens.splice(table, 0, comparison)
       else if (firstSection > start) tokens.splice(firstSection, 0, comparison)
       else intro.push(comparison)

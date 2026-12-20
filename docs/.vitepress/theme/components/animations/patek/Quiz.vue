@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import Photo from './Photo.vue'
-const props = defineProps<{ items: { name: string; src: string; why: string }[] }>()
+const props = defineProps<{ items: { name: string; src: string; why: string; focus?: number[] }[] }>()
 const index = ref(0)
 const choice = ref('')
 const options = ref<string[]>([])
@@ -20,7 +20,7 @@ onMounted(next)
 </script>
 <template>
   <div class="pp-split">
-    <Photo :src="item.src" label="待辨认的腕表" />
+    <Photo :src="item.src" :focus="item.focus" label="待辨认的腕表" />
     <div class="pp-stack">
       <strong>图中是哪一款？</strong>
       <button v-for="o in options" :key="o" :aria-pressed="choice === o" @click="choice = o">{{ o }}</button>

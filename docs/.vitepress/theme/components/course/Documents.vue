@@ -1,0 +1,326 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useData, withBase } from 'vitepress'
+import { find } from './recognition'
+import './course.css'
+type Point = [title: string, x: number, y: number, hint: string]
+type Sheet = [title: string, file: string, fields: Point[]]
+const sheets: Record<string, Sheet[]> = {
+  'patek-philippe': [
+    [
+      '1970 年代',
+      'pp-vintage-1970s-parchment-certificate.jpg',
+      [
+        ['出生纸', 48, 38, '图中偏黄的折页，找文件标题。'],
+        ['随附票据', 33, 65, '另列为票据，核对相关日期。'],
+        ['信封与折页', 75, 58, '打开确认内页，避免漏掉原始文件。'],
+      ],
+    ],
+    [
+      '1997 · 5015',
+      'pp-1990s-handwritten-certificate-5015.jpg',
+      [
+        ['抬头', 50, 23, '先看 Certificate of Origin。'],
+        ['型号与机芯', 47, 42, '找 5015 和下方的机芯号，再读机芯型号。'],
+        ['销售记录', 60, 84, '放大看日期、签名和店章。'],
+      ],
+    ],
+    [
+      '新版式 · 5524R',
+      'pp-modern-pp-seal-certificate-5524r.jpg',
+      [
+        ['完整型号', 52, 39, '从左到右读 5524R-001。'],
+        ['盘面和表带', 49, 53, 'BRUN 是棕色，VEAU 是小牛皮。'],
+        ['销售日期', 42, 81, '从原购日期起算，另查售后服务单。'],
+      ],
+    ],
+    [
+      '档案摘录',
+      'pp-extract-from-the-archives-seal.jpg',
+      [
+        ['档案标题', 65, 47, '看前方证书的标题 Extract from the Archives。'],
+        ['档案字段', 56, 66, '把档案记录逐项与实物比对。'],
+        ['印章', 35, 85, '认清文件种类后单独登记。'],
+      ],
+    ],
+  ],
+  rolex: [
+    [
+      '约 2007 · 绿金',
+      'rolex-2007-first-gen-plastic-card.jpg',
+      [
+        ['地区代码', 32, 46, '图中的 160 是经销地区线索。'],
+        ['型号与序列号', 32, 52, '本例型号 116400，下一行记录序列号。'],
+        ['经销商', 75, 50, '看背面的店名与地址。'],
+        ['购表日期', 71, 63, '下方日期栏和购货凭证交叉核对。'],
+      ],
+    ],
+    [
+      '约 2014 · 白底',
+      '/images/brands/rolex/training/cards-white.jpg',
+      [
+        ['正面', 23, 50, '左图是正面，找型号与个体编号。'],
+        ['背面经销信息', 72, 53, '右图的填写区和上方磁条分开看。'],
+        ['日期', 78, 74, '找下方的 Date of Purchase。'],
+      ],
+    ],
+    [
+      '2020 起 · 深绿',
+      '/images/brands/rolex/training/cards-green.jpg',
+      [
+        ['卡面', 26, 45, '卡面中央是品牌标识。'],
+        ['背面', 76, 50, '型号、序列号和购表日期集中在背面。'],
+      ],
+    ],
+    [
+      '深绿卡背',
+      '/images/brands/rolex/training/cards-back.jpg',
+      [
+        ['型号', 58, 49, '图中写的是 126711CHNR，接着查表圈配色。'],
+        ['序列号', 58, 56, '对照实物内影圈的个体编号。'],
+        ['购表日期', 61, 66, '图中的部分信息被遮住，需要补拍完整日期。'],
+      ],
+    ],
+  ],
+  'audemars-piguet': [
+    [
+      '早期保修册',
+      'ap-legacy-warranty-booklet-pre2017.jpg',
+      [
+        ['保修标题', 34, 44, '多语种的保修册封面，翻到销售资料页。'],
+        ['封面图案', 67, 43, '封面辨认版本，核对编号要看内页。'],
+      ],
+    ],
+    [
+      '卡片与表盒',
+      'ap-modern-green-nfc-card-front-box.jpg',
+      [
+        ['卡面', 53, 54, '请补拍这张卡的背面。'],
+        ['随表书册', 29, 47, '单独登记随表书册。'],
+      ],
+    ],
+    [
+      '电子卡背面',
+      'ap-modern-green-card-back-qrcode.jpg',
+      [
+        ['SERIAL N°', 55, 19, '表壳序列号，和这只表核对。'],
+        ['WARRANTY N°', 55, 33, '保修编号，办理登记时使用。'],
+        ['DESCRIPTION', 55, 47, '这里写 Royal Oak，还要补完整型号。'],
+        ['二维码', 17, 77, '扫码入口与保修生效状态分开查看。'],
+      ],
+    ],
+  ],
+  'richard-mille': [
+    [
+      '2015 · 保修纸',
+      'rm-warranty-sheet-5year-hologram.jpg',
+      [
+        ['保修条款', 42, 24, '先看本张文件写明的保证期和条款。'],
+        ['型号', 32, 62, '本例手写 RM 035，留意下方的版本说明。'],
+        ['个体编号', 39, 73, '核对表身刻字。限量序号也要另记。'],
+        ['购表记录', 62, 79, '同一行有日期和销售地点。'],
+      ],
+    ],
+    [
+      '交付套件',
+      'rm-activation-warranty-card-carbon.jpg',
+      [
+        ['激活卡', 50, 21, '找礼盒上方卡片，另查激活信息。'],
+        ['资料袋', 51, 62, '袋内单据分开清点。'],
+      ],
+    ],
+    [
+      '服务手册',
+      'rm-service-booklet-portfolio.jpg',
+      [
+        ['服务册', 51, 48, '翻到服务记录页找日期与服务项目。'],
+        ['文件夹', 37, 78, '核对夹层中的维修单和交付文件。'],
+      ],
+    ],
+  ],
+}
+type Case = [ref: string, page: number, ask: string, answer: number, reason: string]
+const tasks: Record<string, Case[]> = {
+  'patek-philippe': [
+    [
+      '5711',
+      1,
+      '卖家说这张出生纸配图中的钢款。型号能对上吗？',
+      1,
+      '纸面型号是 5015，图中为鹦鹉螺 5711，先查是否拿错文件。',
+    ],
+    ['5167', 3, '客户按原始出生纸交接这张文件，文件类型对吗？', 1, '抬头是档案摘录，单列档案，继续找出生纸。'],
+  ],
+  rolex: [
+    [
+      '126711CHNR',
+      3,
+      '只核对表头型号，卡上型号与这只间金棕黑圈一致吗？',
+      0,
+      '两边都是 126711CHNR。再看完整序列号和日期。',
+    ],
+    ['126500LN', 0, '卡片上的 116400 与图中迪通拿相符吗？', 1, '看计时按钮和三眼盘，再核实迪通拿的保卡。'],
+  ],
+  'richard-mille': [
+    ['RM 035', 0, '只比基础编号，手写型号和图中 RM 035 相符吗？', 0, '纸上写 RM 035，下一步对限量版和个体编号。'],
+    [
+      'RM 35-03',
+      0,
+      '客户送来蝶形摆陀款，纸上手写型号能对上吗？',
+      1,
+      'RM 035 与 RM 35-03 是两个型号，找对应机芯资料。',
+    ],
+  ],
+  'audemars-piguet': [
+    [
+      '15510',
+      2,
+      '写着 Royal Oak，能对应到图中这只表的个体编号吗？',
+      2,
+      '补拍表背序列号，和卡上 SERIAL N° 逐位对照。',
+    ],
+    ['15720', 1, '只有这张卡面，能读到离岸型的保修编号吗？', 2, '翻到卡背找 WARRANTY N°，再对实物编号。'],
+  ],
+}
+const brand = useData().page.value.relativePath.split('/')[1],
+  docs = sheets[brand],
+  list = tasks[brand]
+const page = ref(0),
+  pin = ref(-1),
+  mode = ref(0),
+  attempt = ref(0),
+  answer = ref(-1),
+  field = ref(0)
+function offset(i: number) {
+  const points = docs[page.value][2]
+  const [, x, y] = points[i]
+  return points.some(([, a, b], k) => k !== i && Math.abs(x - a) < 11 && Math.abs(y - b) < 14)
+    ? i % 2 === 0
+      ? -7
+      : 7
+    : 0
+}
+const item = computed(() => docs[page.value]),
+  target = computed(() => item.value[2][pin.value]),
+  task = computed(() => list[attempt.value])
+const choose = (i: number) => {
+  page.value = i
+  pin.value = -1
+  field.value = 0
+  answer.value = -1
+}
+const nextField = () => {
+  pin.value = -1
+  field.value = (field.value + 1) % item.value[2].length
+}
+const url = computed(() =>
+  withBase(
+    item.value[1].startsWith('/') ? item.value[1] : '/images/brands/' + brand + '/warranty/' + item.value[1],
+  ),
+)
+function change(i: number) {
+  mode.value = i
+  choose(i === 2 ? task.value[1] : page.value)
+}
+function nextCase() {
+  attempt.value = (attempt.value + 1) % list.length
+  change(2)
+}
+</script>
+<template>
+  <section class="pp-lab pp-stack academy" aria-label="表证核对">
+    <div class="pp-nav">
+      <button
+        v-for="(s, i) in ['年代对照', '找字段', '表证配对']"
+        :key="s"
+        @click="change(i)"
+        :aria-pressed="mode === i"
+      >
+        {{ s }}
+      </button>
+    </div>
+    <div v-if="mode !== 2" class="pp-row">
+      <button v-for="([s], i) in docs" :key="s" :aria-pressed="page === i" @click="choose(i)">{{ s }}</button>
+    </div>
+    <b v-if="mode === 1">在图上找「{{ item[2][field][0] }}」</b>
+    <div class="pp-split">
+      <div class="sheet">
+        <img :src="url" :alt="item[0]" @click="pin = -1" />
+        <button
+          v-for="([label, x, y], i) in item[2]"
+          :key="i"
+          class="pp-pin mark"
+          :style="{ left: x + offset(i) + '%', top: y + '%' }"
+          :aria-label="'标记 ' + (i + 1)"
+          :aria-pressed="pin === i"
+          @click="pin = i"
+        >
+          {{ i + 1 }}
+        </button>
+      </div>
+      <div v-if="mode === 2" class="stack">
+        <div class="frame"><img :src="withBase(find(task[0]).photo)" alt="待核对腕表" /></div>
+        <strong>{{ task[2] }}</strong>
+        <div class="pp-row">
+          <button
+            v-for="(t, i) in ['相符', '不符', '需补图']"
+            :key="i"
+            @click="answer = i"
+            :aria-pressed="answer === i"
+          >
+            {{ t }}
+          </button>
+        </div>
+        <div v-if="answer >= 0" role="status">
+          {{ answer === task[3] ? '答对了' : '再看字段' }} · {{ task[4] }}
+        </div>
+        <button @click="nextCase()">换一组 →</button>
+      </div>
+      <div v-else class="stack">
+        <div v-if="!mode" class="pp-row">
+          <button v-for="([s], i) in item[2]" :key="s" :aria-pressed="pin === i" @click="pin = i">{{ s }}</button>
+        </div>
+        <template v-if="target">
+          <div class="zoom">
+            <img
+              :src="url"
+              alt="字段放大"
+              :style="{
+                transform: 'translate(' + (50 - target[1] * 2.6) + '%,' + (50 - target[2] * 2.6) + '%) scale(2.6)',
+                transformOrigin: 'top left',
+              }"
+            />
+          </div>
+          <div role="status">
+            {{ mode ? (pin === field ? '答对了 · ' : '这里是 ') : '' }}{{ target[0] }} · {{ target[3] }}
+          </div>
+        </template>
+        <small v-else>点照片上的编号查看局部。</small>
+        <button v-if="mode && field === pin" @click="nextField">下一处 →</button>
+      </div>
+    </div>
+  </section>
+</template>
+<style scoped>
+.sheet,
+.zoom {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sheet img,
+.zoom img {
+  width: 100%;
+  display: block;
+  margin: 0;
+}
+.sheet .mark {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  line-height: 20px;
+}
+</style>

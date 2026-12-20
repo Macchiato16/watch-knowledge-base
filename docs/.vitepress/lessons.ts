@@ -131,9 +131,9 @@ const brands: Record<string, Record<string, string>> = {
     index: '机芯印记|鹦鹉螺|手雷|Cubitus|世界时|万年历',
     materials: '精钢|铂金标记|玫瑰金|白金|钢金链带|双色表壳',
     craftsmanship: '表壳修饰|巴黎钉纹|大明火珐琅|掐丝珐琅|机芯修饰',
-    clasps: '翻盖安全扣|5740 过渡扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
+    clasps: '翻盖安全扣|5740 双按扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
     'reference-guide': '6119G|5726A|5726/1A|5270/1R|5268/200R|5711/1300A',
-    'warranty-evolution': '早期证书|日内瓦印记时期|现代证书|档案摘录'
+    'warranty-evolution': '早期证书|5015 证书|5524R 证书|档案摘录'
   },
   'richard-mille': {
     index: 'RM 030|07 系列|11 系列|35 系列|55 系列|61 系列|65 系列|67 系列|72 系列',
@@ -174,6 +174,12 @@ export function makeLesson(path: string, src: string) {
   else if (parts.length === 3 && brands[brand]?.[key]) {
     guide = [...topic[key]]
     guide[2] = brands[brand][key]
+    if (brand === 'patek-philippe' && key === 'clasps') {
+      guide[0] = '表带与表扣实物对照'
+      guide[1] = '先看表带接入表壳的位置，再翻到背面找翻盖、按键与微调机构。'
+    }
+    if (brand === 'patek-philippe' && key === 'warranty-evolution')
+      guide[1] = '先读文件标题，再对照边框、分栏与编号位置。'
   }
   if (!guide) return
   const [title, note, labels] = guide

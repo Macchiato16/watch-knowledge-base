@@ -35,7 +35,7 @@ function framing(x: number, y: number, preset: number, crop?: number[]) {
     transform: `scale(${scale}) translate(${shift(x)}%, ${shift(y)}%)`
   }
 }
-const feature = ref(-1)
+const feature = ref(props.study?.views?.length ? 0 : -1)
 const examples = computed(() => {
   return lesson.value.views?.[feature.value]?.items ?? lesson.value.items
 })
@@ -83,7 +83,7 @@ function select(side: number, event: Event) {
       </div>
       <div class="hint">{{ lesson.note }}</div>
       <div class="controls">
-        <div v-if="!lesson.fixedPair" class="study-tools">
+        <div v-if="!lesson.fixedPair && !lesson.views?.every(view => view.items.length === 2)" class="study-tools">
           <button :aria-pressed="!pair" @click="pair = false">全部看图</button>
           <button :aria-pressed="pair" @click="pair = true">两款并排</button>
         </div>
@@ -98,9 +98,6 @@ function select(side: number, event: Event) {
         </label>
       </div>
       <div v-if="lesson.views" class="features pp-features">
-        <button :aria-pressed="feature === -1" @click="selectFeature(-1)">
-          原图组
-        </button>
         <button v-for="(view,i) in lesson.views" :key="view.label" :aria-pressed="feature===i" @click="selectFeature(i)">{{view.label}}</button>
       </div>
       <div class="gallery" :class="{two:visible.length===2,four:visible.length===4}">
