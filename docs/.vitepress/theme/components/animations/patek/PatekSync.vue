@@ -6,6 +6,7 @@ import { useChronograph, clock } from '../functions/useChronograph'
 import './reader.css'
 const props = defineProps<{
   calendarHint?: string
+  startInApril?: boolean
   topic: string
   mode: 'calendar' | 'chrono' | 'seconds' | 'size' | 'travel' | 'mixed'
 }>()
@@ -39,7 +40,7 @@ const segments = [
   { label: '闰年二月', start: '2028-02-28' },
   { label: '四月底', start: '2027-04-30' },
 ]
-const month = ref(0),
+const month = ref(props.startInApril ? 2 : 0),
   step = ref(0),
   fixed = ref<string[]>([])
 const today = computed(() => {
@@ -62,12 +63,7 @@ function rewind(i: number) {
   <section class="pp-lab pp-stack sync" aria-label="同步演示">
     <template v-if="mode === 'calendar'">
       <div class="pp-row">
-        <button
-          v-for="(item, i) in segments"
-          :key="item.start"
-          :aria-pressed="month === i"
-          @click="rewind(i)"
-        >
+        <button v-for="(item, i) in segments" :key="item.start" :aria-pressed="month === i" @click="rewind(i)">
           {{ item.label }}
         </button>
       </div>
@@ -114,14 +110,7 @@ function rewind(i: number) {
                 :stroke-dasharray="overlay && id !== highlighted ? '5 4' : undefined"
               />
               <template v-if="!overlay">
-                <rect
-                  x="-81"
-                  y="-81"
-                  width="162"
-                  height="162"
-                  :rx="topic === 'size' ? 60 : 23"
-                  stroke-width="1"
-                />
+                <rect x="-81" y="-81" width="162" height="162" :rx="topic === 'size' ? 60 : 23" stroke-width="1" />
                 <path d="M-77 -52L77 52" stroke-width="1.5" />
                 <path d="M-64 -52H-77V-39M64 52H77V39" />
               </template>
@@ -157,8 +146,7 @@ function rewind(i: number) {
               : mode === 'mixed'
                 ? '分开操作三种功能'
                 : '同步操作计时'
-        }}</strong
-        ><button @click="restart">复位</button>
+        }}</strong><button @click="restart">复位</button>
       </div>
       <div v-if="travelling" class="pp-note">
         家乡 15:40 · 昼　{{

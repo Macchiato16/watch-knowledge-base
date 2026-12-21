@@ -51,7 +51,7 @@ export const modelExamples = Object.entries(descriptions).map(([id, subtitle]) =
       {
         kind: 'slash',
         code: slash || '(无斜杠)',
-        label: '② 结构与工艺',
+        label: '② 结构码',
         meaning: construction[slash],
         isEmptySlash: !slash,
       },

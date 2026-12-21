@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onBeforeUnmount, ref } from 'vue'
 import { withBase } from 'vitepress'
 import Photo from './Photo.vue'
+import { shuffled } from './shuffle'
 import { banks } from './courseQuestions'
 import './reader.css'
 
@@ -16,6 +17,16 @@ const props = withDefaults(
 )
 const bank = props.questions ?? banks[props.mode]
 const storage = props.storageKey ?? 'wkb-patek-quiz-' + props.mode
+const patek = storage.startsWith('wkb-patek-quiz-')
+const originalOrder = [0, 1, 2]
+const order = ref(originalOrder)
+function arrange(saved?: number[]) {
+  if (!patek) return
+  order.value =
+    Array.isArray(saved) && saved.length === 3 && originalOrder.every((i) => saved.includes(i))
+      ? saved
+      : shuffled(originalOrder)
+}
 const panel = ref<HTMLElement>()
 const wrong = ref<string[]>([])
 const review = ref(false)
@@ -37,6 +48,7 @@ onBeforeUnmount(() => window.removeEventListener('course-results', refresh))
 onMounted(() => {
   window.addEventListener('course-results', refresh)
   refresh()
+  arrange()
   try {
     if (props.onlyWrong) {
       start(true)
@@ -46,6 +58,7 @@ onMounted(() => {
     if (!Array.isArray(attempt?.keys)) return
     const questions = bank.filter((q) => attempt.keys.includes(q.key))
     if (questions.length !== attempt.keys.length || !questions[attempt.index]) return
+    if (patek) arrange(attempt.order)
     round.value = questions
     index.value = attempt.index
     choice.value = attempt.choice
@@ -67,6 +80,7 @@ function saveAttempt() {
         keys: round.value.map((q) => q.key),
         index: index.value,
         choice: choice.value,
+        ...(patek ? { order: order.value } : {}),
         score: score.value,
         review: review.value,
       }),
@@ -95,6 +109,7 @@ function answer(i: number) {
 
 function show(indexToShow: number) {
   choice.value = -1
+  arrange()
   index.value = indexToShow
   saveAttempt()
   nextTick(() => {
@@ -113,11 +128,16 @@ function start(mistakes: boolean) {
 }
 </script>
 <template>
-  <section ref="panel" class="pp-lab pp-stack course-quiz" aria-label="答题练习" tabindex="-1">
+  <section
+    ref="panel"
+    class="pp-lab pp-stack course-quiz"
+    :aria-label="mode === 'intake' ? '5726 交接练习' : '答题练习'"
+    tabindex="-1"
+  >
     <div class="pp-between">
       <strong
-        >{{ review ? '错题重练' : '单选题' }} · {{ Math.min(index + 1, round.length) }} /
-        {{ round.length }}</strong
+        >{{ review ? '错题重练' : mode === 'intake' ? '5726 交接练习' : '单选题' }} ·
+        {{ Math.min(index + 1, round.length) }} / {{ round.length }}</strong
       >
       <span>答对 {{ score }} 题</span>
     </div>
@@ -128,14 +148,14 @@ function start(mistakes: boolean) {
         <div class="pp-stack">
           <strong>{{ item.ask }}</strong>
           <button
-            v-for="(option, i) in item.answers"
-            :key="option"
+            v-for="(i, position) in order"
+            :key="item.key + i"
             class="option"
             :aria-pressed="i === choice"
             :aria-disabled="choice !== -1"
             @click="answer(i)"
           >
-            {{ 'ABC'[i] }}　{{ option }}
+            {{ 'ABC'[position] }}　{{ item.answers[i] }}
           </button>
         </div>
       </div>

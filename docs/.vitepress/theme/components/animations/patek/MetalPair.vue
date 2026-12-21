@@ -85,6 +85,7 @@ function select(i: number, event: Event) {
         <small v-if="!hidden">{{ models[n].cue }}</small>
       </div>
     </div>
-    <button @click="toggleQuiz">{{ hidden ? '揭晓材质' : '遮住编号认材质' }}</button>
+    <button @click="toggleQuiz">{{ hidden ? '核对编号与材质' : '遮住编号，说出候选' }}</button>
+    <div v-if="hidden" class="pp-note">先说可能是哪几种材质，再说还想看哪一处印记。点「核对编号与材质」验证。</div>
   </section>
 </template>

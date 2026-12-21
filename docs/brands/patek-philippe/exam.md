@@ -8,6 +8,12 @@ import CourseQuiz from '../../.vitepress/theme/components/animations/patek/Cours
 
 <CourseQuiz />
 
+## 收表练习 · 钢带年历，出生纸能对上吗？
+
+客户分几次发来一只灰盘年历鹦鹉螺的照片和资料。每收到一条新线索，就做一次判断。看盘面、要补图、对型号、写交接单，各计 1 分。
+
+<CourseQuiz mode="intake" />
+
 ## 下一步学习
 
 - **认单款**　先看 [5711 大三针](/brands/patek-philippe/nautilus/5711)，再看 [5811 白金继任款](/brands/patek-philippe/nautilus/5811)。

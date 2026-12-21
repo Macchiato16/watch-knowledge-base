@@ -1,4 +1,5 @@
 <script setup>
+import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Craft from '../../.vitepress/theme/components/course/Craft.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import SurfaceLight from '../../.vitepress/theme/components/animations/patek/SurfaceLight.vue'
@@ -8,7 +9,9 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 
 # 百达翡丽品牌工艺与设计特征
 
-同样在表圈上做文章，鹦鹉螺 `5811` 靠一道窄亮边勾出圆润八角，卡拉卓华 `6119` 则在圆形表圈上排了两圈小金字塔。前者看**拉丝与镜面倒角的交界**，后者看**巴黎钉纹（Clous de Paris）**。
+上一节那只鹦鹉螺，表圈正面泛着一层柔光，边缘却闪过一道亮线。明明是同一块金属，为什么会有两种反光？
+
+把表稍微倾斜，就能看见两种加工留下的痕迹。正面细密的平行纹是**拉丝**。外沿削出一条窄斜面，再磨到像镜子一样亮，就是**镜面倒角**。光照在这两处，反射出来的样子也不同。
 
 ## 一、从机芯上的 PP 印记看整表工艺
 
@@ -20,51 +23,49 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 - **盘面**　立体时标排得齐不齐？指针尖端与对应刻度怎么衔接？
 - **镶嵌**　看相邻宝石的间距，再看转角处的镶口。
 
-点「两种印记」认盾牌里的图案，再切到「壳体打磨」看表圈。
-
-### 分步看工艺 {#lab}
-
-两组切槽相交形成巴黎钉纹。夹板倒角看斜面怎样磨亮，珐琅看金丝怎样把不同颜色隔开。先选一种工艺，再动手走一遍。
-
-<Craft />
+下面把机芯上的两种盾牌和表壳打磨放在一起。前者能认出采用的印记，后者让我们看到工艺具体落在了哪里。
 
 <!-- study-compare -->
 
-## 二、标志性表壳与一体式链带打磨工艺 {#pp-finish}
+## 二、从表圈和链带看打磨 {#pp-finish}
 
 ### 1. 鹦鹉螺的垂直拉丝与镜面倒角
 
-看 `5811/1G`，表圈正面是一排排垂直细纹，往外一圈是斜切出来的镜面倒角。转动手腕，拉丝面上有一片较宽的反光，倒角上会闪过一道窄亮边。再往下看链带，中节与外侧链节的反光也不同。
+以 `5811/1G` 为例，表圈正面的拉丝上下排列，反光散开，明暗变化比较柔和。外沿的斜面经过抛光，转到合适的角度时，一道窄亮线会沿着八个转角移动。再往下看链带，中节和外侧链节也有明暗之分。
 
 ![百达翡丽 Nautilus 5811/1G 表圈垂直拉丝与镜面倒角](/images/brands/patek-philippe/craftsmanship/patek-nautilus-5811-bezel-bevel-macro.jpg)
 
 *从表冠正上方开始，沿着表圈亮边往左走，经过第一个转角，观察斜面怎样收窄。*
 
-**客户说“刚做完翻新，表面很干净”，接下来拍哪里？**
+### 2. 转动腕表，看看表圈的亮边怎样走 {#pp-light}
+
+照片里某一段亮边暗了下去，很可能只是斜面刚好转离光源。让光从一侧扫过表圈，留意同一处倒角怎样从暗变亮，又从亮变暗。
+
+<SurfaceLight />
+
+<TryIt question="客户发来一张 5811 正面照，右上角的亮边突然消失。先请他怎么拍？" :choices="['缓慢倾斜表壳，拍一段视频', '保持同一角度，放大盘面']" :correct="0" why="跟着反光看倒角的宽窄，再看它和拉丝面的交界。" hint="亮边会随入射光改变，试着让光从转角扫过去。" />
+
+### 3. 修整过的表，怎样看棱线保留得好不好？
+
+客户说“刚做完翻新，表面很干净”。划痕少了是一回事，转角原来的形状保留了多少，还要看另一组细节。如果两个相对的转角反复换光后仍一宽一窄，或细纹延伸到了原来的亮面上，就值得补拍下面三处。
 
 1. **八个转角**　让同一束光依次扫过各个转角，比较相对两侧倒角的宽窄。
 2. **护耳**　正面平拍，沿表圈左右两边对照护耳的轮廓和棱线。
 3. **拉丝与镜面的交界**　拍清纹路收尾处，留意拉丝有没有越过亮边。光线换个方向再看一次，和同型号、同角度的照片对照。
 
-### 2. 卡拉卓华的巴黎钉纹
+### 4. 卡拉卓华的巴黎钉纹（Clous de Paris）
+
+换到圆壳的 `6119G`，刚才连续的亮线变成一颗颗光点。沿表圈切出两组相交的细槽，槽与槽之间留下凸起的小金字塔，每个斜面的朝向略有差别。转动手腕时，这些小斜面轮流迎光，形成两圈明暗交替的纹路。
 
 ![百达翡丽 6119G 巴黎钉纹表圈微距](/images/brands/patek-philippe/study/6119_1.jpg)
 
-*图：看两排凸起的小金字塔，每颗都有几个朝向不同的反光面。图片来自[百达翡丽 6119G](https://www.patek.com/en/collection/calatrava/6119g-001)。*
-
-`6119G` 的巴黎钉纹沿圆形表圈排成两圈。从盘面往外数，先经过内排的小金字塔，再经过外排，最外侧还有一道光面。把手腕慢慢转过去，光点会沿着一颗颗斜面移动。
-
-### 3. 转动腕表，看看表圈的亮边怎样走 {#pp-light}
-
-拿一只鹦鹉螺，先找表圈上密密的垂直细纹，再往外看那一道窄亮边。拖动下方滑块，让光从一侧扫向另一侧。留意上方大片拉丝面的明暗变化，再点「倒角迎光」，看中间那一道镜面倒角。
-
-<SurfaceLight />
+*从盘面向外数，经过两排凸起的小金字塔，最外侧还有一道光面。图片来自[百达翡丽 6119G](https://www.patek.com/en/collection/calatrava/6119g-001)。*
 
 ## 三、从盘面看大明火与掐丝珐琅
 
 ### 1. 纯色大明火珐琅（Grand Feu Enamel）与法文 `EMAIL` 印记 {#pp-enamel}
 
-拿 `5370P-011` 双秒追针计时举例，蓝色盘面采用大明火珐琅。先看蓝色釉面，再放大 6 点下缘。法文 `ÉMAIL` 是珐琅的意思，图中印作 `EMAIL`。
+刚才的纹路是在金属上切出来的。换到珐琅盘，颜色来自烧制后的釉层。`5370P-011` 双秒追针计时表用大明火珐琅做出整片蓝色。6 点下缘还有个很容易读错的小词，法文 `ÉMAIL` 意为珐琅，图中印作 `EMAIL`。
 
 ![百达翡丽 5370P-011 铂金大明火珐琅盘与 EMAIL 印记](/images/brands/patek-philippe/materials/patek-5370p-grand-feu-enamel-email.jpg)
 
@@ -74,7 +75,7 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 
 ### 2. 掐丝珐琅（Cloisonné）世界时地图盘
 
-看 `5231J` 的地图盘。工匠用细金丝弯出海岸线，把不同颜色的珐琅釉料填进分隔出来的小格，再经烧制形成图案。沿南美洲的海岸线往下看，最容易分清金丝与釉色。
+看 `5231J` 的地图盘。工匠用细金丝弯出海岸线，把不同颜色的珐琅釉料填进分隔出来的小格，再经烧制形成图案。沿南美洲的海岸线往下看，能看清金丝与釉色的分界。
 
 ![百达翡丽世界时 Ref. 5231J 手工掐丝珐琅地图盘微距特写](/images/brands/patek-philippe/craftsmanship/patek-5231j-cloisonne-enamel-dial.jpg)
 
@@ -95,13 +96,19 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 
 *CHR 29-535 PS 手动双秒追针计时机芯。先看大片夹板的条纹，再顺着钢制杠杆找边缘的倒角。*
 
-### 2. 大教堂音簧与试听
+### 2. 分步看三种工艺 {#lab}
+
+回想刚才见过的三处细节。表圈的小金字塔留在切槽之间，夹板的亮边来自磨亮的斜面，地图上的海岸线则由金丝弯成。下面逐步演示这三处是怎样做出来的。
+
+<Craft />
+
+### 3. 大教堂音簧与试听
 
 [5178G-012](https://www.patek.com/en/collection/grand-complications/5178g-012) 用两根大教堂音簧（Cathedral Gongs）。报时启动后，音锤敲击音簧，高低两种声音组成时、刻、分三段。听第一遍先数声数，第二遍再听余音和两段之间的停顿。
 
 百达翡丽在[三问报时工艺介绍](https://www.patek.com/en/manufacture/quality-and-fine-workmanship/the-patek-philippe-sound)中提到，出厂前的最后一道试听由 Thierry Stern 负责。到[三问听音练习](/brands/patek-philippe/functions#pp-chime)试试 `10:37` 和 `03:15`，听一听哪一次报完刻就停了。
 
-## 五、原厂钻圈怎么认？
+## 五、钻圈的形状怎样和型号对应？
 
 先看具体款式，再放大看镶口。[百达翡丽印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)对宝石的天然来源和固定方式有要求，镶嵌时用金属固定，不用胶粘。
 
@@ -115,9 +122,16 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 
 ## 六、工艺微距图鉴 {#pp-macro}
 
-点图上的编号，沿着 `5811` 的倒角、`6119` 的巴黎钉纹、`5231` 的珐琅海岸线各走一遍。最后把表翻到背面，看日内瓦波纹和宝石沉孔。
+换一张局部照，试着用一句话讲清画面里的细节是怎样形成的。比如 `5811` 的窄亮边和 `6119` 的两排光点，都来自斜面反光，为什么会一个连成线，一个分成点？
 
 <PlateGuide :plates="crafts" title="工艺微距图鉴" />
+
+<details>
+<summary>再看地图盘，沿着海岸线找一找，颜色是怎么隔开的？</summary>
+
+先弯出细金丝，把海陆轮廓分成小格，再往格子里填入不同颜色的珐琅。回到 `5231J` 的微距图，顺着金线走一遍。
+
+</details>
 
 [壳链打磨与品相评估](/brands/patek-philippe/trade-condition) · [原厂钻圈与后镶核验](/brands/patek-philippe/trade-modifications)
 

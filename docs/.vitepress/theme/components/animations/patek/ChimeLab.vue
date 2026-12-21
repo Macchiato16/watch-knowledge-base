@@ -12,11 +12,12 @@ const presets = [
   [12, 59],
 ]
 const time = ref(0)
+const blindTime = ref([0, 0])
 const concealed = ref(false)
 const revealed = ref(false)
 const playing = ref(false)
 const cursor = ref(-1)
-const current = computed(() => presets[time.value])
+const current = computed(() => (concealed.value ? blindTime.value : presets[time.value]))
 const steps = computed(() => strikes(current.value[0], current.value[1]))
 const strike = computed(() => steps.value[cursor.value])
 const counts = computed(() =>
@@ -60,7 +61,11 @@ function choose(i: number, blind = false) {
   cursor.value = -1
 }
 function draw() {
-  choose((time.value + 1 + Math.floor(Math.random() * (presets.length - 1))) % presets.length, true)
+  const h = 1 + Math.floor(Math.random() * 12)
+  let m = Math.floor(Math.random() * 60)
+  while ([...presets, blindTime.value].some(([hr, min]) => hr === h && min === m)) m = (m + 1) % 60
+  blindTime.value = [h, m]
+  choose(time.value, true)
   play()
 }
 onBeforeUnmount(stop)
@@ -68,12 +73,7 @@ onBeforeUnmount(stop)
 <template>
   <section class="pp-lab pp-stack" aria-label="5178G 三问听音练习">
     <div class="pp-row">
-      <button
-        v-for="(preset, i) in presets"
-        :key="i"
-        :aria-pressed="!concealed && time === i"
-        @click="choose(i)"
-      >
+      <button v-for="(preset, i) in presets" :key="i" :aria-pressed="!concealed && time === i" @click="choose(i)">
         {{ format(preset) }}
       </button>
     </div>

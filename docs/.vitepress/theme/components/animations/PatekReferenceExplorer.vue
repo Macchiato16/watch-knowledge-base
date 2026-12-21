@@ -49,7 +49,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '/1',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '这只表的 /1 对应一体式金属链带。',
       },
       {
@@ -89,7 +89,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '(无斜杠)',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '5726 的 A 前面没有 /1，图中这款配鳄鱼皮带和素圈',
         isEmptySlash: true,
       },
@@ -130,7 +130,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '/1',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '这里的 /1 对应精钢链带。对照皮带款 5726A-001 看头粒。',
       },
       {
@@ -170,7 +170,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '/1300',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '这只 5711 的 /1300 对应长方钻圈和金属链带。',
       },
       {
@@ -210,7 +210,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '/200',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '这只 5268 的 /200 对应圆钻表圈，搭配同色复合胶带。',
       },
       {
@@ -249,7 +249,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '/1',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '一体式双色金属链带',
       },
       {
@@ -288,7 +288,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '(无斜杠)',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '图中配鳄鱼皮带，基础型号后面直接接材质字母。',
         isEmptySlash: true,
       },
@@ -325,7 +325,7 @@ const referenceCases: PatekReferenceCase[] = [
       {
         kind: 'slash',
         code: '/1',
-        label: '② 结构/镶嵌码',
+        label: '② 结构码',
         meaning: '这只 5270 的 /1 对应玫瑰金金属链带。',
       },
       {
@@ -368,12 +368,12 @@ for (const v of variants.filter((v) => v.brand === 'patek-philippe')) {
       { kind: 'base', label: '基础型号', code: base, meaning: v.series + ' · ' + v.name },
       {
         kind: 'slash',
-        label: '结构与镶嵌',
+        label: '结构码',
         code: slash || '(无斜杠)',
         isEmptySlash: !slash,
         meaning: v.strap + (slash && slash !== '/1' ? ' · ' + v.name : ''),
       },
-      { kind: 'material', label: '材质', code: metal, meaning: v.metal },
+      { kind: 'material', label: '表壳材质', code: metal, meaning: v.metal },
       { kind: 'suffix', label: '配置尾码', code: suffix, meaning: v.name },
     ],
     decodable: [v.metal + ' · ' + v.strap, v.name],

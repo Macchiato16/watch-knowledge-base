@@ -5,6 +5,7 @@ import { course, shortNames, goals } from '../../../../brandCourse'
 const { page } = useData()
 const path = '/' + page.value.relativePath.replace(/(index)?\.md$/, '')
 const { root, basics, exam, trade } = course(path.split('/')[2])
+const firstLesson = root === '/brands/patek-philippe/' && path === root
 const practical = trade.some((item) => item.link === path)
 const chapters = practical ? trade : basics
 const current = chapters.findIndex((item) => item.link === path)
@@ -12,7 +13,7 @@ const current = chapters.findIndex((item) => item.link === path)
 
 <template>
   <nav class="course" aria-label="品牌学习目录">
-    <details :open="current === 0">
+    <details :open="current === 0 && !firstLesson">
       <summary>
         <strong>{{ practical ? '二手收售实务' : '基础必修' }}</strong>
         {{ current < 0 ? '综合考核' : '第 ' + (current + 1) + ' / ' + chapters.length + ' 篇' }}
@@ -29,7 +30,7 @@ const current = chapters.findIndex((item) => item.link === path)
         </a>
       </div>
     </details>
-    <div v-if="current === 0 || current < 0" class="links">
+    <div v-if="current === 0 || current < 0" :class="{ extra: firstLesson }" class="links">
       <a v-if="practical" :href="withBase(basics[0].link)">基础必修</a>
       <a v-else-if="current === 0" :href="withBase(exam.link)">综合考核</a>
       <a :href="withBase(root + 'comparisons/')">看图识表</a>
@@ -68,6 +69,9 @@ const current = chapters.findIndex((item) => item.link === path)
 .course {
   container-type: inline-size;
   margin-top: 8px;
+}
+details:not([open]) + .extra {
+  display: none;
 }
 .course details {
   margin: 0;

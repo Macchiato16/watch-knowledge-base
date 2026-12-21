@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { shuffled } from './shuffle'
 import Photo from './Photo.vue'
 import { dials } from './dials'
 type Sample = {
@@ -11,6 +12,7 @@ const props = defineProps<{ examples: Sample[] }>()
 const index = ref(0)
 const selected = ref<string[]>([])
 const error = ref('')
+const hint = ref(false)
 const item = computed(() => props.examples[index.value])
 const step = computed(() => selected.value.length)
 const clues: Record<string, string> = {
@@ -28,9 +30,8 @@ const clue = computed(
 )
 const options = computed(() => {
   const codes = [...new Set(props.examples.map((e) => e.segments[step.value].code))].sort()
-  if (codes.length <= 6) return codes
-  const pos = codes.indexOf(item.value.segments[step.value].code)
-  return [0, 1, 3, 5].map((offset) => codes[(pos + offset) % codes.length]).sort()
+  const right = item.value.segments[step.value].code
+  return shuffled([right, ...shuffled(codes.filter((c) => c !== right)).slice(0, 3)])
 })
 const labels = ['基础型号', '结构码', '材质', '尾码']
 const answer = computed(() => item.value.segments[step.value])
@@ -44,6 +45,7 @@ function pick(code: string) {
 }
 function next() {
   index.value = (index.value + 1) % props.examples.length
+  hint.value = false
   selected.value = []
   error.value = ''
 }
@@ -58,7 +60,11 @@ function next() {
     <div class="pp-stack">
       <strong>看配置拼型号 · {{ index + 1 }} / {{ examples.length }}</strong>
       <div>
-        {{ clue }}。配置尾码 <b>{{ item.segments[3].code }}</b>。
+        {{ clue }}
+        <button v-if="answer && !hint" @click="hint = true">查尾码提示</button>
+        <span v-if="hint"
+          >配置尾码 <b>{{ item.segments[3].code }}</b></span
+        >
       </div>
       <div class="pp-note" role="status">
         <strong>{{ selected.filter((code) => !code.includes('无斜杠')).join('') || '从基础型号开始' }}</strong>

@@ -2,12 +2,25 @@
 import { ref, computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { history, samples } from './recognition'
+import { shuffled } from '../animations/patek/shuffle'
 import './course.css'
+const props = defineProps<{ intro?: boolean }>()
 const brand = useData().page.value.relativePath.split('/')[1],
-  rows = samples(brand),
+  rows = props.intro ? samples(brand).slice(0, 3) : samples(brand),
   dates = history[brand]
-const a = ref(0),
-  b = ref(1),
+const patek = brand === 'patek-philippe'
+const initialLeft = patek && !props.intro ? rows.findIndex((row) => row.id === '6119') : 0
+const initialRight = patek ? rows.findIndex((row) => row.id === (props.intro ? '5821' : '5236')) : 1
+let deck: number[] = []
+function draw() {
+  if (!deck.length) {
+    deck = shuffled(rows.map((_, i) => i))
+    if (asked.value && deck.at(-1) === a.value) deck.reverse()
+  }
+  return deck.pop()!
+}
+const a = ref(initialLeft),
+  b = ref(initialRight),
   year = ref(-1),
   spot = ref(0),
   answer = ref(-1),
@@ -23,7 +36,7 @@ function date(i: number) {
   spot.value = 0
 }
 function next() {
-  a.value = (a.value + 1) % rows.length
+  a.value = patek ? draw() : (a.value + 1) % rows.length
   answer.value = -1
   spot.value = 0
 }
@@ -31,9 +44,11 @@ function toggle() {
   blind.value = !blind.value
   year.value = -1
   asked.value = score.value = 0
-  next()
-  a.value = blind.value ? Math.floor(Math.random() * rows.length) : 0
-  b.value = 1
+  deck = []
+  answer.value = -1
+  spot.value = 0
+  a.value = blind.value ? (patek ? draw() : Math.floor(Math.random() * rows.length)) : initialLeft
+  b.value = initialRight
 }
 function choose(i: number) {
   if (answer.value >= 0) return
@@ -69,7 +84,7 @@ function compareAnswer() {
 }
 </script>
 <template>
-  <section class="pp-lab pp-stack academy" aria-label="系列局部对照与盲认">
+  <section class="pp-lab pp-stack academy" :aria-label="intro ? '三款运动表对照与盲认' : '系列局部对照与盲认'">
     <template v-if="dates && !blind">
       <div class="pp-row">
         <button v-for="([n], i) in dates" :key="n" :aria-pressed="year === i" @click="date(i)">{{ n }}</button>
@@ -87,7 +102,14 @@ function compareAnswer() {
           :aria-label="k ? '右图' : '左图'"
           @change="selectModel(k, $event)"
         >
-          <option v-for="(r, i) in rows" :key="r.id" :value="i">{{ r.series }}</option>
+          <option
+            v-for="(r, i) in rows"
+            :key="r.id"
+            :value="i"
+            :selected="patek ? i === (k ? b : a) : undefined"
+          >
+            {{ r.series }}
+          </option>
         </select>
         <button class="frame pp-photo" @click="spot = (spot + 1) % 5" aria-label="切换观察部位">
           <img :alt="blind ? '题图' : v.id" :src="withBase(v.src)" :style="pos(v.id)" />

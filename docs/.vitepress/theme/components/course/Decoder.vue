@@ -2,6 +2,7 @@
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data, type Variant } from './variants.data'
+import { shuffled } from '../animations/patek/shuffle'
 import './course.css'
 
 const brand = useData().page.value.relativePath.split('/')[1]
@@ -188,6 +189,14 @@ const options = computed(() => {
   const group = new Set(drills.map((v) => pieces(v)[gap.value]).filter(Boolean))
   const ans = pieces(target.value)[gap.value]
   group.delete(ans)
+  if (brand === 'patek-philippe') {
+    const near = drills
+      .filter((v) => v.base === target.value.base)
+      .map((v) => pieces(v)[gap.value])
+      .filter((x) => group.has(x))
+    const distractors = [...new Set([...shuffled(near), ...shuffled([...group])])].slice(0, 2)
+    return shuffled([...distractors, ans])
+  }
   const list = Array.from(group).slice(0, 2)
   list.splice((round.value + 1) % 3, 0, ans)
   return list

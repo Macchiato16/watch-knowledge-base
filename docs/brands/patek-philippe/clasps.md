@@ -1,4 +1,5 @@
 <script setup>
+import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Buckle from '../../.vitepress/theme/components/course/Buckle.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import ClaspLab from '../../.vitepress/theme/components/animations/patek/ClaspLab.vue'
@@ -8,7 +9,9 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 
 # 百达翡丽表带与表扣的换代与演进
 
-同一款年历鹦鹉螺，`5726A-001` 配皮带，`5726/1A-014` 配钢链。翻到背面，即使两只都能看见卡拉卓华十字，**表头接法、表带长度的调整方式与表扣结构**也各有讲究。
+客户说“这只鹦鹉螺戴着有点紧，按一下旁边的按钮能放长吗？”如果手上拿的是 `5811/1G`，按下扣座两侧的按钮，折叠臂会打开。要让它扣好以后仍然宽松一点，用的是链带两端的微调机构。
+
+这两个动作看起来都能让手腕松开，作用却不同。**释放按钮管开合，微调机构管长度。** 换到另一只表，先看装的是什么带，再看表扣怎样打开、长度在哪里调。
 
 ## 一、先看表带，再看表扣 {#pp-straps}
 
@@ -18,13 +21,7 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 - **Tropical 复合胶带**　以手雷 `5167A` 为例，盘面的格纹一路延伸到胶带上。翻看扣端，两边分别按腕围裁剪。试戴时除了看松紧，还要看折叠扣底座能否落在手腕正中。
 - **皮带**　看鳞纹、缝线和边油，再看带头怎么接进表壳。把 `5726A` 与 `5726/1A` 并排摆好，一只看皮带端头，另一只看钢链头粒。
 
-点「三种表带」看表头接合处，再依次对照翻盖、双按键与微调结构。
-
-### 打开看连接 {#lab}
-
-先看老翻盖，再按两侧看四处锁合点怎样让开。切到手雷，比较两种开扣动作。下文可在 5811 上试左右微调。
-
-<Buckle />
+对照下面三种表带时，注意两个接头。靠表壳的那一端能看出表带怎样接上去，靠表扣的那一端能看出还剩多少调节余量。
 
 <!-- study-compare -->
 
@@ -38,7 +35,7 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 
 ## 二、鹦鹉螺的三种常见扣型 {#pp-buckles}
 
-把表扣合上，先看外面。带翻盖的，十字徽标刻在盖上。再看两只双按扣，除了扣座上的释放按钮，还要找链带两端有没有独立的延伸段。
+把三枚表扣合上放在一起，都能看到卡拉卓华十字。区别在十字下面的结构。第一枚多了一层翻盖，第二枚靠两侧按键释放，第三枚在双按扣两端又多了可以伸缩的部分。
 
 ### 1. 外置翻盖安全扣（Flip-Lock）
 
@@ -54,11 +51,17 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 
 ### 2. 双按折叠扣（Four Independent Catches）
 
-百达翡丽在 2018 年取得四独立锁扣专利。同年推出的白金万年历鹦鹉螺 `5740/1G`，可以用来认双按扣。看下图，先找扣座上下两枚长条按键，再沿着两边的折叠臂找锁合位置。
+2018 年推出的白金万年历鹦鹉螺 `5740/1G`，很适合用来认识四独立锁扣。图中扣座上下两枚长条按键是手指按的地方。折叠臂合拢后，扣内有四个位置分别锁住。
 
 ![5740/1G 折叠扣展开，扣座两侧可见释放按键](/images/brands/patek-philippe/study/5740-clasp.jpg)
 
 *双按说的是两侧的释放按钮，四锁说的是扣内的锁合结构。*
+
+### 两种表扣，打开时先动哪一处？ {#lab}
+
+在「四锁扣」上按住两侧，四个锁合点让开后，折叠臂才能翻开。换成「老式翻盖」，最先动的是盖在折叠臂外面的保险盖。
+
+<Buckle />
 
 ### 3. 带可锁式微调的折叠扣（Lockable Adjustment System）
 
@@ -76,21 +79,27 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 
 *看两端连接第一节链带的位置。放出一侧是 2 mm，两侧合计 4 mm。*
 
-**再回头看 `5740/1G`。** [原厂现行配置](https://www.patek.com/en/collection/nautilus/5740-1g-001)也列有可锁式微调。辨认手里的表，先看释放键，再看延伸段，开扣与调长度分两步记。
+### 同样写着 5740/1G，能从表扣看出是哪年生产的吗？
+
+前面用 `5740/1G` 讲了四个锁合点。再查它的[原厂现行配置](https://www.patek.com/en/collection/nautilus/5740-1g-001)，还能看到可锁式微调。两条描述可以同时成立，一条讲的是扣子怎样锁住，另一条讲的是链带能不能调长。
+
+同一型号在不同阶段可能调整配扣，表主也可能在售后换过扣。接到一只实表，先记下它现在的扣型。客户若想了解生产时间和换扣经过，再分别查档案里的生产日期和服务单上的换件记录。
 
 [原厂表扣结构](https://www.patek.com/en/manufacture/quality-and-fine-workmanship/bracelets) · [2022 年三款鹦鹉螺的链带配置](https://static.patek.com/pdf/pressreleases/en/2022_PatekPhilippe_General_October.pdf#page=3)
 
 ### 表扣开合与微调实操 {#pp-adjust}
 
-先看老翻盖和双按扣。点扣座侧面的编号找释放按钮，再看 `5811` 十字扣盖的两端，分清开合表扣和调节链带长度各用哪一处。
+把老翻盖、双按扣和带微调的扣座并排看一遍。要回答开头那位客户的问题，除了认出按键，还要找到 `5811` 扣盖两端的延伸段。
 
 <PlateGuide :plates="clasps" title="鹦鹉螺三种常见扣型" />
 
-点「双按」让两边扣臂翻开，再点左侧的「＋」放长 `2 mm`。合扣后看一次总长度，重新打开，再把右侧也放出来。
+试着只放长一侧。双按打开表扣后，用一边的「＋」放出延伸段，重新合扣，链带就比原来长 `2 mm`。再放出另一边，看看总共多了多少。
 
 <ClaspLab />
 
-## 三、Aquanaut 手雷的压扣与双按扣
+<TryIt question="客户说戴着紧，想放长 2 mm。看 5811 的扣座，哪一步改变了长度？" :choices="['按两侧释放键', '拉出一侧的微调延伸段']" :correct="1" why="一侧放长 2 mm，两侧合计 4 mm。合扣后再看延伸段的位置。" hint="按释放键打开的是折叠臂。回到上图，看看点「＋」后哪一段移了位置。" />
+
+## 三、Aquanaut 手雷的压扣与双按扣 {#pp-hand-clasp}
 
 ### 1. 早期压扣
 
@@ -108,7 +117,7 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 
 ![百达翡丽 Aquanaut 5167A 新一代四独立锁扣双边按钮折叠扣微距](/images/brands/patek-philippe/clasps/pp-aquanaut-new-4catch-clasp-5167a.jpg)
 
-*从侧面最容易认出释放键。把这张照片和上面的老扣对照着看。*
+*从侧面能看清释放键。把这张照片和上面的老扣对照着看。*
 
 ### 3. 拿同一型号的新老扣对照
 
@@ -121,6 +130,13 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 **客户说“这是 2021 年的新扣”，接下来问什么？** 先问表是哪年买的，再问后来有没有换过表扣。2021 年发布的 [5267/200A 与 5968G](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Aquanaut_Models.pdf)已有四独立锁扣。拿到 `5167A`，把出生纸的售出日期、现配扣型和服务单上的更换日期分开登记。
 
 胶带剪过的，再拍两段扣端，量清剩余长度和合扣腕围。相同的腕围，左右两段剪掉的长度不同，扣座落在手腕上的位置也会变。
+
+<details>
+<summary>同样是 5167A，客户只拍了扣面的十字，还要补哪一面？</summary>
+
+请他拍扣座侧面和展开的内侧。先看两侧有没有释放按键，再看里面的锁合结构。
+
+</details>
 
 ## 四、皮带上的针扣与“灯笼扣”
 
@@ -144,9 +160,11 @@ import { clasps } from '../../.vitepress/theme/components/animations/patek/plate
 
 ---
 
-## 五、看表扣认配置
+## 五、交接时，怎样把表扣和长度说清楚？
 
-拿 [5167A](/brands/patek-philippe/aquanaut/5167) 练手，先看扣座两侧有没有释放按钮。再拿 [5811/1G](/brands/patek-philippe/nautilus/5811) 练手，找到扣盖两端各 `2 mm` 的延伸段。**双按键管开合，微调机构管长度。**
+收到一只剪过胶带的 [5167A](/brands/patek-philippe/aquanaut/5167)，除了记录压扣或双按扣，还要量两段胶带各剩多少、合扣后适合多大的腕围。换成 [5811/1G](/brands/patek-philippe/nautilus/5811)，则要数清余节，看看两端的延伸段已经放出了几段。
+
+同样是“还想放长一点”，前者要看胶带还有多少余量，后者可能收着一段微调，也可能需要把拆下来的链节装回去。
 
 [表扣、链节与胶带实物核验](/brands/patek-philippe/trade-originality#pp-clasp) · [出生纸与原厂附件](/brands/patek-philippe/warranty-evolution)
 

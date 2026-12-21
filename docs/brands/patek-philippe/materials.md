@@ -1,4 +1,5 @@
 <script setup>
+import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Material from '../../.vitepress/theme/components/course/Material.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import MetalPair from '../../.vitepress/theme/components/animations/patek/MetalPair.vue'
@@ -9,17 +10,33 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 # 百达翡丽品牌材质
 
-拿三只银白色的鹦鹉螺放在一起，`5711/1A` 是精钢，`5811/1G` 是白金，`5711/1P` 是铂金。把尾缀字母遮住，再看表耳、底盖和表扣上能找到哪些印记。
+客户发来一张正面照，问“这只是白金的鹦鹉螺吗？”看照片，表圈和链带都泛着银白色。把精钢、白金和铂金三只表放在同一盏灯下，这三种材质都可能呈现出这样的颜色。
 
-## 一、从型号里找表壳材质
+上节课我们用字母读出了原厂用什么材料做表壳。这节课把表翻过来，看看实物上有哪些刻字可以和型号对照。
 
-客户说“银色的鹦鹉螺”，先看完整编号。`5711/1A-010` 的 `A` 在 `/1` 后面，`5726A-001` 的 `A` 紧挨着基础型号。两只表都是精钢壳，一只配钢链，一只配皮带。
+## 一、银白色的表壳，怎样分精钢、白金和铂金？
 
-### 放大看材质 {#lab}
+把下面三只表放在一起，先读字母，再找表壳上的印记。
 
-同样的银白色，先比较表壳，再查印记。切到「实物磨损」，沿 12 点一侧比较玫瑰金鹦鹉螺修整前后的划痕和棱线。
+- **精钢**　`5711/1A` 的 `A` 表示精钢。`5726A` 配着皮带，壳料也是精钢。表带可以不同，两只的材质字母相同。
+- **白金**　`5811/1G` 的 `G` 表示白金，也就是白色的 18K 金。表壳上的 `Au750` 说的是含金量，千分之七百五十，换算成百分比就是 75%。
+- **铂金**　`5711/1P` 的 `P` 表示铂金。`Pt950` 里的 `Pt` 代表铂，`950` 对应含铂量 95%。
 
-<Material />
+### 印记刻在哪个部件上？ {#pp-marks}
+
+假如客户补发的照片只拍到表扣，上面能读到 `Au750`，这条信息就先记在表扣一栏。还想知道表壳的材质，可以请他补一张壳背近照，连同刻字周围的表耳一起拍进去。
+
+下面两张实物图把印记所在的位置保留了下来。白金万年历 `5740/1G` 的刻字在图中左上方，铂金方壳 `5822P` 的在右下方。试着连同金属符号一起读出数字。
+
+<span id="lab"></span>
+
+<PlateGuide :plates="marks" title="贵金属印记微距" />
+
+<TryIt question="只收到一张表扣特写，能读出 Au750。现在可以记下什么？" :choices="['白金表壳', '铂金表扣', '表扣有 18K 金印记']" :correct="2" why="先把字样和所在部件记在一起。要认表壳，再要完整型号和壳上的印记。" hint="Au 是金，750 读含金量。再看照片里拍到的是哪个部件。" />
+
+再把正面和背面放在一起看。即使照片里两只表的颜色很接近，`Au` 和 `Pt` 这两个符号仍然能帮我们分清印记说的是哪种金属。
+
+<!-- study-compare -->
 
 ### 百达翡丽型号材质代码对照表 {#pp-metal}
 
@@ -37,19 +54,15 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 **钛壳在哪款上见过？** 看百达翡丽为 2018 年 Children Action 慈善活动制作的 [5524T](https://static.patek.com/pdf/pressreleases/en/2018_PatekPhilippe_Ref_5524T_Children_Action.pdf)。同样是飞行员两地时，换成证书篇里的 `5524R`，材质就变成了玫瑰金。
 
-点「贵金属印记」认数字，再把几只银白色的表放在一起比一比。
-
-<!-- study-compare -->
-
 ## 二、圆壳、皮带，也有精钢款
 
-提到百达翡丽的钢表，很多人先想到钢王 `5711/1A` 和钢手雷 `5167A`。把表带遮住，再看下面这只圆壳小牛皮带的周历表。
+换一只外形和鹦鹉螺相差很大的表。圆壳、小牛皮带，盘面外缘还多了一圈周数。这一次先猜壳料，再看编号。
 
 ![百达翡丽 Calatrava 5212A-001 精钢周历腕表](/images/brands/patek-philippe/materials/patek-5212a-weekly-calendar-steel.jpg)
 
 *5212A-001 精钢周历腕表。沿着盘面外缘找周数和月份，内圈再找星期。*
 
-[5212A-001](https://www.patek.com/en/collection/complications/5212a-001) 的 `A` 和钢王的 `A` 含义一样。问到“同样是钢款，怎么报价差这么多”，先把完整型号、盘面版本、品相和附件列出来，再对照同款成交记录。拿钢王蓝盘与绿盘举例，材质相同，`-010` 和 `-014` 要分开看。
+[5212A-001](https://www.patek.com/en/collection/complications/5212a-001) 的 `A` 和 `5711/1A` 的 `A` 都表示精钢。问到“同样是钢款，怎么报价差这么多”，先把完整型号、盘面版本、品相和附件列出来，再对照同款成交记录。拿钢王蓝盘与绿盘举例，材质相同，`-010` 和 `-014` 要分开看。
 
 ## 三、铂金款的暗钻藏在哪里？ {#pp-diamond}
 
@@ -63,7 +76,7 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 ### 2. 5711/1P 看圆钻，5822P 看长方钻
 
-换到方壳 [Cubitus 5822P-001](https://www.patek.com/en/collection/cubitus/5822p-001)，6 点方向用的是一颗长方钻（Baguette）。点两款编号切换，看示意图里的切工差别。
+换到方壳 [Cubitus 5822P-001](https://www.patek.com/en/collection/cubitus/5822p-001)，6 点方向用的是一颗长方钻（Baguette）。同是铂金款，下面两枚暗钻的轮廓就不同。
 
 <DiamondGuide />
 
@@ -71,7 +84,7 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 ### 同一个 5711，五种材质怎么认？ {#pp-pair}
 
-先把钢款和 40 周年铂金款放在一起。点「时标」，找一找哪一只用了长方钻，再换到玫瑰金款，看看表圈、盘面与链带的色调怎样搭配。
+`5711` 的精钢款和 40 周年铂金款都有蓝色横纹盘。图里铂金周年款的时标用的是长方钻，藏在 6 点壳缘的却是圆钻。换到皮带款，试着分辨哪些线索来自盘面，哪些来自表壳。
 
 <MetalPair />
 
@@ -111,13 +124,18 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 看机芯资料时还会碰到两个名称。`Gyromax®` 指摆轮，`Spiromax®` 指游丝。回到[机芯图鉴](/brands/patek-philippe/movements#pp-calibers)，先找摆轮，再看摆轮内侧细细的螺旋线。
 
-## 六、看材质辨印记 {#pp-marks}
+## 六、同一只表，修整前后看哪里？
 
-拿到 `5811/1G`，先看型号里的 `G`，再翻过来找 `Au750`。**前者读出白金，后者读出含金量 75%。** 换到 `5711/1R`，色调变成玫瑰金，成色印记同样可以是 `Au750`。
+同一块金属，表面处理一变，照片里的明暗也会变。在「实物磨损」里比较同一只玫瑰金鹦鹉螺，12 点附近的划痕变浅了，转角处的拉丝和亮边还分得清吗？
 
-点白金万年历 `5740/1G` 的左上角，再点铂金方壳 `5822P` 的右下角。把成色刻字读出来，再换到「18K 金印记」，对照数字和犬头图案。
+<Material />
 
-<PlateGuide :plates="marks" title="贵金属印记微距" />
+<details>
+<summary>接到一张银白色正面照，试着向客户要两张补图</summary>
+
+“麻烦拍一下出生纸上的完整型号，再拍一张表壳印记的近照。”拿到照片，把 `A`、`G`、`P` 和对应部件逐一核对。
+
+</details>
 
 [贵金属印记与表扣原装性核验](/brands/patek-philippe/trade-originality#pp-hallmarks) · [看壳链拉丝与镜面倒角](/brands/patek-philippe/craftsmanship)
 

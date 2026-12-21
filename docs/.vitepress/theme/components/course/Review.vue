@@ -39,7 +39,13 @@ function read() {
         (i ? 'academy-' + brand + '-' : 'wkb-patek-quiz-') + mode,
         brands[brand] +
           ' · ' +
-          (mode === 'exam' ? '综合考核' : mode === 'cases' ? '实战案例' : qs[0].chapter.text),
+          (mode === 'exam'
+            ? '综合考核'
+            : mode === 'intake'
+              ? '5726 交接练习'
+              : mode === 'cases'
+                ? '实战案例'
+                : qs[0].chapter.text),
         qs,
       )
     }

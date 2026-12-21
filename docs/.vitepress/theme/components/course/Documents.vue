@@ -149,7 +149,21 @@ const tasks: Record<string, Case[]> = {
       1,
       '纸面型号是 5015，图中为鹦鹉螺 5711，先查是否拿错文件。',
     ],
+    [
+      '5524R',
+      2,
+      '只核对完整型号，登记单和出生纸相符吗？',
+      0,
+      '看 Référence 一栏，两边均为 5524R-001。下一步再核两组编号。',
+    ],
     ['5167', 3, '客户按原始出生纸交接这张文件，文件类型对吗？', 1, '抬头是档案摘录，单列档案，继续找出生纸。'],
+    [
+      '5524R',
+      2,
+      '能确认纸上的表壳号和客户手里的实表一致吗？',
+      2,
+      '纸上能读到 Boîte，登记单却没写壳号。补拍实表对应的编号再对。',
+    ],
   ],
   rolex: [
     [
@@ -185,7 +199,7 @@ const tasks: Record<string, Case[]> = {
 const brand = useData().page.value.relativePath.split('/')[1],
   docs = sheets[brand],
   list = tasks[brand]
-const page = ref(0),
+const page = ref(brand === 'patek-philippe' ? 2 : 0),
   pin = ref(-1),
   mode = ref(0),
   attempt = ref(0),
@@ -259,7 +273,10 @@ function nextCase() {
         </button>
       </div>
       <div v-if="mode === 2" class="stack">
-        <div class="frame"><img :src="withBase(find(task[0]).photo)" alt="待核对腕表" /></div>
+        <div v-if="brand === 'patek-philippe' && task[0] === '5524R'" class="pp-note">
+          客户登记单 · 5524R-001<br />表壳号未填，暂缺实表照片
+        </div>
+        <div v-else class="frame"><img :src="withBase(find(task[0]).photo)" alt="待核对腕表" /></div>
         <strong>{{ task[2] }}</strong>
         <div class="pp-row">
           <button

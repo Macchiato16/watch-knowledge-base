@@ -1,4 +1,5 @@
 <script setup>
+import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Documents from '../../.vitepress/theme/components/course/Documents.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import PlateGuide from '../../.vitepress/theme/components/animations/patek/PlateGuide.vue'
@@ -8,11 +9,19 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 # 百达翡丽保卡、证书与原厂附件
 
-在二手收售中，客户说“这只百达翡丽保卡还在”，先请他把纸张正面展开。标题写着 **Certificate of Origin**，就是行内常说的“出生纸”。如果写着 **Extract from the Archives**，手里这份则是原厂《档案摘录》。
+“保卡还在，前几年又补过一张。”接到这句话，可以请客户把两张纸摊开，拍清上方的标题。对百达翡丽来说，这两份文件很可能是在不同时间、为不同用途开出的。
 
-## 一、同一只表，为什么有好几个日期？
+## 一、出生纸、档案摘录和服务单各管什么？
 
-一只表从出厂到转手，中间可能隔着好几年。把出生纸、档案摘录和服务单摊开，先把日期写到对应的栏目。
+**出生纸（Certificate of Origin）** 是随新表交付的原产地证书。上面有腕表型号、机芯号和表壳号，还能找到首次售出日期和经销商资料。核对表证、查看原购日期和保修资料时，会用到这张纸。
+
+**档案摘录（Extract from the Archives）** 是表厂根据存档记录出具的文件。拿到一只老表，想查当年的生产时间和原始配置，就可以对照这份记录。它的签发日期可能比表的生产日期晚很多年。
+
+**服务单** 记录某一次保养、维修或换件。上一节遇到同型号配着不同表扣的情况，若表主说保养时换过扣，就在服务单里找相应的项目和日期。
+
+### 同一只表，为什么有好几个日期？
+
+假设一份档案是今年签发的，上面记着十几年前的生产和销售记录。登记表龄时该看哪一行？先把每个日期对应的事情分清。
 
 | 看到的日期 | 在哪里找 | 记的是什么 |
 | --- | --- | --- |
@@ -21,13 +30,7 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 | 档案签发日期 | 档案摘录下方的落款 | 这份档案是什么时候开出的 |
 | 售后日期 | 保养、维修或换件单据 | 对应哪一次服务 |
 
-点「新老证书」，先找型号和编号，再对照下方的店章与日期。切到「证书与档案」，看看两张纸的抬头有什么不同。
-
-### 对照文件找字段 {#lab}
-
-先点年代找文件的标题与编号，接着试「找字段」和「表证配对」。
-
-<Documents />
+看下面的新老文件，先读抬头，再找型号和独立编号。最后看落款旁边的字，分清写的是售出时间还是文件签发时间。
 
 <!-- study-compare -->
 
@@ -43,13 +46,17 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 ### 2. 5015，找型号下方的两行字
 
+还记得 `5711` 用过几种机芯吗？两只表可以装同一型号的机芯，各自的机芯编号却不同。下面这张 `5015` 的出生纸，把这两项分成了两行。
+
 ![1997 年 Ref. 5015 原产地证书](/images/brands/patek-philippe/warranty/pp-1990s-handwritten-certificate-5015.jpg)
 
 *先找中间的 5015。往下一行看 Mouvement，再往下一行看 Calibre。*
 
 `Mouvement` 后面是这枚机芯的独立编号，`Calibre` 后面是机芯型号。这张纸的型号栏写着 `5015`，登记时照着原文抄。再往下看盘面资料、销售日期与签章。
 
-### 3. 5524R，按出生纸核对盘面与表带
+### 3. 5524R，按出生纸核对盘面与表带 {#pp-fields}
+
+这张出生纸把两组独立编号放到了同一行。先认法文栏名，`Référence` 对应腕表型号，`Mouvement` 对应机芯号，`Boîte` 对应表壳号。再往下读，`Calibre` 才是机芯型号。
 
 ![2019 年 Ref. 5524R-001 原产地证书与 Tiffany & Co. 经销商栏](/images/brands/patek-philippe/warranty/pp-modern-pp-seal-certificate-5524r.jpg)
 
@@ -58,7 +65,17 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 - **型号与编号**　`5524R-001` 下面一行列了两组编号，左边对机芯，右边对表壳。再下一行的 `324 S C FUS` 是这款两地时机芯的型号。
 - **盘面**　`Cadran` 栏的 `BRUN DEGRADE` 是渐变棕色，`ARABES` 是阿拉伯数字时标。
 - **表壳与表带**　`OR ROSE 18 C.` 对应 18K 玫瑰金，`VEAU` 对应小牛皮。
-- **经销商**　左下方的 `TIFFANY & CO.` 记录了销售渠道。客户说的是“蒂芙尼双签盘”，就把盘面上的第二处署名也拍清楚，和经销商栏分开核对。
+- **经销商**　左下方的 `TIFFANY & CO.` 记录了这只表的销售渠道。
+
+**经销商写着蒂芙尼，能登记成双签盘吗？**
+
+“双签盘”说的是盘面上除了品牌署名，还有另一处署名。出生纸上的店名回答的是“谁卖的”。客户提到蒂芙尼双签时，请他补一张盘面正照和署名近照，把经销商栏、盘面上的字样和原购资料分别对照。
+
+下面用这张 `5524R` 的出生纸练一次。客户报出 `324 S C FUS` 时，你能指出这串字在哪一栏，再找到上面那枚机芯自己的编号吗？
+
+<PaperGuide />
+
+<TryIt question="5524R 出生纸上写着 324 S C FUS。登记机芯号时，应该抄哪一行？" :choices="['抄 324 S C FUS', '抄两组编号中靠右的一组', '抄 Mouvement 对应的编号']" :correct="2" why="先记左边的机芯号，再记右边的表壳号。324 S C FUS 另记在机芯型号一栏。" hint="同款表能用同一型号的机芯。回到完整型号下面一行，找法文栏名。" />
 
 ### 4. 新表保修从哪天算？
 
@@ -66,11 +83,7 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 例如，2024 年 6 月买的新表，2026 年转手，仍从 2024 年 6 月的原购日期起算。收到更早售出的表，先看原购凭证和随表保修条款，有延保记录的一并登记。
 
-## 三、出生纸与档案摘录怎么分？ {#pp-papers}
-
-先认法文栏名。`Référence` 对应完整型号，`Mouvement` 对应机芯号，`Boîte` 对应表壳号。拿图中这张 5524R 的出生纸，点「字段释义」逐行放大，再切到「找字段练习」。
-
-<PaperGuide />
+## 三、新旧文件怎样配对？ {#pp-papers}
 
 ### 1. 两张出生纸放在一起，哪些栏位变了？
 
@@ -83,20 +96,28 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 ### 2. 出生纸遗失，后来申请的是什么？
 
+百达翡丽在[证书问答](https://www.patek.com/en/service/frequently-asked-questions/watch-authenticity)里说明，遗失的原产地证书不予补发。客户说“补过一张”，可以先看文件抬头。下面这套资料里，出生纸和档案摘录同时出现了。
+
 ![百达翡丽官方档案摘录 Extract from the Archives 实拍](/images/brands/patek-philippe/warranty/pp-extract-from-the-archives-seal.jpg)
 
 *右下方带红色印章的文件是 Extract from the Archives，左上方露出腕表，后面还有一张 Certificate of Origin。*
 
-| 对照项目 | 原产地证书（出生纸） | 档案摘录（后补档案） |
+| 对照项目 | 原产地证书（出生纸） | 档案摘录 |
 | --- | --- | --- |
 | 标题 | Certificate of Origin | Extract from the Archives |
 | 来历 | 随新表交付 | 按申请从表厂档案中摘录 |
 | 重点核对 | 型号、机芯号、表壳号、销售日期 | 编号、原始配置、生产和销售记录 |
 | 交接登记 | 随表原件，作为保修凭证 | 单独列作档案文件，另记签发日期 |
 
-**客户说“出生纸补过一张”**，先请他拍标题。百达翡丽[不补发遗失的原产地证书](https://www.patek.com/en/service/frequently-asked-questions/watch-authenticity)。若收到的是档案摘录，交接单就写“档案摘录一份，原始出生纸未见”。
+回到开头的交接场景。如果收到的是档案摘录，没见到出生纸，交接单上可以写“档案摘录一份，原始出生纸未见”。如果两份都在，就分别登记售出日期和档案签发日期。 [原厂对两种文件的说明](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)
 
 **什么时候能申请档案？** 按[原厂申请页](https://www.patek.com/en/service/extract-from-the-archives/ordering-an-extract)，从首次售出算起满 10 年，同一只表每 12 个月可申请一次，费用为 500 瑞士法郎。申请前按[档案部拍摄要求](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)准备照片，方便核对实物与存档资料。
+
+### 对照文件找字段 {#lab}
+
+先用 `5524R` 练习找两组编号。再试「表证配对」，想一想，手里的照片能对上的是同一款式，还是已经能对上同一只表？
+
+<Documents />
 
 ## 四、除了出生纸，盒内还要找哪些原厂附件？ {#pp-accessories}
 
@@ -108,7 +129,7 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 | 调校笔（Setting Pin） | 细头对准表壳侧面内凹的日历、月相调校孔 | [5726 年历](/brands/patek-philippe/nautilus/5726) · [5740 万年历](/brands/patek-philippe/nautilus/5740) |
 | 可替换底盖 | 部分超级复杂功能款随附蓝宝石水晶透底与实心贵金属底盖，一枚装在表上，另一枚放在盒内 | 先核对该配置的原厂附件明细 |
 
-先把一套 `5726A` 的内外盒和随表资料对上，再单独看调校笔的尖端与尾环。点编号看细节。
+以 `5726A` 为例，这套内外盒里除了说明书和证书夹，还要留意细小的调校笔。认识笔尖和尾环，下次清点附件时就容易把它找出来。
 
 <PlateGuide :plates="accessories" title="随表附件实物图鉴" />
 
@@ -116,9 +137,9 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 [附件与资料核验](/brands/patek-philippe/trade-accessories) · [进入基础知识综合考核](/brands/patek-philippe/exam)
 
-原厂保修与档案申请资料核对日期为 2026 年 12 月 21 日。
+原厂保修与档案申请资料核对日期为 2026 年 12 月 22 日。
 
-## 五、看证书点附件 {#pp-lesson-quiz}
+## 五、读证书，清点附件 {#pp-lesson-quiz}
 
 <span id="drill"></span>
 
