@@ -58,6 +58,39 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 完整型号说明的是一款表的出厂配置。同一型号的两只表，怎样分清手里的原产地证书（俗称“出生纸”）属于哪一只？要把证书上的[表壳号和机芯号](./warranty-evolution#pp-fields)与实表逐一核对。
 
+### 读完型号，还要核对什么？ {#pp-checks}
+
+<div class="reference-checks">
+<section>
+<strong><span>01</span> 首位能看出复杂程度吗？</strong>
+
+同样以 `5` 开头，`5711` 是大三针日历款，[5303R](https://www.patek.com/en/collection/grand-complications/5303r-001) 却有三问和陀飞轮。以 `6` 开头的 [6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 是手动小三针。判断功能，要查对应表款的技术规格。
+
+</section>
+<section>
+<strong><span>02</span> 尾码是固定的色号吗？</strong>
+
+以 Cubitus 为例，两款表的尾码都是 `-001`。精钢款 `5821/1A-001` 配橄榄绿盘，间金款 `5821/1AR-001` 配蓝盘。核对盘色时，按完整型号查图册。
+
+</section>
+<section>
+<strong><span>03</span> 双签有专属尾码吗？</strong>
+
+单看尾码认不出蒂芙尼双签。这只蓝黑盘 [5711/1A-010](https://www.phillips.com/detail/patek-philippe/NY080226/111) 在 6 点位上方就有 `TIFFANY & CO.` 署名。除了看盘面，还要查原始销售票据和换盘记录。
+
+[5711/1A-018](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_TiffanyCo_1851-2021_170years.pdf) 特指两家合作 170 周年推出的蒂芙尼蓝盘纪念款。
+
+</section>
+<section>
+<strong><span>04</span> 年份和机芯要从哪里查？</strong>
+
+两只表的型号都写着 `5711/1A-010`，一只装的是 [324 S C](https://www.phillips.com/detail/patek-philippe/176415)，另一只装的是 [26-330 S C](https://www.phillips.com/detail/patek-philippe/NY080226/111)。翻到表背，看夹板刻字确认机芯型号。
+
+型号里的字母用来认材质。要查生产年份，看[档案摘录](./warranty-evolution#pp-papers)里的生产日期。出生纸上记的是售出日期。
+
+</section>
+</div>
+
 ## 二、跟着实物读型号
 
 ### 例一　把 5711/1A-010 从头读一遍
@@ -199,39 +232,6 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 <ReferencePair part="stones" />
 
 两只表上的宝石形状相近，种类却不同。核对时，先找到完整型号对应的配置图，再对照出生纸上的宝石记录和实物镶口。
-
-### 读完型号，还要核对什么？ {#pp-checks}
-
-<div class="reference-checks">
-<section>
-<strong><span>01</span> 首位能看出复杂程度吗？</strong>
-
-同样以 `5` 开头，`5711` 是大三针日历款，[5303R](https://www.patek.com/en/collection/grand-complications/5303r-001) 却有三问和陀飞轮。以 `6` 开头的 [6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 是手动小三针。判断功能，要查对应表款的技术规格。
-
-</section>
-<section>
-<strong><span>02</span> 尾码是固定的色号吗？</strong>
-
-回到例三的 Cubitus。同样以 `-001` 结尾，精钢款 `5821/1A-001` 配橄榄绿盘，间金款 `5821/1AR-001` 配蓝盘。核对盘色时，按完整型号查图册。
-
-</section>
-<section>
-<strong><span>03</span> 双签有专属尾码吗？</strong>
-
-单看尾码认不出蒂芙尼双签。这只蓝黑盘 [5711/1A-010](https://www.phillips.com/detail/patek-philippe/NY080226/111) 在 6 点位上方就有 `TIFFANY & CO.` 署名。除了看盘面，还要查原始销售票据和换盘记录。
-
-[5711/1A-018](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_TiffanyCo_1851-2021_170years.pdf) 特指两家合作 170 周年推出的蒂芙尼蓝盘纪念款。
-
-</section>
-<section>
-<strong><span>04</span> 年份和机芯要从哪里查？</strong>
-
-两只表的型号都写着 `5711/1A-010`，一只装的是 [324 S C](https://www.phillips.com/detail/patek-philippe/176415)，另一只装的是 [26-330 S C](https://www.phillips.com/detail/patek-philippe/NY080226/111)。翻到表背，看夹板刻字确认机芯型号。
-
-型号里的字母用来认材质。要查生产年份，看[档案摘录](./warranty-evolution#pp-papers)里的生产日期。出生纸上记的是售出日期。
-
-</section>
-</div>
 
 ## 四、练习　从实物找到完整型号 {#pp-lesson-quiz}
 
