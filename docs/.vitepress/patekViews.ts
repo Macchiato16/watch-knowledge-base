@@ -43,8 +43,8 @@ export function patekViews(key: string, originals: Sample[]) {
       ],
       [
         '辨认复杂功能',
-        image('世界时', 4, '外圈排列城市名。', 50, 25, 1.6),
-        image('并排万年历', 5, '看星期、日期与月份视窗。', 48, 44, 1.25)
+        image('世界时', 3, '外圈排列城市名。', 50, 25, 1.6),
+        image('并排万年历', 4, '看星期、日期与月份视窗。', 48, 44, 1.25)
       ]
     ],
     'reference-guide': () => [
