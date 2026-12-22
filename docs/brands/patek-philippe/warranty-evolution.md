@@ -9,7 +9,7 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 # 百达翡丽保卡、证书与原厂附件
 
-清点随表资料，先把纸张摊开读标题。同一只腕表的出生纸、档案摘录和服务单上都可能有日期。先分清是哪份文件，才能读懂上面记的是生产、售出还是维修的时间。
+清点一套随表资料，先读文件抬头，把出生纸、档案摘录和服务单分开。读清每个日期记的是什么，再把文件上的型号、编号和配置与实表逐项核对，最后清点盒内附件。
 
 ## 一、出生纸、档案摘录和服务单各管什么？
 
@@ -113,6 +113,8 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 **什么时候能申请档案？** 按[原厂申请页](https://www.patek.com/en/service/extract-from-the-archives/ordering-an-extract)，从首次售出算起满 10 年，同一只表每 12 个月可申请一次，费用为 500 瑞士法郎。申请前按[档案部拍摄要求](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)准备照片，方便核对实物与存档资料。
 
+原厂保修与档案申请资料核对日期为 2026 年 12 月 22 日。
+
 ### 对照文件找字段 {#lab}
 
 先用 `5524R` 练习找两组编号。再试「表证配对」，想一想，手里的照片能对上的是同一款式，还是已经能对上同一只表？
@@ -136,8 +138,6 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 **拿手雷 5968A 举例。** 客户发来的正面图装着橙色胶带，打开盒子再找黑色胶带。把两条胶带的扣端翻过来，分别看有没有剪过、还剩多长。记清颜色和余量，下次接到不同腕围的客户，才知道哪一条能直接佩戴。
 
 [附件与资料核验](/brands/patek-philippe/trade-accessories) · [进入基础知识综合考核](/brands/patek-philippe/exam)
-
-原厂保修与档案申请资料核对日期为 2026 年 12 月 22 日。
 
 ## 五、读证书，清点附件 {#pp-lesson-quiz}
 

@@ -11,9 +11,9 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 
 # 百达翡丽品牌特色功能
 
-上一课读过 `5164G` 的机芯型号，末尾的 `FUS` 对应两地时。翻到正面，表盘中央有两根时针。一根指当地时间，另一根指家乡时间。
+上一课读到 `5164G` 机芯型号末尾的 `FUS`，我们知道它能显示两地时间。翻到正面，就能在表盘中央找到分别指示当地时间和家乡时间的两根时针。
 
-认功能时，先弄清这只表能告诉我们什么，再找对应的指针、窗口或按键。
+如果手里只有照片，可以倒过来认。先找盘面上的指针和窗口，再看壳侧的按键或滑杆。就从三只都带月相的鹦鹉螺开始，看看它们各用什么方式显示日期。
 
 | 功能 | 拿到实物先找哪里 |
 | --- | --- |
@@ -119,6 +119,13 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 
 <ChimeLab />
 
+<details>
+<summary>从报时声还原时间，怎样把刻数换成分钟？</summary>
+
+假设听到 5 声低音、两组高低双音，最后是 4 声高音。低音报 5 点，两组双音报两刻，也就是 30 分钟。加上最后的 4 分钟，合起来就是 5 点 34 分。
+
+</details>
+
 [听三问报时与读数练习](/general/functions/grand-complications/minute-repeater) · [百达翡丽三问的声学与机芯打磨](/brands/patek-philippe/craftsmanship#pp-repeater)
 
 ## 五、看盘读数与听音练习 {#pp-lesson-quiz}
@@ -126,12 +133,5 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 <span id="drill"></span>
 
 <TryIt question="5712、5726 和 5740 都在正常走时。6 月 30 日过后，哪一只需要手动校正日期？" :choices="['只有 5712', '5712 和 5726', '三只都要']" :correct="0" why="六月和四月一样有 30 天。年历和万年历都能认出小月。" hint="想一想四月底，年历能分出 30 天和 31 天，二月底才需要帮它一把。" />
-
-<details>
-<summary>试着倒推一次，5 声低音、两组双音、4 声高音，几点几分？</summary>
-
-5 点 34 分。两组双音是 30 分钟，余下 4 分钟听高音。
-
-</details>
 
 <CourseQuiz mode="functions" />
