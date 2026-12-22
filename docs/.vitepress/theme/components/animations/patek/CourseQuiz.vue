@@ -144,7 +144,14 @@ function start(mistakes: boolean) {
     <progress :value="index + Number(choice !== -1)" :max="round.length" aria-label="答题进度" />
     <template v-if="item">
       <div :class="item.photo ? 'pp-split' : 'pp-stack'">
-        <Photo v-if="item.photo" :src="item.photo.src" :focus="item.photo.crop" label="题图" />
+        <Photo
+          v-if="item.photo"
+          :key="item.key"
+          :src="item.photo.src"
+          :focus="item.photo.crop"
+          :highlights="choice === -1 ? undefined : item.photo.highlights"
+          label="题图"
+        />
         <div class="pp-stack">
           <strong>{{ item.ask }}</strong>
           <button

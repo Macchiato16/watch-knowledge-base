@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 import { framing } from './dials'
-defineProps<{ src: string; label: string; focus?: number[] }>()
+import type { Highlight } from './courseQuestions'
+defineProps<{ src: string; label: string; focus?: number[]; highlights?: Highlight[] }>()
 </script>
 
 <template>
@@ -11,10 +12,18 @@ defineProps<{ src: string; label: string; focus?: number[] }>()
     @click.self="($event.currentTarget as HTMLElement).querySelector('img')?.click()"
   >
     <img :src="withBase(src)" :alt="label" loading="lazy" :style="focus ? framing(focus) : {}" />
+    <span
+      v-for="([x, y, diameter = 32], i) in highlights"
+      :key="i"
+      aria-hidden="true"
+      class="highlight"
+      :style="{ left: x / 2 + '%', top: y / 1.74 + '%', width: diameter / 2 + '%' }"
+    />
   </button>
 </template>
 <style scoped>
 button.pp-photo {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 200/174;
@@ -23,6 +32,15 @@ button.pp-photo {
   border-radius: 10px;
   padding: 0;
   cursor: zoom-in;
+}
+.highlight {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #ffcf54;
+  box-shadow: 0 0 0 1px #281e10, inset 0 0 0 1px #281e10;
+  pointer-events: none;
 }
 .pp-photo img {
   display: block;

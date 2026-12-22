@@ -4,11 +4,14 @@ import { basics, trade } from '../../../../patekCourse'
 import { dials } from './dials'
 import { calibers } from './calibers'
 
+// Coordinates and optional ring diameter in the cropped 200 × 174 photo.
+export type Highlight = [x: number, y: number, diameter?: number]
+
 export interface Question {
   key: string
   chapter: { text: string; link: string }
   anchor?: string
-  photo?: Frame
+  photo?: Frame & { highlights?: Highlight[] }
   ask: string
   answers: [string, string, string]
   correct: number
@@ -288,7 +291,7 @@ const cases: Question[] = [
 ]
 
 // Keep each chapter's practice separate from the final exam and its saved mistakes.
-type Exercise = [string, Frame | undefined, string, Question['answers'], number, string, string?]
+type Exercise = [string, Question['photo'], string, Question['answers'], number, string, string?]
 function lesson(chapter: number, anchor: string, rows: Exercise[]): Question[] {
   return rows.map(([key, photo, ask, answers, correct, why, review = anchor]) => ({
     key,
@@ -394,46 +397,141 @@ const references = lesson(1, 'decode', [
 ])
 const materials = lesson(2, 'marks', [
   [
-    'gold',
-    marks[0],
-    '看图中左上角，Au750 表示什么？',
-    ['含金 75%', '铂金 95%', '白金专用编号'],
-    0,
-    '750 是成色，白金、黄金和玫瑰金都可能刻这个数。',
+    'weekly',
+    {
+      src: '/images/brands/patek-philippe/materials/patek-5212a-weekly-calendar-steel.jpg',
+      crop: [50, 50, 1.52],
+      highlights: [[73, 45]],
+    },
+    '客户说这只周历表是白金款。只收到这张正面照，你会怎样登记？',
+    ['圆壳配皮带，记为白金', '表壳呈银白色，补看完整型号', '表圈呈银白色，记为精钢'],
+    1,
+    '圈出的表耳呈银白色，精钢和白金都可能有这种外观。查到完整型号 5212A-001，里面的 A 对应精钢。',
+    'silver',
   ],
   [
-    'plat',
-    marks[1],
-    '这只方壳腕表的 Pt950 在哪一角？',
-    ['左上', '右上', '右下'],
+    'yellow',
+    {
+      src: '/images/brands/patek-philippe/nautilus-core/patek-5711j-001-strap.jpg',
+      crop: [50, 42, 1.55],
+      highlights: [[100, 28]],
+    },
+    '看 12 点上方的表圈。把这只皮带款与三色金图例对照，哪份资料最吻合？',
+    ['5711J-001 · 黄金', '5711R-001 · 玫瑰金', '5711G-001 · 白金'],
+    0,
+    '这只 5711 的表圈和表耳都偏暖黄，对应 J。银白色的是表盘。',
+    'gold',
+  ],
+  [
+    'steel-rose',
+    {
+      src: '/images/brands/patek-philippe/materials/patek-nautilus-5980-1ar-two-tone.jpg',
+      crop: [50, 50, 1.2],
+      highlights: [[100, 42, 24], [100, 140, 24]],
+    },
+    '这只 5980/1AR 的玫瑰金用在哪两处？',
+    ['表圈和外侧链节', '壳身和中间一排链节', '表圈和中间一排链节'],
     2,
-    '沿下方表带往右看，左上角是椭圆形厂标。',
+    '从表圈往下看，同样的暖红色沿链带中间一排延伸。外侧两排链节和壳身用的是精钢。',
+    'two-tone',
   ],
   [
     'rose',
-    photo('/images/general/materials/rose-gold/patek-nautilus-5711-1r-rose-gold.jpg'),
-    '哪一组字母对应图中这只全玫瑰金链带款？',
+    {
+      src: '/images/general/materials/rose-gold/patek-nautilus-5711-1r-rose-gold.jpg',
+      crop: [50, 49, 2.5],
+      highlights: [[77, 149], [123, 149]],
+    },
+    '看这只 5711 的外侧链节。与上一节的间金款对照，哪组材质字母更吻合？',
     ['G', 'R', 'AR'],
     1,
-    'R 表示玫瑰金，AR 对应钢与玫瑰金间金。',
+    '这只 5711/1R 从链带中间到两侧都用玫瑰金。间金款的 AR 里多了一个代表精钢的 A。',
     'pair',
   ],
   [
-    'mark',
-    marks[2],
-    '图中与 750 同时出现的含金量标记是什么？',
-    ['14K', '22K', '18K'],
+    'white',
+    {
+      src: '/images/brands/patek-philippe/nautilus-core/patek-5711g-001-strap.jpg',
+      crop: [50, 50, 1],
+      highlights: [[98, 24]],
+    },
+    '清单写着“5711G-001，铂金壳”。翻到表背，哪组刻字与型号更相符？',
+    ['Pt950', 'Au750', '两种刻字都相符'],
+    1,
+    '银白色表圈容易混淆。G 对应 18K 白金，所以找 Au750。铂金款的材质字母是 P。',
+    'gold',
+  ],
+  [
+    'rotor',
+    {
+      src: '/images/brands/patek-philippe/nautilus-core/patek-5811-1g-001-caseback.jpg',
+      crop: [50, 50, 1.25],
+      highlights: [[100, 118]],
+    },
+    '翻到 5811/1G 的背面，图中大片金色来自哪个部件？',
+    ['底盖外缘', '表壳侧壁', '中央自动陀'],
     2,
-    '18 份金占 24 份的四分之三。',
+    '透过底盖看到的是金色自动陀。看玻璃外面那圈壳体，再对照型号里的 G，表壳用的是白金。',
+    'silver',
+  ],
+  [
+    'gold',
+    { ...marks[0], highlights: [marks[0].spots[0][1]] },
+    '放大壳背左上角。看到 Au750，能确认这处印记标示什么？',
+    ['含金 75%', '含铂 95%', '专指 18K 白金'],
+    0,
+    '750 表示成色。黄金、玫瑰金和白金都可能刻这个数，区分金色还要看材质字母。',
+  ],
+  [
+    'plat',
+    { ...marks[1], highlights: [marks[1].spots[0][1]] },
+    '这只方壳腕表的 Pt950 在哪一角？',
+    ['左上', '右上', '右下'],
+    2,
+    '沿下方表带往右看，倒过来的 Pt950 表示含铂 95%。左上角是椭圆形厂标。',
+  ],
+  [
+    'mark',
+    { ...marks[2], highlights: [[98, 65, 65]] },
+    '放大这张表背特写，中央上下两行刻着哪组数字和字母？',
+    ['14K 和 585', '22K 和 916', '18K 和 750'],
+    2,
+    '上排是 18K，下排是 750，两行都表示含金量为 75%。表扣的材质要另看扣内的印记。',
   ],
   [
     'jewel',
-    dials['5822'],
-    '转到 5822P 表圈 6 点位下缘，找哪一种铂金暗记？',
-    ['长方钻', '小圆钻', '蓝宝石'],
+    { ...dials['5822'], highlights: [[100, 150]] },
+    '补拍 5822P 表壳下缘，准备找哪种形状的暗钻？',
+    ['长方钻', '小圆钻', '两颗圆钻'],
     0,
-    '5822P 使用长方钻，与 5711/1P 的圆钻分开记。',
+    '沿表带往上找到 6 点位置的壳缘，倾斜表身更容易看清横放的长方钻。5711/1P 在这个位置用的是圆钻。',
     'diamond',
+  ],
+  [
+    'chiming',
+    {
+      src: '/images/brands/patek-philippe/materials/patek-6301p-001-front.png',
+      crop: [50, 50, 1.42],
+      highlights: [[100, 23]],
+    },
+    '换成 6301P，6 点方向没有拍到暗钻。下一张请客户拍哪里？',
+    ['表冠的外端', '12 点方向两只表耳之间', '6 点位的小秒盘'],
+    1,
+    '沿数字 12 向上看，这款的暗钻在表壳上缘。正面照用来找位置，近照要拍清两只表耳之间。',
+    'diamond',
+  ],
+  [
+    'wear',
+    {
+      src: '/images/brands/patek-philippe/training/worn.jpg',
+      crop: [50, 50, 1],
+      highlights: [[84, 29, 24]],
+    },
+    '准备给这只表补拍磨损细节。表圈上成片的横向划痕集中在哪里？',
+    ['10 点至 2 点之间', '3 点至 5 点之间', '7 点至 9 点之间'],
+    0,
+    '沿表圈上沿横着看，划痕打断了原来的直纹。对照修整后的照片，再观察这段拉丝和两边的倒角。',
+    'wear',
   ],
 ])
 const craftsmanship = lesson(3, 'macro', [

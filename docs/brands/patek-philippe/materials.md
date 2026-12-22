@@ -1,6 +1,5 @@
 <script setup>
 import { withBase } from 'vitepress'
-import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Material from '../../.vitepress/theme/components/course/Material.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import MetalPair from '../../.vitepress/theme/components/animations/patek/MetalPair.vue'
@@ -42,6 +41,8 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 ## 二、从表圈看到链带
 
+<span id="pp-gold"></span>
+
 ### 黄金、玫瑰金和白金
 
 三种 18K 金的含金量相同，其他金属的配比会影响颜色。看这三只 5711 的表圈，`J` 偏暖黄，`R` 带红调，`G` 呈银白色。
@@ -62,6 +63,8 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
   <figcaption>白金<span>5711G-001</span></figcaption>
 </figure>
 </div>
+
+<span id="pp-two-tone"></span>
 
 ### 间金款的玫瑰金用在哪里？
 
@@ -103,25 +106,21 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 <span id="drill"></span>
 
-圆壳配皮带的 [5212A-001](https://www.patek.com/en/collection/complications/5212a-001) 用的是精钢。
+点图可以放大。选出答案后，对照黄圈看一看判断依据。
 
-![百达翡丽 Calatrava 5212A-001 精钢周历腕表](/images/brands/patek-philippe/materials/patek-5212a-weekly-calendar-steel.jpg)
+<CourseQuiz mode="materials" />
 
-切到「摆陀」一组。两只表的摆陀都是金色，哪只用了白金表壳？
+### 银白色表壳怎么核对？ {#pp-silver}
+
+在[周历款的原厂资料](https://www.patek.com/en/collection/complications/5212a-001)里找到表壳材质，再看下方「银白色外观」一组，比较三只鹦鹉螺的表圈。切到「摆陀」，看看壳色和摆陀颜色是否一致。
 
 <!-- study-compare -->
 
-### 磨损会怎样影响反光？
+### 磨损会怎样影响反光？ {#pp-wear}
 
 对照同一只玫瑰金鹦鹉螺修整前后的表圈，看看划痕和亮边有哪些变化。
 
 <Material start-with-wear />
-
-<TryIt question="只收到一张表扣特写，能读出 Au750。现在可以记下什么？" :choices="['白金表壳', '铂金表扣', '表扣有 18K 金印记']" :correct="2" why="先把字样和所在部件记在一起。要认表壳，再要完整型号和壳上的印记。" hint="Au 是金，750 读含金量。再看照片里拍到的是哪个部件。" />
-
-<TryIt question="一只 6301P 的 6 点方向没有拍到暗钻，下一张近照应该拍哪里？" :choices="['12 点方向的两只表耳之间', '6 点位的小秒盘', '表扣内侧']" :correct="0" why="这款的铂金暗钻设在 12 点方向的表耳之间。拍完再对照表壳上的成色印记。" hint="回到三款铂金表的对照图，切换到 6301P，找黄圈的位置。" />
-
-<CourseQuiz mode="materials" />
 
 [贵金属印记与表扣原装性核验](/brands/patek-philippe/trade-originality#pp-hallmarks) · [下一篇 · 品牌工艺与设计特征](./craftsmanship)
 
