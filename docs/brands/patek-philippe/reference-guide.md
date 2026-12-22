@@ -151,24 +151,6 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 这款表配一条丹宁纹小牛皮带和一条织物纹复合带。两条都是蓝灰色，也都有白色缝线，清点时要翻到带背看材质。
 
-<span id="pp-6119"></span>
-
-<details>
-<summary>再看几组容易混淆的基础型号</summary>
-
-| 拿哪两款比 | 第一眼看什么 |
-| --- | --- |
-| `5711` 与 `5811` | 轮廓相近，再看日期窗、材质字母和表扣 |
-| `5980` 与 `5990` | 看日期在 3 点还是 12 点，再数左侧按键 |
-| `6119` 与 `6102` | 同以 6 开头，前者是手动小三针，后者是星空表 |
-| `7010` 与 `7128` | 先分清圆润八角和圆角方壳，再看尺寸与机芯 |
-
-![百达翡丽 Calatrava Ref. 6119G-001 实拍](/images/brands/patek-philippe/reference-guide/patek-6119g-001-calatrava.jpg)
-
-*6119G-001。6 点位是小秒盘，表圈有两排巴黎钉纹，机芯是手动上链的 30-255 PS。*
-
-</details>
-
 <details>
 <summary>展开速查 · 五个完整型号逐段对齐</summary>
 

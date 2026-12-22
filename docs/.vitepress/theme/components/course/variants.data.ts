@@ -269,7 +269,7 @@ export default createContentLoader('brands/*/*/*.md', {
         strap: '皮带',
         name: '炭灰盘小三针',
         color: '灰',
-        url: '/brands/patek-philippe/reference-guide#pp-6119',
+        url: '/brands/patek-philippe/craftsmanship#pp-6119',
         image: '/images/brands/patek-philippe/training/6119g-001.png',
       },
       {

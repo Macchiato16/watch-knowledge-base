@@ -74,7 +74,7 @@ export const calibers: Caliber[] = [
     name: 'Cal. 30-255 PS',
     type: '手动上链',
     model: '6119G',
-    link: 'reference-guide#pp-6119',
+    link: 'craftsmanship#pp-6119',
     src: '/images/brands/patek-philippe/movements/30-255-ps.png',
     crop: [50, 50, 1.26],
     description: 'Calatrava 6119 是手动上链小三针。背透没有自动陀遮挡，上半部两块大夹板一览无余。',

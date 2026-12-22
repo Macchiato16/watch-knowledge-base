@@ -204,7 +204,7 @@ export function samples(b: string) {
           : '/images/brands/patek-philippe/training/5236p-001.png'),
       url:
         w?.url ||
-        '/brands/patek-philippe/' + (id === '6119' ? 'reference-guide#pp-6119' : 'functions#pp-calendar'),
+        '/brands/patek-philippe/' + (id === '6119' ? 'craftsmanship#pp-6119' : 'functions#pp-calendar'),
     }
   })
 }
