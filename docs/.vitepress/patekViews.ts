@@ -12,6 +12,11 @@ function front(id: string, cue: string, x = 50, y = 50, scale = 1.45): Sample {
   return [code, '', src, cue, x, y, scale, crop]
 }
 
+function seriesExample(series: string, id: string, cue: string): Sample {
+  const { src, crop } = dials[id]
+  return [series, id, src, cue, 50, 50, 1, crop]
+}
+
 export function patekViews(key: string, originals: Sample[]) {
   // A number selects a photograph in the article. Extra angles use the official product gallery.
   function image(name: string, file: number | string, cue: string, x = 50, y = 50, scale = 2): Sample {
@@ -31,10 +36,10 @@ export function patekViews(key: string, originals: Sample[]) {
   const views: Record<string, () => View[]> = {
     index: () => [
       [
-        '三种运动表',
-        front('5711', '横纹与两侧护耳。', 50, 50, 1),
-        front('5167', '圆角八边形轮廓与格纹盘。', 50, 50, 1),
-        front('5821', '方形表壳，四角收圆。', 50, 50, 1)
+        '三个运动风格系列',
+        seriesExample('鹦鹉螺', '5711', '圆润八角表圈，两侧有护耳，盘面是横纹。'),
+        seriesExample('手雷', '5167', '圆润八角表圈，盘面和胶带都有格纹。'),
+        seriesExample('Cubitus', '5821', '方形表壳，四角收圆，两侧有护耳。')
       ],
       [
         '辨认复杂功能',
