@@ -44,18 +44,22 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 ### 黄金、玫瑰金和白金
 
-三种 18K 金的含金量相同，其他金属的配比会影响颜色。对照表圈，`5711J` 偏黄，`5711R` 偏红。
+三种 18K 金的含金量相同，其他金属的配比会影响颜色。看这三只 5711 的表圈，`J` 偏暖黄，`R` 带红调，`G` 呈银白色。
 
-<div class="gold-pair">
+<div class="gold-grid gold-trio">
 <figure class="yellow-gold">
   <div>
   <img :src="withBase('/images/brands/patek-philippe/nautilus-core/patek-5711j-001-strap.jpg')" alt="5711J-001 黄金表壳，银白盘配棕色皮带" loading="lazy" />
   </div>
-  <figcaption>5711J-001 · 黄金</figcaption>
+  <figcaption>黄金<span>5711J-001</span></figcaption>
 </figure>
 <figure>
   <img :src="withBase('/images/brands/patek-philippe/nautilus-core/patek-5711r-001-strap.jpg')" alt="5711R-001 玫瑰金表壳，棕色表盘与皮带" loading="lazy" />
-  <figcaption>5711R-001 · 玫瑰金</figcaption>
+  <figcaption>玫瑰金<span>5711R-001</span></figcaption>
+</figure>
+<figure>
+  <img :src="withBase('/images/brands/patek-philippe/nautilus-core/patek-5711g-001-strap.jpg')" alt="5711G-001 白金表壳，炭灰盘配黑色皮带" loading="lazy" />
+  <figcaption>白金<span>5711G-001</span></figcaption>
 </figure>
 </div>
 
@@ -72,7 +76,7 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 下面两款的表圈和中间一排链节是玫瑰金，壳身和外侧链节是精钢。
 
-<div class="gold-pair">
+<div class="gold-grid">
 <figure>
   <img :src="withBase('/images/brands/patek-philippe/materials/patek-nautilus-5980-1ar-two-tone.jpg')" alt="5980/1AR-001 精钢与玫瑰金间金计时款" loading="lazy" />
   <figcaption>5980/1AR · 鹦鹉螺</figcaption>
@@ -131,17 +135,26 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 [贵金属印记与表扣原装性核验](/brands/patek-philippe/trade-originality#pp-hallmarks) · [下一篇 · 品牌工艺与设计特征](./craftsmanship)
 
 <style scoped>
-.gold-pair {
+.gold-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 1.3em auto;
   max-width: 34em;
 }
-.gold-pair figure {
+.gold-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 12px);
+  max-width: 48em;
+}
+.gold-trio figcaption span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.gold-grid figure {
   margin: 0;
 }
-.gold-pair img {
+.gold-grid img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: contain;
@@ -155,7 +168,7 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 .yellow-gold img {
   transform: translateY(15%) scale(1.72);
 }
-.gold-pair figcaption {
+.gold-grid figcaption {
   margin-top: .45em;
   text-align: center;
   color: var(--vp-c-text-2);
