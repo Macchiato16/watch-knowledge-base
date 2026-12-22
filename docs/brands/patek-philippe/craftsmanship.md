@@ -4,6 +4,7 @@ import Craft from '../../.vitepress/theme/components/course/Craft.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import SurfaceLight from '../../.vitepress/theme/components/animations/patek/SurfaceLight.vue'
 import PlateGuide from '../../.vitepress/theme/components/animations/patek/PlateGuide.vue'
+import Photo from '../../.vitepress/theme/components/animations/patek/Photo.vue'
 import { crafts } from '../../.vitepress/theme/components/animations/patek/plates'
 </script>
 
@@ -62,7 +63,26 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 
 ## 四、放大看镶口
 
-[百达翡丽印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)要求用金属固定宝石。看[5268/200R-010](https://www.patek.com/en/collection/aquanaut/5268-200r-010) 的圆钻圈，找两颗钻石之间的小镶爪。换成[5711/1300A-001](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3) 的长方钻圈，看相邻钻石怎样在转角处衔接。[对照镶嵌结构码](./reference-guide#pp-gem)
+[百达翡丽印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)要求用金属固定宝石。点图放大，看看相邻的两颗钻石怎样衔接。
+
+<div class="setting-pair">
+  <figure>
+    <Photo src="/images/brands/patek-philippe/study/5268_2.jpg" :focus="[14.2, 42, 3.65]" :highlights="[[70, 97, 18]]" label="5268/200R-010 圆钻之间的玫瑰金镶爪" />
+    <figcaption>
+      <strong>圆钻 <a href="https://www.patek.com/en/collection/aquanaut/5268-200r-010">5268/200R-010</a></strong>
+      圆钻之间的玫瑰金镶爪扣住了钻石边缘。
+    </figcaption>
+  </figure>
+  <figure>
+    <Photo src="/images/brands/patek-philippe/craftsmanship/patek-5711-1300a-001-bezel.webp" :focus="[48, 72, 2.25]" :highlights="[[136, 102, 37]]" label="5711/1300A-001 长方钻在表圈转角处的衔接" />
+    <figcaption>
+      <strong>长方钻 <a href="https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3">5711/1300A-001</a></strong>
+      长方钻略呈梯形，外宽内窄，贴合表圈转角。
+    </figcaption>
+  </figure>
+</div>
+
+[对照镶嵌结构码](./reference-guide#pp-gem)
 
 ## 五、工艺演示与实物对照 {#lab}
 
@@ -85,3 +105,33 @@ import { crafts } from '../../.vitepress/theme/components/animations/patek/plate
 <CourseQuiz mode="craftsmanship" />
 
 [下一篇 · 品牌机芯与演变](./movements)
+
+<style scoped>
+.setting-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+}
+.setting-pair figure {
+  margin: 0;
+}
+.setting-pair figcaption {
+  margin-top: .6em;
+  font-size: var(--reading-font-size);
+  line-height: 1.65;
+}
+.setting-pair strong {
+  display: block;
+  margin-bottom: .25em;
+}
+.setting-pair a {
+  display: inline-block;
+  font-weight: normal;
+}
+@media (max-width: 540px) {
+  .setting-pair a {
+    display: block;
+    font-size: .92em;
+  }
+}
+</style>
