@@ -5,7 +5,7 @@ import { course, shortNames, goals } from '../../../../brandCourse'
 const { page } = useData()
 const path = '/' + page.value.relativePath.replace(/(index)?\.md$/, '')
 const { root, basics, exam, trade } = course(path.split('/')[2])
-const firstLesson = root === '/brands/patek-philippe/' && path === root
+const firstLesson = path === root
 const practical = trade.some((item) => item.link === path)
 const chapters = practical ? trade : basics
 const current = chapters.findIndex((item) => item.link === path)
@@ -13,7 +13,7 @@ const current = chapters.findIndex((item) => item.link === path)
 
 <template>
   <nav class="course" aria-label="品牌学习目录">
-    <details :open="current === 0 && !firstLesson">
+    <details :open="practical && current === 0">
       <summary>
         <strong>{{ practical ? '二手收售实务' : '基础必修' }}</strong>
         {{ current < 0 ? '综合考核' : '第 ' + (current + 1) + ' / ' + chapters.length + ' 篇' }}

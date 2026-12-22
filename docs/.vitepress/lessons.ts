@@ -119,40 +119,17 @@ const basics: Record<string, Guide> = {
 }
 
 const brands: Record<string, Record<string, string>> = {
-  rolex: {
-    index: '迪通拿|星期日历型|日志型|潜航者|格林尼治 II|游艇名仕',
-    bracelets: '拉丝蚝式带|抛光中节|纪念型五珠带|元首带|Oysterflex|1908 皮带|切利尼皮带|Pearlmaster',
-    craftsmanship: '坑纹圈|凸透镜|陨石盘|3255 机芯|铂金迪|彩虹镶嵌|镜面皇冠',
-    materials: '蚝式钢|黄金|白金与玫瑰金|铂金|间金|白金钢|双色陶瓷|陶瓷圈包边|RLX 钛金属',
-    'reference-guide': '126500LN|228238|126334|126610LN|BLRO|116508|126519LN',
-    'warranty-evolution': '绿金卡|白底绿边卡|深绿卡'
-  },
   'patek-philippe': {
     index: '卡拉卓华十字|机芯印记|鹦鹉螺|手雷|Cubitus',
     craftsmanship: '表壳修饰|巴黎钉纹|大明火珐琅|掐丝珐琅|机芯修饰',
     clasps: '翻盖安全扣|5740 双按扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
     'reference-guide': '5726A|5726/1A|5270/1R|5268/200R|5711/1300A',
     'warranty-evolution': '早期证书|5015 证书|5712G 证书|5524R 证书|档案摘录'
-  },
-  'richard-mille': {
-    index: 'RM 030|07 系列|11 系列|35 系列|55 系列|61 系列|65 系列|67 系列|72 系列',
-    materials: '碳纤维|彩色碳纤维|石英纤维|金与石英纤维|白色陶瓷|金属陶瓷|蓝宝石',
-    craftsmanship: '表壳弧度|表圈拉丝|花键螺丝|机芯桥板|手绘桥板|蝶形摆陀|状态显示|碳纤维镶嵌',
-    'reference-guide': 'RM 055|RM 35-03|RM 07-01|RM 67-02',
-    'warranty-evolution': '保修证书|礼盒与激活卡|服务手册'
-  },
-  'audemars-piguet': {
-    index: '皇家橡树 Jumbo|飞返计时|离岸潜水表',
-    materials: '黑陶瓷|白陶瓷|夜色蓝陶瓷|Jumbo 16202XT',
-    craftsmanship: '拉丝与倒角|盘面格纹|黄金霜金|微锤击|机芯细节',
-    'reference-guide': '16202ST|16202XT',
-    'warranty-evolution': '纸质保修册|电子卡正面|电子卡背面'
   }
 }
 
 const topic: Record<string, Guide> = {
   index: ['系列辨认', '比较表壳轮廓、盘面布局与表带连接方式，再进入对应专章。', ''],
-  materials: ['材质实例', '先确认材质具体用在表壳、表圈还是链节，再对照型号后缀与印记。', ''],
   craftsmanship: ['工艺细节', '放大观察零件边缘、反光方向和纹理衔接，再结合正文理解加工方式。', ''],
   'reference-guide': ['对照实物读编号', '逐段读出基础型号与后缀，再看照片中可确认的材质、表带和盘面。', ''],
   'warranty-evolution': [
@@ -160,8 +137,7 @@ const topic: Record<string, Guide> = {
     '比较文件形态、版式及信息位置。照片供学习，不能独立作为真伪或保修状态的依据。',
     ''
   ],
-  clasps: ['表扣结构', '比较翻盖、按键和锁扣位置，再观察微调机构。', ''],
-  bracelets: ['表带结构', '沿横向数链节，比较中节反光，再观察表带如何连接表耳。', '']
+  clasps: ['表扣结构', '比较翻盖、按键和锁扣位置，再观察微调机构。', '']
 }
 
 export function makeLesson(path: string, src: string) {
@@ -185,11 +161,6 @@ export function makeLesson(path: string, src: string) {
   if (!guide) return
   const [title, note, labels] = guide
   const photos = Array.from(src.matchAll(/^!\[(.+?)\]\((\/images\/[^)]+)\)/gm), (m) => [m[1], m[2]])
-  if (key === 'reference-guide' && brand === 'audemars-piguet')
-    photos.push([
-      '皇家橡树 16202XT 钛金属与块状金属玻璃',
-      '/images/brands/audemars-piguet/materials/ap-16202xt-titanium-bmg.jpg'
-    ])
   const names = labels.split('|')
   if (names.length !== photos.length) throw new Error(path + ' 的对照图与标签数量不一致')
   const items:Lesson["items"] = photos.map(([caption, file], i) => {

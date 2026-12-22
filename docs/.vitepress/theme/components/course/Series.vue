@@ -105,7 +105,7 @@ function compareAnswer() {
             v-for="(r, i) in rows"
             :key="r.id"
             :value="i"
-            :selected="patek ? i === (k ? b : a) : undefined"
+            :selected="i === (k ? b : a)"
           >
             {{ r.series }}
           </option>

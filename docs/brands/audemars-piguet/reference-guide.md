@@ -3,15 +3,48 @@ import Decoder from '../../.vitepress/theme/components/course/Decoder.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
 import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
 import AudemarsPiguetReferenceExplorer from '../../.vitepress/theme/components/animations/AudemarsPiguetReferenceExplorer.vue'
+import ReferenceKey from '../../.vitepress/theme/components/course/ReferenceKey.vue'
 </script>
 
 # 爱彼型号与编码解读
 
-`15510ST.OO.1320ST.01` 先按圆点断开。第一段里又有两部分，`15510` 帮你找到表款，`ST` 说明表壳材质。
+爱彼常见的完整型号用三个圆点分成四段。从左往右读，依次看表头、外观配置、表带和具体版本。
 
-## 查配置与比编号 {#lab}
+## 一、型号的基本读法
 
-输入 15510，选两只相同表头的配置，点「表带」看第三段的变化。也可以只选材质和颜色，反查完整编号。
+<ReferenceKey />
+
+第一段里，五位数字认表款，后面的字母认表壳材质。第三段里的字母则跟表带有关。图中的 `ST` 出现两次，分别代表精钢表壳和精钢链带。
+
+常见的外观码里，`OO` 在图中对应素圈，`ZZ` 提示看镶钻部位，`GG` 提示看霜金表面。
+
+## 二、表壳和表带分开读
+
+- **15510OR.OO.D315CR.02**　`OR` 表示玫瑰金表壳，第三段 `D315CR` 对应这款的蓝色鳄鱼皮带。
+- **15720ST.OO.A052CA.01**　`ST` 是钢壳，`A052CA` 对应绿色橡胶带。带身材料看末尾的 `CA`。
+
+再对照两只 Jumbo。`16202ST` 是精钢款，`16202XT` 把钛金属和块状金属玻璃组合在一起。
+
+<VisualCompare :study="{
+  title: '两只 Jumbo 的表头与链带',
+  note: '注意第一段和第三段的字母怎样一起变化。',
+  folder: '',
+  fixedPair: true,
+  items: [
+    ['精钢', '16202ST.OO.1240ST.02', '/images/brands/audemars-piguet/royal-oak/ap-16202st-oo-1240st-02.jpg', '表头和链带都写 ST。', 50, 78, 1.8],
+    ['钛与 BMG', '16202XT.OO.1240XT.01', '/images/brands/audemars-piguet/materials/ap-16202xt-titanium-bmg.jpg', '表头和链带都写 XT。', 50, 78, 1.8],
+  ],
+}" />
+
+## 三、盲猜禁区
+
+**表头材质推不出表带。** `15510OR` 既有金属链带配置，也有皮带配置。查到第三段再配图。
+
+**尾码没有固定盘色。** `15510ST.OO.1320ST.01` 与 `.07` 都有蓝盘。翻到背面看摆陀，前者带五十周年标志，后者用常规摆陀。
+
+### 查配置与比编号 {#lab}
+
+输入 `15510`，点第三段看表带，再用「比编号」对照版本尾码。
 
 <Decoder />
 
@@ -24,56 +57,9 @@ import AudemarsPiguetReferenceExplorer from '../../.vitepress/theme/components/a
 
 </details>
 
-<!-- study-compare -->
-
-## 一、举一只 15510 拆四段
-
-| 哪一段 | 样本 | 对照实物 |
-| --- | --- | --- |
-| 表头 | 15510ST | 五位编号对应表款，ST 是钢壳 |
-| 外观配置 | OO | 本款是常规素圈 |
-| 链带 | 1320ST | 1320 系列钢链带 |
-| 版本 | 01 | 查完整型号的盘色和配置资料 |
-
-同样出现 `ST`，前一个在表头，后一个在链带。`15510OR.OO.D315CR.02` 把表壳换成玫瑰金，第三段变成蓝色鳄鱼皮带。
-
-## 二、常遇到的字母
-
-- `ST` 钢，`OR` 玫瑰金，`BA` 黄金，`BC` 白金，`PT` 铂金。
-- `CE`、`CB`、`CD` 在本组里分别对应黑、白、蓝陶瓷。
-- `ZZ` 先看镶钻部位，`GG` 看霜金表面。具体镶嵌范围按完整配置图查。
-- 第三段末尾 `CA` 先看橡胶带，`CR` 先看鳄鱼皮带。编号里的 `D002CR` 和 `D315CR` 还要对照颜色。
-
-## 三、尾码不同，先拍哪一面？
-
-`15510ST.OO.1320ST.01` 和 `.07` 都能见到蓝盘。拍正面后再拍背面，对照五十周年摆陀和常规摆陀。其他型号的 `.01` 另按本款配置表查。
-
-<details>
-<summary>进阶 · 拿六组实物读完整四段</summary>
-
-| 型号 | 先认 | 再查 |
-| --- | --- | --- |
-| 16202ST.OO.1240ST.02 | 精钢 Jumbo | 薄型链带、双针和摆陀 |
-| 16202XT.OO.1240XT.01 | 钛与 BMG | 表圈、连接节和盘色 |
-| 15550BA.GG.1356BA.01 | 黄金霜金 | 锤击表面与链带 |
-| 15551OR.ZZ.1356OR.05 | 玫瑰金钻圈 | 镶口和 37 mm 壳体 |
-| 26240OR.OO.D315CR.02 | 玫瑰金飞返计时 | 蓝色鳄鱼皮带 |
-| 15720ST.OO.A052CA.01 | 离岸型潜水 | 绿色胶带与内圈表冠 |
-
-第三段里，`1240` 和 `1320` 指向不同链带款式，`D315` 和 `A052` 则要连着末尾的皮带或胶带代码一起读。表壳材质与表带材质可以不同。
-
-</details>
-
 [查看原厂资料](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/15510ST.OO.1320ST.01)
 
-<details>
-<summary>展开实物图册 · 1 张</summary>
-
-![爱彼皇家橡树 16202ST.OO.1240ST.02 超薄 Jumbo 官图](/images/brands/audemars-piguet/royal-oak/ap-16202st-oo-1240st-02.jpg)
-
-</details>
-
-## 本章练习 {#drill}
+## 看图读型号 {#drill}
 
 <Practice />
 

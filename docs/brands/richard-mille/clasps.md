@@ -1,49 +1,39 @@
 <script setup>
 import Buckle from '../../.vitepress/theme/components/course/Buckle.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 </script>
 
 # 理查米尔表带与表扣
 
-看理查米尔表带，先找固定在壳体上的带头，再找手腕内侧的扣合方式。带身、连接件和扣座分别拍照。
+`RM 35-01` 可以配橡胶带，也能换上织物贴合带。看表带时，靠近表壳的一端叫带头，绕到手腕内侧才是扣合的位置。
 
-## 打开看连接 {#lab}
+## 一、三种常见带身
 
-点「带头螺丝」看横向固定方向。切到针扣或折叠扣，拖动结构看扣针、孔位和扣臂。
+<LessonPhotos :items="[
+    ['/images/brands/richard-mille/35-manual/rm-35-01-carbon-tpt.jpg', '35-01 · 橡胶带'],
+    ['/images/brands/richard-mille/35-manual/rm-35-01-christies.jpg', '35-01 · 织物贴合带'],
+]" />
+
+橡胶带看孔位与弯折处。织物贴合带靠钩面和毛面搭接，翻开能看到可调的长度。`RM 67-02` 常见的弹力织物带可以直接套腕，量尺寸时让带身自然回缩。
+
+## 二、带头怎样接入表壳？
+
+看表壳上下两端的连接件。带头由横向螺丝固定，侧面能看到螺丝槽口。有缝隙时，对照两端的孔位和贴合程度。
+
+## 三、针扣与折叠扣
+
+针扣靠活动扣针穿过带孔固定。双折叠扣打开后能看到两侧扣臂，合上时两边分别卡入扣座。换过表带的腕表，现装带和盒内的备用带、扣具要分别清点。
+
+### 试开表扣 {#lab}
+
+转动模型找横向螺丝，再切到折叠扣和针扣，观察扣臂与扣针的动作。
 
 <Buckle />
 
-## 一、同一只 35-01，两种带身
-
-![35-01 的 Carbon TPT 表壳和黑色胶带](/images/brands/richard-mille/35-manual/rm-35-01-carbon-tpt.jpg)
-
-![35-01 配红色织物贴合带](/images/brands/richard-mille/35-manual/rm-35-01-christies.jpg)
-
-| 带身 | 翻面检查 | 交接怎么记 |
-| --- | --- | --- |
-| 橡胶 | 孔边、内侧刻字、带头折弯处 | 颜色、长度、孔位和裂纹 |
-| 织物贴合带 | 毛面、钩面和搭接长度 | 织物磨毛、搭接余量 |
-| 弹力织物 | 平放后看弹性纤维与缝线 | 尺寸、拉伸与回弹 |
-| 一体链带 | 连接节和销轴 | 节数、松旷与备用节 |
-
-## 二、先认扣，再看两端
-
-针扣有活动扣针，观察扣针是否弯曲、带孔是否被拉长。折叠扣要翻开扣臂，检查两侧转轴、锁合点和带尾。弹力带可以直接套腕，记录尺寸时先让带身自然回缩。
-
-## 三、收表遇到换带
-
-以一只装红色织物带的 35-01 为例。登记现在的带身和固定件，再找盒里的备用带、扣和更换记录。把交付时的配置与当前佩戴配置分开报价。
-
-<details>
-<summary>进阶 · 备用带清点顺序</summary>
-
-先按上段、下段配成组，拍内侧标记和固定孔。折叠扣拆下后，确认带尾、连接杆与螺丝是否成套。织物贴合带要拍展开和搭接两个状态，弹力带记平放尺寸。交接时把原装随表带、后来购入的备用带与当前装表带分开写。
-
-</details>
-
 [查看原厂资料](https://www.richardmille.com/historical-models/rm-35-01-rafael-nadal)
 
-## 本章练习 {#drill}
+## 看带头与表扣 {#drill}
 
 <Practice />
 

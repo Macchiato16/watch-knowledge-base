@@ -2,15 +2,46 @@
 import Decoder from '../../.vitepress/theme/components/course/Decoder.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
 import RichardMilleReferenceExplorer from '../../.vitepress/theme/components/animations/RichardMilleReferenceExplorer.vue'
+import ReferenceKey from '../../.vitepress/theme/components/course/ReferenceKey.vue'
 </script>
 
 # 理查米尔型号与编码解读
 
-先把客户口述的“小牛”“白魔”写在备注里，完整型号另起一行。`RM 035` 与 `RM 35-03` 都带 35，指向两款不同的表。
+理查米尔的型号有两种常见写法。`RM 035` 的三位数字连写，`RM 35-03` 用短横线分段。抄录时要保留开头的零和中间的短横线。
 
-## 查配置与比编号 {#lab}
+## 一、型号的基本读法
 
-输入 35，切到「比编号」。点版本号看两只表的盘面，再切到「反向找表」筛选壳体。
+<ReferenceKey />
+
+短横线前的数字可以帮你找到一组相关表款，后面的数字要和前面一起读。例如 `RM 07-04` 是运动款，`RM 11-05` 带有第二时区显示。
+
+## 二、读懂报价单上的材质简写
+
+报价单常在型号后补充材质。`TI` 常指钛金属，`RG` 指红金，`CA` 和 `FQ` 分别常用于碳纤维和石英纤维版本。
+
+- **RM 11-03 RG-TI**　先找到大日期计时款，再从侧面看红金表圈与钛金属中壳的接缝。
+- **RM 35-02 FQ**　看表圈上的石英纤维层纹。红色表带可以更换，辨认壳料要看表壳本身。
+
+<VisualCompare :study="{
+  title: '两种报价简写',
+  note: '沿表圈和中壳的交界，比较红金和红色纤维。',
+  folder: '',
+  fixedPair: true,
+  items: [
+    ['RG-TI', 'RM 11-03', '/images/brands/richard-mille/11/rm-11-03-rg-ti.jpg', '红金表圈与钛金属中壳。', 70, 44, 1.8],
+    ['FQ', 'RM 35-02', '/images/brands/richard-mille/35-auto/rm-35-02-fq-red-quartz.jpg', '看螺丝周围的红色层纹。', 42, 27, 1.9],
+  ],
+}" />
+
+## 三、盲猜禁区
+
+**连写和分段各有含义。** `RM 035` 是密底手动款，`RM 35-03` 是带蝶形摆陀的自动款。`RM 011` 也不能改写成 `RM 11-01`。
+
+**同一编号，材质可能不同。** 看到 `RM 07-01` 还要核对具体版本。对照表圈、中壳和中央饰片，再看随表文件。
+
+### 查配置与比编号 {#lab}
+
+输入 `35`，用「比编号」对照 `RM 35-02` 和 `RM 35-03`，再试着从壳料反查型号。
 
 <Decoder />
 
@@ -23,59 +54,9 @@ import RichardMilleReferenceExplorer from '../../.vitepress/theme/components/ani
 
 </details>
 
-<!-- study-compare -->
-
-## 一、连写与分段
-
-| 原文 | 读法 | 对照实物 |
-| --- | --- | --- |
-| RM 011 | 保留前导零 | 12 点大日期和计时盘 |
-| RM 11-03 | 11 组的具体型号 | 表壳立体切面、计时键和大日期 |
-| RM 035 | 连写三位数字 | 手动上链、密底 |
-| RM 35-02 | 35 组自动上链款 | 背透见自动陀 |
-| RM 35-03 | 35 组蝶形摆陀款 | 左下按钮与摆陀状态窗 |
-
-同一组里，连字符后面的数字要连同前面的编号一起读。`07-04` 对应运动款，`11-05` 带 GMT。把末两位直接当成年份、尺寸或材质，换一组就容易认错。
-
-## 二、报价单上的 TI、RG、CA 与 FQ
-
-常见的 TI 指钛，RG 指红金。CA 常用于碳纤维版本，FQ 常见于石英纤维版本。比如 RM 35-02 有深色 Carbon TPT 和红色 Quartz TPT 两类照片。把销售简写、实物各层材料、文件原文分别记下。
-
-### 客户发来一只红带 35
-
-先看有没有自动陀和模式按钮，再查文件上的完整型号。红色在带上还是在壳上，也要分别看。`35-01` 可以装红色织物带，`35-02` 的红色还可能出现在表圈。
-
-<details>
-<summary>进阶 · 把组合简写还原成三张照片</summary>
-
-报价单写“11-03 RG-TI”，先把 RG 记成红金，TI 记成钛。接着拍正面看表圈，转到表冠侧看中壳，最后翻面看底盖与机芯。遇到 `ATZ-RG`、`CA-TZP` 也用同一方法。
-
-| 报价常见写法 | 看哪只 | 还要核对 |
-| --- | --- | --- |
-| FM | 011 的费利佩·马萨相关版本 | 后盖刻字与发行版本 |
-| FQ | 红色 35-02 | 石英纤维层纹与现配带颜色 |
-| CA | 65-01 | 区分表圈和中壳，核对自动追针机芯 |
-| WG / RG | 67-01 | 贵金属成色印记、盘面与镶嵌 |
-| Le Mans Classic | 72-01 的勒芒版本 | 配色、纪念字样和发行资料 |
-
-</details>
-
 [查看原厂资料](https://www.richardmille.com/collections/rm-35-03-automatic-rafael-nadal)
 
-<details>
-<summary>展开实物图册 · 4 张</summary>
-
-![理查米尔 RM 055 Bubba Watson ATZ 白陶瓷实拍](/images/brands/richard-mille/reference-guide/rm-055-atz.jpg)
-
-![理查米尔 RM 35-03 白石英纤维与碳纤维蝶形摆陀款](/images/brands/richard-mille/materials/rm-35-03-quartz-tpt.png)
-
-![理查米尔 RM 07-01 钛金属镶钻中心盘款](/images/brands/richard-mille/reference-guide/rm-07-01-official.png)
-
-![理查米尔 RM 67-02 意大利配色全 Carbon TPT® 超薄运动款](/images/brands/richard-mille/materials/rm-67-02-italy-carbon-tpt.png)
-
-</details>
-
-## 本章练习 {#drill}
+## 看图读型号 {#drill}
 
 <Practice />
 

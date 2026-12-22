@@ -1,0 +1,86 @@
+<script setup lang="ts">
+import { useData, withBase } from 'vitepress'
+import { find, samples } from './recognition'
+import Photo from '../animations/patek/Photo.vue'
+
+// Each caption belongs to the actual photograph. A catalog reference uses its full front view.
+type Example = [source: string, name: string, note?: string]
+const props = defineProps<{ items?: Example[] }>()
+const brand = useData().page.value.relativePath.split('/')[1]
+const rows = props.items
+  ? props.items.map(([id, name, note]) => {
+      if (id.startsWith('/')) return { src: id, name, note, url: undefined }
+      const model = find(id)
+      return { src: model.photo, name, note, url: model.url }
+    })
+  : samples(brand).map((row) => ({ src: row.src, name: row.series, note: row.id, url: row.url }))
+</script>
+
+<template>
+  <div
+    class="lesson-photos"
+    :class="{ overview: !items }"
+    :style="{ '--cols': rows.length % 3 === 0 ? 3 : Math.min(rows.length, 4) }"
+  >
+    <figure v-for="row in rows" :key="row.src">
+      <Photo
+        :src="row.src"
+        :focus="!items && brand === 'rolex' ? [50, 56, 1.39] : undefined"
+        :label="[row.name, row.note].filter(Boolean).join(' ')"
+      />
+      <figcaption>
+        <strong>{{ row.name }}</strong>
+        <a v-if="row.url && row.note" :href="withBase(row.url)">{{ row.note }}</a>
+        <span v-else-if="row.note">{{ row.note }}</span>
+      </figcaption>
+    </figure>
+  </div>
+</template>
+
+<style scoped>
+.lesson-photos {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 1em clamp(8px, 2vw, 16px);
+  margin: 1.25em auto;
+  max-width: 45em;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+.lesson-photos .pp-photo {
+  background: white;
+  border: 1px solid var(--vp-c-divider);
+  max-width: 26em;
+  margin: auto;
+}
+.overview .pp-photo {
+  aspect-ratio: 1;
+}
+figcaption {
+  margin: 0.45em 0 0;
+  font-size: max(14px, calc(var(--reading-font-size) - 1px));
+  line-height: 1.55;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--vp-c-text-2);
+}
+strong {
+  display: block;
+  color: var(--vp-c-text-1);
+}
+@media (max-width: 620px) {
+  .lesson-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  figure:only-child,
+  figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  figure:last-child:nth-child(odd):not(:only-child) {
+    width: calc(50% - 5px);
+    margin: auto;
+  }
+}
+</style>

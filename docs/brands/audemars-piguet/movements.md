@@ -1,17 +1,12 @@
 <script setup>
 import Mechanisms from '../../.vitepress/theme/components/course/Mechanisms.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 </script>
 
 # 爱彼机芯与演变
 
-两只 Jumbo 正面都是双针日历，翻面才容易分清。`15202` 对应 2121，`16202` 对应 7121。先记这一组，再看三针、镂空与计时。
-
-## 翻到机芯一面 {#lab}
-
-从两只 Jumbo 开始，切换背面。再选择双摆轮或 4401，沿桥板、摆陀和计时机构看一遍。
-
-<Mechanisms />
+看中央指针能认出双针或大三针，翻到机芯一面才容易分清同一款式的两代机芯。以 Jumbo 为例，`15202` 和 `16202` 都只有时、分两针，机芯却从 2121 换成了 7121。
 
 ## 一、从双针到双摆轮
 
@@ -24,26 +19,29 @@ import Practice from '../../.vitepress/theme/components/course/Practice.vue'
 | 67650 | 2713 | 33 mm 石英双针 |
 | 15407 / 15416 | 3132 | 两只摆轮安装在同一轴线上 |
 
-## 二、计时款先看飞返
+在 `16202` 上，新机芯增加了日期快调。双针说的是显示，双摆轮说的是调速结构。看 `15407`，两只摆轮位于盘面左下方。
 
-26331 用 2385，26239 和 26240 用 4401，后两者支持飞返。离岸型 26238 再看 4404 的副盘布局。比较时先找常走秒，再找累计分钟与小时，别把三枚小盘的用途按位置照搬。
+## 二、计时款的机芯怎样换代？
 
-## 三、纪念摆陀
+`26331` 用 2385，计时结束后要先停止再归零。`26239` 和 `26240` 用 4401，增加了飞返计时。换到离岸型 `26238`，它用 4404，读数时要重新找常走秒和累计盘。
 
-2022 年五十周年款能看到镂空的 50 字样。遇到同色同尺寸的前后两款，查尾码、表背照片和销售记录，把摆陀样式单列。
+## 三、同一枚机芯，摆陀也有区别
 
-<details>
-<summary>进阶 · 用两只三针款认识机芯与壳型</summary>
+`15500` 与 `15510` 都用 4302。2022 年的部分五十周年款在摆陀上做出镂空的数字 50，辨认这一版时要看背面。
 
-[15510ST](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/15510ST.OO.1320ST.01) 与 15500ST 都能见到 4302。辨认时看 12 点钟的品牌标识、秒针尾端、时标和链节，不要只凭机芯名称分代。
+<LessonPhotos :items="[
+    ['/images/brands/audemars-piguet/craftsmanship/ap-50th-anniversary-rotor-caseback.jpg', '15550ST · 五十周年纪念摆陀'],
+]" />
 
-[15407ST](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/15407ST.OO.1220ST.01) 的 3132 可以从正面直接看到摆轮系统。翻到背面，再看自动陀会遮住哪一部分。双摆轮与双时区分开讲。
+### 对照实表与机芯 {#lab}
 
-</details>
+选择 15202 和 16202，比较两代摆陀和夹板。换到 26240，找背透里的计时机构。
+
+<Mechanisms />
 
 [查看原厂资料](https://www.audemarspiguet.com/us/en/watch/royal-oak-jumbo)
 
-## 本章练习 {#drill}
+## 看机芯认表款 {#drill}
 
 <Practice />
 

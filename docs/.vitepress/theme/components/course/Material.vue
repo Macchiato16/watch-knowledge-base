@@ -20,7 +20,7 @@ const sets: Record<string, Shot[]> = {
     ['铂金 · Pt950', 'cubitus/patek-5822p-001-caseback.jpg', '5822 表背右下方找铂金成色。'],
   ],
   [rm]: [
-    ['Carbon TPT', 'materials/rm-35-02-carbon-tpt.jpg', '顺着螺丝旁的切面找深浅灰交错的层纹。'],
+    ['Carbon TPT', '35-auto/rm-35-02-ca-carbon-tpt.webp', '顺着螺丝旁的切面找深浅灰交错的层纹。'],
     ['Quartz TPT', 'materials/rm-35-03-quartz-tpt.png', '看白色圈口和深色中壳的分界。'],
     ['彩色层纹', 'materials/rm-67-02-italy-carbon-tpt.png', '看表耳转角处，观察条纹怎样随曲面展开。'],
     ['黑陶瓷', '61/rm-61-01-yohan-blake-tzp.jpg', '看黑色外圈的哑光面和亮边。'],
@@ -100,7 +100,7 @@ const sides: Record<string, Shot[]> = {
       '/images/general/craftsmanship/case/richard-mille-rm67-01-case-spline.jpg',
       '看表面纹理和螺丝凹槽。',
     ],
-    ['黑色碳纤维', '35-auto/rm-35-02-ca-carbon-tpt.webp', '沿表圈转角找层纹。'],
+    ['碳纤维微距', '/images/brands/richard-mille/materials/rm-35-02-carbon-tpt.jpg', '沿表圈转角找层纹。'],
   ],
   [rl]: [
     ['潜航者 · 表冠侧', 'study/126610ln-side.jpg', '从陶瓷圈看到钢壳。'],
@@ -127,8 +127,8 @@ const stamps: Shot[] = [
 ]
 const pools = [list(sets), list(cases), list(sides), stamps.map(([name, src, cue]) => ({ name, src, cue }))]
 
-const props = defineProps<{ startWithWear?: boolean }>()
-const mode = ref(props.startWithWear || useData().page.value.relativePath.includes('trade-condition') ? 1 : 0),
+const materialLesson = useData().page.value.relativePath.endsWith('/materials.md')
+const mode = ref(useData().page.value.relativePath.includes('trade-condition') ? 1 : 0),
   zoom = ref(1),
   x = ref(50),
   y = ref(50)
@@ -153,13 +153,13 @@ function detail(i: number, a: number, b: number) {
 }
 </script>
 <template>
-  <section class="pp-lab pp-stack academy" aria-label="材质与真实磨损">
+  <section class="pp-lab pp-stack academy" :aria-label="materialLesson ? '材质与局部特征对照' : '材质与真实磨损'">
     <div class="pp-nav">
       <button :aria-pressed="mode === 0" @click="reset(0)">
         {{ tag === rm ? 'TPT 与陶瓷' : '材质对照' }}</button><button :aria-pressed="mode === 2" @click="reset(2)">
         壳侧与微距</button
       ><button :aria-pressed="mode === 3" @click="reset(3)">成色印记</button
-      ><button :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
+      ><button v-if="!materialLesson" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
     </div>
     <div class="twins">
       <div v-for="(idx, k) in choices" :key="k" class="stack">

@@ -2,76 +2,44 @@
 import Series from '../../.vitepress/theme/components/course/Series.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
 import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 </script>
 
 # 劳力士历史与系列识别
 
-拿到一只劳力士，先看外圈数字，再看 12 点和 3 点两个位置，最后把指针和按钮对上。先从有测速圈的迪通拿和带日期窗的日志型练起。
+**劳力士（Rolex）** 的故事始于 1905 年。汉斯·威尔斯多夫在[伦敦创办钟表经销公司](https://www.rolex.com/zh-hans/about-rolex/history/1905-1919)时，怀表还很普遍。他想把走时准确的表戴到手腕上。1910 年，一只劳力士腕表获得了瑞士官方计时证书。
 
-## 看图辨系列 {#lab}
+## 一、表盘上的 Oyster 与 Perpetual
 
-点年份看当时推出的功能，再换到两只同样带日期放大镜的表，放大盘面比一比。
+1926 年问世的**蚝式表壳（Oyster）**通过旋紧表冠和底盖改善密封。1931 年推出的**恒动摆陀（Perpetual）**把手腕的动作转化为给发条上链的动力。今天在不同系列的表盘上，都能见到这两个词。
+
+盘面下方的 `Superlative Chronometer` 指超卓天文台认证。机芯通过瑞士官方天文台认证后，劳力士还会对装壳后的[整表进行测试](https://newsroom-content.rolex.com/-/media/project/rolex/rolex-newsroom-int/2023/brochures/features/en/02_rolex_superlative_english_2023.pdf#page=3)。
+
+## 二、六个常见系列
+
+日志型和星期日历型把星期或日期放在盘面上。其余四款各有一圈醒目的数字，读懂这圈刻度，就能大致分清它们的用途。
+
+<LessonPhotos />
+
+## 三、看日历窗，再认外圈
+
+**都带日期放大镜，差别在哪？** 图中的日志型和星期日历型都在 3 点显示日期。视线移到 12 点，日志型是皇冠，星期日历型多了一扇弧形窗，里面写着完整的星期名称。
+
+**都有一圈数字，读的是什么？**
+
+- **60 分钟**　潜航者的零点有夜光珠。游艇名仕的数字凸出圈面。
+- **24 小时**　格林尼治型 II 用箭头形指针配合外圈读另一地时间。
+- **测速刻度**　看到 `UNITS PER HOUR`，再看盘面三枚小盘和表冠两旁的计时键，就能认出迪通拿。
+
+### 对照与盲认 {#lab}
+
+左右选潜航者和游艇名仕，点「表壳」对照圈面。再遮住名称，用外圈和日期窗认系列。
 
 <Series />
 
-<!-- study-compare -->
-
-## 一、从蚝式表壳到专业功能
-
-1926 年的蚝式表壳通过旋紧表冠、底盖等部件改善密封。1931 年推出的自动上链摆陀又把日常手腕动作变成上链动力。后来出现的日志、潜航者和格林尼治型，把日期、经过时间和第二时区放到了容易读的位置。
-
-| 看表顺序 | 代表表款 | 照片里再找什么 |
-| --- | --- | --- |
-| 外圈有测速刻度 | [迪通拿](./daytona/126500ln) | 三眼盘和两枚计时按钮 |
-| 坑纹圈、3 点日历 | [日志型](./datejust/126334) | 12 点皇冠与中间链节 |
-| 12 点星期窗 | [星期日历型](./day-date/228238) | 弧形完整星期、元首带 |
-| 60 分钟圈、零点夜光珠 | [潜航者](./submariner/126610ln) | 前 15 分钟密刻度 |
-| 双色 24 小时圈 | [格林尼治 II](./gmt-master-ii/126710blro) | 箭头形 24 小时针 |
-| 60 分钟浮雕圈 | [游艇名仕](./yacht-master/126655) | 哑面底与抛光凸字 |
-
-## 二、黑盘黑圈，先问哪句话？
-
-让客户正对 12 点补一张清晰照片。外圈有 60 分钟刻度的，先比较潜航者和游艇。看到 Units per Hour，去查迪通拿。如果表冠在左侧、外圈绿黑相间，先看 [126720VTNR](./gmt-master-ii/126720vtnr)。
-
-## 三、超卓天文台怎么读？
-
-看盘面上的 Superlative Chronometer，再把整表精度测试、动力储存、防水和自动上链分开记录。出厂认证描述的是当时的检测，二手表交接时另外保存近期走时与气密检测结果。
-
-<details>
-<summary>进阶 · 1905 年的伦敦与今天的整表认证</summary>
-
-[1905 年，汉斯·威尔斯多夫在伦敦创立钟表经销企业](https://www.rolex.com/about-rolex/history/1905-1919)。1910 年，一只劳力士腕表获得瑞士官方计时证书。谈到今天的超卓天文台认证，先分机芯和装壳后的整表。
-
-机芯通过瑞士官方天文台认证后，品牌再对装壳后的腕表进行检测。按[品牌的整表认证资料](https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2023/brochures/features/en/02_rolex_superlative_english_2023.pdf#page=3)，整表日差指标为 −2 至 +2 秒。实测要看测试条件，单一方位的即时读数与多日佩戴记录分开报告。
-
-### 六个系列接着看
-
-- **计时**　[两代钢迪](./daytona/116500ln)与[铂金迪](./daytona/126506)对照密底、背透和外圈金属细边。
-- **日历**　[36 mm 星期日历](./day-date/128238)与[40 mm 星期日历](./day-date/228238)先量尺寸，再比较时标和盘色。
-- **外圈**　[黑水鬼](./submariner/126610ln)、[绿水鬼](./submariner/126610lv)和[左手雪碧](./gmt-master-ii/126720vtnr)，从刻度与表冠位置区分。
-
-</details>
-
 [查看原厂资料](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)
 
-<details>
-<summary>展开实物图册 · 6 张</summary>
-
-![劳力士宇宙计型迪通拿 126500LN 熊猫盘腕表](/images/general/materials/ceramic/rolex-daytona-126500ln-ceramic.jpg)
-
-![劳力士星期日历型 18K 黄金元首表](/images/general/materials/rolex-day-date-yellow-gold.jpg)
-
-![劳力士日志型三角坑纹表圈与凸透镜日历](/images/general/functions/date/rolex-datejust-cyclops.jpg)
-
-![劳力士潜航者型 126610LN 有历黑水鬼](/images/general/materials/steel/rolex-submariner-126610ln-steel.jpg)
-
-![劳力士格林尼治型 II 126710BLRO 百事圈](/images/general/functions/dual-time/rolex-gmt-master-ii-blro.jpg)
-
-![劳力士游艇名仕型 126655 永恒玫瑰金胶带款](/images/brands/rolex/overview/rolex-yacht-master-126655.jpg)
-
-</details>
-
-## 本章练习 {#drill}
+## 看图认系列 {#drill}
 
 <Practice />
 
