@@ -3,6 +3,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data, type Variant } from './variants.data'
 import { shuffled } from '../animations/patek/shuffle'
+import { settingFocus, structureLabel } from '../animations/patek/structure'
 import './course.css'
 
 const brand = useData().page.value.relativePath.split('/')[1]
@@ -66,16 +67,7 @@ function explanation(v: Variant, i: number) {
         ? [v.base + ' · ' + v.series, v.metal, coating[s[2]] || '此款无字母后缀', v.name + ' · ' + v.strap]
         : [
             v.series,
-            (
-              {
-                '/1300': '长方钻圈',
-                '/200': '圆钻圈',
-                '/461': '宝石镶嵌',
-                '/1200': '镶钻圈与链带',
-                '/1300R': '长方形切割锰铝榴石圈',
-                '/60': '丹宁纹小牛皮带与织物纹复合带',
-              } as Record<string, string>
-            )[s[1] + (v.base === '7118' && s[1] === '/1300' ? 'R' : '')] || v.strap,
+            structureLabel(v.base, s[1], v.strap),
             v.metal,
             v.name,
           ]
@@ -151,6 +143,13 @@ watch([primary, secondary], () => {
 })
 function position(v: Variant) {
   const i = part.value
+  if (brand === 'patek-philippe' && i === 1) {
+    const focus = settingFocus(v.code)
+    if (focus) {
+      const [x, y, scale] = focus
+      return { transform: `scale(${scale}) translate(${50 - x}%, ${50 - y}%)` }
+    }
+  }
   const band = ap
     ? i === 3
     : rx
@@ -246,7 +245,7 @@ function nextRound() {
         {{ results.length ? '点编号分段看实物' : '没有匹配项，请调整条件' }}</small
       >
       <template v-if="results.length">
-        <div :class="modesIndex === 2 ? 'twins' : 'pp-stack'">
+        <div :class="[modesIndex === 2 ? 'twins' : 'pp-stack', { 'pp-references': brand === 'patek-philippe' }]">
           <select v-model="primary" aria-label="选择型号">
             <option v-for="(row, i) in results" :key="i" :value="row">{{ name(row) }}</option>
           </select>
@@ -339,6 +338,11 @@ function nextRound() {
 }
 .academy .pp-fields button {
   padding-inline: 5px;
+}
+@container (max-width: 21em) {
+  .academy .twins.pp-references {
+    grid-template-columns: 1fr;
+  }
 }
 .changed {
   color: #934a11;

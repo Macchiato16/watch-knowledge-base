@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 
 import { data as variants } from '../course/variants.data'
 import { dials } from './patek/dials'
+import { settingFocus, structureLabel } from './patek/structure'
 import { modelExamples } from './patek/referenceModels'
 import BuildReference from './patek/BuildReference.vue'
 import Photo from './patek/Photo.vue'
@@ -371,7 +372,7 @@ for (const v of variants.filter((v) => v.brand === 'patek-philippe')) {
         label: '结构码',
         code: slash || '(无斜杠)',
         isEmptySlash: !slash,
-        meaning: v.strap + (slash && slash !== '/1' ? ' · ' + v.name : ''),
+        meaning: structureLabel(base, slash, v.strap),
       },
       { kind: 'material', label: '表壳材质', code: metal, meaning: v.metal },
       { kind: 'suffix', label: '配置尾码', code: suffix, meaning: v.name },
@@ -419,13 +420,16 @@ const focus = computed(() => {
   const item = currentCase.value
   const model = dials[item.segments[0].code]
   if (!segment.value) return model?.code === item.ref ? model.crop : undefined
+  if (segment.value === 1) {
+    const setting = settingFocus(item.ref)
+    if (setting) return setting
+  }
   if (model?.code === item.ref) {
     if (segment.value === 1) return item.ref.includes('/200') ? [50, 34, 3] : [50, 73, 2.7]
     return segment.value === 2 ? [65, 50, 3] : [50, 50, 2.7]
   }
   if (segment.value === 3) return [50, 47, 2]
   if (segment.value === 2) return [64, 48, 2.2]
-  if (item.ref.includes('/1300')) return [50, 32, 3.2]
   if (item.ref.includes('/200')) return [36, 44, 3]
   if (item.ref.startsWith('5270')) return [31, 43, 2.7]
   return [50, 72, 2.5]

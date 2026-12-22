@@ -1,4 +1,5 @@
 import { dials } from './dials'
+import { structureLabel } from './structure'
 
 const descriptions: Record<string, string> = {
   '5067': '35.6 mm 精钢圆钻石英手雷',
@@ -26,7 +27,7 @@ const descriptions: Record<string, string> = {
 const metals: Record<string, string> = { A: '精钢', G: '18K 白金', R: '18K 玫瑰金', P: '950 铂金' }
 const construction: Record<string, string> = {
   '/1': '金属链带',
-  '/200': '这款配圆钻表圈和复合材料表带',
+  '/200': '复合胶带',
   '/60': '这款随表配两条蓝灰色表带，分别是丹宁纹小牛皮带和织物纹复合带',
   '': '这款配复合材料表带',
 }
@@ -34,6 +35,7 @@ const construction: Record<string, string> = {
 export const modelExamples = Object.entries(descriptions).map(([id, subtitle]) => {
   const { code, src, points } = dials[id]
   const [, base, slash = '', metal, suffix] = /^(\d+)(\/\d+)?([A-Z]+)(-\d+)$/.exec(code)!
+  const structure = structureLabel(base, slash, construction[slash])
   const series = ['5821', '5822', '7128'].includes(id)
     ? 'Cubitus 方形运动系列'
     : id.startsWith('50') || id.startsWith('51') || id.startsWith('52') || id === '5968'
@@ -52,7 +54,7 @@ export const modelExamples = Object.entries(descriptions).map(([id, subtitle]) =
         kind: 'slash',
         code: slash || '(无斜杠)',
         label: '② 结构码',
-        meaning: construction[slash],
+        meaning: structure,
         isEmptySlash: !slash,
       },
       {
@@ -68,7 +70,7 @@ export const modelExamples = Object.entries(descriptions).map(([id, subtitle]) =
         meaning: code + ' 对应图中这款' + subtitle + '。',
       },
     ] as const,
-    decodable: [base + ' 属于 ' + series, construction[slash], metal + ' 对应' + metals[metal]],
+    decodable: [base + ' 属于 ' + series, structure, metal + ' 对应' + metals[metal]],
     requiresLookup: points.slice(0, 2).map(([, , label, tip]) => label + ' · ' + tip),
   }
 })

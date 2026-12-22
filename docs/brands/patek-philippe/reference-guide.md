@@ -19,12 +19,28 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 <ReferenceDiagram />
 
-没有斜杠时，基础型号后面直接接材质字母。
+### 结构码怎么看表带和镶嵌？ {#pp-construction}
+
+从斜杠 `/` 开始，到第一个字母前为止，这一整段叫结构码。没有斜杠时，基础型号后面直接接材质字母。
+
+先看表带。图里的 `/1` 对应金属链带。再看表圈，如果表圈还镶了宝石，**链带和镶嵌可以写在同一段里**。下面两组常见的写法，横着看表带，竖着看宝石的形状。
+
+<table class="setting-codes" aria-label="常见镶嵌款的结构码对照">
+  <thead><tr><th scope="col">表圈</th><th scope="col">皮带或胶带</th><th scope="col">金属链带</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">圆钻</th><td>/200</td><td>/<b>1</b>200</td></tr>
+    <tr><th scope="row">长方形宝石</th><td>/300</td><td>/<b>1</b>300</td></tr>
+  </tbody>
+</table>
+
+拿第一行来说，`/200` 提示看圆钻圈。右边多了一个 `1`，读作 `/1200`，金属链带和圆钻圈就都交代了。第二行也可以这样记，`/1300` 里的 `1` 对应链带，`300` 提示看长方形切割的宝石。
+
+数字说的是配置。想知道镶了多少颗、镶在哪些部位，还要查完整型号的镶嵌明细。
 
 <details>
-<summary>常见结构码与材质字母</summary>
+<summary>材质字母速查 · 法文原名与代表款</summary>
 
-`/1` 常见于金属链带款，`/200` 常见于圆钻圈款。材质字母有时会成对出现，例如 `AR` 要连起来读，表示精钢与玫瑰金间金。
+结构码后面的材质字母有时会成对出现，例如 `AR` 要连起来读，表示精钢与玫瑰金间金。
 
 | 字母 | 法文 | 拿哪一款记 |
 | --- | --- | --- |
@@ -85,22 +101,36 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 [5821/1A-001](https://www.patek.com/en/collection/cubitus/5821-1a-001) 的 `A` 表示精钢，查到的是橄榄绿盘。[5821/1AR-001](https://www.patek.com/en/collection/cubitus/5821-1ar-001) 的 `AR` 表示精钢与玫瑰金间金，右图的表圈和链带中节都能看到玫瑰金。这款配的是蓝盘。
 
-### 例四　绿盘 5711 的两种表圈 {#pp-gem}
+### 例四　从素圈到钻圈，编号哪里变了？ {#pp-gem}
 
-斜杠后面有好几位数字时，仍然读到材质字母前面为止。左边的 `5711/1A-014` 配素圈。右边的 `5711/1300A-001` 也配精钢链带，表圈多了 [32 颗长方钻](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3)，结构码整段读作 `/1300`。
+**先看圆钻。** 两只蓝盘 7118 都是精钢壳、精钢链带，连尾码 `-001` 都一样。把两行编号对齐，差别就在斜杠和 `A` 之间。
+
+<ReferencePair part="steel" />
+
+左边的 [7118/1A-001](https://www.patek.com/en/collection/nautilus/7118-1a-001) 是素圈。右边的 [7118/1200A-001](https://www.patek.com/en/collection/nautilus/7118-1200a-001) 沿表圈镶了一圈圆钻。原来的 `1` 还在，后面多了 `200`。数目要另查，原厂列的是 **56 颗**。
+
+换成手雷 [5268/200R-010](https://www.patek.com/en/collection/aquanaut/5268-200r-010)，同样是圆钻圈，这次配的是灰褐色复合胶带。读到 `/200` 就停，后面的 `R` 是玫瑰金。这款镶了 48 颗圆钻。[白盘白带款](./aquanaut/5268) 的结构码相同，尾码换成 `-001`。
+
+**再看长方钻。** 把目光移到下面两只绿盘 5711 的 12 点上方。左边的 `5711/1A-014` 是素圈，右边的 `5711/1300A-001` 沿表圈镶了 [32 颗长方钻](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3)。两只都是钢链，结构码从 `/1` 变成了 `/1300`，尾码也跟着换了。
 
 <ReferencePair part="bezel" />
 
-还有几种常见的镶嵌写法。下面前两行是圆钻圈，后两行是长方钻圈。每组里，一只配非金属表带，另一只配钢链。
+配皮带的 [5374/300P-001](https://www.patek.com/en/collection/grand-complications/5374-300p-001) 则写作 `/300`。这只表除了表圈，表耳、表壳侧面和表扣也镶了长方钻。
 
-| 完整型号 | 斜杠后面 | 表圈和表带 |
-| --- | --- | --- |
-| `5268/200R-010` | /200 | 圆钻圈，灰褐色复合胶带 |
-| `7118/1200A-001` | /1200 | 圆钻圈，精钢链带 |
-| `5374/300P-001` | /300 | 长方钻圈，鳄鱼皮带 |
-| `5711/1300A-001` | /1300 | 长方钻圈，精钢链带 |
+**如果表盘和链带也铺满了钻呢？** 下面两只玫瑰金 7118 都有钻圈。顺着表圈往里看盘面，再往下看链节，就能看出镶嵌范围的差别。
 
-以手雷 `5268/200R` 为例，`/200` 对应圆钻圈，`R` 表示玫瑰金。再查尾码，[`-001` 配白盘白带](./aquanaut/5268)，[`-010` 配灰褐盘和同色带](https://www.patek.com/en/collection/aquanaut/5268-200r-010)。
+<ReferencePair part="pave" />
+
+[7118/1200R-010](https://www.patek.com/en/collection/nautilus/7118-1200r-010) 的圆钻围着表圈排成一圈。[7118/1450R-001](https://www.patek.com/en/collection/nautilus/7118-1450r-001) 的钻石铺到了表壳、盘面和链带，盘面上的钻石还排出了波浪纹。这款的结构码要整段记作 `/1450`。
+
+<details>
+<summary>再看几种彩宝镶嵌，先找宝石镶在哪里</summary>
+
+同是白金链带的 7118，先看表圈，再看链带中节和时标。这三处的彩色宝石能帮我们区分 [`/1451` 蓝宝石](https://www.patek.com/en/collection/nautilus/7118-1451g-001)、[`/1452` 红宝石](https://www.patek.com/en/collection/nautilus/7118-1452g-001) 和 [`/1453` 祖母绿](https://www.patek.com/en/collection/nautilus/7118-1453g-001)。
+
+手雷 [5268/461G-001](https://www.patek.com/en/collection/aquanaut/5268-461g-001) 也用到了蓝宝石。它的表圈是一圈渐变蓝宝石，盘面同时镶了蓝宝石和钻石，表壳接的是深蓝色复合胶带。
+
+</details>
 
 ### 例五　随表配两条表带的 5980 {#pp-straps-5980}
 
@@ -188,9 +218,11 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 ## 四、练习　从实物找到完整型号 {#pp-lesson-quiz}
 
-### 1. 先判断两条记录
+### 1. 看表带和表圈，选出对应的编号
 
 <TryIt question="两只灰盘 5726，一只配皮带，一只配钢链。只抄 A-001，能分清哪只是钢链款吗？" :choices="['能，A 就是钢链', '还要看 A 前面的 /1']" :correct="1" why="两只表的表壳都是精钢。把 /1 读出来，才分得清这两套配置。" hint="皮带款的编号里也有 A。留意两行编号中间多出来的字符。" />
+
+<TryIt question="蓝盘 7118，精钢链带，原厂表圈镶了 56 颗圆钻。7118 和 A-001 中间填哪一段？" :choices="['/1', '/200', '/1200', '/1300']" :correct="2" why="金属链带和圆钻圈合在一起，完整型号是 7118/1200A-001。" hint="先找金属链带对应的 1，再看圆钻圈对应的 200。" />
 
 <TryIt question="清单上写着 7010/1R-013，照片里的表圈镶了圆钻。需要在 /1 后补上 200 吗？" :choices="['保留原编号', '改成 /1200']" :correct="0" why="这款的原厂配置就有圆钻圈，完整型号写作 7010/1R-013。" hint="回看 7010 和 5067 的表圈，找一找原厂型号里的斜杠。" />
 
@@ -285,6 +317,27 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 [下一篇 · 品牌材质](./materials)　拿着 `A`、`G`、`P` 三个字母，翻到表背找印记。
 
 <style scoped>
+table.setting-codes {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  text-align: center;
+}
+table.setting-codes tr > :is(th, td) {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  padding: .5em .35em;
+  width: 33.33%;
+}
+.setting-codes td {
+  font: 600 1.12em var(--vp-font-family-mono);
+}
+.setting-codes b {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-radius: 3px;
+}
 .reference-example {
   display: flex;
   align-items: center;

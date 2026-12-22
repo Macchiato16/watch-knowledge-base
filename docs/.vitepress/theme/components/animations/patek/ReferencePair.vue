@@ -4,13 +4,14 @@ import { dials } from './dials'
 import Photo from './Photo.vue'
 import './reader.css'
 
-const props = defineProps<{ part: 'strap' | 'metal' | 'dial' | 'bezel' | 'bands' | 'round' | 'stones' }>()
+const props = defineProps<{ part: Exclude<keyof typeof examples, 'suffix'> }>()
 const detail = ref(true)
 const sameSuffix = ref(true)
 const grey = '/images/brands/patek-philippe/reference-guide/5726-1a-001-front.png'
 const green = '/images/brands/patek-philippe/reference-guide/patek-5711-1a-014-front.jpg'
 const diamond = '/images/brands/patek-philippe/reference-guide/patek-5711-1300a-001-baguette.jpg'
 const leather = '/images/brands/patek-philippe/reference-guide/patek-5726a-001-leather.png'
+const training = '/images/brands/patek-philippe/training/'
 const blue = {
   src: dials['5726'].src,
   code: ['5726/1A', '-014', ''],
@@ -53,6 +54,22 @@ const examples = {
     title: '同为 -014 的两款盘面',
     zoom: '放大看盘色',
     rows: [{ src: green, code: ['5711/1A', '-014', ''], focus: [50, 45, 3.18], caption: '橄榄绿盘' }, blue],
+  },
+  steel: {
+    title: '蓝盘 7118 素圈和圆钻圈',
+    zoom: '放大看表圈',
+    rows: [
+      { src: dials['7118'].src, code: ['7118', '/1', 'A-001'], focus: [50, 39, 3.6], caption: '钢链 · 素圈' },
+      { src: training + '7118-1200a-001.png', code: ['7118', '/1200', 'A-001'], focus: [50, 39, 3.6], caption: '钢链 · 圆钻圈' },
+    ],
+  },
+  pave: {
+    title: '玫瑰金 7118 对照镶钻范围',
+    zoom: '放大看盘面与链节',
+    rows: [
+      { src: training + '7118-1200r-010.png', code: ['7118', '/1200', 'R-010'], focus: [50, 62, 2.25], caption: '表圈镶钻' },
+      { src: training + '7118-1450r-001.png', code: ['7118', '/1450', 'R-001'], focus: [50, 62, 2.25], caption: '盘面与链带也镶钻' },
+    ],
   },
   bezel: {
     title: '绿盘 5711 对照表圈',
