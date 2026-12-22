@@ -63,15 +63,6 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 </figure>
 </div>
 
-<details>
-<summary>看整表原图 · 白金 5811/1G 与玫瑰金 5711/1R</summary>
-
-![百达翡丽 Nautilus 5811/1G 18K 白金腕表](/images/general/materials/white-gold/patek-nautilus-5811-1g.jpg)
-
-![百达翡丽 Nautilus 5711/1R 18K 玫瑰金腕表](/images/general/materials/rose-gold/patek-nautilus-5711-1r-rose-gold.jpg)
-
-</details>
-
 ### 间金款的玫瑰金用在哪里？
 
 下面两款的表圈和中间一排链节是玫瑰金，壳身和外侧链节是精钢。
