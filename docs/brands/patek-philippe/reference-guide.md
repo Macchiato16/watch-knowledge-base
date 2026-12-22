@@ -200,6 +200,39 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 两只表上的宝石形状相近，种类却不同。核对时，先找到完整型号对应的配置图，再对照出生纸上的宝石记录和实物镶口。
 
+### 读完型号，还要核对什么？ {#pp-checks}
+
+<div class="reference-checks">
+<section>
+<strong><span>01</span> 首位能看出复杂程度吗？</strong>
+
+同样以 `5` 开头，`5711` 是大三针日历款，[5303R](https://www.patek.com/en/collection/grand-complications/5303r-001) 却有三问和陀飞轮。以 `6` 开头的 [6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 是手动小三针。判断功能，要查对应表款的技术规格。
+
+</section>
+<section>
+<strong><span>02</span> 尾码是固定的色号吗？</strong>
+
+回到例三的 Cubitus。同样以 `-001` 结尾，精钢款 `5821/1A-001` 配橄榄绿盘，间金款 `5821/1AR-001` 配蓝盘。核对盘色时，按完整型号查图册。
+
+</section>
+<section>
+<strong><span>03</span> 双签有专属尾码吗？</strong>
+
+单看尾码认不出蒂芙尼双签。这只蓝黑盘 [5711/1A-010](https://www.phillips.com/detail/patek-philippe/NY080226/111) 在 6 点位上方就有 `TIFFANY & CO.` 署名。除了看盘面，还要查原始销售票据和换盘记录。
+
+[5711/1A-018](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_TiffanyCo_1851-2021_170years.pdf) 特指两家合作 170 周年推出的蒂芙尼蓝盘纪念款。
+
+</section>
+<section>
+<strong><span>04</span> 年份和机芯要从哪里查？</strong>
+
+两只表的型号都写着 `5711/1A-010`，一只装的是 [324 S C](https://www.phillips.com/detail/patek-philippe/176415)，另一只装的是 [26-330 S C](https://www.phillips.com/detail/patek-philippe/NY080226/111)。翻到表背，看夹板刻字确认机芯型号。
+
+型号里的字母用来认材质。要查生产年份，看[档案摘录](./warranty-evolution#pp-papers)里的生产日期。出生纸上记的是售出日期。
+
+</section>
+</div>
+
 ## 四、练习　从实物找到完整型号 {#pp-lesson-quiz}
 
 ### 1. 看表带和表圈，选出对应的编号
@@ -283,6 +316,8 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 </details>
 
+<TryIt question="一只蓝黑盘 5711/1A-010，客户说是蒂芙尼双签。出生纸上的售出年份是 2019 年。要核对双签和生产年份，接着查什么？" :choices="['看盘面署名，把 2019 年记作生产年份', '对照盘面署名和原始销售票据，再查档案中的生产日期']" :correct="1" why="先核对蒂芙尼署名和原购凭证，再从档案摘录中查生产日期。只有售出记录时，生产年份可以先留待核实。" hint="出生纸上的日期记录了哪件事？一只表可能在生产后的第二年才售出。" />
+
 ### 6. 独立练习 {#drill}
 
 最后试着独立核对两份清单。第一只手雷配玫瑰金圆钻圈、白盘和白色胶带，清单上写着 `5268/200R-010`。第二份清单写着“精钢链带年历鹦鹉螺，尾码 `-014`，蓝黑渐变盘”。第一份哪里需要核对？第二只的完整型号怎么写？
@@ -301,6 +336,43 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 [下一篇 · 品牌材质](./materials)　翻到表背，看看 `A`、`G`、`P` 对应的材质怎样从印记上辨认。
 
 <style scoped>
+.reference-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr));
+  gap: 1em;
+  margin: 1em 0 1.5em;
+  font-size: var(--reading-font-size);
+}
+.reference-checks section {
+  min-width: 0;
+  padding: 1em 1.1em;
+  background: var(--vp-c-bg-elv);
+  border-left: 3px solid #97454b;
+  border-radius: 0 8px 8px 0;
+}
+.reference-checks strong {
+  display: flex;
+  gap: .65em;
+  align-items: baseline;
+  line-height: 1.5;
+  font-size: 1.07em;
+}
+.reference-checks strong span {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.14em;
+  color: #946826;
+}
+.dark .reference-checks strong span {
+  color: #deba7e;
+}
+.reference-checks p {
+  margin: .55em 0 0;
+  overflow-wrap: anywhere;
+}
+.reference-checks section p :is(a, code) {
+  white-space: nowrap;
+}
 table.setting-codes {
   display: table;
   table-layout: fixed;
