@@ -8,11 +8,11 @@ type Sheet = [title: string, file: string, fields: Point[]]
 const sheets: Record<string, Sheet[]> = {
   'patek-philippe': [
     [
-      '1970 年代',
+      '1973 · 3580A',
       'pp-vintage-1970s-parchment-certificate.jpg',
       [
         ['出生纸', 48, 38, '图中偏黄的折页，找文件标题。'],
-        ['随附票据', 33, 65, '另列为票据，核对相关日期。'],
+        ['地区登记卡', 32, 79, '左下角的登记卡与上方的出生纸分开登记。'],
         ['信封与折页', 75, 58, '打开确认内页，避免漏掉原始文件。'],
       ],
     ],
@@ -22,16 +22,25 @@ const sheets: Record<string, Sheet[]> = {
       [
         ['抬头', 50, 23, '先看 Certificate of Origin。'],
         ['型号与机芯', 47, 42, '找 5015 和下方的机芯号，再读机芯型号。'],
-        ['销售记录', 60, 84, '放大看日期、签名和店章。'],
+        ['售出日期', 47, 86, '日期章写着 25 MAR 1997，即 1997 年 3 月 25 日。'],
       ],
     ],
     [
-      '新版式 · 5524R',
+      '2008 · 5712G',
+      'pp-2008-certificate-5712g.jpg',
+      [
+        ['完整型号', 51, 23, '型号为 5712G-001。下方依次是机芯号和机芯型号。'],
+        ['售出日期', 28, 83, 'July 26, 2008 是 2008 年 7 月 26 日，交接时抄这一行。'],
+        ['四字母代码', 15, 88, 'PEPN 对照 PATEKHRONS 读作 0308，给出 2008 年 3 月的线索。'],
+      ],
+    ],
+    [
+      '2019 · 5524R',
       'pp-modern-pp-seal-certificate-5524r.jpg',
       [
         ['完整型号', 52, 39, '从左到右读 5524R-001。'],
         ['盘面和表带', 49, 53, 'BRUN 是棕色，VEAU 是小牛皮。'],
-        ['销售日期', 42, 81, '从原购日期起算，另查售后服务单。'],
+        ['售出日期', 42, 81, '手写日期为 2019 年 8 月 11 日。'],
       ],
     ],
     [
@@ -151,15 +160,15 @@ const tasks: Record<string, Case[]> = {
     ],
     [
       '5524R',
-      2,
+      3,
       '只核对完整型号，登记单和出生纸相符吗？',
       0,
       '看 Référence 一栏，两边均为 5524R-001。下一步再核两组编号。',
     ],
-    ['5167', 3, '客户按原始出生纸交接这张文件，文件类型对吗？', 1, '抬头是档案摘录，单列档案，继续找出生纸。'],
+    ['5167', 4, '客户按原始出生纸交接这张文件，文件类型对吗？', 1, '抬头是档案摘录，单列档案，继续找出生纸。'],
     [
       '5524R',
-      2,
+      3,
       '能确认纸上的表壳号和客户手里的实表一致吗？',
       2,
       '纸上能读到 Boîte，登记单却没写壳号。补拍实表对应的编号再对。',
@@ -199,7 +208,7 @@ const tasks: Record<string, Case[]> = {
 const brand = useData().page.value.relativePath.split('/')[1],
   docs = sheets[brand],
   list = tasks[brand]
-const page = ref(brand === 'patek-philippe' ? 2 : 0),
+const page = ref(brand === 'patek-philippe' ? 3 : 0),
   pin = ref(-1),
   mode = ref(0),
   attempt = ref(0),
@@ -217,6 +226,15 @@ function offset(i: number) {
 const item = computed(() => docs[page.value]),
   target = computed(() => item.value[2][pin.value]),
   task = computed(() => list[attempt.value])
+const paper = brand === 'patek-philippe'
+const zoomTransform = computed(() => {
+  if (!target.value) return
+  const [, x, y] = target.value
+  const scale = item.value[1] === 'pp-2008-certificate-5712g.jpg' ? 3.4 : 2.6
+  // The paper detail is centered in a short viewport, other images use their own full height.
+  const origin = paper ? 0 : 50
+  return `translate(${origin - x * scale}%, ${origin - y * scale}%) scale(${scale})`
+})
 const choose = (i: number) => {
   page.value = i
   pin.value = -1
@@ -298,12 +316,12 @@ function nextCase() {
           <button v-for="([s], i) in item[2]" :key="s" :aria-pressed="pin === i" @click="pin = i">{{ s }}</button>
         </div>
         <template v-if="target">
-          <div class="zoom">
+          <div class="zoom" :class="{ paper }">
             <img
               :src="url"
               alt="字段放大"
               :style="{
-                transform: 'translate(' + (50 - target[1] * 2.6) + '%,' + (50 - target[2] * 2.6) + '%) scale(2.6)',
+                transform: zoomTransform,
                 transformOrigin: 'top left',
               }"
             />
@@ -339,5 +357,13 @@ function nextCase() {
   height: 24px;
   font-size: 13px;
   line-height: 20px;
+}
+.zoom.paper {
+  aspect-ratio: 2 / 1;
+}
+.zoom.paper img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
 }
 </style>

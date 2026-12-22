@@ -133,7 +133,7 @@ const brands: Record<string, Record<string, string>> = {
     craftsmanship: '表壳修饰|巴黎钉纹|大明火珐琅|掐丝珐琅|机芯修饰',
     clasps: '翻盖安全扣|5740 双按扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
     'reference-guide': '5726A|5726/1A|5270/1R|5268/200R|5711/1300A',
-    'warranty-evolution': '早期证书|5015 证书|5524R 证书|档案摘录'
+    'warranty-evolution': '早期证书|5015 证书|5712G 证书|5524R 证书|档案摘录'
   },
   'richard-mille': {
     index: 'RM 030|07 系列|11 系列|35 系列|55 系列|61 系列|65 系列|67 系列|72 系列',
