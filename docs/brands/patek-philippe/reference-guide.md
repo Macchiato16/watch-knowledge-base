@@ -1,4 +1,5 @@
 <script setup>
+import ReferenceDiagram from '../../.vitepress/theme/components/animations/patek/ReferenceDiagram.vue'
 import ReferencePair from '../../.vitepress/theme/components/animations/patek/ReferencePair.vue'
 import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import { withBase } from 'vitepress'
@@ -14,22 +15,16 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 ## 一、百达翡丽型号的基本读法 {#pp-code}
 
-目录里的 `Ref.` 是 Reference（型号）的缩写。常见的完整型号从左往右分成四段。
+目录里的 `Ref.` 是 Reference（型号）的缩写。读完整型号时，先找到斜杠 `/` 和短横线 `-`，再从左往右看。
 
-<p class="reference-parts">
-  <strong>基础型号</strong>
-  <strong>/结构码</strong>
-  <strong>材质字母</strong>
-  <strong>-配置尾码</strong>
-</p>
+<ReferenceDiagram />
 
-1. 开头通常用四位数字表示**基础型号**，连起来读，用来查具体款式和盘面布局。
-2. 从斜杠 `/` 到第一个字母之前是**结构码**，常用来区分表带和镶嵌方式。`/1` 常见于金属链带款，`/200` 常见于圆钻圈款。没有斜杠，就从基础型号直接读到材质字母。
-3. 短横线前的**材质字母**表示表壳材质。`A` 是精钢，`R` 是玫瑰金，`G` 是白金，`P` 是铂金。两个字母也可以合起来读，如 `AR` 表示精钢与玫瑰金间金。
-4. 短横线 `-` 后的三位数字是**配置尾码**。前面几段相同时，尾码用来区分具体版本，常见的差别有盘色、时标和表带配色。
+没有斜杠时，基础型号后面直接接材质字母。
 
 <details>
-<summary>材质字母速查 · 法文原名与代表款</summary>
+<summary>常见结构码与材质字母</summary>
+
+`/1` 常见于金属链带款，`/200` 常见于圆钻圈款。材质字母有时会成对出现，例如 `AR` 要连起来读，表示精钢与玫瑰金间金。
 
 | 字母 | 法文 | 拿哪一款记 |
 | --- | --- | --- |
@@ -49,7 +44,7 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 
 ### 例一　把 5711/1A-010 从头读一遍
 
-先找斜杠 `/` 和短横线 `-`。斜杠前的四位连起来读，`5711` 对应鹦鹉螺大三针日历款。接着读 `/1`，读到数字 `1` 先停一下，看看表壳 6 点下方接出来的金属链带。再往后读，`A` 表示精钢表壳。最后查这一款的 `-010`，对应蓝黑渐变盘。
+斜杠前的四位连起来读，`5711` 对应鹦鹉螺大三针日历款。接着读 `/1`，读到数字 `1` 先停一下，看看表壳 6 点下方接出来的金属链带。再往后读，`A` 表示精钢表壳。最后查这一款的 `-010`，对应蓝黑渐变盘。
 
 <figure class="reference-example">
   <img :src="withBase(dials['5711'].src)" alt="5711/1A-010 正面，蓝黑色横纹盘与精钢链带" />
@@ -290,11 +285,6 @@ import PatekReferenceExplorer from '../../.vitepress/theme/components/animations
 [下一篇 · 品牌材质](./materials)　拿着 `A`、`G`、`P` 三个字母，翻到表背找印记。
 
 <style scoped>
-.reference-parts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(5px, 4vw - 8px, 1em);
-}
 .reference-example {
   display: flex;
   align-items: center;
