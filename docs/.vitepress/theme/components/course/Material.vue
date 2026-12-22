@@ -127,11 +127,12 @@ const stamps: Shot[] = [
 ]
 const pools = [list(sets), list(cases), list(sides), stamps.map(([name, src, cue]) => ({ name, src, cue }))]
 
-const mode = ref(useData().page.value.relativePath.includes('trade-condition') ? 1 : 0),
+const props = defineProps<{ startWithWear?: boolean }>()
+const mode = ref(props.startWithWear || useData().page.value.relativePath.includes('trade-condition') ? 1 : 0),
   zoom = ref(1),
   x = ref(50),
   y = ref(50)
-const choices = ref([0, tag ? 1 : sets[pp].length])
+const choices = ref([0, tag || mode.value === 1 ? 1 : sets[pp].length])
 const pool = computed(() => pools[mode.value])
 function reset(i: number) {
   mode.value = i

@@ -30,14 +30,14 @@ const models = [
     code: '5711G-001',
     metal: '白金',
     src: '/images/brands/patek-philippe/nautilus-core/patek-5711g-001-strap.jpg',
-    crop: [50, 50, 1.2],
+    crop: [50, 50, 1.05],
     cue: 'G 对应白金。这款采用黑色皮带，留意中间连接的端粒。',
   },
   {
     code: '5711J-001',
     metal: '黄金',
     src: '/images/brands/patek-philippe/nautilus-core/patek-5711j-001-strap.jpg',
-    crop: [50, 50, 1.2],
+    crop: [50, 50, 1.45],
     cue: 'J 对应黄金。看表圈和时标，再与玫瑰金款比较。',
   },
 ]
@@ -72,7 +72,7 @@ function select(i: number, event: Event) {
         <select v-if="!hidden" :aria-label="i ? '右侧材质' : '左侧材质'" :value="n" @change="select(i, $event)">
           <option v-for="(m, k) in models" :key="m.code" :value="k" :selected="k === n">{{ m.metal }}</option>
         </select>
-        <strong v-if="!hidden">{{ models[n].code }}</strong>
+        <strong v-if="!hidden" class="metal-code">{{ models[n].code }}</strong>
         <button class="pp-photo" aria-label="切换放大部位" @click="selected = (selected + 1) % views.length">
           <FocusPhoto
             :frame="models[n]"
@@ -89,3 +89,9 @@ function select(i: number, event: Event) {
     <div v-if="hidden" class="pp-note">先说可能是哪几种材质，再说还想看哪一处印记。点「核对编号与材质」验证。</div>
   </section>
 </template>
+<style scoped>
+.metal-code {
+  font: 600 min(1em, 5.8cqw) var(--vp-font-family-mono);
+  white-space: nowrap;
+}
+</style>

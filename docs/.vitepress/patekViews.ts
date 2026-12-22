@@ -124,7 +124,7 @@ export function patekViews(key: string, originals: Sample[]) {
           33,
           2.3
         ),
-        image('5811/1G · 白金', 3, '颜色受环境光影响。', 50, 40, 1.6),
+        image('5811/1G · 白金', '5811_6.png', '白金和精钢在照片上都可能显银白色。', 50, 35, 2.2),
         image(
           '5711/1P · 铂金',
           'nautilus-core/patek-5711-1p-001-40th-platinum.jpg',
@@ -136,8 +136,8 @@ export function patekViews(key: string, originals: Sample[]) {
       ],
       [
         '摆陀',
-        image('5712/1R', '5712_0.jpg', '偏心珍珠陀。', 50, 50, 1),
-        image('5811', 'nautilus-core/patek-5811-1g-001-caseback.jpg', '中央自动陀。', 50, 50, 1.25)
+        image('5712/1R', '5712_0.jpg', '玫瑰金表壳，22K 金偏心珍珠陀。', 50, 50, 1),
+        image('5811/1G', 'nautilus-core/patek-5811-1g-001-caseback.jpg', '白金表壳，21K 金中央自动陀。', 50, 50, 1.25)
       ]
     ],
     craftsmanship: () => [
