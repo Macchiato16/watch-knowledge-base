@@ -8,11 +8,52 @@ import SeriesHistory from '../../.vitepress/theme/components/animations/patek/Se
 
 # 百达翡丽品牌历史与系列识别
 
-**百达翡丽（Patek Philippe，简称 PP）** 于 1839 年在瑞士日内瓦创立。它的腕表中，既有线条简洁的圆形正装表，也有从轮船舷窗汲取设计灵感的运动表，还有能显示多地时间、自动区分平年和闰年的复杂功能表款。
+**百达翡丽（Patek Philippe，简称 PP）** 于 1839 年在瑞士日内瓦创立。表厂早年在怀表上推广了制表师让·阿德里安·翡丽设计的[无钥匙上链与拨针装置](https://static.patek.com/pdf/others/Patek_Philippe_Museum_Book_2_Treasures_from_the_PP_Collection.pdf#page=5)。转动表冠可以上链，拉出表冠就能调时，省去了随身携带发条钥匙的麻烦。
 
-## 一、百达翡丽九个腕表系列总览 {#pp-collections}
+1996 年，百达翡丽推出了首款年历腕表 [Ref. 5035](https://www.patek.com/en/manufacture/inside-patek-philippe/the-patek-philippe-magazine)。这套[年历装置](https://www.patek.com/en/manufacture/quality-and-fine-workmanship/calendar-watches)能自动识别 30 天和 31 天的月份。比如 4 月 30 日过后，日期会直接跳到 5 月 1 日。腕表连续正常走时，每年在二月底校正一次日期即可。
 
-下面从[原厂腕表目录](https://www.patek.com/en/collection)的九个系列中各选一款。图中的四位数是代表款的基础型号。先比较表壳轮廓和盘面，再选「两款并排」查看完整型号和细节。
+百达翡丽的腕表既有正装和运动款，也有搭载万年历、世界时、三问报时等复杂功能的表款。
+
+## 一、认识百达翡丽 {#pp-history}
+
+### 1. 品牌名称与家族传承
+
+安东尼·百达与弗朗西斯泽克·恰佩克最初在日内瓦合伙办厂。1844 年，百达在巴黎见到翡丽的无钥匙上链装置，邀请他到日内瓦共事。1851 年，表厂定名为 Patek, Philippe & Cie。今天表盘上的两个姓氏就来自这段[创办经历](https://www.patek.com/en/manufacture/a-story-of-independence/the-founders)。
+
+1932 年，[斯登家族（Stern）](https://www.patek.com/en/manufacture/a-story-of-independence/the-stern-family)接掌表厂，独立经营至今。1996 年，品牌推出以亲子为主题的[代际传承（Generations）广告](https://static.patek.com/pdf/pressreleases/en/2016_PatekPhilippe_Campaign_and_Magazine_20th_Anniversary.pdf#page=1)。
+
+一只表传到下一代手中，怎样了解它当初的样子，又怎样让它继续走下去？这就涉及表厂的两项服务。
+
+- **档案摘录**　从首次售出算起满 10 年的时计，可以[申请档案摘录](https://www.patek.com/en/service/extract-from-the-archives/ordering-an-extract)，核对表厂记录中的原始配置、生产和售出日期。
+- **保养与修复**　百达翡丽为 1839 年以来制作的时计提供[保养、维修与修复服务](https://www.patek.com/en/service/our-commitment-to-service/the-art-of-restoration)。
+
+### 2. 卡拉卓华十字与 PP 印记 {#pp-seal}
+
+1887 年注册的[卡拉卓华十字](https://www.patek.com/en/manufacture/a-story-of-independence/the-calatrava-cross)四端如花瓣展开，是百达翡丽的**品牌徽标**，常见于表冠、表扣或自动陀上。卡拉卓华也是一个正装表系列的名字，在其他系列的表款上同样能见到这枚十字。
+
+再看机芯夹板上的小盾牌。早期表款上可以见到刻着鹰和钥匙的日内瓦印记。两个 P 交叠的盾牌，则是百达翡丽在 2009 年启用的[百达翡丽印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)（简称 PP 印记）。这枚**品质印记**的评定范围涵盖机芯打磨、表壳、盘面与指针、整表走时和防水测试，也包括售后服务。
+
+![百达翡丽印记机芯夹板刻字特写](/images/brands/patek-philippe/overview/patek-philippe-seal.jpg)
+
+*夹板上的金色小盾牌是 PP 印记。旁边的红宝石轴承可以帮你定位。*
+
+<details>
+<summary>展开看 PP 印记涉及的走时、防水、外观与售后标准</summary>
+
+1. **走时**　按[2024 年原厂公告](https://static.patek.com/pdf/pressreleases/en/2024_PatekPhilippe_Watches_and_Wonders.pdf#page=5)，配 Spiromax® 硅游丝或传统宝玑式游丝的腕表，成表检测标准为每天 `-1 至 +2 秒`。陀飞轮款另有六方位的检测要求。
+2. **防水**　同一份公告把通过防水认证的腕表统一标为 `30 m`，按 `3 bar` 过压进行空气和浸水测试。遇到旧款，先查当年的说明书，现时密封情况看最近的检测记录。[原厂表壳资料](https://www.patek.com/en/manufacture/quality-and-fine-workmanship/cases)也列出了部分未作防水认证的三问表。
+3. **外观**　[PP 印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)覆盖机芯和整表。看过夹板打磨，再看表壳、盘针装配和宝石镶嵌。
+4. **售后**　品牌提供自 1839 年创立以来所制时计的保养、维修与修复服务。新表的国际保修期限，按[出生纸与原购日期](/brands/patek-philippe/warranty-evolution)另查。
+
+</details>
+
+### 3. 分清品牌、系列、型号与功能
+
+认出百达翡丽这个品牌后，还要分清这只表属于哪个**系列**、具体是哪一个**型号**、具备哪些**功能**。同一系列里，有的款式显示时间和日期，有的还带年历或计时功能。
+
+## 二、百达翡丽九个腕表系列总览 {#pp-collections}
+
+下面从[原厂腕表目录](https://www.patek.com/en/collection)的九个系列中各选一款，图上的四位数是代表款的基础型号。以鹦鹉螺 `5711` 为例，鹦鹉螺是系列，`5711` 是基础型号。这款表用中央三根指针显示时、分、秒，3 点位还有日期显示。先比对轮廓和盘面，再选「两款并排」看完整型号和细节。
 
 <span id="lab"></span>
 
@@ -30,7 +71,7 @@ import SeriesHistory from '../../.vitepress/theme/components/animations/patek/Se
 
 拿卡拉卓华 `6119` 和鹦鹉螺 `5711` 作比较。看 6 点方向，卡拉卓华的皮带夹在两只细长的表耳之间，圆形表壳的轮廓清晰可见。鹦鹉螺的钢链从表壳下缘接出来，再逐渐收窄。
 
-## 二、重点辨认鹦鹉螺、手雷和 Cubitus {#pp-series}
+## 三、重点辨认鹦鹉螺、手雷和 Cubitus {#pp-series}
 
 后面的 [24 篇型号专章](/brands/patek-philippe/comparisons/#pp-filter)集中在这三个系列，分别是鹦鹉螺 10 款、手雷 11 款和 Cubitus 3 款。它们有两处容易认混。看表圈，手雷和鹦鹉螺都是圆润的八角形。看表壳两侧，鹦鹉螺和 Cubitus 又都有一对“耳朵”。
 
@@ -111,7 +152,7 @@ Cubitus 在 2024 年推出。拿 `5821` 和 `5711` 比，两侧护耳和横纹�
 
 <SeriesHistory />
 
-## 三、同一系列，怎样再分辨功能？
+## 四、同一系列，怎样再分辨功能？
 
 再看两只鹦鹉螺。`5711` 在 3 点位开了一扇日期窗。换到年历款 `5726`，12 点下方并排开了两扇窗，分别显示星期和月份，日期则移到了 6 点位。看表壳，两只都认得出是鹦鹉螺。看盘面，就有了区分这两款的线索。
 
@@ -142,34 +183,6 @@ Cubitus 在 2024 年推出。拿 `5821` 和 `5711` 比，两侧护耳和横纹�
 左边的卡拉卓华 `6119` 和右边的万年历 `5236P` 都是圆形表壳。`6119` 的表圈上有两排巴黎钉纹，6 点位是小秒盘。`5236P` 在 12 点下方用一条长窗并排显示星期、日期和月份。遮住名称，试着把这两只圆表和前面的三只运动表一起认一遍。
 
 <Series />
-
-## 四、品牌历史与标志 {#pp-history}
-
-### 1. 百达翡丽的由来
-
-最初合办表厂的是安东尼·百达和弗朗西斯泽克·恰佩克。1844 年，百达在巴黎见到让·阿德里安·翡丽的无钥匙上链装置，随后邀请他到日内瓦。1851 年，表厂定名为 Patek, Philippe & Cie。今天表盘上的两个姓氏就来自这段[创办经历](https://www.patek.com/en/manufacture/a-story-of-independence/the-founders)。
-
-1932 年，斯登家族（Stern）接掌表厂，至今仍由这个家族独立经营。百达翡丽将历年来制作的时计记入[表厂档案](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)。今天我们接触到一只老表，仍有机会通过档案查到它的原始配置、生产和售出日期。
-
-### 2. 卡拉卓华十字与百达翡丽印记 {#pp-seal}
-
-百达翡丽于 1887 年注册了[卡拉卓华十字](https://www.patek.com/en/manufacture/a-story-of-independence/the-calatrava-cross)。表冠、表扣或机芯自动陀上，常能看到这枚四端像花瓣一样展开的十字。卡拉卓华也是一个腕表系列的名字，其他系列的表上同样能见到这个徽标。
-
-把表翻过来，机芯夹板上有时还能找到一面小盾牌。盾牌里有鹰和钥匙的是日内瓦印记，两个 P 交叠在一起的是百达翡丽印记（Patek Philippe Seal，简称 PP 印记）。百达翡丽在 2009 年推出自有印记，评定范围从机芯延伸到表壳、盘针和整表性能。
-
-![百达翡丽印记机芯夹板刻字特写](/images/brands/patek-philippe/overview/patek-philippe-seal.jpg)
-
-*夹板上的金色小盾牌是 PP 印记。旁边的红宝石轴承可以帮你定位。*
-
-<details>
-<summary>展开看 PP 印记涉及的走时、防水、外观与售后标准</summary>
-
-1. **走时**　按[2024 年原厂公告](https://static.patek.com/pdf/pressreleases/en/2024_PatekPhilippe_Watches_and_Wonders.pdf#page=5)，配 Spiromax® 硅游丝或传统宝玑式游丝的腕表，成表检测标准为每天 `-1 至 +2 秒`。陀飞轮款另有六方位的检测要求。
-2. **防水**　同一份公告把通过防水认证的腕表统一标为 `30 m`，按 `3 bar` 过压进行空气和浸水测试。遇到旧款，先查当年的说明书，现时密封情况看最近的检测记录。[原厂表壳资料](https://www.patek.com/en/manufacture/quality-and-fine-workmanship/cases)也列出了部分未作防水认证的三问表。
-3. **外观**　[PP 印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)覆盖机芯和整表。看过夹板打磨，再看表壳、盘针装配和宝石镶嵌。
-4. **售后**　品牌提供自 1839 年创立以来所制时计的保养、维修与修复服务。新表的国际保修期限，按[出生纸与原购日期](/brands/patek-philippe/warranty-evolution)另查。
-
-</details>
 
 ## 五、看图认系列 {#pp-lesson-quiz}
 
