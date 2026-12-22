@@ -1,5 +1,5 @@
 <script setup>
-import { withBase } from 'vitepress'
+import SeriesPlates from '../../.vitepress/theme/components/animations/patek/SeriesPlates.vue'
 import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Series from '../../.vitepress/theme/components/course/Series.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
@@ -46,10 +46,11 @@ import SeriesHistory from '../../.vitepress/theme/components/animations/patek/Se
 
 ### 1. 从表壳造型认识四个系列
 
-- **卡拉卓华（Calatrava）**　经典的圆形正装表。以 `6119` 为例，表圈上有两排细小的金字塔形纹饰，6 点位是小秒盘。
-- **黄金椭圆（Golden Ellipse）**　表壳的轮廓介于椭圆和长方形之间，上下两端和两侧都带着弧度。
-- **Gondolo**　常见长方形和枕形表壳。枕形的四边略向外鼓，四个角圆润，形状像一只小靠枕。
-- **Twenty~4**　女装腕表系列。既有表壳与链带连成手镯式样的长方形款，也有圆形自动上链款。
+卡拉卓华（Calatrava）是经典的圆形正装表，黄金椭圆（Golden Ellipse）的表壳则略微拉长。把两只表放在一起，沿着表圈看一圈，就能看出它们的区别。
+
+Gondolo 常见长方形和枕形表壳，下图选的是枕形款。女装腕表系列 Twenty~4 有长方形和圆形两种造型，可以切换对照。
+
+<SeriesPlates group="classic" />
 
 ### 2. 什么是运动表？
 
@@ -57,22 +58,19 @@ import SeriesHistory from '../../.vitepress/theme/components/animations/patek/Se
 
 把下面两只表放在一起看。左边的卡拉卓华用细长的表耳接住皮带，圆形表壳的轮廓很清楚。右边的鹦鹉螺把表壳两侧向外延伸，链带顺着表壳逐渐收窄。两只表都以显示时间为主，佩戴风格却很不同。
 
-<div class="pp-styles">
-  <figure>
-    <img :src="withBase('/images/brands/patek-philippe/training/6119g-001.png')" alt="卡拉卓华 6119，圆形表壳和皮带" loading="lazy" />
-    <figcaption><strong>正装风格</strong>卡拉卓华 6119</figcaption>
-  </figure>
-  <figure>
-    <img :src="withBase('/images/general/materials/patek-nautilus-5711-steel.jpg')" alt="鹦鹉螺 5711，圆润八角表圈和一体式金属链带" loading="lazy" />
-    <figcaption><strong>运动风格</strong>鹦鹉螺 5711</figcaption>
-  </figure>
-</div>
+<SeriesPlates group="styles" />
 
-百达翡丽的运动风格腕表中，常见的有**鹦鹉螺（Nautilus）、手雷（Aquanaut）和 Cubitus**。其中“手雷”是 Aquanaut 在行内的俗称。
+百达翡丽的运动风格腕表中，常见的有**鹦鹉螺（Nautilus）、手雷（Aquanaut）和 Cubitus**。其中“手雷”是 Aquanaut 在行内的俗称。再看下面两只，手雷的格纹和 Cubitus 的方壳都很有辨识度。
+
+<SeriesPlates group="sport" />
 
 ### 3. 复杂功能时计与超级复杂功能时计
 
 除了上面这些系列，目录里还有两个以功能命名的系列。**复杂功能时计（Complications）** 中可以见到年历、世界时和计时表，**超级复杂功能时计（Grand Complications）** 中则有万年历、三问报时和双秒追针计时等表款。
+
+下面各选一款代表作。左边的世界时把城市名和 24 小时刻度排成两圈，右边的万年历把三项日历信息排成一行。
+
+<SeriesPlates group="complications" />
 
 同一项功能也能用在不同系列里。比如 `5236P` 属于超级复杂功能时计系列，`5740` 属于鹦鹉螺系列，两只表都带万年历。
 
@@ -226,36 +224,3 @@ Cubitus 在 2024 年推出。拿 `5821` 和 `5711` 比，两侧护耳和横纹�
 ### 跨系列
 
 - [5164 / 5269 / 5990 · 跨系列两地时](/brands/patek-philippe/comparisons/travel-time-5164-5269-5990)
-
-<style scoped>
-.pp-styles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 1.25em auto;
-  max-width: 32em;
-}
-.pp-styles figure {
-  margin: 0;
-}
-.pp-styles img {
-  display: block;
-  margin: 0;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  background: white;
-  border-radius: 10px;
-}
-.pp-styles figcaption {
-  margin: 0.4em 0 0;
-  font-size: 0.93em;
-  text-align: center;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
-}
-.pp-styles strong {
-  display: block;
-  color: var(--vp-c-text-1);
-}
-</style>
