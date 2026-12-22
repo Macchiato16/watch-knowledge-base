@@ -1,6 +1,5 @@
 <script setup>
 import { withBase } from 'vitepress'
-import Material from '../../.vitepress/theme/components/course/Material.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 import MetalPair from '../../.vitepress/theme/components/animations/patek/MetalPair.vue'
 import PlateGuide from '../../.vitepress/theme/components/animations/patek/PlateGuide.vue'
@@ -115,12 +114,6 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 在[周历款的原厂资料](https://www.patek.com/en/collection/complications/5212a-001)里找到表壳材质，再看下方「银白色外观」一组，比较三只鹦鹉螺的表圈。切到「摆陀」，看看壳色和摆陀颜色是否一致。
 
 <!-- study-compare -->
-
-### 磨损会怎样影响反光？ {#pp-wear}
-
-对照同一只玫瑰金鹦鹉螺修整前后的表圈，看看划痕和亮边有哪些变化。
-
-<Material start-with-wear />
 
 [贵金属印记与表扣原装性核验](/brands/patek-philippe/trade-originality#pp-hallmarks) · [下一篇 · 品牌工艺与设计特征](./craftsmanship)
 

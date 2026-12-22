@@ -521,17 +521,13 @@ const materials = lesson(2, 'marks', [
     'diamond',
   ],
   [
-    'wear',
-    {
-      src: '/images/brands/patek-philippe/training/worn.jpg',
-      crop: [50, 50, 1],
-      highlights: [[84, 29, 24]],
-    },
-    '准备给这只表补拍磨损细节。表圈上成片的横向划痕集中在哪里？',
-    ['10 点至 2 点之间', '3 点至 5 点之间', '7 点至 9 点之间'],
+    'steel-diamond',
+    { ...dials['5267'], highlights: [[96, 38, 24]] },
+    '客户把这只 5267/200A-011 叫作“白金钻圈手雷”。对照照片和型号，应该怎样登记？',
+    ['精钢表壳配钻圈', '白金表壳配钻圈', '铂金表壳配钻圈'],
     0,
-    '沿表圈上沿横着看，划痕打断了原来的直纹。对照修整后的照片，再观察这段拉丝和两边的倒角。',
-    'wear',
+    '黄圈里能看到表圈上的圆钻。表壳材质看 /200 后面的字母，A 代表精钢，G 才代表白金。',
+    'metal',
   ],
 ])
 const craftsmanship = lesson(3, 'macro', [
