@@ -94,52 +94,6 @@ export function patekViews(key: string, originals: Sample[]) {
         image('5320G · 灯笼扣', 8, '看十字镂空与内侧折叠臂。', 50, 50, 1.35)
       ]
     ],
-    materials: () => [
-      [
-        '贵金属印记',
-        image(
-          '18K 金 · 示例',
-          '/images/general/materials/hallmark-750.jpg',
-          '750 表示成色，不能确定金的颜色。',
-          50,
-          39,
-          1.5
-        ),
-        image(
-          '铂金 · 示例',
-          '/images/general/materials/hallmark-pt950.jpg',
-          '先看 Pt，再看 950。',
-          23,
-          24,
-          1.85
-        )
-      ],
-      [
-        '银白色外观',
-        image(
-          '5711/1A · 钢',
-          '/images/general/materials/patek-nautilus-5711-steel.jpg',
-          '看表圈拉丝。',
-          50,
-          33,
-          2.3
-        ),
-        image('5811/1G · 白金', '5811_6.png', '白金和精钢在照片上都可能显银白色。', 50, 35, 2.2),
-        image(
-          '5711/1P · 铂金',
-          'nautilus-core/patek-5711-1p-001-40th-platinum.jpg',
-          '还需核对印记。',
-          50,
-          50,
-          1.65
-        )
-      ],
-      [
-        '摆陀',
-        image('5712/1R', '5712_0.jpg', '玫瑰金表壳，22K 金偏心珍珠陀。', 50, 50, 1),
-        image('5811/1G', 'nautilus-core/patek-5811-1g-001-caseback.jpg', '白金表壳，21K 金中央自动陀。', 50, 50, 1.25)
-      ]
-    ],
     craftsmanship: () => [
       [
         '两种印记',

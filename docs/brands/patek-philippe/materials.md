@@ -109,12 +109,6 @@ import DiamondGuide from '../../.vitepress/theme/components/animations/patek/Dia
 
 <CourseQuiz mode="materials" />
 
-### 银白色表壳怎么核对？ {#pp-silver}
-
-在[周历款的原厂资料](https://www.patek.com/en/collection/complications/5212a-001)里找到表壳材质，再看下方「银白色外观」一组，比较三只鹦鹉螺的表圈。切到「摆陀」，看看壳色和摆陀颜色是否一致。
-
-<!-- study-compare -->
-
 [贵金属印记与表扣原装性核验](/brands/patek-philippe/trade-originality#pp-hallmarks) · [下一篇 · 品牌工艺与设计特征](./craftsmanship)
 
 <style scoped>
