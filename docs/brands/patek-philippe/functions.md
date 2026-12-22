@@ -11,7 +11,16 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 
 # 百达翡丽品牌特色功能
 
-客户说“蓝盘、带月相的鹦鹉螺”，`5712`、`5726`、`5740` 三款都对得上。接着问一句**“月亮在左下角还是正下方？12 点下面有没有两个并排的小窗口？”**，范围马上就能缩小。
+上一课读过 `5164G` 的机芯型号，末尾的 `FUS` 对应两地时。翻到正面，表盘中央有两根时针。一根指当地时间，另一根指家乡时间。
+
+认功能时，先弄清这只表能告诉我们什么，再找对应的指针、窗口或按键。
+
+| 功能 | 拿到实物先找哪里 |
+| --- | --- |
+| 日历与月相 | 找日期窗或日期指针，再找月份和闰年显示 |
+| 两地时与世界时 | 看中央有没有第二根时针，外圈有没有城市名 |
+| 飞返计时 | 找中央计时秒针、累计计时盘和表冠两侧的按钮 |
+| 三问报时 | 找壳侧滑杆，听整点、刻钟和余分 |
 
 ## 一、同样带月相，普通日历、年历和万年历怎么分？ {#pp-calendar}
 
@@ -27,7 +36,7 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 - **`5726` 年历**　12 点下方两扇窗分别显示星期和月份，日期在 6 点月亮下方的小窗里。
 - **`5740` 万年历**　月相在 6 点，日期由月相外圈的指针指示。右侧小盘外圈读月份，内圈读四年周期。
 
-现在回到客户的照片。月亮在下方正中，日期也在同一块小盘里用指针显示。想进一步核对 `5740`，可以请他拍清右边小盘的内圈，找一找四年周期的标记。
+如果照片里的月亮在下方正中，先把范围缩到这组里的 `5726` 和 `5740`。接着看日期，开窗显示的是 `5726`，用指针显示的是 `5740`。再看右侧小盘的内圈，核对四年周期的标记。
 
 <span id="lab"></span>
 
@@ -38,8 +47,6 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 试着把刚才的判断放到演示里验证。四月底看哪一只需要校正，二月底再比较另外两只。闰年要从 28 日多走一天，才能看到跨月的变化。
 
 <PatekSync topic="moon" mode="calendar" start-in-april calendar-hint="每到月初，找出日期没跟上的表，点「校正」让它跟上当天的日期。" />
-
-<TryIt question="换到 6 月 30 日，走到第二天，哪一只还需要手动校正日期？" :choices="['只有 5712', '5712 和 5726', '三只都要']" :correct="0" why="六月和四月一样有 30 天。年历和万年历都能认出小月。" hint="想一想四月底，年历能分出 30 天和 31 天，二月底才需要帮它一把。" />
 
 ### 换到手雷，月相和月份换了位置
 
@@ -112,17 +119,19 @@ import PatekSync from '../../.vitepress/theme/components/animations/patek/PatekS
 
 <ChimeLab />
 
+[听三问报时与读数练习](/general/functions/grand-complications/minute-repeater) · [百达翡丽三问的声学与机芯打磨](/brands/patek-philippe/craftsmanship#pp-repeater)
+
+## 五、看盘读数与听音练习 {#pp-lesson-quiz}
+
+<span id="drill"></span>
+
+<TryIt question="5712、5726 和 5740 都在正常走时。6 月 30 日过后，哪一只需要手动校正日期？" :choices="['只有 5712', '5712 和 5726', '三只都要']" :correct="0" why="六月和四月一样有 30 天。年历和万年历都能认出小月。" hint="想一想四月底，年历能分出 30 天和 31 天，二月底才需要帮它一把。" />
+
 <details>
 <summary>试着倒推一次，5 声低音、两组双音、4 声高音，几点几分？</summary>
 
 5 点 34 分。两组双音是 30 分钟，余下 4 分钟听高音。
 
 </details>
-
-[听三问报时与读数练习](/general/functions/grand-complications/minute-repeater) · [百达翡丽三问的声学与机芯打磨](/brands/patek-philippe/craftsmanship#pp-repeater)
-
-## 五、看盘读数与听音练习 {#pp-lesson-quiz}
-
-<span id="drill"></span>
 
 <CourseQuiz mode="functions" />

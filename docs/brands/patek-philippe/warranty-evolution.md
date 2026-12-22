@@ -9,19 +9,21 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 # 百达翡丽保卡、证书与原厂附件
 
-“保卡还在，前几年又补过一张。”接到这句话，可以请客户把两张纸摊开，拍清上方的标题。对百达翡丽来说，这两份文件很可能是在不同时间、为不同用途开出的。
+清点随表资料，先把纸张摊开读标题。同一只腕表的出生纸、档案摘录和服务单上都可能有日期。先分清是哪份文件，才能读懂上面记的是生产、售出还是维修的时间。
 
 ## 一、出生纸、档案摘录和服务单各管什么？
 
-**出生纸（Certificate of Origin）** 是随新表交付的原产地证书。上面有腕表型号、机芯号和表壳号，还能找到首次售出日期和经销商资料。核对表证、查看原购日期和保修资料时，会用到这张纸。
+| 文件 | 主要核对什么 |
+| --- | --- |
+| 出生纸（Certificate of Origin） | 随新表交付的原产地证书，用来核对型号、机芯号、表壳号、首次售出日期和经销商 |
+| 档案摘录（Extract from the Archives） | 表厂根据存档记录出具，核对生产时间、原始配置和销售记录 |
+| 服务单 | 记录某次保养、维修或换件，核对项目和日期 |
 
-**档案摘录（Extract from the Archives）** 是表厂根据存档记录出具的文件。拿到一只老表，想查当年的生产时间和原始配置，就可以对照这份记录。它的签发日期可能比表的生产日期晚很多年。
-
-**服务单** 记录某一次保养、维修或换件。上一节遇到同型号配着不同表扣的情况，若表主说保养时换过扣，就在服务单里找相应的项目和日期。
+拿上一课的表扣举例。要查原配表带，先看出生纸上的配置描述。要查后来是否换过表扣，就要翻到相应日期的服务单，看有没有换扣项目。
 
 ### 同一只表，为什么有好几个日期？
 
-假设一份档案是今年签发的，上面记着十几年前的生产和销售记录。登记表龄时该看哪一行？先把每个日期对应的事情分清。
+一份今年签发的档案摘录，可以记载十几年前的生产和销售记录。读到日期时，先看旁边的栏名。
 
 | 看到的日期 | 在哪里找 | 记的是什么 |
 | --- | --- | --- |
@@ -71,11 +73,9 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 
 “双签盘”说的是盘面上除了品牌署名，还有另一处署名。出生纸上的店名回答的是“谁卖的”。客户提到蒂芙尼双签时，请他补一张盘面正照和署名近照，把经销商栏、盘面上的字样和原购资料分别对照。
 
-下面用这张 `5524R` 的出生纸练一次。客户报出 `324 S C FUS` 时，你能指出这串字在哪一栏，再找到上面那枚机芯自己的编号吗？
+下面用这张 `5524R` 的出生纸对照栏名。先点「机芯型号」，在 `Calibre` 一栏找到 `324 S C FUS`。再点「机芯号与表壳号」，对照上一行 `Mouvement` 和 `Boîte` 后面的两组编号。
 
 <PaperGuide />
-
-<TryIt question="5524R 出生纸上写着 324 S C FUS。登记机芯号时，应该抄哪一行？" :choices="['抄 324 S C FUS', '抄两组编号中靠右的一组', '抄 Mouvement 对应的编号']" :correct="2" why="先记左边的机芯号，再记右边的表壳号。324 S C FUS 另记在机芯型号一栏。" hint="同款表能用同一型号的机芯。回到完整型号下面一行，找法文栏名。" />
 
 ### 4. 新表保修从哪天算？
 
@@ -109,7 +109,7 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 | 重点核对 | 型号、机芯号、表壳号、销售日期 | 编号、原始配置、生产和销售记录 |
 | 交接登记 | 随表原件，作为保修凭证 | 单独列作档案文件，另记签发日期 |
 
-回到开头的交接场景。如果收到的是档案摘录，没见到出生纸，交接单上可以写“档案摘录一份，原始出生纸未见”。如果两份都在，就分别登记售出日期和档案签发日期。 [原厂对两种文件的说明](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)
+如果收到的是档案摘录，没见到出生纸，交接单上可以写“档案摘录一份，原始出生纸未见”。如果两份都在，就分别登记售出日期和档案签发日期。 [原厂对两种文件的说明](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)
 
 **什么时候能申请档案？** 按[原厂申请页](https://www.patek.com/en/service/extract-from-the-archives/ordering-an-extract)，从首次售出算起满 10 年，同一只表每 12 个月可申请一次，费用为 500 瑞士法郎。申请前按[档案部拍摄要求](https://www.patek.com/en/service/frequently-asked-questions/extract-from-the-archives)准备照片，方便核对实物与存档资料。
 
@@ -142,5 +142,7 @@ import PaperGuide from '../../.vitepress/theme/components/animations/patek/Paper
 ## 五、读证书，清点附件 {#pp-lesson-quiz}
 
 <span id="drill"></span>
+
+<TryIt question="5524R 出生纸上写着 324 S C FUS。登记机芯号时，应该抄哪一行？" :choices="['抄 324 S C FUS', '抄两组编号中靠右的一组', '抄 Mouvement 对应的编号']" :correct="2" why="先记左边的机芯号，再记右边的表壳号。324 S C FUS 另记在机芯型号一栏。" hint="同款表能用同一型号的机芯。回到 5524R 出生纸的完整型号下面一行，找法文栏名。" />
 
 <CourseQuiz mode="papers" />
