@@ -90,7 +90,7 @@ const referenceCases: PatekReferenceCase[] = [
         kind: 'slash',
         code: '(无斜杠)',
         label: '② 结构码',
-        meaning: '5726 的 A 前面没有 /1，图中这款配鳄鱼皮带和素圈',
+        meaning: '图中这款配黑色鳄鱼皮带，另附一条黑色复合表带。',
         isEmptySlash: true,
       },
       {
@@ -106,7 +106,7 @@ const referenceCases: PatekReferenceCase[] = [
         meaning: '5726A 的 -001 对应渐变灰盘与黑色鳄鱼皮带。',
       },
     ],
-    decodable: ['5726 年历月相', '精钢表壳，原配黑色鳄鱼皮带'],
+    decodable: ['5726 年历月相', '精钢表壳，原装黑色鳄鱼皮带，另附黑色复合表带'],
     requiresLookup: [
       '对照 5167A，认清皮带与复合胶带的区别。',
       '检查出生纸上的盘面与表带描述，再看现配表带。',
@@ -131,7 +131,7 @@ const referenceCases: PatekReferenceCase[] = [
         kind: 'slash',
         code: '/1',
         label: '② 结构码',
-        meaning: '这里的 /1 对应精钢链带。对照皮带款 5726A-001 看头粒。',
+        meaning: '/1 对应金属链带，A 表示精钢。对照 5726A-001 看带头。',
       },
       {
         kind: 'material',

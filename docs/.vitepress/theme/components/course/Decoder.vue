@@ -16,7 +16,7 @@ const labels = rm
     ? ['基础型号', '表壳', '外观', '表带', '尾码']
     : rx
       ? ['基础型号', '材质位', '外圈', '配置']
-      : ['基础型号', '结构', '材质', '尾码']
+      : ['基础型号', '结构码', '材质', '尾码']
 const modes = ['查型号', '反向找表', '比编号', '补全编号']
 const fields = { metal: '表壳', strap: '表带', color: rm ? '外观配色' : '盘面', series: '系列' }
 const filters = ref({ metal: '', strap: '', color: '', series: '' })
@@ -72,8 +72,8 @@ function explanation(v: Variant, i: number) {
                 '/200': '圆钻圈',
                 '/461': '宝石镶嵌',
                 '/1200': '镶钻圈与链带',
-                '/1300R': '彩色宝石圈',
-                '/60': '两条表带',
+                '/1300R': '长方形切割锰铝榴石圈',
+                '/60': '丹宁纹小牛皮带与织物纹复合带',
               } as Record<string, string>
             )[s[1] + (v.base === '7118' && s[1] === '/1300' ? 'R' : '')] || v.strap,
             v.metal,
@@ -82,13 +82,13 @@ function explanation(v: Variant, i: number) {
   return i < 0 ? v.metal + ' · ' + v.strap + ' · ' + v.name : desc[i]
 }
 const presets: Record<string, string[]> = {
-  'patek-philippe': ['5726A-001', '5726/1A-014'],
+  'patek-philippe': ['5726A-001', '5726/1A-001'],
   rolex: ['126710BLNR-0002', '126710BLNR-0003'],
   'audemars-piguet': ['15510OR.OO.1320OR.03', '15510OR.OO.D315CR.02'],
   'richard-mille': ['RM 35-02', 'RM 35-03'],
 }
 const pair = presets[brand].map((c) => catalog.find((v) => v.code === c)!)
-const primary = shallowRef(pair[0]),
+const primary = shallowRef(brand === 'patek-philippe' ? catalog.find((v) => v.code === '5711/1A-010')! : pair[0]),
   secondary = shallowRef(pair[1])
 const results = computed(() =>
   catalog.filter((v) => {
@@ -254,7 +254,7 @@ function nextRound() {
             <option v-for="(row, i) in catalog" :key="i" :value="row">{{ name(row) }}</option>
           </select>
         </div>
-        <div class="pp-row">
+        <div class="pp-row" :class="{ 'pp-fields': brand === 'patek-philippe' }">
           <button :aria-pressed="part === -1" @click="part = -1">全表</button
           ><button v-for="(l, i) in labels" :key="l" :aria-pressed="part === i" @click="part = i">
             {{ l }}{{ modesIndex === 2 && diff[i] ? ' · 异' : '' }}
@@ -336,6 +336,9 @@ function nextRound() {
 <style scoped>
 .query {
   flex: 1;
+}
+.academy .pp-fields button {
+  padding-inline: 5px;
 }
 .changed {
   color: #934a11;

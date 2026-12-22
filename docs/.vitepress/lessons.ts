@@ -174,6 +174,8 @@ export function makeLesson(path: string, src: string) {
   else if (parts.length === 3 && brands[brand]?.[key]) {
     guide = [...topic[key]]
     guide[2] = brands[brand][key]
+    if (brand === 'patek-philippe' && key === 'reference-guide')
+      guide[1] = '先看带头、表圈和盘面，再用完整型号核对配置。'
     if (brand === 'patek-philippe' && key === 'clasps') {
       guide[0] = '表带与表扣实物对照'
       guide[1] = '先看表带接入表壳的位置，再翻到背面找翻盖、按键与微调机构。'
