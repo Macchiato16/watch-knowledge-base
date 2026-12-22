@@ -14,7 +14,7 @@ function front(id: string, cue: string, x = 50, y = 50, scale = 1.45): Sample {
 
 function seriesExample(series: string, id: string, cue: string): Sample {
   const { src, crop } = dials[id]
-  return [series, id, src, cue, 50, 50, 1, crop]
+  return [series, id, src, cue, 32, 39, 1.65, crop]
 }
 
 export function patekViews(key: string, originals: Sample[]) {
@@ -40,11 +40,6 @@ export function patekViews(key: string, originals: Sample[]) {
         seriesExample('鹦鹉螺', '5711', '圆润八角表圈，两侧有护耳，盘面是横纹。'),
         seriesExample('手雷', '5167', '圆润八角表圈，盘面和胶带都有格纹。'),
         seriesExample('Cubitus', '5821', '方形表壳，四角收圆，两侧有护耳。')
-      ],
-      [
-        '辨认复杂功能',
-        image('世界时', 4, '外圈排列城市名。', 50, 25, 1.6),
-        image('并排万年历', 5, '看星期、日期与月份视窗。', 48, 44, 1.25)
       ]
     ],
     'reference-guide': () => [

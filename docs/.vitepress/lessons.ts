@@ -128,7 +128,7 @@ const brands: Record<string, Record<string, string>> = {
     'warranty-evolution': '绿金卡|白底绿边卡|深绿卡'
   },
   'patek-philippe': {
-    index: '机芯印记|鹦鹉螺|手雷|Cubitus|世界时|万年历',
+    index: '卡拉卓华十字|机芯印记|鹦鹉螺|手雷|Cubitus',
     materials: '精钢|铂金标记|玫瑰金|白金|钢金链带|双色表壳',
     craftsmanship: '表壳修饰|巴黎钉纹|大明火珐琅|掐丝珐琅|机芯修饰',
     clasps: '翻盖安全扣|5740 双按扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',

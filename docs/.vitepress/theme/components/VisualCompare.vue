@@ -97,7 +97,7 @@ function select(side: number, event: Event) {
           <output>{{ magnification.toFixed(1) }}×</output>
         </label>
       </div>
-      <div v-if="lesson.views" class="features pp-features">
+      <div v-if="lesson.views && lesson.views.length > 1" class="features pp-features">
         <button v-for="(view,i) in lesson.views" :key="view.label" :aria-pressed="feature===i" @click="selectFeature(i)">{{view.label}}</button>
       </div>
       <div class="gallery" :class="{two:visible.length===2,four:visible.length===4}">

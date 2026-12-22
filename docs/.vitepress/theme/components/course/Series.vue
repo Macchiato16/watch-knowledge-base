@@ -4,13 +4,12 @@ import { useData, withBase } from 'vitepress'
 import { history, samples } from './recognition'
 import { shuffled } from '../animations/patek/shuffle'
 import './course.css'
-const props = defineProps<{ intro?: boolean }>()
-const brand = useData().page.value.relativePath.split('/')[1],
-  rows = props.intro ? samples(brand).slice(0, 3) : samples(brand),
-  dates = history[brand]
+const brand = useData().page.value.relativePath.split('/')[1]
 const patek = brand === 'patek-philippe'
-const initialLeft = patek && !props.intro ? rows.findIndex((row) => row.id === '6119') : 0
-const initialRight = patek ? rows.findIndex((row) => row.id === (props.intro ? '5821' : '5236')) : 1
+const models = samples(brand)
+const rows = patek ? models.filter((row) => ['5711', '5167', '5821'].includes(row.id)) : models
+const dates = history[brand]
+const initialRight = patek ? rows.findIndex((row) => row.id === '5821') : 1
 let deck: number[] = []
 function draw() {
   if (!deck.length) {
@@ -19,7 +18,7 @@ function draw() {
   }
   return deck.pop()!
 }
-const a = ref(initialLeft),
+const a = ref(0),
   b = ref(initialRight),
   year = ref(-1),
   spot = ref(0),
@@ -47,7 +46,7 @@ function toggle() {
   deck = []
   answer.value = -1
   spot.value = 0
-  a.value = blind.value ? (patek ? draw() : Math.floor(Math.random() * rows.length)) : initialLeft
+  a.value = blind.value ? (patek ? draw() : Math.floor(Math.random() * rows.length)) : 0
   b.value = initialRight
 }
 function choose(i: number) {
@@ -84,7 +83,7 @@ function compareAnswer() {
 }
 </script>
 <template>
-  <section class="pp-lab pp-stack academy" :aria-label="intro ? '三款运动表对照与盲认' : '系列局部对照与盲认'">
+  <section class="pp-lab pp-stack academy" :aria-label="patek ? '三款运动表对照与盲认' : '系列局部对照与盲认'">
     <template v-if="dates && !blind">
       <div class="pp-row">
         <button v-for="([n], i) in dates" :key="n" :aria-pressed="year === i" @click="date(i)">{{ n }}</button>
