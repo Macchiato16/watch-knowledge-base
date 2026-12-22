@@ -48,7 +48,7 @@ interface Spec {
   impactLevel: 1 | 2 | 3
   corrosionLevel: 1 | 2 | 3
 }
-// Reference intervals from the physical properties table on this page.
+// The rankings and experiments share these reference intervals.
 // Ceramic hardness has an open upper bound. Use 1500 only as the plotting reference.
 const specs: Record<Id, Spec> = {
   steel: {

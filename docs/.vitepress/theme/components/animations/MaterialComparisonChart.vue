@@ -228,7 +228,7 @@ function showDetails(detail: boolean) {
             </TransitionGroup>
             <small>{{
               numeric
-                ? '横轴从零开始，深色段标出原文参考范围，按中点排序。区间重叠时，实际次序可能不同。'
+                ? '深色段表示参考范围，按区间中点排序。区间重叠时，实际次序可能不同。'
                 : '按本页的定性分档排列，同档并列。点开材质查看养护建议。'
             }}</small>
           </template>
@@ -276,7 +276,7 @@ function showDetails(detail: boolean) {
                 <div v-for="(v, i) in row.values" :key="i">{{ v }}</div>
               </div>
             </div>
-            <small v-if="!rows.length">这一组信息相同。取消筛选可查看原文。</small>
+            <small v-if="!rows.length">这组信息相同，取消筛选可查看全部项目。</small>
             <MarkGuide v-if="section === 1" />
             <details v-if="section === 0">
               <summary>展开雷达图 · 点选维度</summary>
