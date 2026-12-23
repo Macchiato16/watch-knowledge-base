@@ -5,15 +5,24 @@ import Photo from '../animations/patek/Photo.vue'
 
 // Each caption belongs to the actual photograph. A catalog reference uses its full front view.
 type Example = [source: string, name: string, note?: string]
-const props = defineProps<{ items?: Example[] }>()
+const props = defineProps<{ items?: Example[]; order?: string[] }>()
 const brand = useData().page.value.relativePath.split('/')[1]
+// Keep related watches together without changing the indices used by the timeline and quiz.
+function overviewRows() {
+  const models = samples(brand)
+  if (props.order) {
+    const rank = new Map(props.order.map((id, i) => [id, i]))
+    models.sort((a, b) => (rank.get(a.id) ?? models.length) - (rank.get(b.id) ?? models.length))
+  }
+  return models.map((row) => ({ src: row.src, name: row.series, note: row.id, url: row.url }))
+}
 const rows = props.items
   ? props.items.map(([id, name, note]) => {
       if (id.startsWith('/')) return { src: id, name, note, url: undefined }
       const model = find(id)
       return { src: model.photo, name, note, url: model.url }
     })
-  : samples(brand).map((row) => ({ src: row.src, name: row.series, note: row.id, url: row.url }))
+  : overviewRows()
 </script>
 
 <template>
@@ -57,6 +66,18 @@ figure {
 }
 .overview .pp-photo {
   aspect-ratio: 1;
+}
+.lesson-photos.portraits {
+  max-width: 30em;
+}
+.portraits .pp-photo {
+  aspect-ratio: 8 / 9;
+}
+.portraits :deep(.pp-photo img) {
+  object-fit: cover;
+}
+.landscape .pp-photo {
+  aspect-ratio: 16 / 9;
 }
 figcaption {
   margin: 0.45em 0 0;

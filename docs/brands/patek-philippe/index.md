@@ -1,4 +1,9 @@
+---
+lessonGoals: 了解品牌来历 · 认徽标与印记 · 辨认三个运动系列
+---
+
 <script setup>
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 import SeriesPlates from '../../.vitepress/theme/components/animations/patek/SeriesPlates.vue'
 import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 import Series from '../../.vitepress/theme/components/course/Series.vue'
@@ -8,11 +13,20 @@ import SeriesHistory from '../../.vitepress/theme/components/animations/patek/Se
 
 # 百达翡丽品牌历史与系列识别
 
-**百达翡丽（Patek Philippe，简称 PP）** 于 1839 年在瑞士日内瓦创立。表盘上的两个姓氏，分别来自创办人安东尼·百达和制表师让·阿德里安·翡丽。
+**百达翡丽（Patek Philippe，简称 PP）** 创立于瑞士日内瓦。今天表盘上并排写着的两个姓氏，来自创办人安东尼·百达和制表师让·阿德里安·翡丽。
 
-## 一、认识百达翡丽 {#pp-history}
+## 一、百达与翡丽是怎样走到一起的？ {#pp-history}
 
-1844 年，百达在巴黎见到翡丽设计的[无钥匙上链与拨针装置](https://static.patek.com/pdf/others/Patek_Philippe_Museum_Book_2_Treasures_from_the_PP_Collection.pdf#page=5)。有了这套装置，转动表冠就能给怀表上链，拉出表冠就能调时。两人随后合作，1851 年表厂[定名为 Patek, Philippe & Cie](https://www.patek.com/en/manufacture/a-story-of-independence/the-founders)。1932 年，[斯登家族（Stern）](https://www.patek.com/en/manufacture/a-story-of-independence/the-stern-family)接掌表厂，独立经营至今。
+1839 年，百达和制表师恰佩克（Czapek）合伙开办表厂。早期怀表上刻着两人的姓氏，写作「Patek, Czapek & Cie」。
+
+当时给怀表上链、调时，往往得随身带一把小钥匙。1844 年，百达在巴黎见到翡丽设计的[无钥匙上链与拨针装置](https://static.patek.com/pdf/others/Patek_Philippe_Museum_Book_2_Treasures_from_the_PP_Collection.pdf#page=5)。转动表冠就能上链，拉出表冠就能调时。百达邀请翡丽到日内瓦合作，1851 年表厂[定名为 Patek, Philippe & Cie](https://www.patek.com/en/manufacture/a-story-of-independence/the-founders)。
+
+<LessonPhotos class="portraits" :items="[
+  ['/images/brands/patek-philippe/overview/antoine-patek.jpg', '安东尼·百达', 'Antoine de Patek'],
+  ['/images/brands/patek-philippe/overview/jean-adrien-philippe.jpg', '让·阿德里安·翡丽', 'Jean Adrien Philippe'],
+]" />
+
+1932 年，原先为百达翡丽制作表盘的[斯登家族（Stern）](https://www.patek.com/en/manufacture/a-story-of-independence/the-stern-family)接掌表厂，家族经营延续至今。同年问世的[卡拉卓华 96](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_Calatrava_Ref_6119.pdf#page=1)采用简洁的圆形表壳。稍后在系列总览里，可以看到沿用这一轮廓的 `6119`。
 
 ### 卡拉卓华十字 {#pp-cross}
 
