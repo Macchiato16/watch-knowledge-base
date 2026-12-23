@@ -1,5 +1,5 @@
 ---
-lessonGoals: 从精准、防水和自动上链，了解六个常见系列的用途
+lessonGoals: 品牌理念与风格 · 蚝式恒动的由来 · 六个常见系列
 ---
 
 <script setup>
@@ -21,9 +21,24 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
   ['/images/brands/rolex/overview/geneva-1919.jpg', '1919 年的日内瓦', '劳力士办公楼'],
 ]" />
 
+### 品牌理念 · 经得起日常佩戴 {#rolex-concept}
+
+腕表在测试时走得准，戴在手上又会怎样？日常生活中，腕表免不了遇到振动、温差和水汽。劳力士在设计之初就要考虑[长期佩戴的可靠性](https://www.rolex.com/zh-hans/watchmaking/a-unique-approach)。表壳要保护机芯，表扣每天开合，日子久了也得扣得牢。
+
+### 设计风格 · 让常用的信息一目了然 {#rolex-style}
+
+劳力士有些很有辨识度的设计，起初是为了让人读得更清楚。[日志型](https://www.rolex.com/zh-hans/watches/datejust/big-dates)在日历窗上方加了一枚小小的凸透镜，抬手看日期时，数字就放大了。
+
+跨时区旅行时，想给家里打个电话，得先弄清那边是早上八点还是晚上八点。[格林尼治型 II](https://www.rolex.com/zh-hans/watches/gmt-master-ii/features) 用一根 24 小时指针搭配外圈显示另一地的时间。图中这款用红色半圈表示白天，蓝色半圈表示夜晚。
+
+<LessonPhotos class="wide" :items="[
+  ['/images/brands/rolex/materials/rolex-datejust-126334-white-rolesor.jpg', '日志型', '小窗凸透镜放大日期'],
+  ['/images/brands/rolex/study/126710blro-side.jpg', '格林尼治型 II', '红蓝外圈区分昼夜'],
+]" />
+
 ## 二、腕表怎样走进日常生活？ {#rolex-oyster}
 
-走时精准只是第一步。把表从衣袋里拿出来戴到手腕上，洗手、淋雨都可能碰到水，每天还得记着给它上链。劳力士接下来做的两项改进，后来合在一起，就成了人们常说的**蚝式恒动（Oyster Perpetual）**。
+在腕表普及的早期，防水和每天手动上链是两个实际问题。劳力士先后给出的解决方案，后来合在一起，就成了人们常说的**蚝式恒动（Oyster Perpetual）**。
 
 **Oyster，蚝式。** 1926 年，劳力士推出蚝式腕表。表冠和底盖旋紧在表壳上，挡住水汽和灰尘。次年，英国泳将梅赛迪丝·吉莉丝（Mercedes Gleitze）[挑战英吉利海峡](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)，随身佩戴的蚝式腕表在水中浸泡了十多个小时，上岸后仍正常运转。
 

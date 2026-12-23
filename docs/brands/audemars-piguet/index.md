@@ -1,5 +1,5 @@
 ---
-lessonGoals: 汝山谷的制表传统 · 四个系列 · 皇家橡树家族
+lessonGoals: 汝山谷的制表传统 · 设计风格 · 四个常见系列
 ---
 
 <script setup>
@@ -21,9 +21,28 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
   ['/images/brands/audemars-piguet/overview/piguet-pocket-watch.webp', 'Piguet 的出师作品', '约 1875 年的怀表'],
 ]" />
 
+### 品牌理念 · 从传统制表到现代声学 {#ap-concept}
+
+在汝山谷，做一只复杂怀表常常需要好几家工坊合作。今天的爱彼把合作范围扩展到了制表业之外。
+
+三问表靠小锤敲击音簧，用高低不同的声音报出时间。怎样让声音穿过表壳，传到耳边依然清亮？爱彼与瑞士洛桑联邦理工学院的研究人员、音乐家一起探索了八年。
+
+2015 年亮相的[超级报时原型表](https://www.audemarspiguet.com/zh-hans/about/savoir-faire/forward-thinking-spirit/the-rd--saga)给出了答案。制表师把音簧装在一块类似共鸣板的装置上，让振动直接传给板面，放大报时声。
+
+### 设计风格 · 鲜明的轮廓与细腻的光泽 {#ap-style}
+
+爱彼把手工修饰用在了运动腕表上。以精钢[皇家橡树 16202](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/16202ST.OO.1240ST.01) 为例，八角形表圈围着圆形表盘。宽阔的拉丝面泛着柔光，边缘经过抛光，手腕轻轻一转，就有一道亮线沿着转角移动。
+
+蓝色表盘上的小方格也有高低起伏。光线落在格子顶部和侧面，深浅便有了变化，这就是爱彼常说的“小格纹”（Petite Tapisserie）。
+
+<LessonPhotos class="wide" :items="[
+  ['/images/brands/audemars-piguet/study/16202-side.jpg', '皇家橡树 16202', '拉丝表圈与抛光斜边'],
+  ['/images/brands/audemars-piguet/study/16202-macro.jpg', '蓝色小格纹表盘', '明暗相间的方格'],
+]" />
+
 ## 二、从复杂怀表到超薄腕表
 
-Piguet 学徒期满时做的那只怀表，已经能同时显示星期、日期、月份和月相。1899 年，爱彼与当地制表工坊合作制作的 [Universelle 怀表](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)汇集了 19 项复杂功能。它能用声音报出时间，还能分别记录两名选手同时起跑、先后冲线的成绩。
+早在 1875 年前后，Piguet 的出师怀表就能同时显示星期、日期、月份和月相。1899 年，爱彼与当地制表工坊合作制作的 [Universelle 怀表](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)汇集了 19 项复杂功能。它能用声音报出时间，还能分别记录两名选手同时起跑、先后冲线的成绩。
 
 进入腕表时代，制表师面临一个新难题。怀表可以装进衣袋，腕表要戴在手腕上，怎样才能把复杂功能做得更薄？
 

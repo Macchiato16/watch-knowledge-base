@@ -1,5 +1,5 @@
 ---
-lessonGoals: 从日内瓦的怀表工坊到九个腕表系列
+lessonGoals: 品牌起源与传承 · 设计风格 · 九个腕表系列
 ---
 
 <script setup>
@@ -22,6 +22,21 @@ import SeriesPlates from '../../.vitepress/theme/components/animations/patek/Ser
 <LessonPhotos class="portraits" :items="[
   ['/images/brands/patek-philippe/overview/antoine-patek.jpg', '安东尼·百达', 'Antoine de Patek'],
   ['/images/brands/patek-philippe/overview/jean-adrien-philippe.jpg', '让·阿德里安·翡丽', 'Jean Adrien Philippe'],
+]" />
+
+### 品牌理念 · 一只表，几代人戴 {#pp-concept}
+
+一只怀表传到孙辈手里，原来的零件早已停产，谁还能修？百达翡丽对“代代相传”的理解，也体现在老表的维修上。表厂承诺为自 1839 年创立以来出品的时计提供保养和维修服务。[古董表修复工坊](https://www.patek.com/en/service/our-commitment-to-service/the-art-of-restoration)会尽量保留原有零件，让老表恢复走时，也保留它原来的模样。
+
+### 设计风格 · 清晰的盘面，细腻的装饰 {#pp-style}
+
+以正装表[卡拉卓华 6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 为例，盘面只显示时、分、秒，细密的装饰留在了表圈上。两排小金字塔随着手腕转动交替闪光，这种纹饰叫巴黎钉纹。
+
+功能多了，读起来也可以很简单。万年历腕表 [5236P](https://www.patek.com/en/collection/grand-complications/5236p-001) 把星期、日期和月份排进同一扇长窗，从左到右就能读完。
+
+<LessonPhotos class="landscape" :items="[
+  ['/images/brands/patek-philippe/study/6119_1.jpg', '卡拉卓华 6119G', '表圈上的巴黎钉纹'],
+  ['/images/general/functions/perpetual-calendar/patek-5236p-inline.jpg', '万年历 5236P', '一行读完三项日历'],
 ]" />
 
 ## 二、从怀表工坊到家族经营
