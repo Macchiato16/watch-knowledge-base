@@ -1,5 +1,5 @@
 ---
-lessonGoals: 两位创始人的故事 · 赛车与制表 · 八组代表作
+lessonGoals: 品牌起源 · 八组代表作 · 运动员与合作系列
 ---
 
 <script setup>
@@ -54,28 +54,86 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 理查米尔常用编号来称呼表款。比如说起“35 系列”，会谈到从 RM 035 到 RM 35-03 的几代纳达尔合作款。下面按型号课的分组，各选一只代表作。
 
 <LessonPhotos lineup :items="[
-  ['RM 07-01', '07 系列', '女装日常与运动腕表'],
-  ['RM 11-03', '11 系列', '赛车与飞返计时'],
-  ['RM 35-03', '35 系列', '纳达尔运动腕表'],
-  ['RM 055', '55 系列', '高尔夫与抗冲击设计'],
-  ['RM 61-01', '61 系列', '短跑运动员合作款'],
+  ['RM 07-04', '07 系列', '科达等 · 女子运动'],
+  ['RM 011', '11 系列', '马萨 · F1 赛车'],
+  ['RM 35-03', '35 系列', '纳达尔 · 网球'],
+  ['RM 055', '55 系列', '沃森 · 高尔夫'],
+  ['RM 61-01', '61 系列', '布雷克 · 短跑'],
   ['RM 65-01', '65 系列', '追针计时'],
-  ['RM 67-02', '67 系列', '超薄自动腕表'],
+  ['RM 67-02', '67 系列', '巴尔希姆等 · 田径'],
   ['RM 72-01', '72 系列', '日常佩戴的飞返计时表'],
 ]" />
 
-## 四、三条从赛场延伸出来的设计思路 {#highlights}
+## 四、运动员与他们的腕表 {#highlights}
 
-### 11 系列，连续记录每一圈的成绩
+提到理查米尔，有人会直接说“纳达尔款”或“巴巴·沃森款”。同一位运动员，往往和好几代腕表有关。了解他们在赛场上遇到的问题，就容易明白这些表是怎么来的。
 
-在赛道上，一圈结束，下一圈马上开始。RM 011 采用飞返计时，按一次按钮就能结束上一段计时，并从零开始下一段。[RM 11-03](https://www.richardmille.com/historical-models/rm-11-03-automatic-flyback-chronograph) 延续了飞返计时和大日期，也保留了倒计时功能。
+### 网球 · 纳达尔的 27 和 35 系列
 
-### 35 系列，运动时怎样给腕表上链？
+纳达尔比赛时反复挥拍，腕表要轻，机芯还要经得起击球时的冲击。理查米尔为他做的第一只比赛用表是 RM 027。此后的 **27 系列**一直围绕轻量化陀飞轮展开。到 2024 年，[RM 27-05](https://www.richardmille.com/collections/rm-27-05-flying-tourbillon-rafael-nadal) 去掉表带后仅重 11.5 克。
 
-2011 年推出的 [RM 035](./35/rm-035) 由佩戴者手动上链。到了 [RM 35-02](./35/rm-35-02)，手腕的摆动就能为腕表上链。2021 年的 [RM 35-03](./35/rm-35-03) 又加入了蝴蝶摆陀，运动时可以暂停自动上链，腕表仍靠发条里储存的能量走时。
+**35 系列**从 RM 027 获得灵感，保留轻量、抗冲击的设计，省去了陀飞轮，所以也常被称为[“小纳达尔”](https://www.richardmille.com/collections/rm-35-03-automatic-rafael-nadal)。2011 年的 [RM 035](./35/rm-035) 需要手动上链，[RM 35-02](./35/rm-35-02) 加入自动上链。到了 [RM 35-03](./35/rm-35-03)，佩戴者可以通过蝴蝶摆陀暂停自动上链，腕表仍靠发条里储存的能量走时。
 
-### 67 系列，把超薄腕表带到田径场
+<LessonPhotos class="athletes" :items="[
+  ['/images/brands/richard-mille/overview/nadal-rm-27-05.jpg', 'RM 27-05', '纳达尔的飞行陀飞轮'],
+  ['/images/brands/richard-mille/35-auto/rm-35-03-rotor-parts.jpg', 'RM 35-03', '蝴蝶摆陀的两片配重'],
+]" />
 
-[RM 67-01](./67/rm-67-01) 的设计重点是轻薄贴腕。理查米尔在此基础上开发了[运动款 RM 67-02](https://www.richardmille.com/collections/rm-67-02-automatic-extra-flat)，用复合材料、钛合金和弹性表带把整表重量降到 32 克，让运动员摆臂时少一分负担。
+### F1 赛车 · 马萨与勒克莱尔
+
+菲利佩·马萨（Felipe Massa）和理查米尔的合作从轻量化陀飞轮延伸到赛车计时。以他命名的 [RM 011](https://www.richardmille.com/historical-models/rm-011-automatic-chronograph-felipe-massa) 采用飞返计时。赛道上一圈结束，按一次按钮就能从零开始计下一圈。后来的 [RM 11-03](./11/rm-11-03) 延续了飞返计时和大日期。
+
+另一位 F1 车手[夏尔·勒克莱尔（Charles Leclerc）](https://www.richardmille.com/friends-and-partners/charles-leclerc)佩戴过一只专为他制作的 RM 67-02 原型表。这款超薄自动腕表最初是为田径选手打造的。
+
+<LessonPhotos class="athletes" :items="[
+  ['/images/brands/richard-mille/overview/felipe-massa.jpg', '菲利佩·马萨', 'RM 011'],
+  ['/images/brands/richard-mille/overview/charles-leclerc.jpg', '夏尔·勒克莱尔', 'RM 67-02 原型表'],
+]" />
+
+### 高尔夫 · 巴巴·沃森的 RM 038 与 RM 055
+
+高尔夫球手巴巴·沃森（Bubba Watson）挥杆时，球杆快速加速，击球瞬间的冲击又沿着手臂传到腕表。理查米尔在 2011 年为他推出 [RM 038 陀飞轮](https://www.richardmille.com/historical-models/rm-038-tourbillon-bubba-watson)，次年又以它为灵感，推出更简洁的 [RM 055](./55/rm-055)。这只手动上链表采用轻而坚固的钛合金机芯底板和桥板。
+
+2014 年，理查米尔又在 [RM 38-01](https://www.richardmille.com/historical-models/rm-38-01-tourbillon-bubba-watson) 里加入机械传感器。沃森挥完一杆，就能从表上读到挥杆时的加速度。
+
+### 短跑 · 约翰·布雷克的 RM 59-01 与 RM 61-01
+
+牙买加短跑运动员约翰·布雷克（Yohan Blake）冲刺时，双臂快速前后摆动。为了减少表冠与手腕的摩擦，理查米尔把 [RM 59-01 陀飞轮](https://www.richardmille.com/historical-models/rm-59-01-tourbillon-yohan-blake) 靠近表冠的一侧向外延伸，形成了不对称的表壳。2014 年推出的 [RM 61-01](./61/rm-61-01) 沿用了这项设计，搭载不带陀飞轮的手动上链机芯。
+
+<LessonPhotos class="landscape" :items="[
+  ['/images/brands/richard-mille/overview/bubba-watson.jpg', '巴巴·沃森', '挥杆时的连续动作'],
+  ['/images/brands/richard-mille/overview/yohan-blake.jpg', '约翰·布雷克', '起跑加速时的摆臂'],
+]" />
+
+### 跳高与 400 米 · 两位田径选手的 RM 67-02
+
+2017 年伦敦田径世锦赛前，理查米尔为卡塔尔跳高选手穆塔兹·伊萨·巴尔希姆（Mutaz Essa Barshim）和南非 400 米选手韦德·范尼凯克（Wayde van Niekerk）推出了[两款不同配色的 RM 67-02](https://watchesbysjx.com/2017/07/richard-mille-unveils-lightest-automatic-wristwatch-the-rm-67-02.html)，分别取色于两人的国旗。
+
+这款表从超薄的 [RM 67-01](./67/rm-67-01) 发展而来。复合材料表壳、钛合金机芯部件和弹性表带让 [RM 67-02](https://www.richardmille.com/collections/rm-67-02-automatic-extra-flat) 整表仅重 32 克，起跳、落地或冲刺时，表带都能贴住手腕。
+
+<LessonPhotos class="athletes" :items="[
+  ['/images/brands/richard-mille/overview/mutaz-barshim.jpg', '巴尔希姆', '卡塔尔 · 跳高'],
+  ['/images/brands/richard-mille/overview/wayde-van-niekerk.jpg', '范尼凯克', '南非 · 400 米'],
+]" />
+
+### 女子运动 · 科达与蒂亚姆的 RM 07-04
+
+07 系列里既有日常佩戴的 [RM 07-01](./07/rm-07-01)，也有专为女性运动员设计的 [RM 07-04](https://www.richardmille.com/collections/rm-07-04-automatic-sport)。2023 年 RM 07-04 发布时，理查米尔邀请了六位运动员分享各自的故事，其中就有高尔夫球手[内莉·科达（Nelly Korda）](https://www.richardmille.com/friends-and-partners/nelly-korda)和七项全能选手[纳菲·蒂亚姆（Nafi Thiam）](https://www.richardmille.com/friends-and-partners/nafi-thiam)。
+
+科达需要自如地挥杆，蒂亚姆则要在跑、跳和投掷之间切换。[RM 07-04](./07/rm-07-04) 把自动上链机芯装进小巧的表壳，连表带重 36 克。
+
+<LessonPhotos class="athletes" :items="[
+  ['/images/brands/richard-mille/overview/nelly-korda.jpg', '内莉·科达', '高尔夫'],
+  ['/images/brands/richard-mille/overview/nafi-thiam.jpg', '纳菲·蒂亚姆', '七项全能'],
+]" />
 
 [下一篇 · 型号与编码解读](./reference-guide)
+
+<style scoped>
+.athletes :deep(.pp-photo) {
+  aspect-ratio: 3 / 2;
+}
+.athletes :deep(.pp-photo img) {
+  object-fit: cover;
+}
+</style>
