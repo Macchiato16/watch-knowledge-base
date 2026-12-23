@@ -7,6 +7,8 @@ import ApPractice from '../../../.vitepress/theme/components/animations/audemars
 
 拿到一张正面照，先从下面的四个问题缩小范围。已经知道型号，可以直接[选对比专题](#ap-topics)或[开始混合练习](#ap-quiz)。
 
+[系列对照与盲认](./series) · [系列练习](./series#drill)
+
 ## 一、先看哪几个地方
 
 - **看盘面。** 三枚计时小盘、镂空、普通三针还是双针？看不清秒针时先跳过。

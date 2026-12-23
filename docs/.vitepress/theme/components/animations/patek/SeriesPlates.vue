@@ -21,38 +21,43 @@ const twenty4 = computed(() =>
 const plates = computed(() => [
   {
     name: '卡拉卓华',
+    purpose: '经典正装表',
     code: '6119G-001',
     focus: [50, 55, 1.08],
     src: '/images/brands/patek-philippe/training/6119g-001.png',
   },
   {
     name: '黄金椭圆',
+    purpose: '黄金比例设计',
     code: '5738P-001',
     focus: [50, 56, 1.11],
     src: '/images/brands/patek-philippe/overview/5738p-001.png',
   },
   {
     name: 'Gondolo',
+    purpose: '装饰艺术风格',
     code: '7041R-001',
     focus: [50, 61, 1.26],
     src: '/images/brands/patek-philippe/overview/7041r-001.png',
   },
-  { name: 'Twenty~4', ...twenty4.value },
+  { name: 'Twenty~4', purpose: '日常女装表', ...twenty4.value },
   {
     name: '复杂功能',
+    purpose: '世界时与年历等',
     code: '5231G-001',
     focus: [50, 56, 1.1],
     src: '/images/brands/patek-philippe/overview/5231g-001.png',
   },
   {
     name: '超级复杂功能',
+    purpose: '万年历与报时等',
     code: '5236P-001',
     focus: [50, 55, 1.08],
     src: '/images/brands/patek-philippe/training/5236p-001.png',
   },
-  { ...dials['5711'], focus: [50, 51, 1], name: '鹦鹉螺' },
-  { ...dials['5167'], focus: [50, 55, 1.08], name: '手雷' },
-  { ...dials['5821'], focus: [50, 52, 1], name: 'Cubitus' },
+  { ...dials['5711'], focus: [50, 51, 1], name: '鹦鹉螺', purpose: '优雅运动表' },
+  { ...dials['5167'], focus: [50, 55, 1.08], name: '手雷', purpose: '户外休闲表' },
+  { ...dials['5821'], focus: [50, 52, 1], name: 'Cubitus', purpose: '方形运动表' },
 ])
 </script>
 
@@ -63,6 +68,7 @@ const plates = computed(() => [
         <Photo :src="item.src" :focus="item.focus" :label="item.name + ' ' + item.code + ' 正面'" />
         <figcaption>
           <strong>{{ item.name }}</strong>
+          <span>{{ item.purpose }}</span>
           <span class="reference">{{ item.code.slice(0, 4) }}</span>
         </figcaption>
       </figure>

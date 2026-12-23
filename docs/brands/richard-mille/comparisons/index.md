@@ -5,6 +5,8 @@ import RmPractice from '../../../.vitepress/theme/components/animations/richard-
 
 # 理查米尔看图识表与对比记忆
 
+[系列对照与盲认](./series) · [系列练习](./series#drill)
+
 ## 先看哪几个位置？
 
 从表圈往里看，先数正面螺丝，再看表冠以外的按键和日期窗。能拿到表背照片时，再核对摆陀。看不清的特征可以跳过，也可以直接[选一组对比](#rm-groups)或[练习识图](#rm-quiz)。

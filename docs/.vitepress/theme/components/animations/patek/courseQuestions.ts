@@ -29,10 +29,11 @@ const gem = {
 const buckle = photo('/images/brands/patek-philippe/clasps/pp-aquanaut-new-4catch-clasp-5167a.jpg')
 const extract = photo('/images/brands/patek-philippe/warranty/pp-extract-from-the-archives-seal.jpg')
 
+const seriesLesson = { text: '系列对照与盲认', link: basics[0].link + 'comparisons/series' }
 const exam: Question[] = [
   {
     key: 'shape',
-    chapter: basics[0],
+    chapter: seriesLesson,
     anchor: 'series',
     photo: dials['7128'],
     ask: '客户把这只表叫作“方形鹦鹉螺”。按系列登记，应该填哪一项？',
@@ -295,7 +296,7 @@ type Exercise = [string, Question['photo'], string, Question['answers'], number,
 function lesson(chapter: number, anchor: string, rows: Exercise[]): Question[] {
   return rows.map(([key, photo, ask, answers, correct, why, review = anchor]) => ({
     key,
-    chapter: basics[chapter],
+    chapter: chapter === 0 && review === 'series' ? seriesLesson : basics[chapter],
     anchor: review,
     photo,
     ask,

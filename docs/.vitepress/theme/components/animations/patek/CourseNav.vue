@@ -30,7 +30,7 @@ const current = chapters.findIndex((item) => item.link === path)
         </a>
       </div>
     </details>
-    <div v-if="current === 0 || current < 0" :class="{ extra: firstLesson }" class="links">
+    <div v-if="!firstLesson && (current === 0 || current < 0)" class="links">
       <a v-if="practical" :href="withBase(basics[0].link)">基础必修</a>
       <a v-else-if="current === 0" :href="withBase(exam.link)">综合考核</a>
       <a :href="withBase(root + 'comparisons/')">看图识表</a>
@@ -40,7 +40,10 @@ const current = chapters.findIndex((item) => item.link === path)
     </div>
     <div v-if="!practical && current >= 0" class="goals">
       <span>{{ page.frontmatter.lessonGoals ?? goals[current] }}</span>
-      <div>
+      <div v-if="firstLesson">
+        <a href="#collections">系列总览 ↓</a><a href="#highlights">重点系列 ↓</a>
+      </div>
+      <div v-else>
         <a href="#lab">动手试试 ↓</a><a href="#drill">章节练习 ↓</a
         ><a :href="withBase('/brands/exam#review')">错题中心</a>
       </div>
@@ -69,9 +72,6 @@ const current = chapters.findIndex((item) => item.link === path)
 .course {
   container-type: inline-size;
   margin-top: 8px;
-}
-details:not([open]) + .extra {
-  display: none;
 }
 .course details {
   margin: 0;

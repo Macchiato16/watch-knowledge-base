@@ -34,7 +34,7 @@ export function patekViews(key: string, originals: Sample[]) {
     return [name, '', src, cue, 50, 77, 2, [50, 50, leather ? 1 : 1.13]]
   }
   const views: Record<string, () => View[]> = {
-    index: () => [
+    series: () => [
       [
         '三个运动风格系列',
         seriesExample('鹦鹉螺', '5711', '圆润八角表圈，两侧有护耳，盘面是横纹。'),

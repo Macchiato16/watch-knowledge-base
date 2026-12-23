@@ -1,21 +1,21 @@
 # 品牌知识导览
 
-新人先从百达翡丽、理查米尔学起。熟悉看图辨款和附件核对后，再到劳力士与爱彼练习同款不同配置。已经有客户照片的，直接从上方搜索型号或俗称。
+每个品牌都从创办故事讲起，再介绍各系列的用途和代表作。已经有客户照片的，直接从上方搜索型号或俗称。
 
 ## 一、选品牌，从哪一篇开始？
 
-| 品牌 | 第一组练习 | 快速入口 |
+| 品牌 | 第一篇学什么 | 快速入口 |
 | --- | --- | --- |
-| [百达翡丽](./patek-philippe/) | 两只 5726，怎么从编号分出皮带与钢链？ | [比编号](./patek-philippe/reference-guide#lab) · [读出生纸](./patek-philippe/warranty-evolution#lab) |
-| [理查米尔](./richard-mille/) | 同样的白色表圈，怎样分陶瓷和石英纤维？ | [看层纹](./richard-mille/materials#lab) · [试摆陀](./richard-mille/functions#lab) |
-| [劳力士](./rolex/) | 黑圈、绿圈、双色圈，分别怎样读？ | [认系列](./rolex/#lab) · [试表扣](./rolex/bracelets#lab) |
-| [爱彼](./audemars-piguet/) | 同是八角圈，Jumbo 和大三针有什么不同？ | [看盘面](./audemars-piguet/#lab) · [看装配](./audemars-piguet/craftsmanship#lab) |
+| [百达翡丽](./patek-philippe/) | 两个姓氏的来历与九个腕表系列 | [系列总览](./patek-philippe/#collections) · [三个运动系列](./patek-philippe/#highlights) |
+| [理查米尔](./richard-mille/) | 赛车工程怎样影响腕表设计 | [八组代表作](./richard-mille/#collections) · [赛场上的腕表](./richard-mille/#highlights) |
+| [劳力士](./rolex/) | 蚝式恒动的由来与专业腕表的发展 | [六个系列](./rolex/#collections) · [系列由来](./rolex/#highlights) |
+| [爱彼](./audemars-piguet/) | 从复杂怀表到高级运动腕表 | [四个系列](./audemars-piguet/#collections) · [皇家橡树与离岸型](./audemars-piguet/#highlights) |
 
 ## 二、八篇必修怎么学？
 
-先认系列、读编号。第三、四篇从实物看材质和工艺。第五、六篇把机芯和功能放在一起学。最后两篇看表带、表扣和随表资料。
+第一篇了解品牌历史和系列定位，第二篇学习型号和编号。第三、四篇从实物看材质和工艺。第五、六篇把机芯和功能放在一起学。最后两篇看表带、表扣和随表资料。
 
-每篇顶部可以直达操作和小测。从题目回到相应知识点，复习后再答一次。
+学完基础知识，可以到各品牌的「看图识表」里练习系列对照与盲认。
 
 | 品牌 | 章节考核 | 看图识表 | 二手收售 |
 | --- | --- | --- | --- |

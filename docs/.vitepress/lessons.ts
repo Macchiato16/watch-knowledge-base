@@ -120,7 +120,7 @@ const basics: Record<string, Guide> = {
 
 const brands: Record<string, Record<string, string>> = {
   'patek-philippe': {
-    index: '卡拉卓华十字|机芯印记|鹦鹉螺|手雷|Cubitus',
+    series: '鹦鹉螺|手雷|Cubitus',
     craftsmanship: '表壳修饰|巴黎钉纹|大明火珐琅|掐丝珐琅|机芯修饰',
     clasps: '翻盖安全扣|5740 双按扣|四锁扣结构|新式链带扣|微调机构|早期手雷扣|新式手雷扣|正装款|5320G 表扣',
     'reference-guide': '5726A|5726/1A|5270/1R|5268/200R|5711/1300A',
@@ -129,7 +129,7 @@ const brands: Record<string, Record<string, string>> = {
 }
 
 const topic: Record<string, Guide> = {
-  index: ['系列辨认', '比较表壳轮廓、盘面布局与表带连接方式，再进入对应专章。', ''],
+  series: ['系列辨认', '比较表壳轮廓、盘面布局与表带连接方式，再进入对应专章。', ''],
   craftsmanship: ['工艺细节', '放大观察零件边缘、反光方向和纹理衔接，再结合正文理解加工方式。', ''],
   'reference-guide': ['对照实物读编号', '逐段读出基础型号与后缀，再看照片中可确认的材质、表带和盘面。', ''],
   'warranty-evolution': [
@@ -146,7 +146,7 @@ export function makeLesson(path: string, src: string) {
   const [root, brand] = parts
   let guide: Guide | undefined
   if (root === 'general') guide = basics[key === 'index' ? parts.at(-2)! : key]
-  else if (parts.length === 3 && brands[brand]?.[key]) {
+  else if ((parts.length === 3 || path === 'brands/patek-philippe/comparisons/series.md') && brands[brand]?.[key]) {
     guide = [...topic[key]]
     guide[2] = brands[brand][key]
     if (brand === 'patek-philippe' && key === 'reference-guide')

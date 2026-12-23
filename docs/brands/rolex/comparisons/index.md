@@ -5,6 +5,8 @@ import RolexPractice from '../../../.vitepress/theme/components/animations/rolex
 
 # 劳力士看图识表 · 24 款
 
+[系列对照与盲认](./series) · [系列练习](./series#drill)
+
 ## 从哪里看起
 
 先读外圈，再数小盘和指针。最后看表带与表冠。知道俗称或部分型号，可以直接在上方速查中输入“黑水鬼”“百事圈”或“1265”。

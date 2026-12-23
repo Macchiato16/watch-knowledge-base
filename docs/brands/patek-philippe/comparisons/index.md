@@ -5,6 +5,8 @@ import PatekPractice from '../../../.vitepress/theme/components/animations/patek
 
 # 百达翡丽看图识表 · 24 款
 
+[系列对照与盲认](./series) · [系列练习](./series#drill)
+
 ## 从哪里看起
 
 先看表壳和盘纹，再找日期、小盘与按键。照片看不清的地方可以跳过。找到两款候选后，选中它们一起放大。

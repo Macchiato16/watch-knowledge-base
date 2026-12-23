@@ -243,6 +243,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: '看图识表与练习 · 24 款', link: '/brands/patek-philippe/comparisons/' },
+                { text: '系列对照与盲认', link: '/brands/patek-philippe/comparisons/series' },
                 { text: '5711 / 5811 / 5810 · 秒针、日期与表扣', link: '/brands/patek-philippe/comparisons/nautilus-5711-5811-5810' },
                 { text: '5726 / 5740 · 年历与万年历', link: '/brands/patek-philippe/comparisons/nautilus-5726-5740' },
                 { text: '5980 / 5990 · 飞返与两地时', link: '/brands/patek-philippe/comparisons/nautilus-5980-5990' },
@@ -343,6 +344,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: '看图识表总纲（15款定位器）', link: '/brands/richard-mille/comparisons/' },
+                { text: '系列对照与盲认', link: '/brands/richard-mille/comparisons/series' },
                 { text: '07-01 / 07-04 · 饰片与选择键', link: '/brands/richard-mille/comparisons/07-rm-07-01-vs-07-04' },
                 { text: '011 / 11-03 / 11-05 · 按把与 GMT', link: '/brands/richard-mille/comparisons/11-rm-011-vs-11-03-vs-11-05' },
                 { text: '35 系列 · 四款演进时间线', link: '/brands/richard-mille/comparisons/35-timeline' },
@@ -432,6 +434,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: '看图识表与练习 · 24 款', link: '/brands/rolex/comparisons/' },
+                { text: '系列对照与盲认', link: '/brands/rolex/comparisons/series' },
                 { text: '116500LN / 126500LN · 两代钢迪', link: '/brands/rolex/comparisons/daytona-steel-116500ln-vs-126500ln' },
                 { text: '胶带迪 · 金色、端件与外圈', link: '/brands/rolex/comparisons/daytona-oysterflex-116515ln-116518ln-vs-126518ln' },
                 { text: '贵金属迪通拿 · 五款看圈口和盘色', link: '/brands/rolex/comparisons/daytona-precious-116505-116508-vs-126505-126508-126506' },
@@ -493,6 +496,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: '看图识表总纲（17款定位器）', link: '/brands/audemars-piguet/comparisons/' },
+                { text: '系列对照与盲认', link: '/brands/audemars-piguet/comparisons/series' },
                 { text: '15202 vs 16202 · Jumbo 超薄双针两代', link: '/brands/audemars-piguet/comparisons/royal-oak-jumbo-15202-vs-16202' },
                 { text: '15500 vs 15510 · 41mm 自动大三针断代', link: '/brands/audemars-piguet/comparisons/royal-oak-41-selfwinding-15500-vs-15510' },
                 { text: '15407 vs 15416 · 同轴双摆轮金属与全陶瓷', link: '/brands/audemars-piguet/comparisons/royal-oak-openworked-15407-vs-15416' },

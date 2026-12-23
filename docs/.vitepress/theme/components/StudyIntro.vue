@@ -107,9 +107,8 @@ function openIdentifier() {
       </div>
     </nav>
     <CourseNav v-if="coursePage" />
-    <nav v-else-if="landing || identifier" class="actions topics">
-      <button v-if="identifier" @click="openIdentifier">进入特征筛选 ↓</button>
-      <a v-else :href="withBase('/brands/' + brand + '/comparisons/')">看图识表</a>
+    <nav v-else-if="identifier" class="actions topics">
+      <button @click="openIdentifier">进入特征筛选 ↓</button>
       <a
         v-for="(name, key) in {
           materials: '材质',
@@ -122,11 +121,7 @@ function openIdentifier() {
         >{{ name }}</a
       >
     </nav>
-    <details v-if="landing && coursePage" class="quick-finder">
-      <summary>表款速查与看图自测</summary>
-      <WatchFinder :brand="brand" :brands="brands" />
-    </details>
-    <WatchFinder v-else-if="landing || identifier" :brand="brand" :brands="brands" />
+    <WatchFinder v-if="identifier" :brand="brand" :brands="brands" />
   </div>
 </template>
 <style scoped>
@@ -135,7 +130,6 @@ function openIdentifier() {
   margin: 12px 0 18px;
   line-height: 1.55;
 }
-.quick-finder summary { padding: 10px 0; cursor: pointer; color: var(--vp-c-brand-1); }
 .lesson-start a {
   text-decoration: none;
 }

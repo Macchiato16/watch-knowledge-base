@@ -1,72 +1,66 @@
 ---
-lessonGoals: 认识两位创始人 · 分清皇家橡树与离岸型 · 看图认六款
+lessonGoals: 汝山谷的制表传统 · 四个系列 · 皇家橡树家族
 ---
 
 <script setup>
-import Series from '../../.vitepress/theme/components/course/Series.vue'
-import Practice from '../../.vitepress/theme/components/course/Practice.vue'
-import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
 import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 </script>
 
-# 爱彼历史与系列识别
+# 爱彼品牌历史与系列
 
-**爱彼（Audemars Piguet，简称 AP）** 起源于瑞士汝山谷的布拉苏丝（Le Brassus）。当地的制表师分工很细，有人专做齿轮，有人制作报时用的音簧，再由制表师把这些零件装进一只怀表里。
+**爱彼（Audemars Piguet，简称 AP）** 起源于瑞士汝山谷的布拉苏丝（Le Brassus）。爱彼早年以复杂怀表闻名，后来又凭借皇家橡树，成为高级运动腕表的代表品牌之一。
 
 ## 一、汝山谷里的制表工坊 {#ap-history}
 
-1875 年，Jules Louis Audemars 在家乡的阁楼里开设工坊，把工作台摆在一排窗户前，借着日光装配机芯。1881 年，他和另一位制表师 Edward Auguste Piguet [签下合作协议](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)。两人的姓氏合在一起，就有了 Audemars Piguet 这个名字。今天，爱彼仍由[创始家族独立经营](https://www.audemarspiguet.com/en/about/origins)。
+当时，汝山谷的制表师分工很细。有人专做齿轮，有人制作报时用的音簧，零件在邻近的工坊之间流转，最后由制表师装配、调校。
 
-爱彼早年擅长制作复杂怀表。看右图中 Piguet 学徒期满时的作品，除了时、分、秒，盘面还显示星期、日期和月份，6 点位置能看到月相。
+1875 年，Jules Louis Audemars 在家乡的阁楼里开设工坊，把工作台摆在一排窗户前，借着日光装配机芯。1881 年，他和另一位制表师 Edward Auguste Piguet [签下合作协议](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)。两人的姓氏合在一起，就有了 Audemars Piguet 这个名字。今天，爱彼仍由[创始家族独立经营](https://www.audemarspiguet.com/en/about/origins)。
 
 <LessonPhotos class="portraits" :items="[
   ['/images/brands/audemars-piguet/overview/ap-founders.webp', '爱彼两位创始人', 'Audemars 与 Piguet'],
-  ['/images/brands/audemars-piguet/overview/piguet-pocket-watch.webp', 'Piguet 的出师作品', '全历月相怀表'],
+  ['/images/brands/audemars-piguet/overview/piguet-pocket-watch.webp', 'Piguet 的出师作品', '约 1875 年的怀表'],
 ]" />
 
-## 二、从皇家橡树到离岸型 {#ap-royal-oak}
+## 二、从复杂怀表到超薄腕表
 
-工坊创立近百年后，爱彼推出了一款精钢运动腕表。盘面上只有时、分和日期，最引人注目的是表圈和链带。
+Piguet 学徒期满时做的那只怀表，已经能同时显示星期、日期、月份和月相。1899 年，爱彼与当地制表工坊合作制作的 [Universelle 怀表](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)汇集了 19 项复杂功能。它能用声音报出时间，还能分别记录两名选手同时起跑、先后冲线的成绩。
 
-**皇家橡树（Royal Oak）**　1972 年，杰罗·尊达设计的[皇家橡树 5402](https://apchronicles.audemarspiguet.com/en/model/5402)亮相。八角形表圈上露出八颗六角螺丝头，表壳自然延伸到链带，链节向表扣方向逐节收窄。今天常说的 Jumbo 超薄款，沿用了初代 39 毫米的表径和纤薄的轮廓。
+进入腕表时代，制表师面临一个新难题。怀表可以装进衣袋，腕表要戴在手腕上，怎样才能把复杂功能做得更薄？
 
-**皇家橡树离岸型（Royal Oak Offshore）**　1993 年，设计师 Emmanuel Gueit 把这套设计用在一只更厚实的计时表上。[首款离岸型 25721](https://apchronicles.audemarspiguet.com/en/article/birth-of-the-offshore)表径增至 42 毫米，表圈下露出厚厚的密封垫圈，右侧多了两枚计时按钮。
+1978 年，爱彼推出超薄自动上链万年历机芯。到了 1984 年，这枚机芯用在了爱彼的运动表系列皇家橡树上。制成的[皇家橡树万年历腕表](https://apchronicles.audemarspiguet.com/en/model/royal-oak-25554)能够自动区分大小月和闰年，整表厚度只有 7.5 毫米。
+
+## 三、四个常见系列 {#collections}
+
+<span id="ap-series"></span>
+
+爱彼有三个以皇家橡树命名的系列，分别是皇家橡树、皇家橡树离岸型和皇家橡树概念系列。除此之外，还有以圆形腕表为主的 CODE 11.59。下面每个系列各选了一只代表作。
+
+<LessonPhotos lineup :items="[
+  ['16202', '皇家橡树', '日常运动腕表'],
+  ['26238', '皇家橡树离岸型', '运动计时表'],
+  ['/images/brands/audemars-piguet/overview/royal-oak-concept-26589io.jpg', '皇家橡树概念系列', '新材料与复杂功能', '26589IO'],
+  ['/images/brands/audemars-piguet/overview/code-1159-15210st.jpg', 'CODE 11.59', '当代圆形腕表', '15210ST'],
+]" />
+
+[皇家橡树概念系列](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak-concept/26589IO.OO.D056CA.01)诞生于 2002 年，图中的作品把飞行陀飞轮和两地时放在一起。2019 年推出的 [CODE 11.59](https://www.audemarspiguet.com/us/en/watch-collection/code-1159/15210ST.OO.A348KB.01) 则从日常自动上链腕表延伸到计时、万年历和报时腕表。
+
+## 四、皇家橡树与离岸型 {#highlights}
+
+<span id="ap-royal-oak"></span>
+
+### 1972 年，皇家橡树（Royal Oak）
+
+当时，许多高级正装表都用贵金属制作。杰罗·尊达设计的[初代皇家橡树 5402](https://apchronicles.audemarspiguet.com/en/model/5402)选用了精钢，把表壳和链带连成一体，再用拉丝和抛光表现不同的光泽。一只钢表也可以兼顾运动时的实用性和正装场合的精致感。
+
+今天的 [Jumbo 16202](./royal-oak/16202) 延续了初代 39 毫米的表径和超薄设计。皇家橡树后来也发展出自动大三针、计时、镂空和万年历等款式。
+
+### 1993 年，皇家橡树离岸型（Royal Oak Offshore）
+
+临近皇家橡树问世二十周年，爱彼请年轻设计师 Emmanuel Gueit 重新演绎这款运动表。他把表壳加大，加入橡胶包覆的表冠和计时功能。1993 年，[首款离岸型 25721](https://apchronicles.audemarspiguet.com/en/article/birth-of-the-offshore)正式亮相。后来除了运动计时表，离岸型还发展出专为潜水设计的 [Diver](./royal-oak-offshore/15720)。
 
 <LessonPhotos class="portraits" :items="[
   ['/images/brands/audemars-piguet/overview/royal-oak-5402st.webp', '1972 年 · 皇家橡树', '5402ST · 39 毫米'],
   ['/images/brands/audemars-piguet/overview/offshore-25721.webp', '1993 年 · 离岸型', '25721 · 42 毫米'],
 ]" />
 
-## 三、两个系列中的六种常见款式 {#ap-series}
-
-接下来的型号课主要讲这两个系列。图中前四款都是皇家橡树，分别是 Jumbo 超薄双针、三针、双摆轮镂空和计时款。最后两款是离岸型，潜水款在 10 点多了一枚表冠，计时款在右侧有两枚按钮。
-
-<LessonPhotos :order="['16202', '15510', '15407', '26240', '15720', '26238']" />
-
-## 四、先数中央指针，再看小盘
-
-**双针和大三针**　`16202` 和 `15510` 都在 3 点开日期窗。Jumbo 只有时、分两根中央指针，`15510` 多了一根中央秒针。
-
-**计时和镂空**　`26240` 有三个小盘，右侧表冠上下各有一枚计时键。`15407` 的正面能直接看到机芯桥板，左下方是双摆轮。
-
-**两只计时款**　对照 `26240` 和离岸型 `26238`。两只表都有三个小盘，前者排在 3、6、9 点，后者排在 6、9、12 点。
-
-小尺寸款可按表径再分。`15550` 和 `15551` 是 37 mm，`77350` 和 `77451` 是 34 mm，`67650` 是 33 mm 石英款。
-
-### 对照与盲认 {#lab}
-
-将 Jumbo 和皇家橡树三针并排放大，找出中央秒针。再换成离岸型潜水款，找 10 点表冠。
-
-<Series />
-
-[查看原厂资料](https://apchronicles.audemarspiguet.com/en/article/the-royal-oak-jumbo-models)
-
-## 看图认系列 {#drill}
-
-<Practice />
-
-### 两张图里选一张
-
-<ApBasics chapter="index" />
-
-[看图识表与型号专章](./comparisons/) · [下一篇 · 型号与编码解读](./reference-guide)
+[下一篇 · 型号与编码解读](./reference-guide)

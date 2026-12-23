@@ -4,8 +4,8 @@ import { find, samples } from './recognition'
 import Photo from '../animations/patek/Photo.vue'
 
 // Each caption belongs to the actual photograph. A catalog reference uses its full front view.
-type Example = [source: string, name: string, note?: string]
-const props = defineProps<{ items?: Example[]; order?: string[] }>()
+type Example = [source: string, name: string, note?: string, reference?: string]
+const props = defineProps<{ items?: Example[]; order?: string[]; lineup?: boolean }>()
 const brand = useData().page.value.relativePath.split('/')[1]
 // Keep related watches together without changing the indices used by the timeline and quiz.
 function overviewRows() {
@@ -14,13 +14,13 @@ function overviewRows() {
     const rank = new Map(props.order.map((id, i) => [id, i]))
     models.sort((a, b) => (rank.get(a.id) ?? models.length) - (rank.get(b.id) ?? models.length))
   }
-  return models.map((row) => ({ src: row.src, name: row.series, note: row.id, url: row.url }))
+  return models.map((row) => ({ src: row.src, name: row.series, note: undefined, reference: row.id, url: row.url }))
 }
 const rows = props.items
-  ? props.items.map(([id, name, note]) => {
-      if (id.startsWith('/')) return { src: id, name, note, url: undefined }
+  ? props.items.map(([id, name, note, reference]) => {
+      if (id.startsWith('/')) return { src: id, name, note, reference, url: undefined }
       const model = find(id)
-      return { src: model.photo, name, note, url: model.url }
+      return { src: model.photo, name, note, reference: props.lineup ? id : undefined, url: model.url }
     })
   : overviewRows()
 </script>
@@ -28,18 +28,20 @@ const rows = props.items
 <template>
   <div
     class="lesson-photos"
-    :class="{ overview: !items }"
+    :class="{ overview: !items || lineup }"
     :style="{ '--cols': rows.length % 3 === 0 ? 3 : Math.min(rows.length, 4) }"
   >
     <figure v-for="row in rows" :key="row.src">
       <Photo
         :src="row.src"
-        :focus="!items && brand === 'rolex' ? [50, 56, 1.39] : undefined"
-        :label="[row.name, row.note].filter(Boolean).join(' ')"
+        :focus="(!items || lineup) && brand === 'rolex' ? [50, 56, 1.39] : undefined"
+        :label="[row.name, row.reference, row.note].filter(Boolean).join(' ')"
       />
       <figcaption>
         <strong>{{ row.name }}</strong>
-        <a v-if="row.url && row.note" :href="withBase(row.url)">{{ row.note }}</a>
+        <span v-if="row.reference && row.note" class="purpose">{{ row.note }}</span>
+        <a v-if="row.url && (row.reference || row.note)" :href="withBase(row.url)">{{ row.reference || row.note }}</a>
+        <span v-else-if="row.reference">{{ row.reference }}</span>
         <span v-else-if="row.note">{{ row.note }}</span>
       </figcaption>
     </figure>
@@ -76,6 +78,9 @@ figure {
 .portraits :deep(.pp-photo img) {
   object-fit: cover;
 }
+.wide .pp-photo {
+  aspect-ratio: 1900 / 1262;
+}
 .landscape .pp-photo {
   aspect-ratio: 16 / 9;
 }
@@ -86,6 +91,10 @@ figcaption {
   text-align: center;
   overflow-wrap: anywhere;
   color: var(--vp-c-text-2);
+}
+.purpose {
+  display: block;
+  text-wrap: balance;
 }
 strong {
   display: block;

@@ -1,17 +1,14 @@
 ---
-lessonGoals: 了解劳力士的起源 · 读懂蚝式恒动 · 看图认六个系列
+lessonGoals: 从精准、防水和自动上链，了解六个常见系列的用途
 ---
 
 <script setup>
-import Series from '../../.vitepress/theme/components/course/Series.vue'
-import Practice from '../../.vitepress/theme/components/course/Practice.vue'
-import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
 import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 </script>
 
-# 劳力士历史与系列识别
+# 劳力士品牌历史与系列
 
-**劳力士（Rolex）** 如今的总部在瑞士日内瓦，品牌的故事却要从英国伦敦讲起。那时许多人还在用怀表，汉斯·威尔斯多夫（Hans Wilsdorf）已经看好腕表。抬手就能看时间，当然方便。可腕表的机芯那么小，走时也能和怀表一样准吗？
+**劳力士（Rolex）** 是总部位于瑞士日内瓦的腕表品牌。它的故事始于英国伦敦。那时许多人还在用怀表，汉斯·威尔斯多夫（Hans Wilsdorf）已经看好腕表。抬手就能知道时间，当然方便。可腕表的机芯那么小，走时也能和怀表一样准吗？
 
 ## 一、从伦敦到日内瓦 {#rolex-history}
 
@@ -24,9 +21,9 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
   ['/images/brands/rolex/overview/geneva-1919.jpg', '1919 年的日内瓦', '劳力士办公楼'],
 ]" />
 
-## 二、表盘上为什么常写着 Oyster Perpetual？ {#rolex-oyster}
+## 二、腕表怎样走进日常生活？ {#rolex-oyster}
 
-腕表整天戴在手上，洗手、淋雨都可能碰到水，还得每天记着给它上链。劳力士后来把解决这两个问题的设计写在了表盘上。
+走时精准只是第一步。把表从衣袋里拿出来戴到手腕上，洗手、淋雨都可能碰到水，每天还得记着给它上链。劳力士接下来做的两项改进，后来合在一起，就成了人们常说的**蚝式恒动（Oyster Perpetual）**。
 
 **Oyster，蚝式。** 1926 年，劳力士推出蚝式腕表。表冠和底盖旋紧在表壳上，挡住水汽和灰尘。次年，英国泳将梅赛迪丝·吉莉丝（Mercedes Gleitze）[挑战英吉利海峡](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)，随身佩戴的蚝式腕表在水中浸泡了十多个小时，上岸后仍正常运转。
 
@@ -34,41 +31,42 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 <LessonPhotos class="landscape" :items="[
   ['/images/brands/rolex/overview/oyster-water-test.jpg', '蚝式表壳', '现代腕表的防水测试'],
-  ['/images/brands/rolex/overview/perpetual-rotor.jpg', '恒动摆陀', '看机芯上的半圆形部件'],
+  ['/images/brands/rolex/overview/perpetual-rotor.jpg', '恒动摆陀', '利用手腕活动自动上链'],
 ]" />
 
-再看盘面下方的 `Superlative Chronometer`，这行字说的是超卓天文台认证。如今，机芯通过瑞士官方天文台认证后，劳力士还会对装壳后的[整表进行测试](https://newsroom-content.rolex.com/-/media/project/rolex/rolex-newsroom-int/2023/brochures/features/en/02_rolex_superlative_english_2023.pdf#page=3)。
+如今，劳力士把精准、防水、自动上链和动力储存都纳入了[超卓天文台认证](https://newsroom-content.rolex.com/-/media/project/rolex/rolex-newsroom-int/2023/brochures/features/en/02_rolex_superlative_english_2023.pdf#page=3)。机芯通过瑞士官方天文台认证后，还要装进表壳，接受整表测试。
 
-## 三、六个常见系列 {#rolex-series}
+## 三、系列总览 {#collections}
 
-下图六只腕表的表盘上都能找到「Oyster Perpetual」。要分清它们，接着看两处。日志型和星期日历型看日历窗，潜航者、游艇名仕、格林尼治型 II 和迪通拿看外圈刻度。
+<span id="rolex-series"></span>
 
-<LessonPhotos :order="['126334', '228238', '126610LN', '126655', '126710BLRO', '126500LN']" />
+劳力士把蚝式表壳和自动上链用在了许多系列上。日常佩戴的人关心日期和星期，潜水员、飞行员和赛车手各有计时需求。下面是型号课里常见的六个系列。
 
-## 四、看日历窗，再认外圈
+<LessonPhotos lineup :items="[
+  ['126334', '日志型', '日常通勤与日期显示'],
+  ['228238', '星期日历型', '贵金属日历腕表'],
+  ['126610LN', '潜航者型', '水下活动计时'],
+  ['126655', '游艇名仕型', '帆船与航海休闲'],
+  ['126710BLRO', '格林尼治型 II', '跨时区旅行'],
+  ['126500LN', '宇宙计型迪通拿', '赛车计时与测速'],
+]" />
 
-**都带日期放大镜，差别在哪？** 1945 年问世的日志型（Datejust）在 3 点开窗显示日期。1956 年推出的[星期日历型（Day-Date）](https://www.rolex.com/zh-hans/about-rolex/history/1953-1967)又在 12 点多开了一扇弧形窗，写着完整的星期名称。对照图里的两只表，看看皇冠各在什么位置。
+## 四、六个系列的由来 {#highlights}
 
-**都有一圈数字，读的是什么？**
+### 日常生活中的日历
 
-- **60 分钟**　潜航者用外圈记录潜水时间，零点有夜光珠。游艇名仕也能计分钟，数字凸出圈面。
-- **24 小时**　格林尼治型 II 用箭头形指针配合外圈读另一地时间。
-- **测速刻度**　迪通拿的外圈印着 `UNITS PER HOUR`，配合计时功能可以测算平均速度。盘面有三个小盘，表冠两旁各有一枚计时键。
+1945 年，劳力士推出[日志型（Datejust）](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)，把日期显示、自动上链和防水表壳结合起来。1956 年问世的[星期日历型（Day-Date）](https://www.rolex.com/zh-hans/about-rolex/history/1953-1967)又能显示完整的星期名称。这个系列采用黄金、白色黄金、永恒玫瑰金或铂金制作，常与元首型表带搭配。
 
-### 对照与盲认 {#lab}
+### 潜入水下与出海航行
 
-点年份可以查看各系列的来历。左右选潜航者和游艇名仕，点「表壳」对照圈面，再遮住名称，用外圈和日期窗认系列。
+1953 年推出的[潜航者型（Submariner）](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)是为潜水而设计的。潜水员需要知道自己在水下待了多久，防水和记录经过的时间同样重要。后来，潜航者又有了带日历的版本，常说的“黑水鬼”就有带历和无历两种。
 
-<Series />
+1992 年，劳力士为帆船运动推出[游艇名仕型（Yacht-Master）](https://newsroom.rolex.com/watches/oyster-collection/yacht-master)。它兼顾甲板上的活动和上岸后的休闲佩戴，后来还采用了柔韧的 Oysterflex 表带。
 
-[查看原厂资料](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)
+### 跨洋航班与赛车场
 
-## 看图认系列 {#drill}
+1955 年，随着洲际航线发展，格林尼治型（GMT-Master）让机组人员可以同时掌握两地时间。1982 年问世的[格林尼治型 II](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)能单独调整当地时针，抵达目的地后，家乡时间照常显示。
 
-<Practice />
+1963 年，劳力士为赛车运动推出宇宙计型迪通拿（Cosmograph Daytona）。在已知长度的赛道上，车手记录跑完一段路的用时，就能换算出平均速度。系列名称取自美国的赛车胜地戴通纳海滩。
 
-### 两张图里选一张 {#rolex-basics}
-
-<RolexBasics chapter="index" />
-
-[看图识表与型号专章](./comparisons/) · [下一篇 · 型号与编码解读](./reference-guide)
+[下一篇 · 型号与编码解读](./reference-guide)

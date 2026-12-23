@@ -1178,9 +1178,15 @@ export function makeQuestion(key: string, chapter: Question['chapter'], row: Car
 export function build(brand: string) {
   const { basics, trade } = course(brand)
   const sets: Record<string, Question[]> = {}
+  const seriesLesson = { text: '系列对照与盲认', link: basics[0].link + 'comparisons/series' }
   lessons[brand].forEach((group, i) => {
     sets[subjects[i]] = group.map((r, n) =>
-      makeQuestion((subjects[i] === 'materials' ? 'material-photo' : subjects[i]) + '-' + n, basics[i], r, n),
+      makeQuestion(
+        (subjects[i] === 'materials' ? 'material-photo' : subjects[i]) + '-' + n,
+        i === 0 ? seriesLesson : basics[i],
+        r,
+        n,
+      ),
     )
   })
   sets.exam = subjects.flatMap((s, i) => [sets[s][i % 5], sets[s][(i + 2) % 5]])

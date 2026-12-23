@@ -4,7 +4,7 @@ function chapter(path: string, text: string) {
 }
 
 export const basics = [
-  chapter('', '品牌历史与系列识别'),
+  chapter('', '品牌历史与系列'),
   chapter('reference-guide', '型号与编码解读'),
   chapter('materials', '品牌材质'),
   chapter('craftsmanship', '品牌工艺与设计特征'),
