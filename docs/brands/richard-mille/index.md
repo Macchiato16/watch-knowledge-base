@@ -12,39 +12,39 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 ## 一、两位创始人怎样走到一起？ {#rm-history}
 
-1988 年，理查·米尔（Richard Mille）在珠宝品牌梦宝星（Mauboussin）负责制表业务，因工作结识了多米尼克·盖纳（Dominique Guenat）。两人从谈腕表聊到汽车、飞机，渐渐成了好友。
+1988 年，理查·米尔（Richard Mille）在珠宝品牌梦宝星（Mauboussin）负责制表业务，工作中结识了多米尼克·盖纳（Dominique Guenat）。两人都喜欢腕表、汽车和飞机，很快成了朋友。
 
-盖纳后来接掌了家族表厂 Montres Valgine。这家表厂坐落在瑞士汝拉山区的勒布勒勒（Les Breuleux）。[1999 年，两人携手创立了 Richard Mille](https://www.richardmille.com/cn/page/manufacture)。
+盖纳的家族在瑞士汝拉山区的勒布勒勒（Les Breuleux）经营着一家表厂，名叫 Montres Valgine。盖纳后来接掌了这家表厂。[1999 年，两人携手创立了 Richard Mille](https://www.richardmille.com/cn/page/manufacture)。
 
 <LessonPhotos class="portraits" :items="[
   ['/images/brands/richard-mille/overview/founder-richard-mille.jpg', '理查·米尔', 'Richard Mille'],
   ['/images/brands/richard-mille/overview/founder-dominique-guenat.jpg', '多米尼克·盖纳', 'Dominique Guenat'],
 ]" />
 
-## 二、从第一只陀飞轮到运动赛场 {#rm-sport}
+## 二、从第一只陀飞轮到自制计时机芯 {#rm-sport}
 
-### 2001 年，首款 RM 001 亮相
+### 2001 年，第一只理查米尔问世
 
-做第一只表时，理查·米尔想让结构精细的陀飞轮也经得起日常佩戴中的冲击。团队把表壳和机芯放在一起设计，让机芯直接固定在壳体上，省去了常见的机芯固定圈。
+理查·米尔设计第一只腕表时，灵感来自[一级方程式赛车](https://www.richardmille.com/cn/page/concept)。赛车要轻，车架又得承受振动和冲击。他也想把陀飞轮腕表做得轻巧，让精密的机芯经得起日常佩戴中的磕碰。
 
-2001 年，[RM 001 陀飞轮](https://www.richardmille.com/historical-models/rm-001-tourbillon)正式亮相，首批共 17 枚。紧随其后的 RM 002 增加了表冠功能指示。上链、空挡和调时三种状态，都可以直接显示在表盘上。
+团队从一开始就把表壳和机芯放在一起设计。机芯直接装在表壳上，省去了两者之间的固定圈。2001 年，[RM 001 陀飞轮](https://www.richardmille.com/historical-models/rm-001-tourbillon)亮相，首批共 17 枚。紧随其后的 RM 002 又把表冠的上链、空挡和调时三种状态显示在表盘上。
 
 <LessonPhotos class="wide" :items="[
   ['/images/brands/richard-mille/overview/rm-001-tourbillon.jpg', 'RM 001', '首款陀飞轮腕表'],
   ['/images/brands/richard-mille/overview/rm-002-tourbillon.jpg', 'RM 002', '增加表冠功能指示'],
 ]" />
 
-### 为什么说它像“手腕上的一级方程式赛车”？
+### 2012 年，用蓝宝石做透明表壳
 
-赛车要减轻重量，车架又要承受高速行驶中的振动和冲击。理查米尔把[这套设计思路](https://www.richardmille.com/cn/page/concept)带进了制表。对戴表参赛的运动员来说，腕表既要轻到不妨碍动作，机芯又得经受反复冲击。
+蓝宝石通常用来制作覆盖表盘的透明表镜。到了 [RM 056](https://www.richardmille.com/historical-models/rm-056-tourbillon-chronograph-sapphire)，理查米尔分别用蓝宝石坯料切削出表圈、中层表壳和底盖。这样一来，从侧面也能看到机芯是怎样固定在表壳里的。
 
-**从 F1 赛道开始。** 2004 年，理查米尔与车手菲利佩·马萨合作开发了轻量化的 RM 006。2007 年，双方又推出了以马萨命名的 [RM 011](./11/rm-011)。
+### 2020 年，推出自制飞返计时机芯
 
-**再看网球场。** 2010 年，拉斐尔·纳达尔戴着 [RM 027](https://www.richardmille.com/historical-models/rm-027-tourbillon-rafael-nadal) 参加法国网球公开赛。这只陀飞轮连表带还不到 20 克。
+计时过程中，按一次按钮就能让计时指针归零，随即开始下一段计时，这就是“飞返”。2020 年推出的 [RM 72-01](https://www.richardmille.com/collections/rm-72-01-automatic-flyback-chronograph) 搭载了品牌首枚自行研发制造的飞返计时机芯。
 
-<LessonPhotos class="landscape" :items="[
-  ['/images/brands/richard-mille/overview/rm-011-felipe-massa.jpg', '马萨 · RM 011', '大日期与飞返计时'],
-  ['/images/brands/richard-mille/overview/rm-027-nadal.jpg', '纳达尔 · RM 027', '比赛时佩戴的陀飞轮'],
+<LessonPhotos class="archive-photos" :items="[
+  ['/images/brands/richard-mille/overview/rm-056-sapphire.jpg', '2012 年 · RM 056', '透明蓝宝石表壳'],
+  ['/images/brands/richard-mille/overview/rm-72-01-history.jpg', '2020 年 · RM 72-01', '自制飞返计时机芯'],
 ]" />
 
 ## 三、八组代表作 {#collections}
@@ -68,26 +68,35 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 提到理查米尔，有人会直接说“纳达尔款”或“巴巴·沃森款”。同一位运动员，往往和好几代腕表有关。了解他们在赛场上遇到的问题，就容易明白这些表是怎么来的。
 
-### 网球 · 纳达尔的 27 和 35 系列
-
-纳达尔比赛时反复挥拍，腕表要轻，机芯还要经得起击球时的冲击。理查米尔为他做的第一只比赛用表是 RM 027。此后的 **27 系列**一直围绕轻量化陀飞轮展开。到 2024 年，[RM 27-05](https://www.richardmille.com/collections/rm-27-05-flying-tourbillon-rafael-nadal) 去掉表带后仅重 11.5 克。
-
-**35 系列**从 RM 027 获得灵感，保留轻量、抗冲击的设计，省去了陀飞轮，所以也常被称为[“小纳达尔”](https://www.richardmille.com/collections/rm-35-03-automatic-rafael-nadal)。2011 年的 [RM 035](./35/rm-035) 需要手动上链，[RM 35-02](./35/rm-35-02) 加入自动上链。到了 [RM 35-03](./35/rm-35-03)，佩戴者可以通过蝴蝶摆陀暂停自动上链，腕表仍靠发条里储存的能量走时。
-
-<LessonPhotos class="athletes" :items="[
-  ['/images/brands/richard-mille/overview/nadal-rm-27-05.jpg', 'RM 27-05', '纳达尔的飞行陀飞轮'],
-  ['/images/brands/richard-mille/35-auto/rm-35-03-rotor-parts.jpg', 'RM 35-03', '蝴蝶摆陀的两片配重'],
+<LessonPhotos class="landscape" :items="[
+  ['/images/brands/richard-mille/overview/rm-011-felipe-massa.jpg', '马萨 · RM 011', '大日期与飞返计时'],
+  ['/images/brands/richard-mille/overview/rm-027-nadal.jpg', '纳达尔 · RM 027', '比赛时佩戴的陀飞轮'],
 ]" />
 
 ### F1 赛车 · 马萨与勒克莱尔
 
-菲利佩·马萨（Felipe Massa）和理查米尔的合作从轻量化陀飞轮延伸到赛车计时。以他命名的 [RM 011](https://www.richardmille.com/historical-models/rm-011-automatic-chronograph-felipe-massa) 采用飞返计时。赛道上一圈结束，按一次按钮就能从零开始计下一圈。后来的 [RM 11-03](./11/rm-11-03) 延续了飞返计时和大日期。
+2004 年，理查米尔与 F1 车手菲利佩·马萨（Felipe Massa）合作开发了轻量化的 [RM 006 陀飞轮](https://www.richardmille.com/historical-models/rm-006-tourbillon-felipe-massa)。2007 年，双方又推出了以马萨命名的 [RM 011](./11/rm-011)。
+
+赛道上一圈结束，下一圈马上开始。这正是飞返计时派得上用场的地方。后来的 [RM 11-03](./11/rm-11-03) 也延续了 RM 011 的飞返计时和大日期。
 
 另一位 F1 车手[夏尔·勒克莱尔（Charles Leclerc）](https://www.richardmille.com/friends-and-partners/charles-leclerc)佩戴过一只专为他制作的 RM 67-02 原型表。这款超薄自动腕表最初是为田径选手打造的。
 
-<LessonPhotos class="athletes" :items="[
+<LessonPhotos class="archive-photos" :items="[
   ['/images/brands/richard-mille/overview/felipe-massa.jpg', '菲利佩·马萨', 'RM 011'],
   ['/images/brands/richard-mille/overview/charles-leclerc.jpg', '夏尔·勒克莱尔', 'RM 67-02 原型表'],
+]" />
+
+### 网球 · 纳达尔的 27 和 35 系列
+
+2010 年，拉斐尔·纳达尔（Rafael Nadal）戴着 [RM 027 陀飞轮](https://www.richardmille.com/historical-models/rm-027-tourbillon-rafael-nadal) 参加法国网球公开赛。为了让他挥拍时少些负担，这只表连表带重不到 20 克。
+
+此后的 **27 系列**继续探索怎样把陀飞轮做得更轻。到 2024 年，[RM 27-05](https://www.richardmille.com/collections/rm-27-05-flying-tourbillon-rafael-nadal) 去掉表带后仅重 11.5 克。
+
+**35 系列**从 RM 027 获得灵感，保留轻量、抗冲击的设计，省去了陀飞轮，所以也常被称为[“小纳达尔”](https://www.richardmille.com/collections/rm-35-03-automatic-rafael-nadal)。2011 年的 [RM 035](./35/rm-035) 需要手动上链，[RM 35-02](./35/rm-35-02) 加入自动上链。到了 [RM 35-03](./35/rm-35-03)，佩戴者可以通过蝴蝶摆陀暂停自动上链，腕表仍靠发条里储存的能量走时。
+
+<LessonPhotos class="archive-photos" :items="[
+  ['/images/brands/richard-mille/overview/nadal-rm-27-05.jpg', 'RM 27-05', '纳达尔的飞行陀飞轮'],
+  ['/images/brands/richard-mille/35-auto/rm-35-03-rotor-parts.jpg', 'RM 35-03', '蝴蝶摆陀的两片配重'],
 ]" />
 
 ### 高尔夫 · 巴巴·沃森的 RM 038 与 RM 055
@@ -111,7 +120,7 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 这款表从超薄的 [RM 67-01](./67/rm-67-01) 发展而来。复合材料表壳、钛合金机芯部件和弹性表带让 [RM 67-02](https://www.richardmille.com/collections/rm-67-02-automatic-extra-flat) 整表仅重 32 克，起跳、落地或冲刺时，表带都能贴住手腕。
 
-<LessonPhotos class="athletes" :items="[
+<LessonPhotos class="archive-photos" :items="[
   ['/images/brands/richard-mille/overview/mutaz-barshim.jpg', '巴尔希姆', '卡塔尔 · 跳高'],
   ['/images/brands/richard-mille/overview/wayde-van-niekerk.jpg', '范尼凯克', '南非 · 400 米'],
 ]" />
@@ -122,7 +131,7 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 科达需要自如地挥杆，蒂亚姆则要在跑、跳和投掷之间切换。[RM 07-04](./07/rm-07-04) 把自动上链机芯装进小巧的表壳，连表带重 36 克。
 
-<LessonPhotos class="athletes" :items="[
+<LessonPhotos class="archive-photos" :items="[
   ['/images/brands/richard-mille/overview/nelly-korda.jpg', '内莉·科达', '高尔夫'],
   ['/images/brands/richard-mille/overview/nafi-thiam.jpg', '纳菲·蒂亚姆', '七项全能'],
 ]" />
@@ -130,10 +139,10 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 [下一篇 · 型号与编码解读](./reference-guide)
 
 <style scoped>
-.athletes :deep(.pp-photo) {
+.archive-photos :deep(.pp-photo) {
   aspect-ratio: 3 / 2;
 }
-.athletes :deep(.pp-photo img) {
+.archive-photos :deep(.pp-photo img) {
   object-fit: cover;
 }
 </style>
