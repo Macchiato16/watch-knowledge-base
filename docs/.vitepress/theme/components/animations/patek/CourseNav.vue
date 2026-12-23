@@ -39,7 +39,7 @@ const current = chapters.findIndex((item) => item.link === path)
       }}</a>
     </div>
     <div v-if="!practical && current >= 0" class="goals">
-      <span>{{ goals[current] }}</span>
+      <span>{{ page.frontmatter.lessonGoals ?? goals[current] }}</span>
       <div>
         <a href="#lab">动手试试 ↓</a><a href="#drill">章节练习 ↓</a
         ><a :href="withBase('/brands/exam#review')">错题中心</a>
