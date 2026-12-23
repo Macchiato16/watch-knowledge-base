@@ -1,5 +1,5 @@
 ---
-lessonGoals: 品牌起源 · 八组代表作 · 运动员与合作系列
+lessonGoals: 品牌理念与风格 · 八组代表作 · 运动员与合作系列
 ---
 
 <script setup>
@@ -8,9 +8,9 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 # 理查米尔品牌历史与系列
 
-**理查米尔（Richard Mille，简称 RM）** 是以创始人姓名命名的瑞士腕表品牌。它把赛车工程中的轻量化设计用在机械表上，还邀请运动员戴着腕表参加比赛。
+**理查米尔（Richard Mille，简称 RM）** 是以创始人姓名命名的瑞士腕表品牌。它把赛车工程和传统制表工艺结合起来，做出了能戴上赛场的机械腕表。
 
-## 一、两位创始人怎样走到一起？ {#rm-history}
+## 一、两位创始人想做什么样的表？ {#rm-history}
 
 1988 年，理查·米尔（Richard Mille）在珠宝品牌梦宝星（Mauboussin）负责制表业务，工作中结识了多米尼克·盖纳（Dominique Guenat）。两人都喜欢腕表、汽车和飞机，很快成了朋友。
 
@@ -21,13 +21,28 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
   ['/images/brands/richard-mille/overview/founder-dominique-guenat.jpg', '多米尼克·盖纳', 'Dominique Guenat'],
 ]" />
 
+### 品牌理念 · 手腕上的一级方程式赛车 {#rm-concept}
+
+赛车要轻，车架又得承受高速行驶中的振动和冲击。理查·米尔关心的是，怎样才能让精密的机械表戴起来轻巧，运动时又经得起磕碰？
+
+他从[赛车和航空工程](https://www.richardmille.com/cn/page/concept)中寻找答案。比如用钛合金制作支撑机芯的零件，用碳纤维复合材料做表壳，在减轻重量的同时保留强度。零件制成后，制表师仍会用手工打磨棱角，再逐件装配。
+
+### 设计风格 · 酒桶形表壳与镂空机芯 {#rm-style}
+
+理查米尔常用的**酒桶形表壳**，上下两端稍窄，左右两侧向外鼓起。表壳从侧面看也有一道弧线，顺着手腕弯曲，戴起来更贴合。
+
+理查米尔还喜欢把机芯的结构直接展现在腕表正面。比如下图这只 [RM 67-02](./67/rm-67-02)，交叉的黑色线条是支撑齿轮的桥板。透过桥板镂空的部分，还能看到下方的齿轮。深色机芯衬着绿、白、红三色边框，红色又从表盘延伸到整条织物表带。
+
+<LessonPhotos class="portraits" :items="[
+  ['/images/brands/richard-mille/overview/rm-67-02-case.jpg', '弧形表壳', '顺着手腕弯曲'],
+  ['/images/brands/richard-mille/overview/rm-67-02-bridges.jpg', '镂空机芯', '交叉的桥板与齿轮'],
+]" />
+
 ## 二、从第一只陀飞轮到自制计时机芯 {#rm-sport}
 
 ### 2001 年，第一只理查米尔问世
 
-理查·米尔设计第一只腕表时，灵感来自[一级方程式赛车](https://www.richardmille.com/cn/page/concept)。赛车要轻，车架又得承受振动和冲击。他也想把陀飞轮腕表做得轻巧，让精密的机芯经得起日常佩戴中的磕碰。
-
-团队从一开始就把表壳和机芯放在一起设计。机芯直接装在表壳上，省去了两者之间的固定圈。2001 年，[RM 001 陀飞轮](https://www.richardmille.com/historical-models/rm-001-tourbillon)亮相，首批共 17 枚。紧随其后的 RM 002 又把表冠的上链、空挡和调时三种状态显示在表盘上。
+设计第一只表时，团队把表壳和机芯当作一个整体。机芯直接装在表壳上，省去了两者之间的固定圈。2001 年，[RM 001 陀飞轮](https://www.richardmille.com/historical-models/rm-001-tourbillon)亮相，首批共 17 枚。紧随其后的 RM 002 又把表冠的上链、空挡和调时三种状态显示在表盘上。
 
 <LessonPhotos class="wide" :items="[
   ['/images/brands/richard-mille/overview/rm-001-tourbillon.jpg', 'RM 001', '首款陀飞轮腕表'],
