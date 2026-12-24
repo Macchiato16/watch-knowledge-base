@@ -294,9 +294,9 @@ body,
 }
 
 /* 透明底 PNG 在亮/暗模式下垫入柔和展台底色，防止深色表壳融进暗背景 */
-.vp-doc p > img[src$=".png"],
+.vp-doc p > img[src*=".png"],
 .vp-doc p > img[src$=".PNG"],
-.vp-doc figure > img[src$=".png"],
+.vp-doc figure > img[src*=".png"],
 .vp-doc figure > img[src$=".PNG"] {
   background-color: var(--reading-img-png-surface);
   padding: 6px;

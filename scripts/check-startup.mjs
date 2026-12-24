@@ -1,7 +1,7 @@
 // Run after docs:build. Check generated pages so a theme update can't silently
 // bring back eager sidebar rendering or preloads of the 3D engine.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -28,4 +28,23 @@ const photos = model.match(/<img\b[^>]*>/g)
 assert.ok(photos?.length > 1)
 assert.match(photos[0], /loading="eager"/, '保留首图优先加载')
 for (const photo of photos.slice(1)) assert.match(photo, /loading="lazy"/)
-console.log('首屏检查通过，目录、预加载资源和图片加载顺序符合预期。')
+
+const headers = read('_headers')
+assert.match(headers, /^\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable$/m)
+assert.match(headers, /^\/images\/\*\s+Cache-Control: public, max-age=604800$/m)
+assert.doesNotMatch(headers, /^\/\*/m, '页面和路由索引需要及时更新')
+const assets = readdirSync(resolve(dist, 'assets'), { recursive: true })
+for (const name of assets.filter(name => /\.(js|css)$/.test(name))) {
+  assert.match(name, /\.[\w-]{8}\./, '长缓存资源需要带版本号 ' + name)
+}
+
+const preview = photos[0].match(/5990_5\.png\.[a-f0-9]{12}\.webp/)?.[0]
+assert.ok(preview, '5990 首图应使用带版本号的 WebP')
+const folder = resolve(dist, 'images/brands/patek-philippe/study')
+assert.ok(existsSync(resolve(folder, preview)))
+assert.ok(statSync(resolve(folder, preview)).size < statSync(resolve(folder, '5990_5.png')).size)
+assert.ok(
+  assets.some(name => name.endsWith('.js') && read('assets/' + name).includes(preview)),
+  '客户端路由需与服务端首图一致'
+)
+console.log('首屏检查通过，目录、预加载资源、图片及缓存规则符合预期。')

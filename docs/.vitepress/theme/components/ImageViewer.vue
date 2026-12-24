@@ -27,6 +27,17 @@ function closeViewer() {
 
 function toggleZoom() {
   zoomed.value = !zoomed.value
+  if (!zoomed.value) return
+
+  // Keep the preview visible until the full PNG is available, even on a slow link.
+  const preview = currentSrc.value
+  const original = preview.replace(/(\.png)\.[a-f0-9]{12}\.webp$/, '$1')
+  if (original === preview) return
+  const image = new Image()
+  image.onload = () => {
+    if (visible.value && currentSrc.value === preview) currentSrc.value = original
+  }
+  image.src = original
 }
 
 function onDocumentClick(event: MouseEvent) {

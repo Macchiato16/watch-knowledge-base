@@ -73,7 +73,7 @@ function jump(index: number) {
   background: white;
   box-shadow: none;
 }
-.watch-brief .cover :deep(p img[src*="/richard-mille/"][src$="-front.png"]) {
+.watch-brief .cover :deep(p img[src*="/richard-mille/"][src*="-front.png"]) {
   background: #000;
   padding: 0;
 }

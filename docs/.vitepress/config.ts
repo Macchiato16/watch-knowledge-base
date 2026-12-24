@@ -3,8 +3,11 @@ import { course } from './brandCourse'
 import { basics, exam, trade } from './patekCourse'
 import { studyPages } from './studyPages'
 import { studyTables } from './studyTables'
+import { watchPhotos } from './watchPhotos'
 import { defineConfig } from 'vitepress'
 import markdownItCjkFriendly from 'markdown-it-cjk-friendly'
+
+const photos = watchPhotos()
 
 export default defineConfig({
   base: process.env.VITEPRESS_BASE || '/',
@@ -13,6 +16,7 @@ export default defineConfig({
   description: '面向全员的二手腕表业务系统学习与日常查阅知识库',
   lastUpdated: true,
   cleanUrls: true,
+  buildEnd: photos.buildEnd,
 
   markdown: {
     config(md) {
@@ -43,6 +47,7 @@ export default defineConfig({
 
   vite: {
     plugins: [
+      photos.plugin,
       {
         name: 'wkb-lazy-sidebar',
         enforce: 'pre',

@@ -107,10 +107,10 @@ const target = computed(() => targets[index.value])
 const photo = computed(() => {
   const { image, ref: code } = current.value
   // Leave enough of the strap in view to distinguish leather, rubber and bracelet links.
-  if (index.value === 3) return { src: image, crop: image.endsWith('.png') ? [50, 50, 1.18] : [48, 50, 1.09] }
+  if (index.value === 3) return { src: image, crop: image.includes('.png') ? [50, 50, 1.18] : [48, 50, 1.09] }
   if (dials[id.value].code === code) return dials[id.value]
   if (variants[id.value]?.code === code) return variants[id.value]
-  return { src: image, crop: image.endsWith('.png') ? [49, 45, 1.52] : [48, 43.5, 1.54] }
+  return { src: image, crop: image.includes('.png') ? [49, 45, 1.52] : [48, 43.5, 1.54] }
 })
 watch(current, () => {
   index.value = 0
