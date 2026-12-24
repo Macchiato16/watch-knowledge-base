@@ -149,6 +149,7 @@ function zoom(id: string, group: number) {
             class="quizPic"
           >
             <img
+              loading="lazy"
               data-no-zoom
               :src="withBase(catalog?.quizBack?.[id] ?? dials[id].src)"
               alt="待辨认的腕表细节"
@@ -159,6 +160,7 @@ function zoom(id: string, group: number) {
         <div v-else class="stage" :class="{ front: !flagship && (mode === 2 || angle === 0) }">
           <div :key="view.file" class="lens" :style="frame(focus)">
             <img
+              loading="lazy"
               :src="withBase(flagship ? '/images/brands/patek-philippe/study/' + view.file : view.file)"
               :alt="model + ' ' + view.name"
               :style="

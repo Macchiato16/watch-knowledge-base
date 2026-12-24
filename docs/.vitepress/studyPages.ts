@@ -16,11 +16,19 @@ export function studyPages(md: MarkdownRenderer) {
       return token
     }
     const intro = [component('<StudyIntro />')]
+    // Defer article photos and originals in closed galleries, except for the
+    // model cover moved to the top of the page below.
+    for (const token of tokens) {
+      for (const child of token.children ?? []) {
+        if (child.type === 'image') child.attrSet('loading', 'lazy')
+      }
+    }
     if (/^brands\/[^/]+\/(?!comparisons\/)[^/]+\/[^/]+\.md$/.test(path)) {
       const image = tokens.findIndex((t) => t.type === 'inline' && t.children?.[0]?.type === 'image')
       if (image < 1 || tokens[image + 3]?.children?.[0]?.type !== 'em_open')
         throw new Error(path + ' 缺少主图或图注')
       const [photoStart, photo, photoEnd, ...caption] = tokens.splice(image - 1, 6)
+      photo.children![0].attrSet('loading', 'eager')
       intro.push(
         component('<WatchBrief>'),
         photoStart,

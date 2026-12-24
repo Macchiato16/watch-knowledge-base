@@ -168,6 +168,7 @@ function detail(i: number, a: number, b: number) {
         </select>
         <button class="frame pp-photo" @click="inspect" :aria-label="'同步放大' + pool[idx].name">
           <img
+            loading="lazy"
             :src="withBase(pool[idx].src)"
             :alt="pool[idx].name"
             :style="{ transform: 'scale(' + zoom + ')', transformOrigin: x + '% ' + y + '%' }"

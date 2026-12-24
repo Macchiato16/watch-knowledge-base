@@ -450,6 +450,7 @@ function gridSize(i: number) {
           @click.self="($event.currentTarget as HTMLElement).querySelector('img')?.click()"
         >
           <img
+            loading="lazy"
             :src="withBase(item[2].startsWith('/') ? item[2] : '/images/brands/' + item[2])"
             :alt="item[1] + '实物'"
             style="object-fit: cover; pointer-events: auto"

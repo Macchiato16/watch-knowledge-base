@@ -1,3 +1,11 @@
+<script setup>
+import { defineAsyncComponent } from 'vue'
+import PartFocusButton from '../../.vitepress/theme/components/PartFocusButton.vue'
+
+// VitePress preloads direct page imports. Keep the WebGL stage behind the viewer.
+const WatchStructure3D = defineAsyncComponent(() => import('../../.vitepress/theme/components/WatchStructure3D.vue'))
+</script>
+
 # 认识腕表结构
 
 在接触具体品牌、材质与复杂功能之前，首先需要把一只腕表拆开看明白：**外部有哪些保护与佩戴部件、内部有哪些核心走时部件，以及日常业务沟通中的俗称分别指代哪个位置。**

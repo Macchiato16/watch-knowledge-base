@@ -111,7 +111,7 @@ function compareAnswer() {
           </option>
         </select>
         <button class="frame pp-photo" @click="spot = (spot + 1) % 5" aria-label="切换观察部位">
-          <img :alt="blind ? '题图' : v.id" :src="withBase(v.src)" :style="pos(v.id)" />
+          <img loading="lazy" :alt="blind ? '题图' : v.id" :src="withBase(v.src)" :style="pos(v.id)" />
           <span
             v-if="blind && answer >= 0 && !spot"
             class="area"

@@ -63,6 +63,7 @@ function change(i: number) {
         aria-label="同步切换细节"
       >
         <img
+          loading="lazy"
           :style="{ transform: zoom ? 'scale(1.8)' : 'none' }"
           :src="withBase(url)"
           :alt="row[0] + (k ? '图鉴' : '正面')"

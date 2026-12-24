@@ -267,7 +267,7 @@ function nextRound() {
               aria-label="切换全表和局部"
               @click="part = part < 0 ? 0 : -1"
             >
-              <img :src="withBase(v.image)" :style="position(v)" :alt="v.code" />
+              <img loading="lazy" :src="withBase(v.image)" :style="position(v)" :alt="v.code" />
             </button>
             <div v-else class="pp-note">{{ v.name }}<br />专章文字记录</div>
             <div class="segments">
@@ -308,7 +308,7 @@ function nextRound() {
       </template>
     </template>
     <div v-else class="pp-split">
-      <div class="frame"><img :src="withBase(target.image)" alt="编号练习题图" /></div>
+      <div class="frame"><img loading="lazy" :src="withBase(target.image)" alt="编号练习题图" /></div>
       <div class="stack">
         <b>补全{{ labels[gap] }} · {{ (round % drills.length) + 1 }} / {{ drills.length }}</b>
         <span>{{ target.name }} · {{ target.metal }} · {{ target.strap }}</span>

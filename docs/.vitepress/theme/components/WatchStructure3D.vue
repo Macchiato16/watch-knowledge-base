@@ -56,10 +56,19 @@ let disposed = false
 let overflow = ''
 let returnButton: HTMLElement | null = null
 let generation = 0
+let nearby: IntersectionObserver | undefined
+
+function startWhenNeeded() {
+  if (disposed || generation) return
+  nearby?.disconnect()
+  load()
+}
+
 function setFull(value: boolean) {
   if (full.value === value) return
   full.value = value
   if (value) {
+    startWhenNeeded()
     overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     returnButton = document.activeElement as HTMLElement
@@ -242,6 +251,7 @@ function drive(action: 'wind' | 'time' | 'rotor') {
 function external(e: Event) {
   const id = (e as CustomEvent).detail?.partId as PartId
   if (!WATCH_PARTS_MAP[id]) return
+  startWhenNeeded()
   stop()
   focus(id)
   nextTick(() => host.value?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
@@ -258,12 +268,19 @@ onMounted(() => {
   view.hd = window.innerWidth >= 1000
   window.addEventListener('watch-structure:focus-part', external)
   window.addEventListener('keydown', keys)
-  load()
+  // Keep WebGL and its environment off the critical path for the introduction.
+  if (host.value && 'IntersectionObserver' in window && location.hash !== '#watch-structure-viewer') {
+    nearby = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) startWhenNeeded()
+    }, { rootMargin: '300px 0px' })
+    nearby.observe(host.value)
+  } else startWhenNeeded()
   if (location.hash === '#watch-structure-viewer')
     nextTick(() => card.value?.scrollIntoView({ block: 'start' }))
 })
 onBeforeUnmount(() => {
   disposed = true
+  nearby?.disconnect()
   setFull(false)
   stage?.dispose()
   window.removeEventListener('watch-structure:focus-part', external)

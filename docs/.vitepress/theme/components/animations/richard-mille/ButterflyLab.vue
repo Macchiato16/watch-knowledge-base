@@ -271,6 +271,7 @@ function reset() {
               @click.self="($event.currentTarget as HTMLElement).querySelector('img')?.click()"
             >
               <img
+                loading="lazy"
                 :src="withBase('/images/brands/richard-mille/35-auto/rm-35-03-rotor-test.jpg')"
                 alt="蝶形摆陀测试实拍，上图并拢 ON，下图展开 OFF"
                 :style="{ top: sport ? '-100%' : '0' }"

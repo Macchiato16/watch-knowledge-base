@@ -220,7 +220,7 @@ const secondary = computed(() => {
     <div class="pp-split">
       <div>
         <div class="watch" ref="watch">
-          <img data-no-zoom :src="withBase(dial.src)" :style="framing(dial.crop)" alt="" />
+          <img loading="lazy" data-no-zoom :src="withBase(dial.src)" :style="framing(dial.crop)" alt="" />
           <svg
             viewBox="0 0 200 174"
             role="img"

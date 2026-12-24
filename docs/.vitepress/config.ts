@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { course } from './brandCourse'
 import { basics, exam, trade } from './patekCourse'
 import { studyPages } from './studyPages'
@@ -23,6 +24,7 @@ export default defineConfig({
 
   head: [
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }],
+    ['script', {}, readFileSync(new URL('./startup.js', import.meta.url), 'utf8')],
     [
       'script',
       {},
@@ -40,6 +42,23 @@ export default defineConfig({
   ],
 
   vite: {
+    plugins: [
+      {
+        name: 'wkb-lazy-sidebar',
+        enforce: 'pre',
+        transform(source, id) {
+          // VitePress 1.x hides closed folders with CSS but mounts every descendant.
+          // Keep its link handling, styles and active path in both SSR and the client.
+          if (!id.endsWith('/theme-default/components/VPSidebarItem.vue')) return
+          const children = '<template v-if="depth < 5">'
+          if (!source.includes(children)) {
+            this.warn('VitePress 目录模板已改变，使用默认目录渲染。')
+            return
+          }
+          return source.replace(children, '<template v-if="depth < 5 && (!collapsed || hasActiveLink)">')
+        }
+      }
+    ],
     ssr: {
       noExternal: ['three']
     },

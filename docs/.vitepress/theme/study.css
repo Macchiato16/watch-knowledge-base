@@ -107,3 +107,10 @@
   .study-layout .vp-doc div[class*='language-'] pre { overflow-x: auto; overscroll-behavior-x: contain }
   .study-layout .vp-doc div[class*='language-'] code { padding-inline: 14px; font-size: 14px }
 }
+
+[data-wkb-wait] {
+  cursor: progress;
+  background: var(--vp-c-brand-soft) !important;
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
+}

@@ -277,7 +277,7 @@ function nextCase() {
     <b v-if="mode === 1">在图上找「{{ item[2][field][0] }}」</b>
     <div class="pp-split">
       <div class="sheet">
-        <img :src="url" :alt="item[0]" @click="pin = -1" />
+        <img loading="lazy" :src="url" :alt="item[0]" @click="pin = -1" />
         <button
           v-for="([label, x, y], i) in item[2]"
           :key="i"
@@ -294,7 +294,7 @@ function nextCase() {
         <div v-if="brand === 'patek-philippe' && task[0] === '5524R'" class="pp-note">
           客户登记单 · 5524R-001<br />表壳号未填，暂缺实表照片
         </div>
-        <div v-else class="frame"><img :src="withBase(find(task[0]).photo)" alt="待核对腕表" /></div>
+        <div v-else class="frame"><img loading="lazy" :src="withBase(find(task[0]).photo)" alt="待核对腕表" /></div>
         <strong>{{ task[2] }}</strong>
         <div class="pp-row">
           <button
@@ -318,6 +318,7 @@ function nextCase() {
         <template v-if="target">
           <div class="zoom" :class="{ paper }">
             <img
+              loading="lazy"
               :src="url"
               alt="字段放大"
               :style="{

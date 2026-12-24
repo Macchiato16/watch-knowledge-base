@@ -64,6 +64,7 @@ function toggle(value: boolean) {
     <div v-if="!test || choice === current" class="pp-split result" role="status">
       <div class="lens">
         <img
+          loading="lazy"
           :src="src"
           data-no-zoom
           :alt="field[0]"
