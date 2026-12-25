@@ -6,11 +6,12 @@ import { find } from './recognition'
 type Diagram = { model: string; parts: [string, string, string][] }
 const examples: Record<string, Diagram> = {
   'richard-mille': {
-    model: 'RM 35-03',
+    model: 'RM 35-02',
     parts: [
       ['RM', '品牌简称', 'Richard Mille'],
-      [' 35', '型号组', '纳达尔系列'],
-      ['-03', '具体款式', '蝶形摆陀款'],
+      [' 35', '型号组', '纳达尔运动线'],
+      ['-02', '具体款型', '35 组首款透底自动款'],
+      [' FQ', '材质后缀', 'Fibre de Quartz 石英纤维表壳'],
     ],
   },
   rolex: {
