@@ -82,7 +82,7 @@ export default defineConfig({
           { text: '腕表材质总览与对比', link: '/general/materials/' },
           { text: '腕表工艺与三大流派', link: '/general/craftsmanship/' },
           { text: '实用与超级复杂功能', link: '/general/functions/complications/annual-calendar' },
-          { text: '腕表行业生态', link: '/general/ecosystem/' }
+          { text: '腕表行业生态与二手流通', link: '/general/ecosystem/' }
         ]
       },
       {
@@ -197,7 +197,17 @@ export default defineConfig({
               }
             ]
           },
-          { text: '腕表行业生态', link: '/general/ecosystem/' }
+          {
+            text: '腕表行业生态',
+            collapsed: true,
+            items: [
+              { text: '行业生态总览与四品牌格局', link: '/general/ecosystem/' },
+              { text: '一级市场：渠道与配额博弈', link: '/general/ecosystem/primary-market' },
+              { text: '二级市场：生态与定价体系', link: '/general/ecosystem/secondary-market' },
+              { text: '二手估值因子与交易风控', link: '/general/ecosystem/valuation-and-risk' },
+              { text: '保修政策与售后服务闭环', link: '/general/ecosystem/after-sales' }
+            ]
+          }
         ]
       },
       {

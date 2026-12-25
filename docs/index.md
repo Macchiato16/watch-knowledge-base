@@ -14,7 +14,7 @@
      - **基础功能**：[日期](/general/functions/basic/date)、[动力存储](/general/functions/basic/power-reserve)；
      - **实用复杂功能**：[双时区](/general/functions/complications/dual-time)、[计时](/general/functions/complications/chronograph)、[飞返计时](/general/functions/complications/flyback-chronograph)、[年历](/general/functions/complications/annual-calendar)；
      - **超级复杂功能**：[万年历](/general/functions/grand-complications/perpetual-calendar)、[双秒追针计时](/general/functions/grand-complications/split-seconds)、[陀飞轮](/general/functions/grand-complications/tourbillon)、[三问](/general/functions/grand-complications/minute-repeater)、[天文星象](/general/functions/grand-complications/astronomical/)。
-   - [腕表行业生态](/general/ecosystem/)：理解品牌定位、一二级市场流通与二手业务的关系（读完本篇点击底部「下一篇」即可无缝衔接进入品牌板块）。
+   - **腕表行业生态**：先看 [行业生态总览与四品牌格局](/general/ecosystem/)（配四品牌全生命周期生态对照台），再依次学习 [一级市场：渠道与配额博弈](/general/ecosystem/primary-market)、[二级市场：生态与定价体系](/general/ecosystem/secondary-market)、[二手估值因子与交易风控](/general/ecosystem/valuation-and-risk)（含估值拆解器与 8 道情景自测）、[保修政策与售后服务闭环](/general/ecosystem/after-sales)，无缝衔接进入品牌板块。
 2. **品牌知识（结合核心业务深入）**
    - 先阅读 [品牌知识导览](/brands/)，掌握公司三层业务侧重阶梯与统一学习路径，随后按需深入四大品牌全套专章：
    - **百达翡丽（核心重点 · 24 款型号）**：[品牌导览](/brands/patek-philippe/) · [品牌材质](/brands/patek-philippe/materials) · [品牌工艺](/brands/patek-philippe/craftsmanship) · [型号解读](/brands/patek-philippe/reference-guide) · [表扣换代与演进](/brands/patek-philippe/clasps) · [保卡演变](/brands/patek-philippe/warranty-evolution) · **[24 款看图识表定位器](/brands/patek-philippe/comparisons/)**（覆盖鹦鹉螺、方形 Cubitus 与男女款手雷）。

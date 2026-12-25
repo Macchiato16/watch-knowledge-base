@@ -25,7 +25,9 @@ import ApBasics from '../../.vitepress/theme/components/animations/audemars-pigu
 
 ## 三、两年保修怎样延至五年？
 
-按爱彼 [Hi-Care 条款](https://www.audemarspiguet.com/en/services/hi-care-programme)，从授权网络购入且仍在原购两年内的腕表，可申请将国际销售保修延至五年。核对原购日期，再看登记结果和账户显示的有效期。[AP Coverage](https://www.audemarspiguet.com/us/en/services/ap-coverage) 是另一项服务，需另查生效记录。
+爱彼国际销售保修基础为两年。通过品牌直营渠道首次购入的腕表，可按[官方保修说明](https://www.audemarspiguet.com/us/en/services/faq)自动延至五年；其他从授权网络购入、仍在原购两年内的符合条件腕表，可按 [Hi-Care 条款](https://www.audemarspiguet.com/en/services/hi-care-programme)申请延至五年。核保时先对原购日期与销售渠道，再以官方账户显示的有效期为准。
+
+[AP Coverage](https://www.audemarspiguet.com/us/en/services/ap-coverage) 是另一项独立的两年专项保障服务，主要覆盖入室盗窃、抢劫及功能性损坏；腕表转手后不会自动转移，需另核新表主的适用与激活状态。
 
 ### 看凭证找字段 {#lab}
 
@@ -33,7 +35,7 @@ import ApBasics from '../../.vitepress/theme/components/animations/audemars-pigu
 
 <Documents />
 
-[国际销售保修条款](https://www.audemarspiguet.com/content/dam/ap/com/services/international-sales-warranty-2023.pdf) · 核对日期 2026 年 12 月 23 日
+[国际销售保修条款](https://www.audemarspiguet.com/content/dam/ap/com/services/international-sales-warranty-2023.pdf) · 核对日期 2026 年 12 月 26 日
 
 ## 看凭证核对腕表 {#drill}
 
