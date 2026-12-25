@@ -1,5 +1,8 @@
 <script setup>
 import FunctionPractice from '../../../.vitepress/theme/components/animations/functions/FunctionPractice.vue'
+import Photo from '../../../.vitepress/theme/components/animations/patek/Photo.vue'
+import TryIt from '../../../.vitepress/theme/components/animations/patek/TryIt.vue'
+import { chronographs, watches } from '../../../.vitepress/theme/components/animations/functions/chronographs'
 </script>
 
 # 计时（Chronograph）
@@ -34,21 +37,34 @@ import FunctionPractice from '../../../.vitepress/theme/components/animations/fu
 
 ## 二、常见品牌代表案例
 
-| 品牌 | 代表表款 | 盘面与按钮识别特点 | 业务认知要点 |
-| --- | --- | --- | --- |
-| **百达翡丽** | **Ref. 5172G** | 经典双副盘对称布局（3 点位 30 分钟累计、9 点位常走小秒盘），外缘带测速刻度，表壳右侧配圆形泵式计时按钮 | 典型古典手动计时布局，盘面均衡易读，适合向客户讲解传统计时盘面构成 |
-| **百达翡丽** | **Nautilus Ref. 5980** | 表壳右侧一体化流线型计时按钮，**6 点位单眼大副盘**以同轴双指针同时累计 60 分钟与 12 小时，具备**飞返计时** | 少见的“单副盘”自动飞返计时，保留了鹦鹉螺标志性的横向纹路盘面与 3 点位日历窗 |
-| **理查米尔** | **RM 72-01** | 镂空表盘上呈三角分布 60 分钟、24 小时累计盘与常走小秒盘（分别位于 2 点、5 点与 9 点附近），支持**飞返计时** | 理查米尔首款搭载完全自产计时机芯（Cal. CRMC1）的自动飞返计时表，将品牌标志性酒桶壳型与建筑感镂空盘面结合 |
-| **理查米尔** | **RM 65-01** | 高度镂空的复杂计时布局，除常规计时外还配备快速上链按钮与功能选择器 | 属于定位更高阶的**双秒追针自动计时**表款，识别与原理可进一步衔接超级复杂功能专题 |
-| **劳力士** | **宇宙计型迪通拿（Daytona）** | 标志性“三眼”对称副盘（现款自产 Cal. 4130/4131 为 3 点位 30 分钟、9 点位 12 小时、6 点位常走小秒盘；早期真力时 Cal. 4030 如 Ref. 16520 及老款 Valjoux 72 则为 9 点位常走小秒盘、6 点位 12 小时累计盘），配测速外圈与旋入式计时按钮 | 二手市场流通度极高的标杆计时腕表，常见“熊猫迪”（白盘黑圈）等热门配置 |
+**同样是三个副盘，走时小秒在哪里？** 先看理查米尔。RM 72-01 的小秒盘在左侧，RM 65-01 的在下方。再看迪通拿，找出和它布局相近的那一只。
 
-![百达翡丽 Ref. 5172G 手动计时腕表，可见圆形泵式计时按钮、双副盘对称布局及表盘外缘测速刻度](/images/general/functions/chronograph/patek-5172g.jpg)
+<VisualCompare :study="chronographs" />
 
-*图：百达翡丽 Ref. 5172G 手动计时腕表，可见圆形泵式计时按钮、双副盘对称布局及表盘外缘测速刻度*
+### 五款计时表速查
 
-![百达翡丽 Nautilus Ref. 5980 飞返计时腕表，6 点位采用 60 分钟与 12 小时同轴单眼累计副盘，按钮与表壳弧线融为一体](/images/general/functions/chronograph/patek-5980-nautilus.jpg)
+| 表款与实物 | 副盘怎么读 | 按钮与功能 |
+| --- | --- | --- |
+| 理查米尔<br>[**RM 72-01**](/brands/richard-mille/72/rm-72-01) <Photo :src="watches.rm72.src" :focus="watches.rm72.crop" label="理查米尔 RM 72-01 正面" /> | 9 点走时小秒。右上 2 点累计 60 分钟，右下 5 点累计 24 小时。 | **飞返计时**。计时中按右下按钮，松开后开始下一段。 |
+| 理查米尔<br>[**RM 65-01**](/brands/richard-mille/65/rm-65-01) <Photo :src="watches.rm65.src" :focus="watches.rm65.crop" label="理查米尔 RM 65-01 正面" /> | 6 点走时小秒。3 点累计 30 分钟，9 点累计 12 小时。 | **双秒追针**。左上按钮让追针停下读分段时间，再按一次追上主针。左下按钮用来快速上链。 |
+| 劳力士<br>[**迪通拿 126500LN**](/brands/rolex/daytona/126500ln) <Photo :src="watches.daytona.src" :focus="watches.daytona.crop" label="劳力士迪通拿 126500LN 正面" /> | 与 RM 65-01 一样，6 点走时小秒，3 点累计 30 分钟，9 点累计 12 小时。 | **普通计时**。先旋松按钮锁环，右上启停，暂停后按右下归零。 |
+| 百达翡丽<br>[**5172G**](https://www.patek.com/en/collection/complications/5172g-001) <Photo :src="watches.pp5172.src" :focus="watches.pp5172.crop" label="百达翡丽 5172G 正面" /> | 9 点走时小秒，3 点累计 30 分钟，没有小时累计盘。 | **手动上链计时**。右侧是圆形泵式按钮，外缘有测速刻度。 |
+| 百达翡丽<br>[**鹦鹉螺 5980/60G**](/brands/patek-philippe/nautilus/5980) <Photo :src="watches.pp5980.src" :focus="watches.pp5980.crop" label="百达翡丽鹦鹉螺 5980/60G 正面" /> | 6 点同轴双针累计 60 分钟与 12 小时，3 点开日期窗。 | **飞返计时**。右侧两枚长方形按钮顺着表壳轮廓排列。 |
 
-*图：百达翡丽 Nautilus Ref. 5980 飞返计时腕表，6 点位采用 60 分钟与 12 小时同轴单眼累计副盘，按钮与表壳弧线融为一体*
+早期迪通拿也有小秒盘在 9 点的款式。比如 `16520` 搭载的 4030 机芯把 12 小时累计盘放在 6 点，和图中的 `126500LN` 对调了位置。
+
+[对照理查米尔三款计时表，演练飞返与追针](/brands/richard-mille/comparisons/chrono-rm-11-03-vs-72-01-vs-65-01)
+
+::: details 看图练习 · 副盘少，能计的时间就短吗？
+
+<div class="chrono-drill">
+  <Photo src="/images/general/functions/chronograph/patek-5172g.jpg" :focus="[30.5, 19.5, 2.65]" label="蓝盘 5172G 双副盘实拍" />
+  <Photo src="/images/general/functions/chronograph/patek-5980-nautilus.jpg" :focus="[50, 45, 1.68]" label="玫瑰金 5980R 单副盘实拍" />
+</div>
+
+<TryIt question="想记录一场两小时的比赛，哪一只表能直接读出累计小时？" :choices="['左图 · 5172G', '右图 · 5980R']" :correct="1" why="5980R 的单个副盘里有两根针，内圈可以读到 12 小时。" hint="5172G 的左盘是走时小秒，右盘只累计 30 分钟。看看另一只表的 6 点位置。" />
+
+:::
 
 ---
 
@@ -69,3 +85,28 @@ import FunctionPractice from '../../../.vitepress/theme/components/animations/fu
 - **什么是飞返计时（Flyback）？**
   部分高阶计时表（如上文提到的百达翡丽 5980、理查米尔 RM 72-01）搭载了**飞返功能**：在计时秒针走动过程中，**无需先按 2 点位暂停**，直接按下 4 点位按钮，计时指针就会瞬间归零并紧接着自动开始下一段计时，特别适合连续记录多段紧邻的时间。机械原理与常见表款详见 [**飞返计时（Flyback）**](/general/functions/complications/flyback-chronograph) 专题。
 - **延伸阅读**：如果希望进一步了解如何同时测量“两件同时开始、先后结束的事件”（例如两位选手的赛跑成绩），可继续阅读「超级复杂功能」栏目中的 [**双秒追针计时（Rattrapante）**](/general/functions/grand-complications/split-seconds) 专题。
+
+<style scoped>
+:deep(.study-table .pp-photo) {
+  margin: .45em auto 0;
+  max-width: 148px;
+  background: white;
+}
+:deep(.study-table .pp-photo:has(img[src*="/richard-mille/"])),
+:deep(.visual .photo:has(img[src*="/richard-mille/"])) {
+  background: #000;
+}
+:deep(.study-table .study-body:not(.cards) :is(th, td):first-child) {
+  min-width: 148px;
+  width: 18%;
+}
+:deep(.study-table td:first-child) {
+  text-align: center;
+}
+.chrono-drill {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 1em;
+}
+</style>

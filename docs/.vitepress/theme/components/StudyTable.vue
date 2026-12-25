@@ -27,7 +27,7 @@ const columns = computed(() =>
   )
 )
 function highlight(event: Event) {
-  if (!full.value) return
+  if (!full.value || (event.target as HTMLElement).closest('button, a')) return
   const row = (event.target as HTMLElement).closest('tbody tr')
   if (!row) return
   const marked = row.classList.contains('marked')
