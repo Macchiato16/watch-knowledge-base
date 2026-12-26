@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import './diagram.css'
 
-const tabs = ['保修判定', '证书核对', '附件清点']
+const tabs = ['保修判定', '防伪与编号', '附件清点']
 const tab = ref(0)
 const sources = ['新表 3+2', '新表附条件 5 年', '官方二手 Pre-Owned', '区块链数字护照']
 const source = ref(0)
@@ -173,7 +173,7 @@ const grade = computed(() => {
       <div class="two">
         <button v-for="([name,refs],i) in models" :key="name" type="button" :aria-pressed="model===i" @click="model=i">{{ name }}<small>{{ refs }}</small></button>
       </div>
-      <small>按示例配置练习，未勾项暂按缺失处理。实收以交付清单为准。女装示例为原镶链带款，自动示例配摇表器。先断电查电池仓，无异常再试转。</small>
+      <small>按示例配置练习，未勾项暂按缺失处理。实收以交付清单为准；女装示例为原镶链带款，自动示例配摇表器。</small>
       <div class="stack">
         <button v-for="item in [...items,alert]" :key="item" type="button" :class="{danger:item===alert}" :aria-pressed="list.includes(item)" @click="toggle(list,item)">{{ item }}</button>
       </div>

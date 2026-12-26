@@ -1,175 +1,153 @@
 <script setup>
+import Photo from '../../.vitepress/theme/components/animations/patek/Photo.vue'
 import RmWarranty from '../../.vitepress/theme/components/animations/richard-mille/RmWarranty.vue'
 import Documents from '../../.vitepress/theme/components/course/Documents.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
 import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
-import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 </script>
 
 # 理查米尔保卡、证书与原厂附件
 
-收理查米尔，先看**凭证能否对应实表、保修条件是否满足、附件是否符合原配**。原始保修纸遗失，按缺证登记，不能预设原厂会补发，也不能拿后配盒和空白纸凑全套。
+理查米尔的凭证沿**「早期纯白纸本 → A4 防伪三件套 → 区块链数字护照」**演变，表盒也从**厚重老盒、摇表器大盒走向轻量化便携盒**。由于品牌年产仅五千余枚、限量与区域批次多，相邻两代之间长期并行。原始保修纸遗失按缺证记，不能预设原厂会补发。
 
-新人收理查米尔时常被五花八门的资料绕晕（大 A4 纸、碳纤卡、黑色保养册、区块链 App、带马达的摇表器盒或便携皮袋）。抓住下面**五个维度**，整套凭证与附件一眼理清：
-
-1. **认四类凭证载体的年代演进**：纸、卡、服务册、区块链护照因年代与型号组合出现；
-2. **查 A4 保修纸实体防伪与红线**：核对 Les Breuleux 制表厂签发的原件，排查空白纸与涂改痕；
-3. **分清两套质保逻辑**：新表 `3+2`／有条件 5 年保修 vs 官方认证二手（Pre-Owned）独立 24 个月；
-4. **分栏核对三套独立编号**：表壳个体号、限量序号、机芯独立号各归各栏，不要求彼此相同；
-5. **清点四类表盒与高价值附件**：摇表器盒、静态盒、旅行皮袋、限量盒、原厂备用带与余节逐件留痕。
+<nav class="rm-era-nav" aria-label="凭证与表盒三阶段演变导航">
+  <a href="#rm-stage1">
+    <span>2000 年代</span>
+    <strong>早期纸本与老盒</strong>
+    <small>无底纹白纸、3+2 起步</small>
+  </a>
+  <a href="#rm-stage2">
+    <span>2010 年代至今（最常见）</span>
+    <strong>A4 防伪套件与大盒</strong>
+    <small>全息 A4 纸＋碳纤卡＋服务册</small>
+  </a>
+  <a href="#rm-stage3">
+    <span>近年新款趋势</span>
+    <strong>区块链护照与轻量盒</strong>
+    <small>官方 App 过户、表盒减重</small>
+  </a>
+</nav>
 
 ---
 
-## 一、先认载体：四类核心官方凭证的演进与防伪要点
+## 一、凭证三代演变：按时间认清手里是哪一代
 
-拿到客户送来的全套资料，先把文件夹与礼盒内的凭证全部摊开，按以下四类逐一核查实体防伪、年代匹配与内页记录：
+### 1. 第一阶段（2000 年代）：早期纯白纸本 {#rm-stage1}
+
+<div class="rm-stage-split">
+  <div class="split-pic">
+    <Photo src="/images/brands/richard-mille/warranty/rm-stage1-2006-early-papers-box.jpg" label="2006 年 RM 005 早期纯白保修纸、外盒与原厂花键螺丝刀" />
+  </div>
+  <div class="split-body">
+    <p>以 2006 年 <code>RM 005</code> 原件为例，早期保修纸为素净纯白纸本，<b>尚无酒桶机芯底纹、全息防伪标识与碳纤激活卡</b>，多采用早期 <code>3+2</code> 延保条款。</p>
+    <p>早期配套表盒体量厚重，常见大外盒与黑皮手册，部分表款还会随盒附带原厂花键螺丝刀。核验老表重在比对原件、店章签售日与早期服务记录，勿拿现代碳纤卡或 App 苛求老表。</p>
+  </div>
+</div>
+
+### 2. 第二阶段（2010 年代至今主力）：A4 防伪三件套 {#rm-stage2}
+
+当前二手市场流通量最大的一代，核心由 **A4 防伪保修纸 ＋ 碳纤纹激活卡 ＋ 官方保养记录册** 组成：
 
 <LessonPhotos :items="[
-    ['/images/brands/richard-mille/warranty/rm-warranty-sheet-5year-hologram.jpg', 'A4 防伪保修纸', '酒桶机芯底纹、侧边全息镭射条与手写/机打编号'],
-    ['/images/brands/richard-mille/warranty/rm-activation-warranty-card-carbon.jpg', '碳纤纹激活卡', '置于皮质礼盒夹内，配合官方建档与激活核验'],
+    ['/images/brands/richard-mille/warranty/rm-warranty-sheet-5year-hologram.jpg', 'A4 防伪保修纸', '2015 年 RM 033 五年版：酒桶底纹、反光防伪字带与底部钢印'],
+    ['/images/brands/richard-mille/warranty/rm-activation-warranty-card-carbon.jpg', '碳纤纹激活卡', '置于礼盒夹内，绑定序列号、购买与服务记录'],
     ['/images/brands/richard-mille/warranty/rm-service-booklet-portfolio.jpg', '官方保养记录册', 'Service Booklet，登记防水检测与官服保养项目'],
 ]" />
 
-### 1. A4 防伪保修纸（原件遗失按缺证处理）
-品牌确认，带全息防伪标的原始保修文件由瑞士 **Les Breuleux** 制表厂签发，售出时由官方精品店人员签字并注明日期。以上图五年版为例，重点看**四处细节**与**两条红线**：
-- **四处实体细节**：① 酒桶形机芯线稿底纹是否连贯；② 斜光转动纸面，检查侧边全息标识有无揭贴、覆膜痕迹；③ 从正反面核对底部钢印压痕；④ 按条款核对店章、签字与售出日期。版式须对照同批次样本，单项特征不能定真伪。
-- **两条致命红线**：
-  - **警惕“空白保修纸（Blank Papers）”**：缺失序列号、售出日期或无精品店签章的空白纸，不仅无法直接享受官方保修，更是灰市与造假者后期套填编号、拼凑“假大全套”的高危温床；
-  - **警惕化学擦改与后补笔迹**：对型号、壳号与日期栏在正光和侧光下放大观察，排查纸面纤维起毛、墨色断层或明显异笔补填。
+- **A4 防伪保修纸**：由瑞士 **Les Breuleux** 制表厂签发，售出时由官方精品店人员签字盖章并注明日期。以上图五年版为例，重点核对四处细节：酒桶形机芯线稿底纹是否连贯、斜光下防伪全息字带／标识有无揭贴、正反面底部钢印压痕，以及签售日期与店章。遇到**无编号／无店章的空白纸**或**编号、日期栏纸面起毛／墨色断层**，直接停单复核。
+- **碳纤纹激活卡**：购表时激活，与腕表序列号及保养档案绑定。按[官方售后说明](https://www.richardmille.com/page/servicing)，送修时须与原始保修文件一并提供；实务中**单有一张激活卡不能替代遗失的 A4 纸按大全套估价**。
+- **官方保养记录册（Service Booklet）与官服单**：收纳在黑色皮夹中。验货**绝不能只看黑色封面**，必须翻看全部填字内页，确认登记编号对应手里这只表，并核对检测日期、项目、官服章及历次维修工单原件。
 
-### 2. 碳纤纹激活卡（Activation Warranty Card）
-图示为碳纤纹版本。激活卡在购表时激活，与腕表序列号绑定，关联购买日期、维修与保修记录。按[官方售后说明](https://www.richardmille.com/page/servicing)，送修时应同时提供激活卡与原始保修文件。实务须牢记：**按具体批次核对原配清单，单有一张激活卡不能替代遗失的 A4 保修纸按大全套估价**。
+### 3. 第三阶段（近年新款）：区块链数字护照 {#rm-stage3}
 
-### 3. 官方保养记录册（Service Booklet）与官服单原件
-多收纳在黑色皮质文件夹（Portfolio）内，用来登记防水密封检测、延保确认与历次官方全面保养。**验货铁律：绝对不能只看或只拍黑色封面！** 必须逐页翻拍所有填写过的内页，确认内页登记的个体编号对应手里这只表，再核对检测日期、保养项目与官方签章；如有历次官方维修发票或工单原件，一并拍照归档。
-
-### 4. 区块链全数字质保／数字护照（Digital Warranty & Blockchain Passport）
-品牌以区块链平台逐步替代传统实体保修凭证，首批采用完整数字认证的型号为 **`RM 43-01`** 和 **`RM UP-01 Ferrari`**。
-- 官方应用 **Richard Mille Certification**（[iOS](https://apps.apple.com/us/app/richard-mille-certification/id6449740338) / [Android](https://play.google.com/store/apps/details?id=com.richardmille.cert)）可查腕表状态、数字证书、持有证明、维修与保修记录。
-- [品牌数字质保平台](https://www.richardmille.com/page/servicing)还支持查阅说明书、预约精品店、**转移所有权及申报丢失或被盗**。交割时核实报失状态，确认买方已接收；状态不清先请精品店复核。
-
-> **按实际签发方式清点**：先核对型号、批次和交付记录。已确认采用纯数字质保的，不因少一张 A4 纸判缺证；普通转手或数字过户都不会重启保修。
+<div class="rm-stage-split is-portrait">
+  <div class="split-pic">
+    <Photo src="/images/brands/richard-mille/warranty/rm-stage3-digital-passport-app.jpg" label="Richard Mille Certification 官方区块链数字护照界面，含型号、限量号、激活日与 3-Year Maintenance 记录" />
+  </div>
+  <div class="split-body">
+    <p>品牌正以区块链平台逐步替代实体纸本凭证，首批采用完整数字认证的型号为 <b><code>RM 43-01</code></b> 与 <b><code>RM UP-01 Ferrari</code></b>。</p>
+    <p>通过官方应用 <b>Richard Mille Certification</b>（<a href="https://apps.apple.com/us/app/richard-mille-certification/id6449740338" target="_blank" rel="noreferrer">iOS</a> / <a href="https://play.google.com/store/apps/details?id=com.richardmille.cert" target="_blank" rel="noreferrer">Android</a>），表主可查阅数字证书、激活日期、<code>3-Year Maintenance</code> 官服史与说明书；平台同时支持<b>所有权链上转移</b>及<b>丢失／被盗申报</b>。</p>
+    <p>确认属纯数字交付型号不因缺少 A4 纸判缺证，但收表必须请表主<b>现场打开官方 App 实查编号与无报失状态，并确认买方接收过户</b>，绝不凭静态截图放行。</p>
+  </div>
+</div>
 
 ---
 
-## 二、看懂规则：两套质保逻辑、三套编号与交互核验台
+## 二、读懂两大规则：保修怎么算、编号怎么对
 
-核验理查米尔凭证最容易踩两类认知坑——**把有条件延保误当成自动 5 年在保**，以及**误以为壳号、限量号、机芯号必须数字相同**。
+### 1. 两套保修体系：新表 vs 官方认证二手
 
-### 1. 两套质保体系：新表 `3+2` / 有条件 5 年 vs 官方二手 24 个月
-- **新表 `3+2`**：[早期延保公告](https://en.worldtempus.com/article/richard-mille-warranty-extended-from-3-to-5-years-11317.html)要求在首售满三年前由授权代理完成规定服务，才可延至五年。查第 3 年防水检测及对应工单，按本枚条款确认延保资格。
-- **附条件 5 年**：上图五年版从授权首售日起算，要求每三年由授权方**保养并检测防水**，单有测防水章不足。转手时还须按该版条款通知品牌。两种条款均须注意，[官方网络以外的拆修会使保修失效](https://www.richardmille.com/page/servicing)。
-- **官方认证二手保修（Pre-Owned 24 个月）**：通过品牌官方授权二手专卖（如美国 Westime、欧洲及中东 Ninety、日本 NX One、香港及新加坡 Value of Time 等）售出的腕表，随附服务册、真品证书及[独立的 24 个月国际保修](https://www.richardmille.com/pre-owned)，并非新表保修续期，也不是重启 `3+2`。
+- **早期新表 `3+2`**：按[早期延保公告](https://en.worldtempus.com/article/richard-mille-warranty-extended-from-3-to-5-years-11317.html)，须在首售满三年前经授权代理完成规定服务才可延至五年，须查第 3 年服务记录确认延保资格。
+- **附条件 5 年**：如上方 2015 年版保修纸所载，从授权首售日起算，要求**每三年由授权方保养并检测防水（单有测防水章不足）**，转手须按条款通知品牌。两种新表条款下，[官方网络以外的拆修均会使保修失效](https://www.richardmille.com/page/servicing)。
+- **官方认证二手（Pre-Owned 24 个月）**：仅限品牌授权二手专卖（美国 Westime、欧洲及中东 Ninety、日本 NX One、香港及新加坡 Value of Time 等）随真品证书与服务册出具的[独立 24 个月国际保修](https://www.richardmille.com/pre-owned)。普通二手转手或数字过户**均不重启保期**。
 
 ### 2. 三套独立编号：沿列分栏核对，不横向强求一致
-- **表壳个体号**（如 `/002`、`/148`）：刻在表背型号与材质后缀之后，核对原厂文件壳号／个体号栏；
-- **限量序号**（如 `009/140`）：限量版专属顺位与总量，核对原件相应记载；
-- **机芯独立号**：刻在机芯桥板或夹板上，如纸面未列，查官服记录或请品牌核实——**务必区分“机芯型号（如 `CRMC1`、`RMAL2`）”与“这枚机芯的唯一独立编号”**。
 
-用下方交互核验台，演练不同保修状态判定、核查三套编号配对与全套附件清点：
+- **表壳个体号**（如 `/002`、`/148`）：刻在底盖型号与材质代码之后，核对文件壳号／个体号栏；
+- **限量序号**（如 `009/140`）：限量版顺位与总量，核对文件限量记载；
+- **机芯独立号**（如 `51284`）：刻在机芯桥板或夹板上，如纸面未列则查官服记录——**切勿把机芯型号（如 `CRMC1`、`RMAL2`）错当成机芯独立号**。
 
-<RmWarranty />
-
-### 3. 拿到凭证必核的“六大关键字段”
-1. **完整型号与材质后缀**：严守前导零、短横线与壳料代码；遇到 `RM 035` 纸配 `RM 35-01` 实表、或 `TI` 素壳凭证配 `CA` 碳壳／后镶钻实物，立刻停单复核。
-2. **三套编号逐位分栏匹配**：表壳个体号、限量号、机芯独立号按已有字段与实表刻字逐位比对，缺栏不补写。
-3. **首次售出日期与店章签字**：核查售出年份、授权精品店名称、盖章与经手签字完整性，排查空白纸与改字痕。
-4. **防伪实体细节**：复核纸面酒桶机芯底纹、侧边全息镭射带立体度与底部钢印。
-5. **保修条款与服务册内页**：按本枚原件条款核查规定周期的防水检测、保养与延保登记。
-6. **数字护照实时核验与链上过户**：涉及区块链数字质保时，由表主**现场打开官方 `Richard Mille Certification` 界面**核对个体编号、有效期、官服史、**确认未被标记丢失或被盗**并落实所有权链上转移，**绝不认静态手机截图**。
+> 核对编号前先锁死**完整型号与材质后缀**：严守前导零、短横线与壳料代码（如 `RM 035` ≠ `35-01`、`TI` 素壳凭证不能配 `CA` 碳壳或后镶钻实物）。
 
 ---
 
-## 三、原厂表盒与高价值随表附件全拆解
+## 三、原厂表盒、高价值配件与四档定级口径
 
-与传统名表多配单一木盒不同，理查米尔的表盒高度工程化、有多种交付组合，且在二手市场上**单配原厂表盒、原厂表带与贵金属折叠扣的成本极高**。交接清点须分三类逐件核验：
+从左到右直观对比理查米尔表盒从**重工摇表器大盒 → 静态内置旅行盒 → 近年轻量化哑光黑皮单表盒**的演进：
 
-### 1. 四类常见原厂表盒与匹配规律
+<LessonPhotos :items="[
+    ['/images/brands/richard-mille/warranty/rm-stage2-winding-box-fullset.jpg', '自动款摇表器表盒全套', '弧形玻璃门摇表盒＋外纸箱＋多国适配器与说明书'],
+    ['/images/brands/richard-mille/warranty/rm-stage2-integrated-travel-box.jpg', '静态展示盒＋内置旅行盒', '无马达静态盒内嵌可拆式弧形便携单表盒'],
+    ['/images/brands/richard-mille/warranty/rm-stage3-travel-pouch.webp', '近年哑光黑皮单表旅行盒', '紧凑轻量化弧面设计，查压印字样与边缘车线'],
+]" />
+
+### 1. 四类常见表盒与匹配规律
+
 <div class="rm-box-grid">
   <article>
     <strong>① 自动款摇表器表盒（Winding Box）</strong>
-    <p>常见于自动上链主力款（含早期大型工程箱式摇表盒及后续模块化表盒）。</p>
-    <p><b>必检项：</b><b>先断电查电池仓，见漏液或锈蚀停测</b>；无异常再按说明通电试转；核查表枕海绵/包皮老化情况，点齐外纸箱、软垫、充电线或电池盖。</p>
+    <p>常见于中后期自动主力款。<b>必检项：先断电查电池仓，见漏液或锈蚀停测</b>；无异常再通电试转，点齐外箱、软垫、多国适配器或电池盖。</p>
   </article>
   <article>
-    <strong>② 手动款静态展示盒（Static Box）</strong>
-    <p>手动上链型号（如 <code>035</code>、<code>35-01</code>、<code>055</code>、<code>61-01</code> 等）没有自动摆陀，配摇表器毫无意义，可见无马达静态表盒或专用收置盒。</p>
-    <p><b>避坑：</b>手动表若配着老式摇表器盒，须核实是特殊批次还是后期拼凑错盒。</p>
+    <strong>② 手动款静态展示盒／内置旅行盒</strong>
+    <p>手动款（<code>035</code>、<code>35-01</code>、<code>055</code>、<code>61-01</code> 等）无自动摆陀，配摇表器无意义，多配无马达静态盒或内置旅行盒；若配摇表器须核实是否错盒拼凑。</p>
   </article>
   <article>
-    <strong>③ 便携旅行盒与黑色皮质表袋（Travel Case / Pouch）</strong>
-    <p>品牌标志性哑光黑皮单表袋（拉链或翻盖，细腻绒面内衬防刮）及轻量化便携旅行盒；遇到现代模块化盒体，按交付清单核对可拆内盒与表袋，不能只凭“环保盒”称呼认定原配。</p>
-    <p><b>必检项：</b>看压印 Logo 锐度、皮质车线、内衬清洁度，核对与出厂年份是否吻合。</p>
+    <strong>③ 近年轻量化模块盒与黑皮旅行袋</strong>
+    <p>体量明显收窄减重，部分批次以模块化内盒配便携皮袋交付；按具体交付清单核对，看压印 Logo、车线与内衬成色。</p>
   </article>
   <article>
     <strong>④ 限量与联名专属纪念盒</strong>
-    <p>如迈凯伦、法拉利、勒芒经典赛、纳达尔、高尔夫等主题限量版，按具体版本核对是否另配专属配色、特殊材质或铭牌纪念盒。</p>
-    <p><b>估值影响：</b>稀缺限量款一旦缺失专属原配纪念盒，藏家接受度与溢价会明显受损。</p>
+    <p>迈凯伦、法拉利、勒芒经典赛、纳达尔等限量款按版本核对专属配色或铭牌盒，缺失会明显削弱收藏溢价。</p>
   </article>
 </div>
 
-### 2. 皮质文件夹、说明书与官服单原件
-检查黑色皮质资料夹（Portfolio）的车线、压印与内袋完整度；核对随附**说明书是否对应本款机芯/系列**（警惕拿错系列说明书），并把历次官方保养单、防水测试单与换件回执原件逐份拍照存档。
+### 2. 高价值随盒配件
+- **皮夹与说明书**：检查黑色皮质资料夹车线压印，核对说明书是否对应本款机芯／系列，防拿错册。
+- **原厂备用带与表扣**：理查米尔橡胶带、Velcro® 魔术贴带、`67-02` 弹力带及五级钛／18K 金折叠扣单价极高，必须区分原厂与副厂并查扣内 `TITANIUM` / `Au750` 印记（详见[表带与表扣](./clasps)）。
+- **链带余节与防拼盒**：`07-01` 等互扣链带逐节数清在表节数与盒内余节；同时核对表盒年代与表款首售年份是否逻辑自洽，警惕空盒拼全套。
 
-### 3. 高价值随盒配件：备用带、扣具与链节
-- **原厂备用表带**：理查米尔橡胶带、Velcro® 魔术贴带与 `67-02` 弹力带单价均不菲，必须逐条区分**原厂备用带**与**客户自配副厂带**，标明材质、颜色、尺码与老化状态（详见[表带与表扣](./clasps)）。
-- **原厂表扣与链带余节**：核对单针扣或五级钛／18K 贵金属双折叠扣的材质印记（`TITANIUM` / `Au750`）；遇到 `07-01` 等配原厂互扣链带的表款，务必逐节清点在表节数与盒内拆下余节。
-- **严防“空盒拼凑全套”**：二手市场上存在单独流通的旧表盒与副厂高仿盒，收表时须核对表盒年代、磨损程度与表款首售年份是否逻辑一致。
+### 3. 二手交接四档全套定级
+- **标准大全套（Full Set）**：真实原配保修纸或已核数字护照 ＋ 年代对应激活卡／服务册 ＋ 年代匹配原盒与外箱 ＋ 皮夹说明书 ＋ 原配扣具及原厂余节／备用带。
+- **有证缺盒（Papers Only）**：原厂保修凭证完好、缺原盒，按补配成本估价，其余缺件逐项另记。
+- **有盒无证／单表（Watch Only）**：缺原始保修凭证且无有效数字记录；因理查米尔单价极高，缺证信任成本剧增，须从严复核机芯、编号与来源权属。
+- **高危停单复核**：空白无章纸、编号或日期涂改、型号材质不符、拒不现场打开数字护照、或存在报失标记。
 
----
-
-## 四、二手收表“四档全套定级”与红线速查
-
-为了避免交接时笼统写一句“附件齐全”引发纠纷，统一按以下四档口径定级：
-
-- **标准大全套（Full Set）**：真实原配保修纸或可现场实时核验的区块链数字护照 ＋ 年代对应激活卡／服务册 ＋ 年代匹配原厂表盒与外箱 ＋ 皮夹说明书 ＋ 原配扣具及原厂余节／备用带。
-- **有证缺盒（Papers Only）**：原厂核心保修凭证完好、缺原盒，按补配成本估价，其他缺件逐项另记。
-- **有盒无证／单表（Watch Only）**：缺失原始保修纸且无有效数字记录——因理查米尔单价极高、缺证后二次流通信任成本剧增，必须从严复核机芯、编号与来源权属。
-- **高危停单复核**：空白无签章纸、编号或日期涂改、型号材质与实物不符、拒不现场打开数字护照仅发截图，或存在报失／失窃标记。详见[理查米尔附件核验实务](./trade-accessories)。
+> 一线工位如何按「四组摊开、五处必拍」清点并写好无纠纷交接单，见[附件与资料核验实务](./trade-accessories)。
 
 ---
 
-## 五、随堂判断与交互核对
+## 四、动手核验与章节练习
 
-<TryIt
-  question="收到一只早期理查米尔，保修纸印着“3 年基础保修 + 2 年延保”条款，客户又拍了一张黑色 Service Booklet 封面照。下一步最应该核查什么？"
-  :choices="[
-    '请客户翻拍 Service Booklet 内页及官方服务单，核实是否在规定周期内完成检查与延保登记，并核对个体编号',
-    '有黑色封面就说明已经自动延满五年，直接按在保处理',
-    '只要表盒里的摇表器还能转，就代表腕表一定在五年质保期内'
-  ]"
-  :correct="0"
-  why="3+2 条款能否享受后两年延保取决于是否按规定完成检查并留有记录；只看服务册封面既看不到检测日期，也无法确认这本册子对应手里这只表。"
-  hint="回看第一节和第二节中关于 Service Booklet 与 3+2 条款的说明。"
-/>
+### 1. 收表综合核验工作台 {#lab}
 
-<TryIt
-  question="客户送来一只带区块链数字质保的现代理查米尔，仅发来一张手机截图显示“在保”。最规范的风控核验动作是？"
-  :choices="[
-    '截图很清晰，直接按在保与原装确认收表',
-    '把手机截图打印出来装进表盒，代替全部原厂凭证',
-    '请表主现场打开官方 Richard Mille Certification 界面，核对个体编号、有效期、无报失状态，并落实链上所有权转移流程'
-  ]"
-  :correct="2"
-  why="静态截图极易篡改或张冠李戴；涉及数字质保时须现场核验对应编号、有效期与非报失状态，并在交割时落实链上归属过户，同时完成实表检测。"
-  hint="回看第一节第 4 点与第二节第 6 点关于区块链数字质保的核验要求。"
-/>
+把刚学完的**保修判定、防伪与编号分栏、分表款附件清点**全部合在一套工作台里练一遍：
 
-<TryIt
-  question="验货收到一只自动上链理查米尔全套，自带原厂摇表器表盒与 A4 保修纸。除核对表证编号外，清点摇表器表盒与保修纸实体时最容易漏掉但高危的检查项是？"
-  :choices="[
-    '只看外盒 Logo 印得漂不漂亮即可，不用通电也不用翻看电池仓',
-    '先查电池仓无漏液锈蚀再通电测试马达，同时斜光核查保修纸全息防伪带、店章签字及日期编号有无涂改',
-    '只要表盒很重，就一定证明是这只表当年出厂的原配表盒'
-  ]"
-  :correct="1"
-  why="理查米尔摇表器表盒闲置多年极易发生电池漏液腐蚀电池仓或马达卡死；A4 保修纸则须斜光核查全息镭射带立体感、店章签字与涂改痕，且须核对盒型年代与机芯类型是否匹配。"
-  hint="回看第一节 A4 防伪四处细节与第三节摇表器表盒必检项。"
-/>
+<RmWarranty />
 
-### 看凭证找字段 {#lab}
+### 2. 看真纸找字段与表证配对
 
-在保修纸上找型号、个体编号和购表记录，再切到「表证配对」核对实表。
+对着真实保修纸、交付套件与服务册实拍练习找字段，并判断证书与实表是否配对（**提示：睁大眼看清保修纸上手写的是哪个型号**）：
 
 <Documents />
 
@@ -179,9 +157,82 @@ import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 
 <Practice />
 
-[下一篇 · 基础知识综合考核](./exam)
+[附件与资料核验实务](./trade-accessories) · [下一篇 · 基础知识综合考核](./exam)
 
 <style scoped>
+.rm-era-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 1em 0 1.4em;
+  font-size: var(--reading-font-size, 16px);
+}
+.rm-era-nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+.rm-era-nav a:hover {
+  border-color: var(--vp-c-brand-1);
+}
+.rm-era-nav span {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+.rm-era-nav strong {
+  display: block;
+  margin: 2px 0;
+  font-size: 0.95em;
+  color: var(--vp-c-text-1);
+}
+.rm-era-nav small {
+  display: block;
+  font-size: 0.82em;
+  color: var(--vp-c-text-2);
+  line-height: 1.45;
+}
+.rm-stage-split {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 0.9em 0 1.4em;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  font-size: var(--reading-font-size, 16px);
+}
+.rm-stage-split.is-portrait {
+  grid-template-columns: minmax(0, 185px) minmax(0, 1fr);
+}
+.split-pic :deep(.pp-photo) {
+  aspect-ratio: 1 / 1;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.rm-stage-split.is-portrait .split-pic :deep(.pp-photo) {
+  aspect-ratio: 9 / 16;
+}
+.split-body p {
+  margin: 6px 0;
+  font-size: 0.92em;
+  line-height: 1.62;
+}
+.split-body p:first-child {
+  margin-top: 0;
+}
+.split-body p:last-child {
+  margin-bottom: 0;
+}
 .rm-box-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -198,16 +249,27 @@ import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
 .rm-box-grid strong {
   display: block;
   margin-bottom: 6px;
-  font-size: 0.98em;
+  font-size: 0.96em;
 }
 .rm-box-grid p {
   margin: 4px 0;
   font-size: 0.89em;
-  line-height: 1.58;
+  line-height: 1.56;
 }
-@media (max-width: 680px) {
+@media (max-width: 720px) {
+  .rm-era-nav,
+  .rm-stage-split,
+  .rm-stage-split.is-portrait,
   .rm-box-grid {
     grid-template-columns: 1fr;
+  }
+  .split-pic {
+    max-width: 240px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .rm-stage-split.is-portrait .split-pic {
+    max-width: 200px;
   }
 }
 </style>
