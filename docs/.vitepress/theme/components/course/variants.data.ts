@@ -41,7 +41,17 @@ const ap: Record<string, string> = {
   CE: '黑陶瓷',
   CB: '白陶瓷',
   CD: '蓝陶瓷',
+  CG: '绿陶瓷',
+  CT: '棕陶瓷',
+  TI: '钛金属',
   XT: '钛与 BMG',
+  IO: '钛与陶瓷',
+  SO: '精钢与陶瓷',
+  FC: '碳纤维',
+  FO: '锻造碳与陶瓷',
+  OS: '锻造碳与精钢',
+  AU: '复合多材质',
+  SG: '18K 沙金',
   OR: '玫瑰金',
   PT: '铂金',
   BA: '黄金',
@@ -267,10 +277,11 @@ const clean = (s: string) =>
     .replace(/^[`： （·）&]+/, '')
     .split(/[（(·]/)[0]
     .replace(
-      /`|经典|现产|现役|在产|已停产|停产|初代|原厂|早期|全新|全系|唯一|常青|神秘|纯洁|官方配置|实拍|全球限量.*|谢幕王炸|稀有|入门钢王|钢王|主力|最强|终极|硬核|旗舰|）$|，$/g,
+      /`|经典|现产|现役|在产|已停产|停产|初代|原厂|早期|全新|全系|唯一|常青|神秘|纯洁|官方配置|实拍|[，,]?\s*全球限量.*|谢幕王炸|稀有|入门钢王|钢王|主力|最强|终极|硬核|旗舰|）$|，$/g,
       '',
     )
     .replace(/“”|“37 冰蓝”|“37 冰蓝钢王”|\s*\/ [A-Za-z].*$/g, '')
+    .replace(/[，、·]+$/, '')
     .trim()
 export default createContentLoader('brands/*/*/*.md', {
   includeSrc: true,
@@ -344,11 +355,15 @@ export default createContentLoader('brands/*/*/*.md', {
             ap[head.slice(5)],
             band.endsWith('CA')
               ? '胶带'
-              : band.endsWith('CR')
+              : /(CR|KB|VE)$/.test(band)
                 ? '皮带'
-                : band.match(/C[EDB]$/)
-                  ? '陶瓷链带'
-                  : '金属链带',
+                : band.endsWith('TE')
+                  ? '织物带'
+                  : band.endsWith('XT')
+                    ? '钛与 BMG 链带'
+                    : /C[EDBGT]$/.test(band)
+                      ? '陶瓷链带'
+                      : '金属链带',
             image,
           )
         }

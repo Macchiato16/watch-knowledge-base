@@ -26,9 +26,9 @@ const lessons: Record<string, [string, string, string, string][]> = {
     ['flex', 'Oysterflex', '移开黑色弹性体外层，看内藏钛镍合金片；点下方「正面 / 翻面」看贴腕缓冲鳍片。', '外层弹性体贴肤、内藏超弹性金属片不可剪裁，背面纵向缓冲鳍片稳固表头。'],
   ],
   'audemars-piguet': [
-    ['quick', '离岸型快拆', '按住带头背面的释放片，让卡爪松开。', '沿表带方向抽出带头，再按原方向推回。'],
-    ['fold', '双折叠扣', '从两边打开折叠臂，观察扣座上的连接点。', '扣回时看两边是否贴合。'],
-    ['links', '陶瓷链节', '沿横向观察连接轴。拉开结构，找出轴和轴孔。', '转到侧面，看链节在哪条轴线上活动。'],
+    ['quick', '离岸型快拆', '点击「翻看背面释放片」或上下拖动翻面，按下表耳背面的金属释放片让卡爪松开。', '沿表带方向抽出带头，装回后务必轻拉表带两端复核锁止。'],
+    ['fold', '双按蝴蝶扣', '按压扣座两侧的隐藏释放键，同步打开左右两侧折叠臂。', '合扣时依次压回两侧扣臂，确认卡爪锁紧、贵金属款核扣内成色印记。'],
+    ['links', '陶瓷链节', '拉开暗黑陶瓷链节，观察内藏金属轴销与轴孔的横向穿插位置。', '陶瓷脆硬不可抛补，转到侧面细查销孔边缘与 45° 倒角有无微崩。'],
   ],
   'richard-mille': [
     [
@@ -90,7 +90,7 @@ function move(e: PointerEvent) {
     <div>{{ items[idx][2] }}</div>
     <div
       class="space"
-      :class="[{ open, explode, rubber, locked }, mode]"
+      :class="[{ open, explode, rubber, locked, ceramic: mode === 'links' }, mode]"
       @pointerdown="grab"
       @pointermove="move"
       aria-label="拖动旋转三维模型"
@@ -113,7 +113,7 @@ function move(e: PointerEvent) {
             </div>
             <div v-if="['four', 'buttons', 'fold'].includes(mode)" class="box push"></div>
             <div
-              v-for="y in ['four', 'buttons'].includes(mode) ? [-18, 18] : []"
+              v-for="y in ['four', 'buttons', 'fold'].includes(mode) ? [-18, 18] : []"
               :key="y"
               :style="{ top: y + 'px' }"
               class="box hook"
@@ -171,8 +171,18 @@ function move(e: PointerEvent) {
         {{ open ? '复原结构' : hinge ? '打开表扣' : mode === 'glide' ? '打开滑轨' : '展开结构' }}
       </button>
       <button v-if="hinge" :aria-pressed="explode" @click="explode = !explode; if (explode) open = false">分层看</button>
-      <button @click="tilt = mode === 'flex' ? (tilt > 110 ? 52 : 155) : tilt === 5 ? 68 : 5">
-        {{ mode === 'flex' ? (tilt > 110 ? '翻回正面' : '翻看背面缓冲鳍') : '正面 / 侧面' }}
+      <button @click="tilt = ['flex', 'quick'].includes(mode) ? (tilt > 110 ? 52 : 155) : tilt === 5 ? 68 : 5">
+        {{
+          mode === 'flex'
+            ? tilt > 110
+              ? '翻回正面'
+              : '翻看背面缓冲鳍'
+            : mode === 'quick'
+              ? tilt > 110
+                ? '翻回正面'
+                : '翻看背面释放片'
+              : '正面 / 侧面'
+        }}
       </button><button @click="reset">复位</button>
     </div>
     <template v-if="mode === 'glide'">
@@ -291,6 +301,11 @@ function move(e: PointerEvent) {
 .shell,
 .pad {
   --metal: linear-gradient(104deg, #1d262e, #445461, #16232b);
+}
+.ceramic .housing,
+.ceramic .connector,
+.ceramic .tenon {
+  --metal: linear-gradient(115deg, #12161b, #2b323b 38%, #47505c 52%, #1d2229 76%, #0c0f13);
 }
 .hinge {
   left: 65px;
@@ -492,10 +507,10 @@ function move(e: PointerEvent) {
   top: -24px;
   width: 20px;
   height: 48px;
-  transform: translateZ(12px);
+  transform: translateZ(-12px);
 }
 .open .trigger {
-  transform: translate3d(-14px, 0, 4px);
+  transform: translate3d(-14px, 0, -4px);
 }
 .track,
 .cover {

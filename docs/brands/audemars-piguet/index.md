@@ -1,5 +1,5 @@
 ---
-lessonGoals: 汝山谷的制表传统 · 设计风格 · 四个常见系列
+lessonGoals: 先建立爱彼 1875 年汝山谷家族独立基因与二手市场核心坐标，再厘清四大产品系列与皇家橡树/离岸型盲认分界，并梳理全套必修学习路线
 ---
 
 <script setup>
@@ -8,78 +8,143 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 # 爱彼品牌历史与系列
 
-**爱彼（Audemars Piguet，简称 AP）** 起源于瑞士汝山谷的布拉苏丝（Le Brassus）。爱彼早年以复杂怀表闻名，后来又凭借皇家橡树，成为高级运动腕表的代表品牌之一。
+在二手高级腕表交易体系里，**爱彼（Audemars Piguet，简称 AP）** 是极少数以一款传奇设计撬动整个品牌势能的“顶级运动奢表标杆”——1972 年诞生的**皇家橡树（Royal Oak）**凭八角舷窗表圈、8 枚外露六角固定螺栓与一体式拉丝链带，第一次让精钢运动表以超越黄金正装表的定位进入顶级殿堂；而在皇家橡树背后，爱彼更是拥有逾 150 年汝山谷大复杂制表血脉、至今仍由创始家族独立运营的“瑞士制表三驾马车”之一。
 
-## 一、汝山谷里的制表工坊 {#ap-history}
+本篇作为爱彼基础必修的第一课，先帮你搭起三层清晰骨架：**1875 年至今的家族基因与关键断代节点 → 一眼看穿爱彼的美学与工艺指纹 → 四大系列全景与皇家橡树/离岸型分界**。
 
-当时，汝山谷的制表师分工很细。有人专做齿轮，有人制作报时用的音簧，零件在邻近的工坊之间流转，最后由制表师装配、调校。
+---
 
-1875 年，Jules Louis Audemars 在家乡的阁楼里开设工坊，把工作台摆在一排窗户前，借着日光装配机芯。1881 年，他和另一位制表师 Edward Auguste Piguet [签下合作协议](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)。两人的姓氏合在一起，就有了 Audemars Piguet 这个名字。今天，爱彼仍由[创始家族独立经营](https://www.audemarspiguet.com/en/about/origins)。
+## 一、品牌基因：从 1875 汝山谷阁楼到 150 周年独立制表 {#ap-history}
+
+爱彼起源于瑞士汝山谷（Vallée de Joux）的布拉苏丝（Le Brassus）。当地冬季漫长，农闲时分各家工坊高度分工——有的专攻齿轮，有的专打三问音簧，最后由总装制表师统筹校音与装配。
+
+- **1875 年 · 阁楼起步**：年仅 23 岁的 **Jules Louis Audemars** 在家乡布拉苏丝开设工坊，借窗前日光专攻复杂怀表机芯。
+- **1881 年 · 正式联手定名**：他与专攻终检调校与商业拓展的 **Edward Auguste Piguet** 于 1881 年 12 月[签署合作协议](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)（1882 年 1 月 1 日正式生效），以两人姓氏定名 **Audemars Piguet & Cie**。至今爱彼依然保持[创始家族独立控股](https://www.audemarspiguet.com/en/about/origins)，未归入任何大型奢侈品集团。
 
 <LessonPhotos class="portraits" :items="[
-  ['/images/brands/audemars-piguet/overview/ap-founders.webp', '爱彼两位创始人', 'Audemars 与 Piguet'],
-  ['/images/brands/audemars-piguet/overview/piguet-pocket-watch.webp', 'Piguet 的出师作品', '约 1875 年的怀表'],
+  {
+    src: '/images/brands/audemars-piguet/overview/ap-founders.webp',
+    alt: '爱彼两位创始人 Audemars 与 Piguet 肖像',
+    caption: 'Jules Louis Audemars（左）与 Edward Auguste Piguet（右）· 1875 起步、1881 定名',
+  },
+  {
+    src: '/images/brands/audemars-piguet/overview/piguet-pocket-watch.webp',
+    alt: '约 1875 年 Piguet 出师复杂怀表',
+    caption: '约 1875 年出师复杂怀表 · 集星期、日期、月份与月相于一身的汝山谷基因',
+  },
 ]" />
 
-### 品牌理念 · 从传统制表到现代声学 {#ap-concept}
+### 影响二手断代与估价的六个历史坐标 {#ap-concept}
 
-在汝山谷，做一只复杂怀表常常需要好几家工坊合作。今天的爱彼把合作范围扩展到了制表业之外。
+1. **1899 年 · Universelle 超级复杂怀表机芯**：汇集 19 项复杂功能（大自鸣、三问、追针计时、万年历等），奠定爱彼在声学与大复杂领域的殿堂地位。
+2. **1972 年 · 皇家橡树初代 `Ref. 5402ST` 诞生**：传奇设计师杰罗·尊达（Gérald Genta）受传统潜水头盔启发，以精钢打造 39 mm 一体式八角运动表，开启奢华钢表纪元。
+3. **1978–1984 年 · 超薄自动万年历与皇橡万年历 `25554`**：1978 年推出超薄自动万年历机芯 `Cal. 2120/2800`，1984 年装入皇家橡树（整表仅厚 7.5 mm），将顶级复杂与钢壳运动彻底融合。
+4. **1993 年 · 皇家橡树离岸型 `Ref. 25721ST` 登场**：年轻设计师 Emmanuel Gueit 将表径放大至 42 mm、外露黑色防水垫圈并加厚表壳，奠定硬核运动计时与潜水表支线。
+5. **2015–2022 年 · 超级报时与皇橡 50 周年大换代**：2015 年携手洛桑联邦理工学院（EPFL）首次展示共鸣板声学突破的[超级报时 RD#1 原型表](https://www.audemarspiguet.com/zh-hans/about/savoir-faire/forward-thinking-spirit/the-rd--saga)（2016 年推出量产表款）；2022 年迎来皇家橡树 50 周年，全面换代 `16202`（`Cal. 7121`）、`15510`、`26240`、`15550` 与递减收薄链带，并限量配发一年期 `50 YEARS` 镂空摆陀。
+6. **2024–2026 年 · 沙金、150 周年里程碑与 Neo Frame**：2024 年发布专利金铜钯合金 **18K 沙金（Sand Gold, `SG`）**；2025 年 150 周年发布取消壳侧隐藏孔的全能表冠万年历 **`Cal. 7138`**，并推出经典深蓝陶瓷 **“云夜蓝 50”（Bleu Nuit, Nuage 50）** 首发三部曲（含 `15416CD`、`26238CD` 及钢陶 `26420SO`）；截至 2026 年，品牌亦进一步推出全新独立系列 **Neo Frame**（如搭载 `Cal. 7122` 的自动上链跳时腕表）。
 
-三问表靠小锤敲击音簧，用高低不同的声音报出时间。怎样让声音穿过表壳，传到耳边依然清亮？爱彼与瑞士洛桑联邦理工学院的研究人员、音乐家一起探索了八年。
+---
 
-2015 年亮相的[超级报时原型表](https://www.audemarspiguet.com/zh-hans/about/savoir-faire/forward-thinking-spirit/the-rd--saga)给出了答案。制表师把音簧装在一块类似共鸣板的装置上，让振动直接传给板面，放大报时声。
+## 二、设计风格：把正装手工修饰搬上硬朗钢壳 {#ap-style}
 
-### 设计风格 · 鲜明的轮廓与细腻的光泽 {#ap-style}
+新手看爱彼，最先要理解它为什么贵在“打磨”与“棱角”——皇家橡树把原本专属于贵金属复杂正装表的高阶手工精修，全部移植到了棱角分明的运动壳体上：
 
-爱彼把手工修饰用在了运动腕表上。以精钢[皇家橡树 16202](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/16202ST.OO.1240ST.01) 为例，八角形表圈围着圆形表盘。宽阔的拉丝面泛着柔光，边缘经过抛光，手腕轻轻一转，就有一道亮线沿着转角移动。
-
-蓝色表盘上的小方格也有高低起伏。光线落在格子顶部和侧面，深浅便有了变化，这就是爱彼常说的“小格纹”（Petite Tapisserie）。
+- **八角表圈 ＋ 8 枚六角固定螺栓**：八角表圈正面宽面走均匀纵向拉丝，外缘斜坡削出宽阔刀锋镜面抛光倒角，经典钢款表圈上的 8 枚白金六角头（具体材质随型号配置）稳稳嵌在八角顶点沉孔中、一字槽口沿内圆切线齐整排列。
+- **立体方格 Tapisserie 表盘**：传统 `Petite`（小格纹）与 `Grande`（大格纹）以古董仿形雕花机切削出截顶方台与沟槽菱形网纹，光线转腕即产生丰富明暗层次；现代离岸型则改用立体粗犷的 `Méga Tapisserie` 超大格纹。
+- **二手成色铁律**：爱彼的光影张力全靠**拉丝面与镜面倒角之间刀锋般的清晰交界线**。一旦被第三方过度抛光“塌棱圆角”，哪怕表壳毫无划痕，二手折价也会非常惨重。
 
 <LessonPhotos class="wide" :items="[
-  ['/images/brands/audemars-piguet/study/16202-side.jpg', '皇家橡树 16202', '拉丝表圈与抛光斜边'],
-  ['/images/brands/audemars-piguet/study/16202-macro.jpg', '蓝色小格纹表盘', '明暗相间的方格'],
+  {
+    src: '/images/brands/audemars-piguet/study/16202-side.jpg',
+    alt: '皇家橡树 16202 表壳侧面拉丝与镜面倒角',
+    caption: '16202 壳侧实拍 · 纵向拉丝宽面与刀锋镜面抛光倒角的鲜明光影对比',
+  },
+  {
+    src: '/images/brands/audemars-piguet/study/16202-macro.jpg',
+    alt: '皇家橡树 16202 云夜蓝小格纹表盘微距',
+    caption: 'Petite Tapisserie 云夜蓝 50 小格纹 · 截顶方格在不同入射光下呈现明暗渐变',
+  },
 ]" />
 
-## 二、从复杂怀表到超薄腕表
+---
 
-早在 1875 年前后，Piguet 的出师怀表就能同时显示星期、日期、月份和月相。1899 年，爱彼与当地制表工坊合作制作的 [Universelle 怀表](https://apchronicles.audemarspiguet.com/zh-hans/article/lepopee-ap)汇集了 19 项复杂功能。它能用声音报出时间，还能分别记录两名选手同时起跑、先后冲线的成绩。
-
-进入腕表时代，制表师面临一个新难题。怀表可以装进衣袋，腕表要戴在手腕上，怎样才能把复杂功能做得更薄？
-
-1978 年，爱彼推出超薄自动上链万年历机芯。到了 1984 年，这枚机芯用在了爱彼的运动表系列皇家橡树上。制成的[皇家橡树万年历腕表](https://apchronicles.audemarspiguet.com/en/model/royal-oak-25554)能够自动区分大小月和闰年，整表厚度只有 7.5 毫米。
-
-## 三、四个常见系列 {#collections}
+## 三、核心产品系列全景：先定盘面格局，再下钻主战场 {#collections}
 
 <span id="ap-series"></span>
 
-爱彼有三个以皇家橡树命名的系列，分别是皇家橡树、皇家橡树离岸型和皇家橡树概念系列。除此之外，还有以圆形腕表为主的 CODE 11.59。下面每个系列各选了一只代表作。
+除截至 2026 年全新推出的独立 **Neo Frame** 系列外，爱彼在二手流通与藏家交易中最核心的阵营聚焦在以下 **4 大重点系列**——其中**皇家橡树**与**皇家橡树离岸型**占据了绝对主流的周转与成交量，**概念系列**与 **CODE 11.59** 则分别承担前卫高复杂实验田与当代圆形正装复杂线：
+
+1. **皇家橡树（Royal Oak，1972）**：二级市场绝对核心，涵盖 39 mm 超薄双针 Jumbo（`15202/16202`）、41 mm 主力大三针（`15500/15510`）、飞返计时（`26240`）、同轴双摆轮镂空（`15407/15416`）及 37/34/33 mm 中小表径主力。
+2. **皇家橡树离岸型（Royal Oak Offshore，1993）**：表壳更厚重硬朗、外露醒目橡胶防水垫圈、主打 42 mm 潜水表（`15720`）与计时表（`26238`）及 37 mm 计时（`26231`），2021 年起全面引入一键快拆表带生态。
+3. **皇家橡树概念系列（Royal Oak Concept，2002）**：爱彼的前卫材质与陀飞轮/三问实验场（如钛陶双时区陀飞轮 `26589IO`），壳体呈极具未来感的立体拱形多切面，定位藏家级高端稀缺标的。
+4. **CODE 11.59（2019）**：外圆内八角的三层建筑式圆形表壳，配双曲面蓝宝石表镜，从三针日历（`15210`）延伸至计时、万年历、星轮与超级报时，代表爱彼当代圆形复杂正装语言。
 
 <LessonPhotos lineup :items="[
-  ['16202', '皇家橡树', '日常运动腕表'],
-  ['26238', '皇家橡树离岸型', '运动计时表'],
-  ['/images/brands/audemars-piguet/overview/royal-oak-concept-26589io.jpg', '皇家橡树概念系列', '新材料与复杂功能', '26589IO'],
-  ['/images/brands/audemars-piguet/overview/code-1159-15210st.jpg', 'CODE 11.59', '当代圆形腕表', '15210ST'],
+  ['16202', '皇家橡树（1972）', '39 mm 超薄双针 Jumbo · 二手绝对核心'],
+  ['26238', '皇家橡树离岸型（1993）', '42 mm 硬核飞返计时与潜水主力'],
+  ['/images/brands/audemars-piguet/overview/royal-oak-concept-26589io.jpg', '皇家橡树概念系列（2002）', '前卫材质与高复杂实验田', '26589IO'],
+  ['/images/brands/audemars-piguet/overview/code-1159-15210st.jpg', 'CODE 11.59（2019）', '外圆内八角当代圆形系列', '15210ST'],
 ]" />
 
-[皇家橡树概念系列](https://www.audemarspiguet.com/us/en/watch-collection/royal-oak-concept/26589IO.OO.D056CA.01)诞生于 2002 年，图中的作品把飞行陀飞轮和两地时放在一起。2019 年推出的 [CODE 11.59](https://www.audemarspiguet.com/us/en/watch-collection/code-1159/15210ST.OO.A348KB.01) 则从日常自动上链腕表延伸到计时、万年历和报时腕表。
+---
 
-## 四、皇家橡树与离岸型 {#highlights}
+## 四、二手双主战场：皇家橡树 vs 离岸型一秒盲认 {#highlights}
 
 <span id="ap-royal-oak"></span>
 
-### 1972 年，皇家橡树（Royal Oak）
+客户发来一张八角表正面照，按**「表壳厚薄与外露垫圈 → 表冠护肩与按把 → 格纹大小与表带」**三步就能瞬间分开两大主战场：
 
-当时，许多高级正装表都用贵金属制作。杰罗·尊达设计的[初代皇家橡树 5402](https://apchronicles.audemarspiguet.com/en/model/5402)选用了精钢，把表壳和链带连成一体，再用拉丝和抛光表现不同的光泽。一只钢表也可以兼顾运动时的实用性和正装场合的精致感。
+### 1. 皇家橡树（Royal Oak · 1972 年 `5402ST` 一脉相承）
 
-今天的 [Jumbo 16202](./royal-oak/16202) 延续了初代 39 毫米的表径和超薄设计。皇家橡树后来也发展出自动大三针、计时、镂空和万年历等款式。
+- **比例与轮廓**：表壳修长轻薄（Jumbo 仅 8.1 mm，41 mm 大三针约 10.5 mm），表圈与中壳之间贴合紧密，**绝无外露厚橡胶垫圈**。
+- **典型盘带组合**：小格纹（`Petite`）或大格纹（`Grande`）表盘，主力配**一体式递减金属或陶瓷链带**（另有少量原配鳄鱼皮带款）。
+- **核心关注款**：39 mm 双针 [15202](./royal-oak/15202) / [16202](./royal-oak/16202)、41 mm 大三针 [15500](./royal-oak/15500) / [15510](./royal-oak/15510)、计时 [26331](./royal-oak/26331) / [26239](./royal-oak/26239) / [26240](./royal-oak/26240)、双摆轮镂空 [15407](./royal-oak/15407) / [15416](./royal-oak/15416)，以及 37/34/33 mm 的 [15550](./royal-oak/15550) / [15551](./royal-oak/15551) / [77350](./royal-oak/77350) / [77451](./royal-oak/77451) / [67650](./royal-oak/67650)。
 
-### 1993 年，皇家橡树离岸型（Royal Oak Offshore）
+### 2. 皇家橡树离岸型（Royal Oak Offshore · 1993 年 `25721ST` 开山）
 
-临近皇家橡树问世二十周年，爱彼请年轻设计师 Emmanuel Gueit 重新演绎这款运动表。他把表壳加大，加入橡胶包覆的表冠和计时功能。1993 年，[首款离岸型 25721](https://apchronicles.audemarspiguet.com/en/article/birth-of-the-offshore)正式亮相。后来除了运动计时表，离岸型还发展出专为潜水设计的 [Diver](./royal-oak-offshore/15720)。
+- **比例与轮廓**：表壳厚实硬朗（14–15 mm 级），表圈下方清晰可见一圈**外露彩色/黑色橡胶防水垫圈**，并配厚重表冠护肩与橡胶/陶瓷包覆表冠。
+- **典型盘带组合**：主力潜水款 `15720` 与全蓝陶 `26238CD` 等采用粗犷立体的 **`Méga Tapisserie` 超大格纹**（须留意版本差异：37 mm `26231` 为 `Lady Tapisserie`，全玫瑰金 `26238OR` 为 `Petite Tapisserie`），主力配彩色快拆橡胶带（金属壳 `26238` 亦有全金快拆链带，全陶 `26238CE/CD` 则配无快拆一体陶瓷链带）。
+- **核心关注款**：300 m 双冠潜水表 [15720](./royal-oak-offshore/15720)、42 mm 纵三眼飞返计时 [26238](./royal-oak-offshore/26238) 与 37 mm 镶钻计时 [26231](./royal-oak-offshore/26231)。
 
 <LessonPhotos class="portraits" :items="[
-  ['/images/brands/audemars-piguet/overview/royal-oak-5402st.webp', '1972 年 · 皇家橡树', '5402ST · 39 毫米'],
-  ['/images/brands/audemars-piguet/overview/offshore-25721.webp', '1993 年 · 离岸型', '25721 · 42 毫米'],
+  {
+    src: '/images/brands/audemars-piguet/overview/royal-oak-5402st.webp',
+    alt: '1972 年初代皇家橡树 5402ST',
+    caption: '1972 初代 5402ST · 39 mm 超薄一体钢链，确立皇橡经典比例',
+  },
+  {
+    src: '/images/brands/audemars-piguet/overview/offshore-25721.webp',
+    alt: '1993 年初代离岸型 25721ST',
+    caption: '1993 初代 25721ST · 42 mm 外露防水垫圈，开启离岸型硬核运动线',
+  },
+  {
+    src: '/images/brands/audemars-piguet/overview/ap-royal-oak-26240st-blue.jpg',
+    alt: '现役皇家橡树飞返计时 26240ST 蓝盘',
+    caption: '现役皇橡代表 · 26240ST 飞返计时（修长壳型、大格纹、1320 递减钢链）',
+  },
+  {
+    src: '/images/brands/audemars-piguet/overview/ap-royal-oak-offshore-15720st-khaki.jpg',
+    alt: '现役离岸型潜水表 15720ST 卡其绿盘',
+    caption: '现役离岸代表 · 15720ST 潜水表（10 点副冠、超大格纹、快拆胶带）',
+  },
 ]" />
+
+::: tip 推荐配合盲认热身
+刚建立皇橡与离岸型轮廓记忆时，可以先去[全系列盲认对照](./comparisons/series)或[17 款核心对照索引](./comparisons/)练手，再系统进入下一篇学习完整四段式型号解码。
+:::
+
+---
+
+## 五、全套基础必修学习路线
+
+整套爱彼基础必修严格遵循二手收表从外到内的实战次序：
+
+1. **[型号与编码解读](./reference-guide)**：拆透三点四段式完整编号、12 大材质字母、`.OO/.ZZ/.GG/.YY` 修饰码、链带/皮胶带代码与四大高频错价陷阱。
+2. **[品牌材质](./materials)**：厘清 316L 精钢、银白四兄弟（钢/白金/铂金/钛）、`16202XT` 钛＋BMG 分区、18K 沙金、三色陶瓷（`CE/CB/CD`）与老离岸锻造碳材质（`FO/OS/AU/FC` 历史编码区别）。
+3. **[工艺与设计特征](./craftsmanship)**：搞懂正面 8 枚固定螺栓绝不可拧的贯通原理、原厂刀锋倒角 vs 翻新塌棱定损、三大格纹分水岭、霜金与 24K 电铸连体签名。
+4. **[机芯与演变](./movements)**：建立六大机芯谱系，吃透 `2121→7121`、`4302/4308`、`2385→4401/4404` 计时换代、`3132` 同轴双摆轮、50 周年摆陀与 2025 `Cal. 7138` 全表冠万年历。
+5. **[特色功能](./functions)**：掌握推拉冠 vs 旋入冠、现行计时直按式按把红线、`15720` 双冠潜圈操作、`15202` 官方 `21:00→00:05→21:00` 摇摆跳历与常规 `18:00–01:00` 日历禁区。
+6. **[表带与表扣](./clasps)**：看清标准隐藏式蝴蝶扣 **0 mm 免工具微调**与 `1.5` 倍链节配腕、`1220` vs `1320` 核配原则、老单折 vs 双按蝴蝶扣、离岸快拆例外与陶瓷隐藏插销验伤。
+7. **[保卡与原厂附件](./warranty-evolution)**：厘清纸质保修册与深绿 NFC 电子卡演变、卡背 `DESCRIPTION` 不印尾码陷阱、`2+3=5` 年延保与 `AP Coverage Service` 实名承接防坑、档案摘录估价边界。
 
 [下一篇 · 型号与编码解读](./reference-guide)

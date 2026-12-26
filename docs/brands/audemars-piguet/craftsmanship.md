@@ -1,60 +1,131 @@
+---
+lessonGoals: 彻底搞懂皇家橡树 8 颗六角固定螺栓的贯通锁紧力学与正面禁拧铁律，掌握原厂刀锋倒角 vs 第三方翻新塌棱定损，并分辨三大格纹、霜金、24K 电铸连体签名与手工锐利内角
+---
+
 <script setup>
+import ApCraft from '../../.vitepress/theme/components/animations/audemars-piguet/ApCraft.vue'
 import Craft from '../../.vitepress/theme/components/course/Craft.vue'
-import Practice from '../../.vitepress/theme/components/course/Practice.vue'
-import ApBasics from '../../.vitepress/theme/components/animations/audemars-piguet/ApBasics.vue'
 import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
+import Practice from '../../.vitepress/theme/components/course/Practice.vue'
 </script>
 
 # 爱彼工艺与设计特征
 
-皇家橡树正面有三处适合放大观察。八角圈的螺丝头能看出装配方式，盘面方格能看出雕刻纹路，金属表面的细小凹点能解释霜金为什么会闪。
+二手圈里流传一句大实话：**“买劳力士看壳型状态，买百达翡丽看成色印记，买爱彼看刀锋棱角。”** 皇家橡树之所以能把一块八角精钢卖到顶级复杂表的高度，核心就在于它把几何工业设计与顶级手工修饰揉成了密不可分的整体——正面 8 颗绝不可强拧的固定螺栓、八角转角锐利如刀的拉丝与抛光交界、古董机雕的平顶方格表盘，以及 2022 年起在多款换代皇家橡树上采用的 24K 电铸连体签名。
 
-## 一、八颗螺丝怎样固定？
+本篇按「**先解构表壳核心力学与翻新定损（8 颗螺栓 ＋ 原厂刀锋倒角）→ 再看表盘四大工艺指纹（三大格纹 ＋ 24K 电铸签名 ＋ 霜金）→ 再看机芯高阶修饰（手工锐利内角与 50 周年摆陀）→ 分步工艺拆解实验室与自测**」展开。
 
-六角头嵌进表圈上同形的沉孔，位置固定后，螺栓穿过表圈、垫圈和壳体，从背面用螺母锁紧。对照[早期皇家橡树的装配图](https://apchronicles.audemarspiguet.com/en/article/the-first-royal-oak-cases)，看正面的一字槽怎样沿圈排列。
+---
+
+## 一、壳体核心一：为什么正面 8 颗六角螺栓槽口永远齐整、且绝不可从正面拧？
+
+第一次拿到皇家橡树的人都会惊叹：八角表圈上 8 颗带一字槽的“螺丝”，槽口竟然像拿圆规画过一样，全部精准沿着内圆切线首尾相连！很多人以为这是靠“极其变态的螺纹攻丝对位”，真相却是一个极其聪明的机械结构：
+
+- **正面不是普通螺丝，而是经典防转定位螺栓**：经典皇家橡树采用 8 枚六角头（最早约 300 枚皇橡曾用精钢，随后经典皇橡长期使用白金，部分特定型号如 `77350CB` 配玫瑰金、精钢离岸配精钢，且历史上 `15300` 等个别型号存在装饰性结构例外），精准嵌在八角形 8 个转角顶点的**同形六角沉孔**里，在物理上无法旋转。
+- **真正拧紧的是背面 8 枚圆形带槽螺母**：在经典贯通结构中，螺栓竖直穿过**表圈 → 黑色防水垫圈 → 中壳 → 底盖**，最后从表背用 8 枚圆形槽口螺母旋紧拉合整只表壳。
+- **二手实战鉴真两条铁律**：
+  1. **看正面**：8 颗六角头一字槽应切圆齐整、六角沉孔深邃锐利、槽口边缘**绝不能有起子强拧留下的滑牙毛刺**（凡是正面槽口拧花的，说明遇过不懂结构的野鸡师傅硬拧！）。
+  2. **看背面**：正因为经典贯通结构锁紧时旋转的是背面圆形螺母，**正常表背 8 颗圆形螺母的一字槽方向呈自然随机分布**，无需像正面那样对齐。
+
+---
+
+## 二、壳体核心二：原厂刀锋倒角 vs 第三方翻新塌棱定损
+
+皇家橡树表圈与表耳的灵魂，在于宽阔细腻的**单向纵向拉丝**与 45° 宽幅**镜面抛光倒角**之间那道清晰凌厉的分界线。二手估价时，一只满身日常细纹但从未翻新过的“素颜锐利表”，行情往往远高于一只亮晶晶却被第三方抛圆塌棱的“翻新表”。
+
+在下方双模式实验室中，先拖动「锁紧进度条」亲眼验证正面六角螺栓静止不动、背面螺母旋转收紧的贯通结构；再切到第二标签，对比「原厂锐利态」与「过度抛光塌棱态」并滑动光线角度观察倒角光带的变化：
+
+<ApCraft />
+
+### 10 倍镜判别第三方过度翻新的四个必查点
+
+1. **八角转角是否变圆**：原厂八角每个拐点都像折纸一样锐利挺括；过度打磨后会发胖变圆。
+2. **抛光倒角宽窄是否一致**：沿八条直边与四个表耳顺光扫视，原厂镜面亮带笔直匀称；拙劣翻新会出现波浪状“忽宽忽窄”或拉丝越界吃掉倒角。
+3. **六角螺栓沉孔深度**：原厂六角头略微低于表圈拉丝面，沉孔边缘干脆利落；多次重抛削薄表圈后，螺栓头会显得外凸，沉孔边缘变浅发虚。
+4. **表耳侧面与链带头节过渡**：原厂表壳侧边拉丝笔直统一，链带各节两侧倒角连成一条流畅的高光折线，不会出现各节高低错茬。
 
 <LessonPhotos :items="[
-    ['/images/brands/audemars-piguet/craftsmanship/ap-tapisserie-blue-dial-macro.jpg', '正面 · 六角螺丝头'],
-    ['/images/brands/audemars-piguet/craftsmanship/ap-50th-anniversary-rotor-caseback.jpg', '背面 · 圆形紧固件'],
+  {
+    src: '/images/brands/audemars-piguet/study/15510-screws.jpg',
+    alt: '15510 八角表圈正面六角螺栓与拉丝微距',
+    caption: '正面贯通螺栓 · 六角头稳嵌八角顶点沉孔，一字槽齐整切圆、无拧花毛刺',
+    focus: [50, 50, 1.24],
+  },
+  {
+    src: '/images/brands/audemars-piguet/craftsmanship/ap-50th-anniversary-rotor-caseback.jpg',
+    alt: '皇家橡树表背 8 枚圆形螺母与 50 周年摆陀',
+    caption: '表背圆形锁紧螺母 · 真正受力旋紧的紧固件在背面，槽口朝向自然随机分布',
+  },
+  {
+    src: '/images/general/craftsmanship/case/ap-royal-oak-15500st-bevel-macro.jpg',
+    alt: '皇家橡树 15500ST 表圈抛光倒角与拉丝交界微距',
+    caption: '原厂刀锋倒角 · 宽阔纵向拉丝与镜面斜面交界笔直凌厉，是定损核心标尺',
+  },
 ]" />
 
-## 二、盘面的方格是怎样做出来的？
+---
 
-传统[仿形机刻](https://apchronicles.audemarspiguet.com/en/article/guillochage-tapisserie)用探针追踪母版纹路，刀具沿着对应轨迹切削盘坯。格纹顶部留有小平台，巴黎钉纹则收成尖顶。
+## 三、表盘与表壳修饰：三大格纹工艺分水岭 ＋ 10 倍镜四大鉴真热点
 
-| 纹理 | 拿哪只看 | 看格子之间 |
-| --- | --- | --- |
-| Petite Tapisserie 小格纹 | 16202 | 同样范围内方格密 |
-| Grande Tapisserie 大格纹 | 15510 | 平顶较宽，能分清沟槽 |
-| Méga Tapisserie 特大格纹 | 15720 | 大块凸起配合粗时标 |
+### 1. 三种 Tapisserie 格纹怎么分？别和巴黎钉纹搞混！
 
-比较三种格纹时，把观察面积和放大倍率调到相近，再数同一段里有几排方格。
+皇橡与离岸型的方格表盘统称 **Tapisserie（格纹）**，但不同尺寸与系列背后存在**传统机雕 vs 现代冲压**的工艺分水岭：
 
-## 三、霜金和抛光倒角
+- **`Petite Tapisserie` 小格纹（代表：`15202` / `16202` Jumbo）**：使用服役数十年的古董**仿形雕花机（Pantograph）**，由探针追踪大型金属母版、带动微米刀具在黄铜盘坯上同时雕切出细密的**平顶截顶方台**与**沟槽菱形网格底纹**。同等面积下方格最密、气质最儒雅。
+- **`Grande Tapisserie` 大格纹（代表：`15500` / `15510` / `26240` / `15550` / `77350`）**：同样以古董仿形雕花机雕切，方格尺寸更大、光线反差更明快，10 倍镜下依然能看清平顶细纹与沟槽里的菱形微网。
+- **`Méga Tapisserie` 超大格纹（代表：离岸潜水 `15720`、全蓝陶离岸 `26238CD`）**：**并非仿形机雕，而是采用现代高精度冲压工艺成型**，方格硕大立体、棱壁粗犷，用来匹配硬核运动壳体与宽夜光时标。**特别防混记**：并非所有离岸型都是超大格纹——例如 37 mm 离岸 **`26231`** 采用的是细腻的 **`Lady Tapisserie`**，全玫瑰金 **`26238OR`** 采用 **`Petite Tapisserie`** 小格纹，而联名黄金 **`26238BA`**（ALYX）更是无格纹光面盘！
+- **防混记对照 · 巴黎钉纹（`Clous de Paris`）**：百达翡丽 Calatrava 等正装表常见的巴黎钉纹顶部收成**尖顶金字塔**；爱彼所有 Tapisserie 方格顶部全部是**削平的小平台**，10 倍镜下一眼立判。
 
-霜金工艺用钻石尖工具反复敲击金面，朝向不同的小凹点形成细碎亮光。再看钢款，表圈外缘的亮线来自抛光倒角，对照八个转角就能看出斜面宽度是否均匀。
+### 2. 2022+ 24K 电铸连体签名、霜金与镂空手工锐利内角
+
+点击下方交互图鉴，先切换对比四种格纹工艺，再点击 10 倍镜上的 4 个编号热点，逐一核对二手鉴真必查的微观工艺细节：
+
+<ApCraft details />
 
 <LessonPhotos :items="[
-    ['/images/brands/audemars-piguet/craftsmanship/ap-frosted-gold-double-balance-macro.jpg', '霜金 · 细小凹点'],
-    ['/images/general/craftsmanship/case/ap-royal-oak-15500st-bevel-macro.jpg', '钢圈 · 抛光倒角'],
+  {
+    src: '/images/brands/audemars-piguet/craftsmanship/ap-tapisserie-blue-dial-macro.jpg',
+    alt: '皇家橡树蓝盘大格纹平顶与沟槽菱形网纹微距',
+    caption: 'Grande Tapisserie 微距 · 古董仿形机雕出的截顶方台＋沟槽菱形网纹（区分尖顶巴黎钉纹）',
+  },
+  {
+    src: '/images/brands/audemars-piguet/study/15720-macro.jpg',
+    alt: '离岸型 15720 超大格纹表盘微距',
+    caption: 'Méga Tapisserie 超大格纹 · 离岸型专属现代冲压粗犷方格，匹配宽厚夜光标',
+    focus: [50, 50, 1.24],
+  },
+  {
+    src: '/images/brands/audemars-piguet/study/15551-setting.jpg',
+    alt: '制表师手工安装 24K 电铸连体品牌签名实拍',
+    caption: '2022+ 多款换代皇橡 24K 金电铸连体签名 · 微米级连桥字母以极细针脚锚固盘面（非全系无例外统一）',
+    focus: [50, 50, 1.24],
+  },
+  {
+    src: '/images/brands/audemars-piguet/craftsmanship/ap-frosted-gold-double-balance-macro.jpg',
+    alt: '霜金锤击纹理与双摆轮镂空微距',
+    caption: '霜金锤击 ＋ 镂空工艺 · 钻石尖微凹点折射星芒，严禁抛光',
+  },
+  {
+    src: '/images/brands/audemars-piguet/study/15407-movement.jpg',
+    alt: '15407 Cal. 3132 镂空机芯桥板倒角与手工内角微距',
+    caption: 'Cal. 3132 镂空精修 · 细查桥板抛光倒角与手工锉出的锐利内角（区分 CNC 圆角假芯）',
+  },
 ]" />
 
-镂空款 `15407` 还能看到机芯桥板边缘的亮线。沿着桥板往里看，能找到双摆轮的支点。
+---
 
-### 分步看工艺 {#lab}
+## 四、互动分步工艺拆解实验室 {#lab}
 
-拆开表圈，找出背面的螺母。再切换格纹密度，最后观察霜金表面怎样形成。
+在下方实验室里，亲手拆开八角表圈看正面六角头、防水垫圈与背面圆形螺母的贯通装配，再切换格纹密度与霜金微锤动画复盘工艺原理：
 
 <Craft />
 
-[查看原厂资料](https://www.audemarspiguet.com/en/about/savoir-faire/decoration)
+[参考爱彼历史档案：早期皇家橡树表壳结构](https://apchronicles.audemarspiguet.com/en/article/the-first-royal-oak-cases) · [仿形机雕 Tapisserie 工艺史](https://apchronicles.audemarspiguet.com/en/article/guillochage-tapisserie)
 
-## 看局部认工艺 {#drill}
+---
+
+## 五、本篇工艺细节实战自测 {#drill}
 
 <Practice />
-
-### 两张图里选一张
-
-<ApBasics chapter="craftsmanship" />
 
 [下一篇 · 机芯与演变](./movements)

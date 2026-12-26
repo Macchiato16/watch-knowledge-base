@@ -39,8 +39,9 @@ function pieces(v: Variant) {
     return [series, suffix ? '-' + suffix : '']
   }
   if (ap) {
-    const [head, a, b, d] = c.split('.')
-    return [head.slice(0, 5), head.slice(5), '.' + a, '.' + b, '.' + d]
+    const [head, a = '', b = '', d = ''] = c.split('.')
+    const [, num = head, mat = ''] = head.match(/^(\d+)([A-Z]+)$/) || []
+    return [num, mat, a ? '.' + a : '', b ? '.' + b : '', d ? '.' + d : '']
   }
   if (rx) return [c.slice(0, 5), c[5], v.base.slice(6), c.slice(v.base.length)]
   const match = c.match(/^(\d{2,4})(\/\d+)?([A-Z]+)(-\d+)?$/)
@@ -54,6 +55,7 @@ function explanation(v: Variant, i: number) {
     '.OO': '常规外观',
     '.ZZ': '镶钻配置',
     '.GG': '霜金表面',
+    '.YY': '彩宝镶嵌',
     LN: '黑色陶瓷圈',
     LV: '绿色陶瓷圈',
     BLNR: '蓝黑圈',
@@ -122,6 +124,13 @@ const results = computed(() =>
       NAUTILUS: '鹦鹉螺',
       AQUANAUT: '手雷',
       CALATRAVA: '卡拉卓华',
+      'ROYAL OAK': '皇家橡树',
+      ROYAL: '皇家橡树',
+      OFFSHORE: '离岸型',
+      ROO: '离岸型',
+      JUMBO: '1240',
+      DIVER: '15720',
+      FROSTED: '霜金',
     }
     const mapped = seriesAlias[upper] || upper
     const hay = [v.name, v.metal, v.strap, v.series, v.color + '盘', v.code].join(' ').toUpperCase()
@@ -194,14 +203,16 @@ const blank = computed(() => {
     .map(Number)
 })
 const gap = computed(() => {
-  const eligible = blank.value.filter((i) => !!pieces(target.value)[i] && !((rx || brand === 'patek-philippe') && i === 3))
+  const eligible = blank.value.filter(
+    (i) => !!pieces(target.value)[i] && !((rx || brand === 'patek-philippe') && i === 3) && !(ap && i === 4),
+  )
   return eligible[round.value % eligible.length] ?? 0
 })
 const options = computed(() => {
   const group = new Set(drills.map((v) => pieces(v)[gap.value]).filter(Boolean))
   const ans = pieces(target.value)[gap.value]
   group.delete(ans)
-  if (brand === 'patek-philippe' || rx) {
+  if (brand === 'patek-philippe' || rx || ap) {
     const near = drills
       .filter((v) => v.base === target.value.base)
       .map((v) => pieces(v)[gap.value])

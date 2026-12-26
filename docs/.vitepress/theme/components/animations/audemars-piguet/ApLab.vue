@@ -28,26 +28,34 @@ const paused = ref(false),
   swing = ref(0)
 const midnight = ref(false),
   crossed = ref(false),
-  quick = ref(0)
+  quick = ref(0),
+  rockCount = ref(0),
+  bezelUnlocked = ref(false)
 const minutes = ref(0),
   aligned = ref(false),
   bump = ref(0)
 const message = ref('')
 const amount = (id: string) => Math.max(0, elapsed.value + extra.value - (flyback(id) ? splitAt.value : 0))
 const time = (id: string) =>
-  family(id) === 'diver' ? 610 + minutes.value : midnight.value ? (crossed.value ? 1450 : 1430) : 610
+  family(id) === 'diver'
+    ? 610 + minutes.value
+    : midnight.value
+      ? crossed.value
+        ? 90
+        : 1430
+      : 390
 const day = (id: string) => {
   if (family(id) === 'diver') return 15
-  return 1 + ((14 + (crossed.value ? 1 : 0) + (id === '15202' ? 0 : quick.value)) % 31)
+  return 1 + ((14 + (crossed.value ? 1 : 0) + (id === '15202' ? rockCount.value : quick.value)) % 31)
 }
 const handTime = (id: string) => pad((time(id) / 60) % 24) + ':' + pad(time(id) % 60)
 const read = (id: string) => clock(amount(id)) + '.' + pad((amount(id) * 100) % 100)
 const zero = computed(() => (aligned.value ? -50 - bump.value : 0))
 function resetLab() {
   reset()
-  splitAt.value = extra.value = quick.value = minutes.value = bump.value = swing.value = 0
+  splitAt.value = extra.value = quick.value = rockCount.value = minutes.value = bump.value = swing.value = 0
   previous.value = undefined
-  midnight.value = crossed.value = aligned.value = slow.value = split.value = false
+  midnight.value = crossed.value = aligned.value = bezelUnlocked.value = slow.value = split.value = false
   paused.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   message.value = ''
 }
@@ -82,8 +90,8 @@ function act(action: 'upper' | 'lower' | 'align' | 'time' | 'date') {
   if (action === 'upper') {
     play()
     message.value = running.value
-      ? '中央橙针开始累计。再按上键可暂停，6 点小秒仍然在走。'
-      : '累计时间已保留。再按上键继续，或按下键归零。'
+      ? '中央计时大秒针启动运行。注意 26331/26240 计时按把均为非旋锁直按式，严禁硬拧六角护肩。'
+      : '计时已暂停。可再按上键继续，或按下键归零。'
   } else if (action === 'lower') {
     if (!running.value) {
       reset()
@@ -94,38 +102,46 @@ function act(action: 'upper' | 'lower' | 'align' | 'time' | 'date') {
       previous.value = elapsed.value + extra.value - splitAt.value
       splitAt.value = elapsed.value + extra.value
       message.value =
-        '飞返款回零后立即开始下一段。' +
+        '飞返款（4401/4404）瞬间归零并立即重计。' +
         (pair.value.some((id) => profiles[id].cal === '2385')
-          ? '2385 不能在运行中归零，继续累计原读数。'
+          ? '2385 无飞返，运行中严禁强按 4 点归零。'
           : '')
-    } else message.value = '2385 没有飞返功能。请先按上键暂停，再按下键归零。'
+    } else message.value = '2385 没有飞返功能！运行中严禁强按 4 点归零，须先按上键暂停再归零。'
   } else if (action === 'date') {
     if (midnight.value) {
-      message.value = '示例已进入换日时段。请先重置至上午，再试独立快调。'
+      message.value = '⚠️ 4302/7121/5900 等官方禁区为 18:00–01:00！此时严禁快调，请先顺拨过午夜确认昼夜并拨至上午 06:30 再试。'
       return
     }
     quick.value++
     message.value =
-      '快调使日历前进一天，时分针保持原位。' +
-      (pair.value.includes('15202') ? '15202 没有这一档，日期保持原值。' : '')
+      '独立快调使日历前进一天，时分针保持原位（16202 双针无独立秒针）。' +
+      (pair.value.includes('15202') ? '15202（2121）无快调档，按官方手册 21:00 → 00:05 → 21:00 摇摆跳历。' : '')
   } else if (action === 'time') {
+    if (crossed.value && pair.value.includes('15202')) {
+      rockCount.value++
+      message.value = '15202 摇摆跳历成功（逆退回 21:00 → 再顺拨过 00:05 进 1 天），已连续推进至 ' + day('15202') + ' 日。'
+      return
+    }
     if (crossed.value) {
       resetLab()
       return
     }
     if (midnight.value) {
       crossed.value = true
-      message.value = '跨过午夜，日期随时分针一起前进了一天。'
+      message.value = '跨过午夜至 00:05 后，日期随时分针前进一天。' + (pair.value.includes('15202') ? '再点一次可演示 15202 官方 21:00↔00:05 摇摆连续跳历。' : '')
     } else {
       midnight.value = true
-      message.value = '已切到深夜 23:50。再点一次让分针越过 12 点，观察日期。'
+      message.value = '已切到 23:50（进入 18:00–01:00 禁区！此时点快调将触发防损警告，或点拨针观察跨午夜）。'
     }
+  } else if (!bezelUnlocked.value) {
+    bezelUnlocked.value = true
+    message.value = '已逆时针旋松 10 点旋入式表冠！现在可单向转动内圈对齐分针（完毕须顺时针旋紧，二手防水以压力测试为准）。'
   } else if (!aligned.value) {
     aligned.value = true
-    message.value = '内圈三角已对准分针。推进 5 分钟，读分针指向的内圈数字。'
+    message.value = '内圈零位三角已对齐分针。推进 5 分钟观察读数，调完务必旋紧 10 点防水冠！'
   } else if (minutes.value + bump.value < 55) {
     bump.value += 5
-    message.value = '零位逆移五格，读数多出 5 分钟。这解释了单向计时圈的设计。'
+    message.value = '零位逆移五格，读数多出 5 分钟（只多不少），这正是单向潜水安全内圈的防误碰设计。'
   } else message.value = '本轮接近 60 分钟，请重置后再练。'
 }
 function skip() {
@@ -221,15 +237,15 @@ function help(id: string) {
     <template v-if="has('diver')">
       <div class="pp-row">
         <button class="active" @click="act('align')">
-          {{ aligned ? '模拟零位逆移 5 格' : '左上冠 · 对齐分针' }}
+          {{ !bezelUnlocked ? '① 旋松 10 点防水冠' : aligned ? '模拟零位逆移 5 格' : '② 内圈零位对齐分针' }}
         </button>
         <button :disabled="!aligned || minutes + bump >= 55" @click="advance">经过 5 分钟</button>
       </div>
     </template>
     <div v-if="calendar" class="pp-row">
-      <button v-if="hasQuick" :disabled="midnight" @click="act('date')">快调日期 +1</button>
+      <button v-if="hasQuick" @click="act('date')">{{ midnight ? '试按快调（禁区警示）' : '快调日期 +1' }}</button>
       <button class="active" @click="act('time')">
-        {{ crossed ? '回到上午' : midnight ? '拨针经过午夜' : '切到 23:50' }}
+        {{ crossed && pair.includes('15202') ? '15202 摇摆跳历 +1' : crossed ? '回到 06:30 安全位' : midnight ? '拨针经过午夜' : '切到 23:50 禁区' }}
       </button>
     </div>
     <div v-if="has('balance')" class="pp-row">

@@ -21,6 +21,7 @@ const diver = computed(() => p.value.family === 'diver')
 const vertical = computed(() => props.id === '26238')
 const old = computed(() => p.value.cal === '2385')
 const gold = computed(() => ['26238', '26239', '26231'].includes(props.id))
+const ceramic = computed(() => ['77350', '15416'].includes(props.id))
 const diamond = computed(() => ['15551', '77451', '26231'].includes(props.id))
 const face = computed(() =>
   diver.value ? '#244c40' : ['77350', '15500', '67650'].includes(props.id) ? '#24292e' : '#204267',
@@ -38,11 +39,11 @@ const hands = computed(() => [
     <svg viewBox="0 0 256 244" aria-hidden="true">
       <defs>
         <linearGradient :id="uid + 'metal'" x1="0" x2="1" y1="0" y2="1">
-          <stop stop-color="#787f87" />
-          <stop offset=".28" :stop-color="gold ? '#f9c499' : '#fbfcfc'" />
-          <stop offset=".5" :stop-color="gold ? '#ca8757' : '#a6b0bb'" />
-          <stop offset=".85" :stop-color="gold ? '#ffe5bf' : '#edf1f5'" />
-          <stop offset="1" stop-color="#77838c" />
+          <stop :stop-color="ceramic ? '#1b2128' : '#787f87'" />
+          <stop offset=".28" :stop-color="ceramic ? '#434d58' : gold ? '#f9c499' : '#fbfcfc'" />
+          <stop offset=".5" :stop-color="ceramic ? '#212830' : gold ? '#ca8757' : '#a6b0bb'" />
+          <stop offset=".85" :stop-color="ceramic ? '#38424d' : gold ? '#ffe5bf' : '#edf1f5'" />
+          <stop offset="1" :stop-color="ceramic ? '#151a20' : '#77838c'" />
         </linearGradient>
         <pattern :id="uid + 'dial'" width="7" height="7" patternUnits="userSpaceOnUse">
           <rect width="6" height="6" rx="1" fill="#fff" opacity=".055" />

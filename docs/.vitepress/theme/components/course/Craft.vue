@@ -85,8 +85,8 @@ const processes: Record<string, Process[]> = {
       'tile',
       '格纹盘',
       'audemars-piguet/craftsmanship/ap-tapisserie-blue-dial-macro.jpg',
-      '机刻格纹把母版轨迹缩放到盘坯上。观察交叉走刀后留下的平台。',
-      ['仿形机构带动刀具沿一组方向走刀。', '交叉切出方格，保留平顶。', '切换格纹大小，比较同一范围的格数。'],
+      '小/大格纹由古董仿形机刻出截顶方台与菱形底纹；离岸型特大格纹则采用现代高精度冲压。',
+      ['古董仿形机带动刀具沿一组方向走刀。', '交叉切出截顶方台，沟槽内保留菱形细网纹。', '切换格纹大小对照（特大格纹离岸款改用精密冲压）。'],
     ],
     [
       'frost',
@@ -372,21 +372,21 @@ function gridSize(i: number) {
           </g>
           <g v-for="x in [70, 250]" :key="x" :transform="'translate(' + x + ' ' + (-62 + 62 * t(2)) + ')'">
             <path d="M0 76v62" stroke="#748292" stroke-width="6" />
-            <rect x="-10" y="68" width="20" height="9" rx="2" fill="url(#satin)" />
+            <rect x="-10" y="68" width="20" height="9" rx="2" :fill="`url(#${satinId})`" />
           </g>
         </g>
         <g v-else-if="id === 'spline' || id === 'bolt'">
           <g transform="translate(97 106)">
             <template v-if="id === 'bolt'">
-              <polygon :points="ring(87, 8)" fill="url(#satin)" stroke="#37454e" />
+              <polygon :points="ring(87, 8)" :fill="`url(#${satinId})`" stroke="#37454e" />
               <circle r="58" fill="#2b4157" />
-              <g v-for="i in 8" :key="i" :transform="'rotate(' + i * 45 + ') translate(0 -70)'">
+              <g v-for="i in 8" :key="i" :transform="'rotate(' + (i * 45 + 22.5) + ') translate(0 -70)'">
                 <polygon :points="ring(8, 6)" :fill="stage ? '#f3e6ce' : '#87919e'" stroke="#435666" />
-                <path :d="'M-6 0h12'" stroke="#344353" :transform="'rotate(' + 45 * empty + ')'" />
+                <path d="M-6 0h12" stroke="#344353" stroke-width="1.6" />
               </g>
             </template>
             <g v-else :transform="'rotate(' + (t(1) * 360 + t(2) * 72) + ')'">
-              <circle r="66" fill="url(#satin)" />
+              <circle r="66" :fill="`url(#${satinId})`" />
               <circle r="38" fill="#283844" />
               <rect
                 v-for="i in 5"
@@ -415,22 +415,23 @@ function gridSize(i: number) {
             </g>
           </g>
           <g transform="translate(247 0)">
-            <rect x="-44" y="82" width="88" height="28" fill="url(#satin)" />
-            <rect x="-44" y="116" width="88" height="29" fill="url(#satin)" />
-            <rect x="-40" y="110" width="80" height="6" fill="#a06739" />
-            <g :transform="'translate(0 ' + (-41 + 41 * t(1)) + ')'">
-              <rect x="-18" y="67" width="36" height="15" rx="3" fill="#b5986b" />
-              <rect x="-6" y="82" width="12" height="75" fill="#506478" />
-              <path v-for="i in 13" :key="i" :d="'M-6 ' + (87 + i * 5) + 'l12 -3'" stroke="white" />
+            <rect x="-44" y="72" width="88" height="24" :fill="`url(#${satinId})`" stroke="#435666" />
+            <rect x="-40" y="96" width="80" height="6" fill="#26313a" />
+            <rect x="-44" y="102" width="88" height="28" :fill="`url(#${satinId})`" stroke="#435666" />
+            <rect x="-44" y="132" width="88" height="20" :fill="`url(#${satinId})`" stroke="#435666" />
+            <g :transform="'translate(0 ' + (-36 + 36 * t(1)) + ')'">
+              <rect x="-18" y="57" width="36" height="15" rx="3" fill="#b5986b" />
+              <rect x="-6" y="72" width="12" height="86" fill="#506478" />
+              <path v-for="i in 14" :key="i" :d="'M-6 ' + (78 + i * 5) + 'l12 -3'" stroke="white" />
             </g>
-            <g v-if="id === 'bolt'" :transform="'translate(0 ' + (183 - 38 * t(2)) + ')'">
-              <rect x="-20" width="40" height="18" rx="5" fill="url(#alloy)" />
-              <path :d="'M' + Math.sin(t(2) * 16) * 16 + ' 1v16'" stroke="#886446" stroke-width="4" />
+            <g v-if="id === 'bolt'" :transform="'translate(0 ' + (186 - 34 * t(2)) + ')'">
+              <rect x="-20" width="40" height="18" rx="5" :fill="`url(#${alloyId})`" stroke="#6d4c25" />
+              <path :d="'M' + Math.sin(t(2) * 16) * 14 + ' 1v16'" stroke="#6d4c25" stroke-width="3.6" />
             </g>
           </g>
         </g>
         <g v-else-if="id === 'flute'" transform="translate(160 108)">
-          <circle r="78" stroke="url(#satin)" stroke-width="28" fill="#19364a" />
+          <circle r="78" :stroke="`url(#${satinId})`" stroke-width="28" fill="#19364a" />
           <g v-for="i in 44" :key="i" :transform="'rotate(' + angle(i, 44) + ')'">
             <path
               d="M0 -92L-6 -64H0Z"
@@ -455,10 +456,10 @@ function gridSize(i: number) {
           <path :d="'M30 145H113V' + (145 + 24 * t(0)) + 'H172V145H290V192H30Z'" fill="#162433" />
           <path d="M30 145H113V169H172V145H290" stroke="#dfe6ec" stroke-width="6" fill="none" :opacity="t(1)" />
           <path d="M30 145H113M172 145H290" stroke="#162433" stroke-width="7" :opacity="t(2)" />
-          <rect v-if="stage === 2" :x="18 + 233 * t(2)" y="119" width="50" height="22" rx="6" fill="url(#satin)" />
+          <rect v-if="stage === 2" :x="18 + 233 * t(2)" y="119" width="50" height="22" rx="6" :fill="`url(#${satinId})`" />
         </g>
         <g v-else-if="id === 'seal'">
-          <path d="M25 32H87V82H181V138H87V188H25Z" fill="url(#satin)" />
+          <path d="M25 32H87V82H181V138H87V188H25Z" :fill="`url(#${satinId})`" />
           <path d="M42 110H269" stroke="#425564" stroke-width="16" />
           <path
             v-for="i in 10"
@@ -477,18 +478,27 @@ function gridSize(i: number) {
             fill="#be6534"
           />
           <g :transform="'translate(' + (82 - 70 * t(1) - 12 * t(2)) + ',0)'">
-            <path d="M93 55H232V165H93V139H193V81H93Z" fill="url(#satin)" stroke="#35475d" />
+            <path d="M93 55H232V165H93V139H193V81H93Z" :fill="`url(#${satinId})`" stroke="#35475d" />
             <path v-for="i in 6" :key="i" :d="'M200 ' + (64 + i * 13) + 'h30'" stroke="#4e697a" stroke-width="4" />
           </g>
         </g>
         <g v-else>
-          <rect x="28" y="47" width="264" height="142" rx="8" fill="url(#alloy)" />
+          <rect x="28" y="47" width="264" height="142" rx="8" :fill="`url(#${alloyId})`" />
+          <rect
+            v-if="stage === 0"
+            :x="40 + 180 * t(0)"
+            y="47"
+            width="42"
+            height="142"
+            fill="#fff"
+            opacity=".32"
+          />
           <g v-for="i in Math.floor(t(1) * 340)" :key="i" :transform="'translate(' + point(i).join(' ') + ')'">
             <circle r="3.3" fill="#99602d" />
             <path d="M-3 0Q0 6 3 0" fill="#fff" :opacity="0.3 + 0.7 * Math.abs(Math.sin(i * 27 + t(2) * 7))" />
           </g>
           <path
-            v-if="stage < 2"
+            v-if="stage === 1"
             d="M0 0l-7 -15v-28H7v28Z"
             fill="#4f626c"
             :transform="

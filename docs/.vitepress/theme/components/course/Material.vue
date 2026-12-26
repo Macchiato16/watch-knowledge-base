@@ -49,12 +49,15 @@ const sets: Record<string, Shot[]> = {
     ['Cerachrom 双色陶', 'study/126710blro-macro.jpg', '一体烧结红蓝双色陶瓷圈与凹刻 PVD 金属数字，脆硬不可抛补。'],
   ],
   [ap]: [
-    ['精钢', find('15510').photo, '沿表圈八个转角观察拉丝。'],
-    ['钛与 BMG', 'materials/ap-16202xt-titanium-bmg.jpg', '16202XT 的钛金属壳搭配抛光块状金属玻璃表圈。'],
-    ['黑陶瓷', 'materials/ap-15416ce-black-ceramic-openworked.jpg', '看表圈平面和链节的细纹。'],
-    ['白陶瓷', 'materials/ap-77350cb-white-ceramic.jpg', '与黑陶瓷比较亮边。'],
-    ['霜金', 'craftsmanship/ap-15550ba-frosted-gold.jpg', '转角处散布细碎反光。'],
-    ['白金霜金', 'craftsmanship/ap-frosted-gold-double-balance-macro.jpg', '看镂空款的颗粒表面和抛光倒角。'],
+    ['316L 精钢（ST）', find('15510').photo, '沿八角表圈与表耳看垂直拉丝与刀锋镜面倒角，精钢壳无贵金属印记。'],
+    ['18K 玫瑰金（OR）', 'royal-oak/ap-15510or-oo-1320or-03.jpg', '暖红全金一体链带，表背必核 Au750、圣伯纳犬头与方形 AP 厂标。'],
+    ['18K 黄金（BA）', 'royal-oak/ap-16202ba-oo-1240ba-02.jpg', '纯正暖黄 18K 金，与玫瑰金及 2024 沙金 SG 并排对照核代码。'],
+    ['950 铂金（PT）', 'royal-oak/ap-15202pt-oo-1240pt-01.jpg', '正面同呈银白但坠手极沉，必翻表背查 Pt950 印记与整表克重。'],
+    ['钛与 BMG（XT）', 'materials/ap-16202xt-titanium-bmg.jpg', '16202XT 拉丝五级钛中壳/主节搭配镜面钯基 BMG 表圈、短连接粒与底盖框。'],
+    ['黑陶瓷（CE）', 'materials/ap-15416ce-black-ceramic-openworked.jpg', '全黑陶瓷拉丝与抛光倒角极耐磨但脆硬，严查八角与销孔无微崩。'],
+    ['白陶瓷（CB）', 'materials/ap-77350cb-white-ceramic.jpg', '77350CB 纯白陶瓷配 8 颗 18K 玫瑰金六角螺栓与玫瑰金底盖框。'],
+    ['云夜蓝 50 陶瓷（CD）', 'materials/ap-ceramic-bleu-nuit-trilogy-cd.jpg', '2025 150 周年云夜蓝 50 深蓝陶瓷三部曲，全陶款底盖环用五级钛防过敏。'],
+    ['霜金工艺（.GG.）', 'craftsmanship/ap-frosted-gold-double-balance-macro.jpg', '佛罗伦萨微锤击表面修饰而非新金合金，严禁常规抛光，查转角有无磨秃亮斑。'],
   ],
 }
 const cases: Record<string, Shot[]> = {
@@ -74,9 +77,9 @@ const cases: Record<string, Shot[]> = {
     ['表耳', '/images/brands/rolex/training/case.jpg', '对比边角、表耳宽度和表面划痕。'],
   ],
   [ap]: [
-    ['修整前', '/images/brands/audemars-piguet/training/ro-worn.webp', '14790 的表圈上沿和螺丝周围有使用痕迹。'],
-    ['修整后', '/images/brands/audemars-piguet/training/ro-restored.webp', '拆下的表圈能看清螺丝孔周围的直纹。'],
-    ['中壳', '/images/brands/audemars-piguet/training/ro-case.webp', '对照侧面抛光边的连续程度。'],
+    ['修整前（14790）', '/images/brands/audemars-piguet/training/ro-worn.webp', '14790 表圈上沿和六角螺栓沉孔周围有磕碰划痕，核查八角倒角宽窄。'],
+    ['修整后（14790）', '/images/brands/audemars-piguet/training/ro-restored.webp', '拆下的表圈可清晰见到六角沉孔（正面螺栓卡死不可转）与重拉直纹。'],
+    ['中壳侧棱', '/images/brands/audemars-piguet/training/ro-case.webp', '对照侧面镜面倒角是否连贯笔直、转角是否锐利未塌棱。'],
   ],
 }
 const tag = brand in sets ? brand : ''
@@ -143,14 +146,22 @@ const ppStamps: Shot[] = [
   ['CHR 29-535 PS · 四表耳 Pt950', '/images/brands/patek-philippe/craftsmanship/patek-chr-29-535-ps-movement-macro.jpg', '四个表耳背面清晰分布 Pt950、天平、圣伯纳犬头与 PPCo 厂标，放大核查边缘锐度。'],
   ['5711/1P · 6 点壳缘铂金暗钻', '/images/brands/patek-philippe/materials/patek-platinum-6-oclock-diamond.jpg', '传统百达翡丽铂金款在 6 点表耳间壳缘隐蔽镶嵌圆钻，仍须叠核 Pt950 与克重防后改。'],
 ]
+const apStamps: Shot[] = [
+  ['18K 白金 · Au750（26239BC）', '/images/brands/audemars-piguet/study/26239-back.jpg', '银白表壳容易与精钢混淆：6 点底盖边缘清晰刻有 Au750、方形 AP 厂标与圣伯纳犬头。'],
+  ['18K 玫瑰金 · Au750（26238OR）', '/images/brands/audemars-piguet/study/26238-back.jpg', '背透 6 点位刻 Au750 与方形 AP 厂标，外圈可见 8 颗背面锁紧的圆形带槽螺母。'],
+  ['密底玫瑰金 · Au750（26231OR）', '/images/brands/audemars-piguet/study/26231-back.jpg', '密底离岸右缘刻 Au750 与 AP 厂标，表耳背面可见双侧快拆释放键。'],
+  ['黑陶瓷＋钛底盖环（77350CE）', '/images/brands/audemars-piguet/study/77350-back.jpg', '全陶瓷表壳搭配深灰五级钛金属底盖环防过敏抗裂，77350 另配 8 颗玫瑰金背螺母。'],
+]
 const activeStamps =
   tag === pp
     ? ppStamps
-    : tag === rm
-      ? stamps.filter(([name]) => name !== 'Pt950')
-      : tag === rl
-        ? rlStamps
-        : stamps
+    : tag === ap
+      ? apStamps
+      : tag === rm
+        ? stamps.filter(([name]) => name !== 'Pt950')
+        : tag === rl
+          ? rlStamps
+          : stamps
 const pools = [list(sets), list(cases), list(sides), activeStamps.map(([name, src, cue]) => ({ name, src, cue }))]
 
 const materialLesson = useData().page.value.relativePath.endsWith('/materials.md')

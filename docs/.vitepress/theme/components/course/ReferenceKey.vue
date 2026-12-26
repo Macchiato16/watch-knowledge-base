@@ -33,10 +33,10 @@ const examples: Record<string, Diagram> = {
   'audemars-piguet': {
     model: '15510',
     parts: [
-      ['15510ST', '表头', '15510 大三针，ST 为精钢'],
-      ['.OO', '外观', '常规素圈'],
-      ['.1320ST', '链带', '1320 系列精钢链带'],
-      ['.01', '版本', '蓝盘，五十周年摆陀'],
+      ['15510ST', '表头与材质', '15510 大三针，ST 精钢（OR/BA/BC/PT/TI/XT/SG/CE/CB/CD/FC）'],
+      ['.OO', '外观修饰', '.OO 常规素圈，.ZZ 镶钻，.GG 霜金，.YY 彩宝（注意 BC 为白金材质码）'],
+      ['.1320ST', '链带与表带', '1320 递减薄钢链（1240 Jumbo / 1220 老 41 / 1225 陶带 / CR 皮带 / CA 胶带）'],
+      ['.01', '版本尾码', '50 周年蓝盘（常规蓝盘为 .06、黑盘为 .07）；绿保卡背面不印尾码，不可跨款盲猜'],
     ],
   },
 }
@@ -52,7 +52,7 @@ const code = parts.map(([part]) => part).join('')
     </figcaption>
     <Photo
       :src="find(model).photo"
-      :focus="brand === 'rolex' ? [50, 55, 1.32] : brand === 'patek-philippe' ? [50, 48, 1.42] : undefined"
+      :focus="brand === 'rolex' ? [50, 55, 1.32] : brand === 'patek-philippe' ? [50, 48, 1.42] : brand === 'audemars-piguet' ? [50, 46, 1.38] : undefined"
       :label="code + ' 正面'"
     />
     <dl>
@@ -81,8 +81,8 @@ const code = parts.map(([part]) => part).join('')
 .code-key figcaption {
   grid-column: 1 / -1;
   text-align: center;
-  font: 600 clamp(15px, 5.7cqw, 25px)/1.7 var(--vp-font-family-mono);
-  white-space: pre;
+  font: 600 clamp(13px, 4.6cqw, 24px)/1.7 var(--vp-font-family-mono);
+  white-space: pre-wrap;
   margin: 0;
 }
 .code-key span {

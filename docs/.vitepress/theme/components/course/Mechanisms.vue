@@ -28,17 +28,22 @@ const movements: Record<string, [string, string, string, string][]> = {
     ['126506', 'Cal. 4131（透底）', 'craftsmanship/rolex-daytona-126506-caseback-cal4131.jpg', '现役常规目录唯一蓝宝石透底运动款：直视 18K 黄金镂空摆陀与 4131 装饰打磨。'],
   ],
   'audemars-piguet': [
-    ['15202', '2121', 'study/15202-back.jpg', '双针日历。对照摆陀边缘和夹板。'],
-    ['16202', '7121', 'royal-oak/ap-16202-cal7121-caseback.jpg', '新一代 Jumbo，可快调日期。'],
-    ['15510', '4302', 'study/15510-back.jpg', '三针日历，观察自动陀与桥板。'],
-    ['15407', '3132', 'study/15407-movement.jpg', '在开口中看同轴双摆轮。'],
-    ['26240', '4401', 'study/26240-back.jpg', '背透能看到自动陀与飞返计时机芯。'],
+    ['15202', 'Cal. 2121', 'study/15202-back.jpg', '初代超薄 Jumbo：2.75 Hz / 40h，外缘红宝石滚轮导轨摆陀，无快调日期、无停秒。'],
+    ['16202', 'Cal. 7121', 'royal-oak/ap-16202-cal7121-caseback.jpg', '50 周年换代 Jumbo：4 Hz / 52h，双臂横跨无卡度桥＋新增独立快调日期，但仍无停秒！'],
+    ['15500', 'Cal. 4302（常规金陀）', 'study/15500-back.jpg', '上代 41mm 大三针：4 Hz / 70h 停秒，配常规 22K 玫瑰金 AP 镂空摆陀（从未配周年陀）。'],
+    ['15510', 'Cal. 4302（50 周年陀）', 'study/15510-back.jpg', '现行 41mm 大三针：与 15500 同芯 70h；图中为 2022 限定 50 YEARS 镀铑摆陀（2023+ 切常规陀）。'],
+    ['15720', 'Cal. 4308', 'study/15720-back.jpg', '离岸 300m 潜水专属：4302 同源架构但动储 60h，配发黑处理 22K 玫瑰金镂空摆陀。'],
+    ['26331', 'Cal. 2385（密底裸芯）', 'study/26331-movement.jpg', '实心密底款（右为离壳机芯实拍）：FP 1185 血统，3 Hz / 40h，普通计时无飞返。'],
+    ['26240', 'Cal. 4401', 'study/26240-back.jpg', '现行自产一体飞返计时：4 Hz / 70h，背透直视导柱轮、垂直离合与三叉归零锤。'],
+    ['26238', 'Cal. 4404', 'study/26238-back.jpg', '42mm 离岸纵三眼飞返计时：4401 同源 70h 架构，借模组还原 12/9/6 纵三眼布局。'],
+    ['15407', 'Cal. 3132', 'study/15407-movement.jpg', '同轴双摆轮镂空：3 Hz / 45h，单轴上下双摆轮＋180° 反相双游丝抵消位差误差。'],
+    ['77350', 'Cal. 5800', 'study/77350-back.jpg', '34mm 全陶瓷自动主力：基于 Vaucher VMF 3002，4 Hz / 50h 停秒（37mm 15550 为 60h Cal. 5900）。'],
   ],
 }
 const models: Record<string, string[]> = {
   'richard-mille': ['35-03', '07-04', '65-01', '72-01', '11-05'],
   rolex: ['126610ln', '126655', '126710blro', '126500ln', '228238'],
-  'audemars-piguet': ['26331', '26240', '15720', '15407'],
+  'audemars-piguet': ['26331', '26240', '26238', '15720', '15202', '16202', '15407'],
 }
 const list = movements[brand] ?? []
 const n = ref(0),
@@ -70,7 +75,7 @@ function change(i: number) {
           loading="lazy"
           :style="{ transform: zoom ? 'scale(1.8)' : 'none' }"
           :src="withBase(url)"
-          :alt="row[0] + (k ? '图鉴' : '正面')"
+          :alt="row[0] + (k ? ' 表背 / 机芯' : ' 正面')"
         />
       </button>
     </div>
