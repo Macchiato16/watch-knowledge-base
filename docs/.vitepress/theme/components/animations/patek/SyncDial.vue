@@ -14,7 +14,8 @@ const day = computed(() => hour.value % 24 >= 6 && hour.value % 24 < 18)
 const display = computed(() => pad(hour.value % 24) + ':40')
 const hasDate = computed(() => !['5810', '5269', '5164', '5990'].includes(props.id))
 const bottomDate = computed(() => ['7118', '5261'].includes(props.id))
-const dark = computed(() => props.id.startsWith('5') && !['5068', '5261', '5268'].includes(props.id))
+const hasEars = computed(() => !['5164', '5167', '5168', '5261', '5267', '5268', '5269', '5968', '5067', '5068', '5069'].includes(props.id))
+const dark = computed(() => /\b5\d{3}/.test(props.id) && !['5068', '5261', '5268'].includes(props.id))
 </script>
 <template>
   <div class="instrument">
@@ -22,7 +23,8 @@ const dark = computed(() => props.id.startsWith('5') && !['5068', '5261', '5268'
     <div class="dial">
       <svg viewBox="0 0 210 175" aria-hidden="true">
         <g transform="translate(105 87)">
-          <rect x="-88" y="-12" width="176" height="24" rx="5" fill="#938879" />
+          <rect v-if="hasEars" x="-88" y="-12" width="176" height="24" rx="5" fill="#938879" />
+          <rect v-else x="66" y="-13" width="20" height="26" rx="5" fill="#938879" />
           <rect
             x="-77"
             y="-77"

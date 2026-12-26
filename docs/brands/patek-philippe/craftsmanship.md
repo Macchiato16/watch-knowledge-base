@@ -1,137 +1,197 @@
+---
+lessonGoals: 掌握舷窗表壳与两件式防撬红线、八角倒角与翻新定损、四大经典盘圈纹理、PP 印记精修标准及原厂纯金属机械固钻鉴真
+---
+
+# 百达翡丽工艺与设计特征
+
 <script setup>
-import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
+import PatekCraft from '../../.vitepress/theme/components/animations/patek/PatekCraft.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 import Craft from '../../.vitepress/theme/components/course/Craft.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
-import SurfaceLight from '../../.vitepress/theme/components/animations/patek/SurfaceLight.vue'
-import PlateGuide from '../../.vitepress/theme/components/animations/patek/PlateGuide.vue'
-import Photo from '../../.vitepress/theme/components/animations/patek/Photo.vue'
-import { crafts } from '../../.vitepress/theme/components/animations/patek/plates'
 </script>
 
-# 百达翡丽品牌工艺与设计特征
+如果说材质决定了表壳的“底子”，那么**工艺就是百达翡丽拉开与普通奢华表价差、也最容易在二手翻新中被毁掉的灵魂**。在二级市场里，一只被街边师傅过度抛圆八角棱线的 `5811/1G`，或者一颗后镶溢胶的钻圈，直接会打掉数十万行情。
 
-转动鹦鹉螺，表圈正面泛着柔光，外沿却闪出一道亮线。为什么同一块金属会有两种反光？
+本篇按验表时的观察路径，从外到内拆成四层：**① 外装壳链建筑与翻新红线 → ② 四大标志盘圈纹理与珍稀珐琅 → ③ 机芯精修与 PP 印记标准 → ④ 原厂纯金属机械固钻鉴真**。
 
-## 一、表圈上的纹路 {#pp-finish}
+---
 
-### 鹦鹉螺的拉丝与倒角
+## 一、先看交互总台：壳体结构、倒角光影与四大纹理 {#lab}
 
-`5811/1G` 表圈正面细密的平行直纹叫**拉丝**。沿外缘把棱角磨成斜面叫**倒角**，斜面经过镜面抛光，迎光时就会出现亮线。
+先在下方交互实验室里切一遍三个标签页——亲手感受**两件式一体底壳为什么绝不能从背面硬撬**、**拖动光源滑杆对比原装锐利倒角 vs 过度翻新塌棱**，以及**四大经典盘圈几何纹理**：
 
-![百达翡丽 Nautilus 5811/1G 表圈垂直拉丝与镜面倒角](/images/brands/patek-philippe/craftsmanship/patek-nautilus-5811-bezel-bevel-macro.jpg)
+<PatekCraft />
 
-### 亮边断了，怎样看清转角？ {#pp-light}
+---
 
-让光扫过八个转角，观察暗下去的地方能否重新亮起。对照左右两侧的倒角宽度，留意拉丝有没有越过交界线。
+## 二、外装建筑与打磨：舷窗壳、两件式防撬线与刀锋倒角 {#pp-finish}
 
-<SurfaceLight />
+### 1. 两件式一体底壳（`3700 / 5811 / 5810`）vs 三件式表壳（`5711`）
 
-### 卡拉卓华的巴黎钉纹 {#pp-6119}
+鹦鹉螺标志性的“舷窗结构”靠两侧对称护耳模拟游轮舱门铰链，但不同代际的底壳结构暗藏一条修表生死线：
 
-[百达翡丽 6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 的表圈上，交叉切槽之间留下两排凸起的小金字塔，这就是巴黎钉纹（Clous de Paris）。
+- **三件式表壳（`5711`、`5712`、`5726` 等）**：由**表圈 ＋ 中壳 ＋ 独立底盖**三部分组成，翻到背面能清晰看到底盖与中壳之间的接缝。
+- **两件式一体底壳（初代 `3700`、现代白金 `5811/1G`、2026 50 周年 `5810`）**：将**中壳与底壳整块一体铣削成型**，背面看不到任何底盖接缝，必须从正面拆装（现代 `5811` 配备可从盘面侧释放把杆的专利新式杠杆机构，取代了传统分体把杆）。
 
-![百达翡丽 6119G 巴黎钉纹表圈微距](/images/brands/patek-philippe/study/6119_1.jpg)
+::: danger 收表与售后红线：切勿从背面硬撬两件式表壳！
+两件式白金壳体背面没有独立底盖，不熟悉结构的非专业表匠从背面强行撬盖会直接留下不可逆撬痕甚至报废表壳；日常收表如需开盖核验，必须交由熟悉百达翡丽两件式结构的资深技师操作。
+:::
 
-## 二、珐琅盘上的颜色与线条 {#pp-enamel}
+### 2. 垂直拉丝 × 镜面倒角：二手判断“原装成色 vs 过度翻新”的第一眼 {#pp-light}
 
-`5370P-011` 的蓝色来自高温烧制的釉层。沿着 6 点刻度往外找，小字 `EMAIL` 来自法文 `émail`，意思是珐琅。
+鹦鹉螺与 Cubitus 的高级感，核心来自相邻两面截然相反的光影处理：
 
-![百达翡丽 5370P-011 铂金大明火珐琅盘与 EMAIL 印记](/images/brands/patek-philippe/materials/patek-5370p-grand-feu-enamel-email.jpg)
+- **表圈正面与外链节**：呈现均匀平行的**垂直缎面拉丝**，漫反射克制沉稳；
+- **八角外沿倒角与中节**：经过高光**镜面抛光**，缓慢转动腕表时，倒角会在八个折角间游走出一道连贯、锐利、等宽的“刀锋亮线”；
+- **表圈侧壁与壳侧**：转回水平拉丝，与倒角形成干净利落的分界。
 
-`5231J` 用掐丝珐琅绘制地图。看海洋和陆地交界处，沿海岸线有一圈细细的金边。
+**二手品相定损三排查**：① 八个圆角转角处的抛光亮边是否**宽窄均等**（过度抛光会先把转角磨圆、亮边忽宽忽窄）；② 平面拉丝是否**越过棱线刮花倒角**；③ 表耳与护肩棱线是否依然挺拔锋利。
 
-![百达翡丽世界时 Ref. 5231J 手工掐丝珐琅地图盘微距特写](/images/brands/patek-philippe/craftsmanship/patek-5231j-cloisonne-enamel-dial.jpg)
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/craftsmanship/patek-nautilus-5811-bezel-bevel-macro.jpg',
+      alt: '5811/1G 八角表圈拉丝与镜面倒角微距',
+      caption: '刀锋倒角 · 5811/1G 表圈垂直拉丝与镜面抛光八角亮边分界极锐',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/5810-1g-bracelet.jpg',
+      alt: '5810/1G 一体白金链带拉丝与中节抛光侧写',
+      caption: '链带交错打磨 · 外链节拉丝、中节镜面抛光，每节边缘均有微倒角',
+    },
+    {
+      src: '/images/brands/patek-philippe/nautilus-core/patek-5811-1g-001-caseback.jpg',
+      alt: '5811/1G 两件式一体白金底壳背透',
+      caption: '两件式一体底壳 · 5811/1G 背面无独立底盖接缝，严禁外行强撬',
+    },
+  ]"
+/>
 
-<details>
-<summary>5231J 地图盘上的海岸线是怎样做出来的？</summary>
+---
 
-工匠用细金线弯出海岸轮廓，再向分隔好的区域填入不同颜色的釉料，分次烧制。
+## 三、表盘与珍稀手工艺：四大标志纹理与大明火/掐丝珐琅
 
-</details>
+### 1. 四大经典表盘与表圈几何纹理 {#pp-6119}
 
-## 三、背透里的打磨与报时机构 {#pp-repeater}
+- **水平浮雕横纹（鹦鹉螺男款 & Cubitus）**：横向立体沟槽配合太阳纹或渐变漆面，在光线下随角度明暗流动。
+- **地球经纬棋盘格纹（手雷 Aquanaut）**：立体方格盘面与 Tropical 复合橡胶表带的格纹一脉相承。
+- **柔和波浪纹（女款鹦鹉螺 `7118` / `7010`）**：将男款的硬朗直线横纹柔化为曲线水波纹，视觉更优雅（注：早期初代 `7010G-001` 曾用直横纹）。
+- **两排巴黎钉纹 Clous de Paris（Calatrava `6119` 等）**：由无数立体小金字塔紧密排列于表圈上。记住两条硬核鉴真/翻新要点：**`6119` 表圈精确为两排巴黎钉纹**，外缘收一圈极窄光面环；收表用 10 倍镜检查每颗金字塔尖顶是否锐利饱满，一旦被不当打磨抛平就几乎无法无痕复原。
 
-看 `CHR 29-535 PS` 的夹板。斜向排列的宽条纹叫**日内瓦波纹**，底板上一圈压着一圈的小圆纹叫**圆形粒纹**。沿夹板边缘找抛光倒角，再看红宝石周围的环形沉孔。
+### 2. 大明火珐琅与掐丝珐琅（Rare Handcrafts 珍稀手工艺） {#pp-enamel}
 
-![百达翡丽 CHR 29-535 PS 手动双秒追针机芯背透微距实拍](/images/brands/patek-philippe/craftsmanship/patek-chr-29-535-ps-movement-macro.jpg)
+- **大明火珐琅（Grand Feu，如 `5370P`）**：在 18K 金盘坯上反复铺撒矿物釉粉并经超过 `800 °C` 窑烧固化，成品光泽深邃永不褪色；现代百达翡丽大明火珐琅盘常在 **6 点位下缘隐蔽标注法文 `EMAIL`（或 `ÉMAIL`）**。
+- **掐丝珐琅（Cloisonné，如世界时 `5231J`）**：先以肉眼几乎难以捏持的极细纯金扁丝手工弯出陆地海岸线轮廓，再在金丝围出的格子里逐色填釉并多次入窑烧制。
+- **二手 10 倍镜必查**：珐琅虽不氧化，却怕摔震；斜光下务必绕表盘外缘、中心轴孔与副盘边缘逐寸排查**发丝状暗裂、微细气泡破口或边缘崩瓷**。
 
-切到「机芯修饰」，对照夹板上的宽条纹和底板上的小圆纹。两种盾牌图案见[品牌印记](./#pp-seal)。
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/study/6119_1.jpg',
+      alt: 'Calatrava 6119G 两排巴黎钉纹表圈微距',
+      caption: '精确两排巴黎钉纹 · 6119G（外缘收一圈极窄光面，验货查金字塔尖锐度）',
+    },
+    {
+      src: '/images/brands/patek-philippe/materials/patek-5370p-grand-feu-enamel-email.jpg',
+      alt: '5370P 黑色大明火珐琅盘 6 点位 EMAIL 标志',
+      caption: '大明火珐琅 · 5370P 6 点下缘隐蔽 EMAIL 铭文',
+    },
+    {
+      src: '/images/brands/patek-philippe/craftsmanship/patek-5231j-cloisonne-enamel-dial.jpg',
+      alt: '5231J 掐丝珐琅世界地图表盘微距',
+      caption: '掐丝珐琅 · 5231J 细金丝手弯海岸线轮廓，分隔层层海洋与陆地釉色',
+    },
+  ]"
+/>
 
-<!-- study-compare -->
+---
 
-三问表还要听声音。[5178G-012](https://www.patek.com/en/collection/grand-complications/5178g-012) 用两根大教堂音簧，音锤敲击音簧发出高低两种声音。[听一段三问报时](./functions#pp-chime)
+## 四、机芯精修与原厂宝石镶嵌：PP 印记 10 倍镜五大热点 {#pp-macro}
 
-## 四、放大看镶口
+<span id="pp-repeater"></span>
 
-[百达翡丽印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)要求用金属固定宝石。点图放大，看看相邻的两颗钻石怎样衔接。
+百达翡丽的背透不只是为了好看，更是二级市场最可靠的真伪与拆修诊断窗。点击下方交互放大镜，先对比 **2009 年前后日内瓦印记与 PP 印记差异**，再逐一点看 5 个 10 倍镜验货热点：
 
-<div class="setting-pair">
-  <figure>
-    <Photo src="/images/brands/patek-philippe/study/5268_2.jpg" :focus="[14.2, 42, 3.65]" :highlights="[[70, 97, 18]]" label="5268/200R-010 圆钻之间的玫瑰金镶爪" />
-    <figcaption>
-      <strong>圆钻 <a href="https://www.patek.com/en/collection/aquanaut/5268-200r-010">5268/200R-010</a></strong>
-      圆钻之间的玫瑰金镶爪扣住了钻石边缘。
-    </figcaption>
-  </figure>
-  <figure>
-    <Photo src="/images/brands/patek-philippe/craftsmanship/patek-5711-1300a-001-bezel.webp" :focus="[48, 72, 2.25]" :highlights="[[136, 102, 37]]" label="5711/1300A-001 长方钻在表圈转角处的衔接" />
-    <figcaption>
-      <strong>长方钻 <a href="https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3">5711/1300A-001</a></strong>
-      长方钻略呈梯形，外宽内窄，贴合表圈转角。
-    </figcaption>
-  </figure>
-</div>
+<PatekCraft seal />
 
-[对照镶嵌结构码](./reference-guide#pp-gem)
+### 1. 夹板精修与拆修痕迹排查（含高复杂机芯对照）
 
-## 五、工艺演示与实物对照 {#lab}
+翻看背透夹板（包括三问、双秒追针等高复杂机芯；报时听音与功能操控详见[特色功能](./functions#pp-chime)），主要核对四处细节：
 
-分步看巴黎钉纹、手工倒角和掐丝珐琅怎样形成，再到微距图里找加工留下的痕迹。
+- **日内瓦波纹（Côtes de Genève）与圆形粒纹（Perlage）**：夹板表面为明暗交替的宽平条带（日内瓦波纹），主板与轮系沉孔下方则是密集互相叠压的小圆纹（珍珠纹），即使肉眼平时看不到的遮挡处也必须做完修饰。
+- **手工锐利内角（Coins rentrants）**：机加工铣刀因刀头呈圆形，天然只能铣出圆弧内角；只有人工以木条与研磨膏反复推磨，才能在两条 45° 镜面倒角交汇处修出**像折纸般锐利的尖锐内角**，这是区分顶级原厂修饰与普通机加工的硬标尺。
+- **2009 年印记断代**：2009 年前老机芯刻日内瓦印记（半鹰与钥匙盾），2009 年后现代机芯刻双 P 盾牌（PP 印记）。若一只标称 2015 年出厂的表却刻着日内瓦印记，必查拼装或错配。
+- **螺丝槽口与沉孔宝石**：检查每一颗蓝钢/镜面抛光螺丝的一字槽口是否平直无卷边毛刺，以及宝石沉孔抛光圈是否干净，用来判断有无粗糙第三方拆修史。
+
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/study/geneva.jpg',
+      alt: '日内瓦印记半鹰钥匙盾牌',
+      caption: '2009 年前 · 日内瓦印记（半鹰与钥匙盾，仅规范机芯工艺与产地）',
+    },
+    {
+      src: '/images/brands/patek-philippe/overview/patek-philippe-seal.jpg',
+      alt: '百达翡丽印记双 P 盾牌与日内瓦波纹微距',
+      caption: '2009 年起 · PP 印记（双 P 盾牌，覆盖整表品质、走时与终身维修）',
+    },
+    {
+      src: '/images/brands/patek-philippe/craftsmanship/patek-chr-29-535-ps-movement-macro.jpg',
+      alt: 'CHR 29-535 PS 双秒追针计时机芯倒角与夹板精修微距',
+      caption: '手工镜面倒角与锐利内角 · CHR 29-535 PS 计时杠杆与夹板精修',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/5740_4.png',
+      alt: '5740/1G Cal. 240 Q 珍珠纹与夹板打磨细节',
+      caption: '圆形粒纹（珍珠纹）与沉孔宝石 · 夹板隐蔽处同样完成精细打磨',
+    },
+  ]"
+/>
+
+### 2. 原厂宝石镶嵌：纯金属机械固定、绝不用胶（如何一眼辨别后镶钻）
+
+百达翡丽原厂镶嵌在型号编码中对应 `/200`、`/1200`、`/1300`、`/1450` 等结构码（详见[型号与编码解读](./reference-guide#pp-gem)），其 PP 印记明令要求：**所有钻石与彩色宝石必须采用纯金属机械结构稳固镶嵌，严禁使用任何胶水**，且钻石等级须达内部无瑕 **IF（Top Wesselton Pure）**。
+
+- **圆钻起钉瓜爪镶（如 `5268/200R`、`7118/1200A`）**：每颗圆钻由规整饱满的金属瓜爪包紧，台面高度齐平如一，钻腰与金属槽严丝合缝。
+- **长方梯钻隐秘轨道/槽镶（如 `5711/1300A`、`5811/1460G`）**：为了贴合鹦鹉螺八角表圈的弯曲转角，每一颗长方钻都须按位置**独立切割成微小的梯形（外宽内窄）**，首尾无缝相接、绝无漏金属缝隙。
+- **雪花满钻铺镶（Snow Setting，如 `7118/1450R`、`7118/1451G`）**：工匠挑选多种不同直径的圆钻如雪花般自由紧密排布，尽可能藏起底部金属面积。
+- **后镶钻破绽**：后改钻圈常出现**型号/出生纸无对应镶嵌码、起钉爪尖粗糙高低不平、梯钻在八角转角处强塞直边导致留缝或翘边、以及钻底残留胶渍**。
+
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/study/5268_2.jpg',
+      alt: '5268/200R 圆钻表圈瓜爪起钉微距',
+      caption: '原厂圆钻瓜爪镶 · 5268/200R（每颗圆钻金属瓜爪饱满齐整、台面等高）',
+    },
+    {
+      src: '/images/brands/patek-philippe/craftsmanship/patek-5711-1300a-001-bezel.webp',
+      alt: '5711/1300A-001 32 颗长方钻贴合八角表圈微距',
+      caption: '原厂长方梯钻 · 5711/1300A（顺八角弧度微梯形定制切割，转角无缝贴合）',
+    },
+    {
+      src: '/images/brands/patek-philippe/nautilus-ladies/patek-7118-1451g-sapphire.jpg',
+      alt: '7118/1451G 雪花满钻铺镶与蓝宝石微距',
+      caption: '雪花满钻与彩宝高珠 · 7118/1451G（不同直径圆钻紧密铺镶，纯金属固钻）',
+    },
+  ]"
+/>
+
+---
+
+## 五、三大代表工艺分步演示
+
+点击下方「演示」或拖动进度条，分步拆解百达翡丽三项经典工艺的成型过程：**6119 精确两排巴黎钉纹**、**45° 镜面手工倒角**与**掐丝珐琅金丝填釉烧制**。
 
 <Craft />
 
-### 工艺微距图鉴 {#pp-macro}
+---
 
-<PlateGuide :plates="crafts" title="工艺微距图鉴" />
-
-[壳链打磨与品相评估](/brands/patek-philippe/trade-condition) · [原厂钻圈与后镶核验](/brands/patek-philippe/trade-modifications)
-
-## 六、看局部认工艺 {#pp-lesson-quiz}
+## 六、本篇实战自测 {#pp-lesson-quiz}
 
 <span id="drill"></span>
 
-<TryIt question="客户发来一张 5811 正面照，右上角的亮边突然消失。先请他怎么拍？" :choices="['缓慢倾斜表壳，拍一段视频', '保持同一角度，放大盘面']" :correct="0" why="跟着反光看倒角的宽窄，再看它和拉丝面的交界。" hint="亮边会随入射光改变，试着让光从转角扫过去。" />
-
 <CourseQuiz mode="craftsmanship" />
 
-[下一篇 · 品牌机芯与演变](./movements)
-
-<style scoped>
-.setting-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 20px);
-}
-.setting-pair figure {
-  margin: 0;
-}
-.setting-pair figcaption {
-  margin-top: .6em;
-  font-size: var(--reading-font-size);
-  line-height: 1.65;
-}
-.setting-pair strong {
-  display: block;
-  margin-bottom: .25em;
-}
-.setting-pair a {
-  display: inline-block;
-  font-weight: normal;
-}
-@media (max-width: 540px) {
-  .setting-pair a {
-    display: block;
-    font-size: .92em;
-  }
-}
-</style>
+[下一篇 · 机芯与演变](./movements)

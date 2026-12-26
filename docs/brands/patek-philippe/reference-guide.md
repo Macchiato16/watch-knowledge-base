@@ -1,307 +1,157 @@
+---
+lessonGoals: 拆透百达翡丽四段式完整型号编码，分清结构与原厂镶嵌斜杠码、材质字母、反直觉编码特例及出生纸与实表防后改核查铁律
+---
+
+# 百达翡丽型号与编码解读
+
 <script setup>
-import ReferenceDiagram from '../../.vitepress/theme/components/animations/patek/ReferenceDiagram.vue'
-import ReferencePair from '../../.vitepress/theme/components/animations/patek/ReferencePair.vue'
-import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
-import { withBase } from 'vitepress'
-import { dials } from '../../.vitepress/theme/components/animations/patek/dials'
+import ReferenceKey from '../../.vitepress/theme/components/course/ReferenceKey.vue'
+import PatekCodeGuide from '../../.vitepress/theme/components/animations/patek/PatekCodeGuide.vue'
 import Decoder from '../../.vitepress/theme/components/course/Decoder.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
-import PatekReferenceExplorer from '../../.vitepress/theme/components/animations/PatekReferenceExplorer.vue'
 </script>
 
-# 百达翡丽型号与编码解读（Reference Guide）
+在百达翡丽的二手市场，**漏抄一个 `/1`、错看一个 `G/A`，或者没看懂 `/1300` 镶嵌码，报价就会差出几十万乃至上百万元**。和劳力士不同，百达翡丽在原始《原产地证书》（出生纸）的 `Référence` 栏会印出**包含尾码的完整型号**——也就是说，只要学会读懂型号的四段结构，你就能拿出生纸当“原厂配置清单”，一眼揪出后配钢链、后镶钻圈和换盘拼装表。
+
+本篇按「**先立四段式编码全局 → 再拆结构/镶嵌斜杠码 → 再看材质字母全谱 → 避开四大反直觉编码陷阱 → 最后用全目录检索器实操演练**」展开。
+
+---
+
+## 一、先立全局：四段式完整型号与四大读写场景 {#pp-code}
+
+百达翡丽现代腕表的完整型号最多由四段组成：**`基础型号` ＋ `结构/镶嵌码（可选）` ＋ `材质字母` ＋ `-三位配置尾码`**。先看最经典的停产钢王 `5711/1A-010` 分段图：
+
+<ReferenceKey />
+
+### 二手实务中你在哪四个地方读型号？ {#pp-checks}
+
+- **官方目录与报价单**：书写完整四段（如 `5726/1A-014`），用来精确定价。
+- **原始出生纸（`Référence` 栏）**：完整印出含斜杠、材质字母与 `-001/-014` 尾码的出厂编号，是核查**后换链带与后镶钻圈**的终极底单。
+- **后补档案摘录（`Extract from the Archives`）**：仅记载早期历史型号与出厂材质线索，不可替代出生纸。
+- **同行口述速记**：常省去 `-001` 尾码甚至斜杠（例如把 `5711/1A-010` 简叫“钢 5711 蓝盘”）；**建档与打款前必须把完整四段补全写清**。
+
+---
+
+## 二、第二段精讲：结构码与原厂镶嵌斜杠码（`/` 后面藏着表带和宝石） {#pp-construction}
+
+<span id="pp-structure"></span>
+<span id="pp-gem"></span>
+<span id="pp-straps-5980"></span>
+
+基础型号（如 `5711`、`5726`、`7118`）之后、材质字母之前，**有没有斜杠 `/` 以及斜杠后面写着什么数字**，直接决定表带类型与是否原厂镶钻。先在下方交互矩阵中逐个点选 7 类真实结构码：
+
+<PatekCodeGuide view="structure" />
+
+### 拆清高频斜杠码与二手防后改红线
+
+1. **无斜杠 vs `/1`（最常见表带分界）**：
+   - **无斜杠**（如 `5726A-001`、`5167A-001`、`6119G-001`、`5822P-001`）：代表出厂配**鳄鱼皮带、Tropical 复合胶带或织物纹复合带**。
+   - **带 `/1`**（如 `5726/1A-014`、`5711/1A-010`、`5270/1R-001`）：代表出厂配**原厂一体式金属链带**。
+   - **防改配红线**：收表时若见到出生纸写 `5726A-001` 或 `5167A-001`（均无 `/1`），实物却戴着精钢链带，必须立即核查是否为后配链带或官方付费增配单，**绝不能按原配 `/1A` 钢链款直接入库**！
+2. **特殊双带码 `/60`（如 `5980/60G-001`）**：
+   - `5980/60G-001` 是现役白金飞返计时款，`/60` 对应其原厂双表带配置：**丹宁纹蓝灰小牛皮带 ＋ 蓝灰织物纹复合带**（双带均有白缝线，收表清点缺一不可）。
+3. **原厂宝石镶嵌码（`/200`、`/1200`、`/300`、`/1300`、`/1450–1460`、`/461`）**：
+   - **圆钻表圈**：非金属带用 **`/200`**（如 `5268/200R-010` 48 颗圆钻），一体金属链带用 **`/1200`**（如 `7118/1200A-001` 56 颗圆钻——千位 `1` 代表金属链带）。
+   - **长方宝石表圈**：非金属带用 **`/300`**，金属链带用 **`/1300`**（如 `5711/1300A-001` 32 颗长方白钻；注意 `7118/1300R-001` 则是 68 颗渐变长方锰铝榴石）。
+   - **满钻雪花与高珠彩宝**：如 `7118/1450R`（全表雪花满钻）、`7118/1451G–1453G`（蓝宝/红宝/祖母绿高珠）、`5811/1460G`（长方钻圈＋满钻盘无日历）、`5268/461G`（渐变蓝宝石高珠）。
+   - **防后镶红线**：若出生纸写的是素圈绿盘 `5711/1A-014`，实物表圈却镶着一圈长方钻，必为**后改后镶钻圈**（真原厂长方钻绿盘出生纸必写 `5711/1300A-001`），与原厂价差可达数倍！
+
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-5726a-001-leather.png',
+      alt: '5726A-001 无斜杠精钢皮带款',
+      caption: '无斜杠 · 5726A-001（出厂皮带＋附复合带，绝不能混同钢链款）',
+    },
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-5726-1a-014-bracelet.jpg',
+      alt: '5726/1A-014 精钢一体链带蓝黑盘',
+      caption: '带 /1 · 5726/1A-014（/1 锁定原厂一体式钢链）',
+    },
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-5270-1r-001-bracelet.jpg',
+      alt: '5270/1R-001 全玫瑰金水滴形链带万年历计时',
+      caption: '复杂款带 /1 · 5270/1R-001（超级复杂款同样以 /1 标示原厂金属链带）',
+    },
+    {
+      src: '/images/brands/patek-philippe/nautilus-comp/patek-5980-60g-001-denim.jpg',
+      alt: '5980/60G-001 白金丹宁纹双表带款',
+      caption: '双带码 /60 · 5980/60G-001（原配丹宁纹小牛皮＋织物纹复合双带）',
+    },
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-5268-200r-001-aquanaut-luce.jpg',
+      alt: '5268/200R-001 玫瑰金圆钻圈胶带手雷',
+      caption: '圆钻胶带 /200 · 5268/200R（48 颗原厂圆钻圈＋胶带）',
+    },
+    {
+      src: '/images/brands/patek-philippe/nautilus-ladies/patek-7118-1200a-001-diamonds.jpg',
+      alt: '7118/1200A-001 精钢链带圆钻圈鹦鹉螺',
+      caption: '圆钻链带 /1200 · 7118/1200A（千位 1 代表钢链＋56 颗圆钻圈）',
+    },
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-5711-1a-014-front.jpg',
+      alt: '5711/1A-014 橄榄绿盘素圈',
+      caption: '素圈对照 · 5711/1A-014（同是橄榄绿盘，无 /1300 即为素圈）',
+    },
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-5711-1300a-001-baguette.jpg',
+      alt: '5711/1300A-001 橄榄绿盘 32 颗长方钻圈',
+      caption: '长方钻链带 /1300 · 5711/1300A-001（32 颗原厂长方钻，防素圈后镶）',
+    },
+    {
+      src: '/images/brands/patek-philippe/nautilus-ladies/patek-7118-1450r-001-snow-pave.jpg',
+      alt: '7118/1450R-001 雪花满钻高珠鹦鹉螺',
+      caption: '满钻高珠 /1450 · 7118/1450R（表壳、表盘与链带雪花铺镶）',
+    },
+    {
+      src: '/images/brands/patek-philippe/reference-guide/patek-6119g-001-calatrava.jpg',
+      alt: '6119G-001 Calatrava 18K 白金皮带正装表',
+      caption: '正装无斜杠 · 6119G-001（皮带正装直接接材质字母 G 与尾码 -001）',
+    },
+  ]"
+/>
+
+---
 
-同是鹦鹉螺 `5711`，换了表带、表圈或盘色，完整型号也可能随之改变。
+## 三、第三段精讲：材质字母全谱（源自法语，单双字母看纯壳或间金） {#pp-letters}
 
-## 一、百达翡丽型号的基本读法 {#pp-code}
+斜杠之后（或直接紧跟 4 位基础号之后）的 1–2 位大写字母，直接锁定表壳金属类别（关于各材质实物克重、印记与暗钻详解见下一篇[品牌材质](./materials#pp-metal)）。在下方交互卡片中切换全部 7 组材质代码：
 
-目录中的 `Ref.` 是 Reference（型号）的缩写。以 `5711/1A-010` 为例，找到斜杠和短横线，就能把型号分成四段。
+<PatekCodeGuide view="metals" />
 
-<ReferenceDiagram />
+---
 
-### 结构码怎么看表带和镶嵌？ {#pp-construction}
+## 四、第四段与四大反直觉编码陷阱：绝不要盲猜 `-001 / -010 / -014`！ {#pp-suffix}
 
-斜杠和后面的一串数字合称**结构码**。`/1` 常见于金属链带款。遇到镶嵌款，可以横着看表带，竖着看宝石形状。
+末尾连字符后的三位数字（如 `-001`、`-010`、`-014`、`-018`）仅仅是**同一型号内部按迭代顺延的“配置流水尾码”**，**没有任何跨型号通用的色号规律**！
 
-<table class="setting-codes" aria-label="常见镶嵌款的结构码对照">
-  <thead><tr><th scope="col">表圈</th><th scope="col">皮带或胶带</th><th scope="col">金属链带</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">圆钻</th><td>/200</td><td>/<b>1</b>200</td></tr>
-    <tr><th scope="row">长方形宝石</th><td>/300</td><td>/<b>1</b>300</td></tr>
-  </tbody>
-</table>
+收表前务必把下面 **4 组最容易让新手栽跟头的反直觉编码特例** 切一遍记牢：
 
-以圆钻圈为例，在斜杠和 `200` 之间加上表示链带的 `1`，就写成 `/1200`。这里的 `200` 表示镶嵌配置，钻石数量要查原厂明细。
+<PatekCodeGuide view="traps" />
 
-没有斜杠时，基础型号后直接接[材质字母](./materials#pp-metal)。遇到两个字母要合起来读。
+::: danger 三条背号铁律（避免报价事故）
+1. **绝不跨型号猜尾码**：`-014` 在 `5711/1A-014` 上是橄榄绿盘，在 `5726/1A-014` 上是蓝黑渐变盘，在 `5980/1A-014` 上是黑盘，在 `5167A-014` 上则是 2026 米兰大展蓝盘限量版。
+2. **绝不给自带钻圈款乱加 `/200`**：女款经典手雷 `5067` / `5068` 和女款石英鹦鹉螺 `7010` 立项就原配 46 颗圆钻圈，型号天然不带 `/200`（高珠满钻 `5069` 同为无斜杠立项）。
+3. **重点留意 `5810G-001` 无斜杠反常识**：2026 鹦鹉螺 50 周年超薄双针中，不带 `/1` 也不带 `/300` 的 `5810G-001` 原厂配海军蓝复合带 ＋ **13 颗长方钻时标**，且全球仅限量 1,000 枚（比链带棒标 `5810/1G-001` 的 2,000 枚更稀缺）。
+:::
 
-### 盲猜禁区 {#pp-checks}
+---
 
-<div class="reference-checks">
-<section>
-<strong><span>01</span> 首位能看出复杂程度吗？</strong>
+## 五、全目录实战解码台：查型号、反向找表、比编号与补全练习 {#lab}
 
-同以 `5` 开头，`5711` 是大三针日历款，[5303R](https://www.patek.com/en/collection/grand-complications/5303r-001) 却有三问和陀飞轮。
+<span id="pp-decode"></span>
 
-</section>
-<section>
-<strong><span>02</span> 尾码是固定的色号吗？</strong>
-
-同为 `-001`，`5821/1A-001` 配橄榄绿盘，`5821/1AR-001` 配蓝盘。查盘色要用完整型号。
-
-</section>
-</div>
-
-## 二、跟着实物读型号
-
-### 例一　把 5711/1A-010 从头读一遍
-
-<figure class="reference-example">
-  <img :src="withBase(dials['5711'].src)" alt="5711/1A-010 正面，蓝黑色横纹盘与精钢链带" />
-  <figcaption>
-    <strong>5711/1A-010</strong>
-    <dl>
-      <div><dt>5711</dt><dd>基础型号<span>鹦鹉螺大三针</span></dd></div>
-      <div><dt>/1</dt><dd>结构码<span>金属链带</span></dd></div>
-      <div><dt>A</dt><dd>表壳材质<span>精钢</span></dd></div>
-      <div><dt>-010</dt><dd>配置尾码<span>蓝黑渐变盘</span></dd></div>
-    </dl>
-  </figcaption>
-</figure>
-
-同是 `5711/1A`，尾码换成 `-011` 对应银白盘，`-014` 对应橄榄绿盘。
-
-### 例二　两只灰盘 5726，差了一个 /1 {#pp-structure}
-
-从 6 点日期窗往下看。[5726A-001](https://www.patek.com/en/collection/nautilus/5726a-001) 接的是黑色鳄鱼皮带，[5726/1A-001](./nautilus/5726) 接的是精钢链节。
-
-<ReferencePair part="strap" />
-
-### 例三　Cubitus 的材质字母 {#pp-letters}
-
-[5821/1A-001](https://www.patek.com/en/collection/cubitus/5821-1a-001) 的 `A` 表示精钢。[5821/1AR-001](https://www.patek.com/en/collection/cubitus/5821-1ar-001) 是精钢与玫瑰金间金，玫瑰金用在表圈和链带中节。
-
-<ReferencePair part="metal" />
-
-再看同系列的 `5822P-001`，单个 `P` 表示铂金。
-
-### 例四　从素圈到钻圈，编号哪里变了？ {#pp-gem}
-
-蓝盘 7118 从[7118/1A-001](https://www.patek.com/en/collection/nautilus/7118-1a-001) 的素圈换成[7118/1200A-001](https://www.patek.com/en/collection/nautilus/7118-1200a-001) 的圆钻圈，`/1` 后多了 `200`。这款镶了 56 颗圆钻，配灰褐盘和同色胶带的玫瑰金手雷 [5268/200R-010](https://www.patek.com/en/collection/aquanaut/5268-200r-010) 则镶了 48 颗。
-
-<ReferencePair part="steel" />
-
-绿盘 5711 换上[32 颗长方钻](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3)，结构码变成 `/1300`，尾码也从 `-014` 变成了 `-001`。
-
-<ReferencePair part="bezel" />
-
-<details>
-<summary>满钻款 7118 的 /1450 怎么看？</summary>
-
-[7118/1200R-010](https://www.patek.com/en/collection/nautilus/7118-1200r-010) 的圆钻集中在表圈。[7118/1450R-001](https://www.patek.com/en/collection/nautilus/7118-1450r-001) 的钻石还铺到了表壳、盘面和链带上。
-
-<ReferencePair part="pave" />
-
-</details>
-
-### 例五　5980 随表配两条表带 {#pp-straps-5980}
-
-<figure class="reference-example">
-  <img :src="withBase(dials['5980'].src)" alt="5980/60G-001 正面，蓝灰色横纹盘与白色缝线表带" />
-  <figcaption>
-    <strong>5980/60G-001</strong>
-    <dl>
-      <div><dt>5980</dt><dd>基础型号<span>鹦鹉螺计时款</span></dd></div>
-      <div><dt>/60</dt><dd>结构码<span>随表配两条表带</span></dd></div>
-      <div><dt>G</dt><dd>表壳材质<span>白金</span></dd></div>
-      <div><dt>-001</dt><dd>配置尾码<span>乳光蓝灰盘</span></dd></div>
-    </dl>
-  </figcaption>
-</figure>
-
-[5980/60G-001](https://www.patek.com/en/collection/nautilus/5980-60g-001) 的两条蓝灰色表带，一条是丹宁纹小牛皮带，一条是织物纹复合带。
-
-## 三、再看四组反例
-
-### 1. 没有斜杠，就配皮带吗？
-
-[5726A-001](https://www.patek.com/en/collection/nautilus/5726a-001) 配鳄鱼皮带，手雷 [5167A-001](https://www.patek.com/en/collection/aquanaut/5167a-001) 配复合胶带，两款都省略了结构码。
-
-<ReferencePair part="bands" />
-
-### 2. 同样是 -014，盘色也相同吗？ {#pp-suffix}
-
-`5711/1A-014` 是橄榄绿盘，[5726/1A-014](https://www.patek.com/en/collection/nautilus/5726-1a-014) 则是蓝黑渐变盘。切到「同款换尾码」，看看灰盘 5726 的尾码。
-
-<ReferencePair part="dial" />
-
-### 3. 没有 /200，还可能有原厂钻圈吗？
-
-[5067A-001](./aquanaut/5067) 没有斜杠，[7010/1R-013](https://www.patek.com/en/collection/nautilus/7010-1r-013) 只写了 `/1`，两款出厂时都配圆钻圈。
-
-<ReferencePair part="round" />
-
-### 4. 看到 /1300，就能确定镶的是钻石吗？
-
-`5711/1300A-001` 镶长方钻，[7118/1300R-001](https://www.patek.com/en/collection/nautilus/7118-1300r-001) 镶渐变色锰铝榴石。宝石切割形状相近，种类不同。
-
-<ReferencePair part="stones" />
-
-## 四、练习　从实物找到完整型号 {#pp-lesson-quiz}
-
-<TryIt question="一只蓝盘 7118 配精钢链带，原厂表圈镶了 56 颗圆钻。在 7118 和 A-001 之间该填哪一段？" :choices="['/1', '/200', '/1200', '/1300']" :correct="2" why="完整型号是 7118/1200A-001。这里的 1 对应金属链带，200 对应圆钻圈。" hint="在结构码表里找到圆钻这一行，看看金属链带那一列。" />
-
-<TryIt question="清单上写着 7010/1R-013，照片里的表圈镶了圆钻。需要在 /1 后补上 200 吗？" :choices="['保留原编号', '改成 /1200']" :correct="0" why="这款表出厂时就配圆钻圈，完整型号是 7010/1R-013。" hint="回看前面 7010 和 5067 那一组反例，留意原厂型号里的斜杠写法。" />
-
-### 看图找出编号的差别
-
-对照两只年历鹦鹉螺，找出表带和盘色分别对应哪段编号。
-
-<!-- study-compare -->
-
-<details>
-<summary>展开看原图 · 皮带、金属链带和镶钻表圈</summary>
-
-![百达翡丽 Nautilus Ref. 5726A-001 皮带款](/images/brands/patek-philippe/reference-guide/patek-5726a-001-leather.png)
-
-![百达翡丽 Nautilus Ref. 5726/1A-014 钢带款](/images/brands/patek-philippe/study/5726_4.png)
-
-![百达翡丽 Ref. 5270/1R-001 全玫瑰金链带款](/images/brands/patek-philippe/reference-guide/patek-5270-1r-001-bracelet.jpg)
-
-![百达翡丽 Aquanaut Luce Ref. 5268/200R-001 圆钻款](/images/brands/patek-philippe/reference-guide/patek-5268-200r-001-aquanaut-luce.jpg)
-
-![百达翡丽 Nautilus Ref. 5711/1300A-001 方钻款](/images/brands/patek-philippe/reference-guide/patek-5711-1300a-001-baguette.jpg)
-
-</details>
-
-### 按编号查配置 {#lab}
-
-输入 `5711/1A` 查盘色，切到「比编号」对照两只灰盘 `5726`。
+在下方统一解码台里覆盖了全站 90+ 枚百达翡丽高频配置。你可以输入 `5726`、`/1`、`/1300`、`Nautilus`、`Aquanaut`、`两地时` 检索，也可以用「比编号」并排对比 `5726A-001` 与 `5726/1A-001`，再进入「补全编号」专门训练**可推导段**（基础号 / 结构码 / 材质字母，不再强迫盲猜尾码）：
 
 <Decoder />
 
-### 看图选编号与反向拼写 {#pp-decode}
+---
 
-<ClientOnly>
-  <PatekReferenceExplorer />
-</ClientOnly>
+## 六、本篇实战自测 {#pp-lesson-quiz}
 
-### 章节自测 {#drill}
+<span id="drill"></span>
 
 <CourseQuiz mode="references" />
 
 [下一篇 · 品牌材质](./materials)
-
-<style scoped>
-.reference-checks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr));
-  gap: 1em;
-  margin: 1em 0 1.5em;
-  font-size: var(--reading-font-size);
-}
-.reference-checks section {
-  min-width: 0;
-  padding: 1em 1.1em;
-  background: var(--vp-c-bg-elv);
-  border-left: 3px solid #97454b;
-  border-radius: 0 8px 8px 0;
-}
-.reference-checks strong {
-  display: flex;
-  gap: .65em;
-  align-items: baseline;
-  line-height: 1.5;
-  font-size: 1.07em;
-}
-.reference-checks strong span {
-  flex: none;
-  font-variant-numeric: tabular-nums;
-  font-size: 1.14em;
-  color: #946826;
-}
-.dark .reference-checks strong span {
-  color: #deba7e;
-}
-.reference-checks p {
-  margin: .55em 0 0;
-  overflow-wrap: anywhere;
-}
-.reference-checks section p :is(a, code) {
-  white-space: nowrap;
-}
-table.setting-codes {
-  display: table;
-  table-layout: fixed;
-  width: 100%;
-  text-align: center;
-}
-table.setting-codes tr > :is(th, td) {
-  min-width: 0;
-  white-space: normal;
-  text-align: center;
-  padding: .5em .35em;
-  width: 33.33%;
-}
-.setting-codes td {
-  font: 600 1.12em var(--vp-font-family-mono);
-}
-.setting-codes b {
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  border-radius: 3px;
-}
-.reference-example {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 3vw, 28px);
-  max-width: 31em;
-  margin: 1.25em auto;
-  font-size: var(--reading-font-size, 16px);
-}
-.reference-example img {
-  width: 38%;
-  border-radius: 10px;
-  margin: 0;
-}
-.reference-example figcaption {
-  flex: 1;
-  min-width: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  margin: 0;
-}
-.reference-example strong {
-  display: block;
-  font: 600 1.12em/1.5 var(--vp-font-family-mono);
-  white-space: nowrap;
-}
-.reference-example dl {
-  margin: .25em 0 0;
-}
-.reference-example dl div {
-  display: grid;
-  grid-template-columns: 5ch 1fr;
-  gap: .65em;
-  align-items: baseline;
-  padding: .27em 0;
-}
-.reference-example dl div + div {
-  border-top: 1px solid var(--vp-c-divider);
-}
-.reference-example dt {
-  font-family: var(--vp-font-family-mono);
-  font-weight: 600;
-  color: var(--vp-c-brand-1);
-}
-.reference-example dd span {
-  display: block;
-  color: var(--vp-c-text-2);
-  font-size: max(14px, .91em);
-}
-.reference-example dd {
-  margin: 0;
-  line-height: 1.5;
-}
-</style>

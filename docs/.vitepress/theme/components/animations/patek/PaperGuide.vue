@@ -40,7 +40,11 @@ function toggle(value: boolean) {
       <button :aria-pressed="test" @click="toggle(true)">找字段练习</button>
     </div>
     <div class="pp-split">
-      <button class="pp-photo sheet" aria-label="放大查看出生纸">
+      <button
+        class="pp-photo sheet"
+        aria-label="放大查看出生纸"
+        @click.self="($event.currentTarget as HTMLElement).querySelector('img')?.click()"
+      >
         <img :src="src" alt="5524R-001 原产地证书" loading="lazy" />
         <span
           v-if="!test || choice === current"

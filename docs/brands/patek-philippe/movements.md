@@ -1,71 +1,157 @@
+---
+lessonGoals: 建立百达翡丽机芯编码规则与五大主力谱系，吃透 315→324→26-330 停秒换代、240 珍珠陀、CH 28-520 垂直离合与 Gyromax/Spiromax 背透鉴伪
+---
+
+# 百达翡丽机芯与演变
+
 <script setup>
-import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
+import PatekMovements from '../../.vitepress/theme/components/animations/patek/PatekMovements.vue'
 import MovementGuide from '../../.vitepress/theme/components/animations/patek/MovementGuide.vue'
 import StopSeconds from '../../.vitepress/theme/components/animations/patek/StopSeconds.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 import CourseQuiz from '../../.vitepress/theme/components/animations/patek/CourseQuiz.vue'
 </script>
 
-# 百达翡丽品牌机芯与演变
+收一只百达翡丽，翻开蓝宝石透明底盖看到的不仅是打磨，更是**定年代、验真伪、算行情**的直接证据：同样叫 `5711/1A`，装早期 `315`（`-001`）、中期 `324` 还是 2019 年后的停秒 `26-330` 市场价格截然不同；同样叫 `240`，装在 `5712`、`5740`、`5810`、`5822P` 上虽然功能大相径庭，却统统遵循“3 Hz 不停秒”的统一底律。
 
-`5811/1G-001` 是腕表型号，`26-330 S C` 是它搭载的机芯型号。要核对具体哪一枚机芯，查出生纸上的[机芯号](./warranty-evolution#pp-fields)。
+本篇按「**先懂机芯编码与五大谱系 → 再拆三代大三针换代与背透鉴伪 → 最后逐系对照实拍与先进硅部件**」的顺序，把机芯彻底讲清。
 
-## 一、从五枚代表机芯认结构 {#pp-calibers}
+---
 
-看自动上链机芯，找摆陀的转轴。`5811` 和 `5990` 的大自动陀绕机芯中心旋转，`5712` 的小摆陀嵌在一侧，叫**珍珠陀**。
+## 一、先立全局：机芯编码规则与五大主力谱系 {#pp-family}
 
-图中另外两枚都没有自动陀。手动上链的 [6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 用 `30-255 PS`，右下方能看到摆轮。石英款 [7010/1R](https://www.patek.com/en/collection/nautilus/7010-1r-013) 用 `E 23-250 S C`，找圆形的纽扣电池。
+百达翡丽的机芯编号不是随机数字，而是直接写明了**结构类型、尺寸家族与搭载功能**：
 
-<MovementGuide />
+- **前缀锁定大类**：无前缀多为常规自动或手动芯；**`CH`** 代表计时（Chronographe）、**`CHR`** 代表双秒追针计时、**`R`** 代表三问报时、**`E`** 代表电子石英（Électronique）。
+- **中间数字代表尺寸/家族**：早期沿用传统家族号（如 `240`、`315`、`324`）；现代新芯多以**“基础直径（毫米）–厚度（百分之一毫米）”**命名，例如 `26-330`（命名源自 26.6 × 3.30 mm，现行 `5811` 的 S C 实标 27 × 3.32 mm）、`30-255`（总径 31 mm、装壳直径 30.4 mm，厚 2.55 mm）。
+- **后缀列出功能模块**：`S`（中央秒针）、`C`（日历窗）、`PS`（小秒盘）、`IRM`（动储显示）、`LU`（月相）、`QA`（年历）、`Q`（万年历）、`FUS`（两地时）、`HU`（世界时）、`CI`（瞬跳大日历）、`J`（星期）、`SE`（周历）。
 
-## 二、机芯型号里的数字和字母怎样读？ {#pp-family}
+::: warning 高频混淆勘误：`26-330 S C J SE` 不是 Cubitus 机芯！
+- **`26-330 S C J SE`**（`J` 星期 ＋ `SE` 周历）是 2019 年首发、全天候无调校禁区的 **Calatrava `5212A-001` 精钢周历机芯**。
+- **2024 年首发 Cubitus** 用的是两枚完全不同的机芯：大三针 `5821`（及 2025 年 40 mm `7128`）搭载配水平横纹 21K 金摆陀的 **`26-330 S C`**；950 铂金大日历旗舰 `5822P-001` 则搭载拥有 6 项专利、18 ms 同步瞬跳的珍珠陀 **`240 PS CI J LU`**。
+:::
 
-以 `5712` 的 `240 PS IRM C LU` 为例，`240` 是机芯家族，后面的字母对应盘面上的显示。
+点击下方交互编码器拆解 6 枚代表机芯，并顺着五大主力谱系卡片直达对应单表专章：
 
-- 右下的走时小秒盘对应 `PS`。
-- 左上的动力储存扇区对应 `IRM`。
-- 左下的日期指针和月相分别对应 `C` 和 `LU`。
+<PatekMovements />
 
-![百达翡丽 5712/1R-001 的不对称盘面](/images/brands/patek-philippe/study/5712_5.png)
+---
 
-同是珍珠陀，[5740](./nautilus/5740) 的机芯写作 `240 Q`，`Q` 表示万年历。
+## 二、核心换代与背透鉴伪：三代演进、Gyromax 摆轮与三种架构 {#lab}
 
-### 两地时机芯里的 FUS
+<span id="pp-5711"></span>
 
-`5811` 用 `26-330 S C`，中央秒针配日历。[5164G](https://www.patek.com/en/collection/aquanaut/5164g-001) 多一根时针显示另一地时间，机芯型号也多了 `FUS`。
+### 1. 大三针主力换代：`315 → 324 → 26-330`（附印记与 2024 精度标准）
 
-换到 [5990](https://www.patek.com/en/collection/nautilus/5990-1a-011) 的 `CH 28-520 C FUS`，`CH` 提示计时功能，`FUS` 仍表示两地时。
+在二手表行，最常被拿来跨代对比的就是贯穿 `5711` 整个生命周期、并延续到 `5811`、`5167`、`5164`、`5726`、`7118` 与 `5821/7128` 的三代中央大自动陀机芯：
 
-## 三、同一款 5711，为什么会用不同机芯？ {#pp-5711}
+- **一代 · `Cal. 315 S C`（早期 `5711` 等）**：振频 **3 Hz（21,600 vph）**，**无停秒**，夹板刻**日内瓦印记**。
+- **二代 · `Cal. 324 S C`（中期主力）**：振频提升至 **4 Hz（28,800 vph）**，仍**无停秒**。**2009 年是关键断代线**——2009 年前老 324 刻日内瓦印记（半鹰与钥匙盾），2009 年起全面切换为**百达翡丽印记（双 P 盾牌）**。
+- **三代 · `Cal. 26-330 S C`（2019 年起换装）**：保留 4 Hz 与 21K 金中央大陀，首次引入**拉冠停秒（Hacking Seconds）**，新增 **LIGA 镍磷弹性齿防回差第三轮（过轮）**（消除中央秒针微小颤动）与优化单向上链离合轮，动储约 35–45 小时。`5711` 尾期、`5167`、`5164`、`5726`、`7118` 后期均由 `324` 静默换装 `26-330` 家族。
+- **2024 年精度收紧红线**：直径 ≥ 20 mm 常规机械机芯的原 PP 印记标准为 `-3/+2 秒/天`；自 **2024 年起**，凡配备 **Spiromax® 硅游丝**或传统宝玑游丝的机械表统一收紧至 **`-1/+2 秒/天`**。
 
-`5711` 生产期间换过两次机芯。第一处变化是振频从 3 Hz 提高到 4 Hz，第二处是增加了**停秒**，拉冠到调时档时秒针会停下，方便对时。
+### 2. 二手背透鉴伪第一眼：Gyromax® 无卡度摆轮 ＋ Spiromax® 硅游丝
 
-| 时期 | 搭载机芯 | 振频 | 拉冠调时 |
-| --- | --- | --- | --- |
-| 2006 年首发至 2007 年前后 | `315 S C` | 3 Hz | 秒针继续走 |
-| 2007 年前后至 2019 年 | `324 S C` | 4 Hz | 秒针继续走 |
-| 2019 年前后起陆续换装 | `26-330 S C` | 4 Hz | 停秒 |
+点击下方对比组件的三个标签页，重点观察第二个标签页的**摆轮真伪结构对照**：
 
-### 同时拉冠，比较两只表的秒针 {#lab}
+- **正品标配**：现代百达翡丽机械表全面采用 **Gyromax® 无卡度微调摆轮**（摆轮外缘可见带缺口的 C 形惯性砝码，靠旋转砝码改变转动惯量调速，**绝无传统左右拨动的“快慢针”**），现役主力几乎全线搭配泛蓝紫光泽、末端带专利加宽曲线的 **Spiromax®（Silinvar® 硅游丝）**。
+- **鉴伪防误判警示**：翻开背透若看到摆轮上方夹板带传统快慢针，必为假芯或低仿改芯；但须牢记——**顶级高仿同样会仿制无卡度砝码与蓝色游丝**，绝不能单凭“无快慢针＋蓝游丝”就放行，必须叠加核查**手工锐利内角、PP 印记刻字立体感、夹板日内瓦纹细腻度与表证一致的机芯独立号**（字段位置详见[出生纸与原厂附件](./warranty-evolution#pp-fields)）。
 
-点击「同时启动」，等两根秒针走过几格，再点「拉冠调时」。哪一只搭载了 `26-330 S C`？
+<PatekMovements compare />
+
+### 实测演练：拉出表冠 1 秒分辨 `324` 与 `26-330`
+
+不拆表、不查年份，拉出表冠至调时档看秒针停不停，就能立刻区分 `324` 与 `26-330`（同时记住：并非所有现产百达翡丽都停秒，例如 `240` 珍珠陀与 `CH 28-520` 计时均无停秒）：
 
 <StopSeconds />
 
-## 四、看机芯认表款 {#pp-lesson-quiz}
+---
+
+## 三、五大主力机芯图鉴与实表背透对照 {#pp-calibers}
+
+先用官方结构图辨清五大主力机芯的轮廓与核心部件位置，再对照下方实表背透高清实拍加深肌肉记忆：
+
+<MovementGuide />
+
+### 五大谱系二手验机实拍要点
+
+1. **中央大自动陀（`315 / 324 / 26-330`）**：21K 金大摆陀覆盖半个机芯；`5821` / `7128` Cubitus 专属版本将摆陀表面改饰**水平横纹**与表盘呼应。
+2. **超薄偏心珍珠陀（`Cal. 240` 家族）**：将 22K 金微型摆陀完全嵌入夹板平面，基础机芯厚仅 `2.53 mm`，撑起了 `5712`（月相动储）、`5740`（8.42 mm 万年历）、2026 年 50 周年 `5810`（6.9 mm 超薄双针，摆陀刻 `"50 1976 - 2026"`）与 `5822P`（18 ms 瞬跳大日历）。**全系 3 Hz、无停秒**。
+3. **自动飞返计时（`CH 28-520` 家族）**：见于 `5980`、`5990`、`5968`。采用**导柱轮 ＋ 碟形垂直离合**且无独立小秒盘——**中央计时大秒针可以当作常规走时大秒针长期开启运行，几乎不造成额外磨损**；全系无停秒。
+4. **现代双发条盒手动（`30-255 PS`）**：搭载于 Calatrava `6119`，取消自动陀让出整片大夹板展示华丽日内瓦波纹，并联双发条盒提供 **65 小时动储**且带拉冠停秒。
+5. **原厂高端石英（`E 23-250` 家族）**：见于 `7010`、`5067`、`5267` 及双时区 `5269`（`E 23-250 S FUS 24H`）。全系**实心密底盖、一秒一跳**，机芯夹板同样按机械表级标准打磨；收表重点查电池仓有无漏液腐蚀痕迹与更换电池后的防水复测记录。
+
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/study/5711-back.jpg',
+      alt: '5711/1A 背透中央大自动陀实拍',
+      caption: '中央大陀 · 5711 背透实拍（看 21K 金摆陀、夹板印记与 Gyromax 摆轮）',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/5821_0.jpg',
+      alt: 'Cubitus 5821/1A 26-330 S C 水平横纹摆陀背透',
+      caption: 'Cubitus 专属 · 26-330 S C 21K 金水平横纹摆陀（带拉冠停秒）',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/5712_0.jpg',
+      alt: '5712 Cal. 240 PS IRM C LU 22K 金偏心珍珠陀背透',
+      caption: '偏心珍珠陀 · 5712（240 PS IRM C LU，3 Hz 无停秒，极薄架构）',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/5810-1g-rotor.jpg',
+      alt: '5810/1G 50 周年纪念款 Cal. 240 专属刻字珍珠陀背透',
+      caption: '2026 50 周年纪念 · 5810 Cal. 240 珍珠陀刻 “50 1976 - 2026”',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/6119_0.jpg',
+      alt: 'Calatrava 6119G Cal. 30-255 PS 双发条盒手动机芯背透',
+      caption: '现代手动标杆 · 6119G 30-255 PS（无摆陀大夹板、双发条盒 65h 动储）',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/5067_7.jpg',
+      alt: '5067A E 23-250 S C 原厂石英机芯开盖电池实拍',
+      caption: '高规石英机芯 · E 23-250 S C（密底实拍，收表严查电池漏液与氧化）',
+    },
+  ]"
+/>
+
+---
+
+## 四、进阶认识：百达翡丽先进研究部（Advanced Research）硅部件
+
+早在 2005 年，百达翡丽便成立先进研究部研发名为 **Silinvar®** 的单晶硅衍生物材料——超轻、完全抗磁、无需润滑且防温度形变。除了现已普及全线的 **Spiromax® 硅游丝**外，部分先进研究限量款与专利高阶机芯还可见到另外两项硅技术部件：
+
+- **Silinvar® 硅质擒纵轮**：大幅降低擒纵瞬间惯量，提升能量传递效率。
+- **Spiromax® 硅游丝**：外端带专利加宽曲线（Patek Philippe Terminal Curve），令游丝等时性接近传统宝玑上绕游丝却更纤薄抗磁。
+- **Pulsomax® 硅质擒纵系统**：将硅擒纵轮与硅擒纵叉重构几何齿形，进一步降低摩擦损耗。
+
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/study/spring.jpg',
+      alt: '百达翡丽 Spiromax Silinvar 硅游丝微距',
+      caption: 'Spiromax® 硅游丝 · 现代主力机芯核心抗磁等时部件，注意外端加宽曲线',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/wheel.jpg',
+      alt: '百达翡丽 Silinvar 硅质擒纵轮微距',
+      caption: 'Silinvar® 硅质擒纵轮 · 超轻低惯量、无需润滑',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/pulsomax.jpg',
+      alt: '百达翡丽 Pulsomax 硅擒纵轮与擒纵叉组合微距',
+      caption: 'Pulsomax® 擒纵机构 · 硅质擒纵叉与擒纵轮协同工作特写',
+    },
+  ]"
+/>
+
+---
+
+## 五、本篇实战自测 {#pp-lesson-quiz}
 
 <span id="drill"></span>
 
-<TryIt question="再来一只 5711，拉到调时档秒针还在走。能据此写成 324 S C 吗？" :choices="['能，和演示中的甲表一样', '还要查夹板上的机芯刻字']" :correct="1" why="315 和 324 拉冠时秒针都继续走。看清机芯型号，再对照振频。" hint="回看 5711 的三代机芯，看看哪几枚拉出表冠后秒针继续走。" />
-
 <CourseQuiz mode="movements" />
-
-<details>
-<summary>原厂机芯图鉴与换代资料</summary>
-
-原厂机芯图鉴　[26-330](https://www.patek.com/en/collection/movements/26-330) · [240](https://www.patek.com/en/collection/movements/240) · [CH 28-520](https://www.patek.com/en/collection/movements/28-520) · [30-255](https://www.patek.com/en/collection/movements/30-255) · [E 23-250](https://www.patek.com/en/collection/movements/e23-250)
-
-换代资料　[Hodinkee · Nautilus 5711 三代机芯](https://www.hodinkee.com/articles/a-collectors-guide-to-the-patek-philippe-nautilus-5711)
-
-</details>
 
 [下一篇 · 品牌特色功能](./functions)

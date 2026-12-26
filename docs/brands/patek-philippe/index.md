@@ -1,89 +1,159 @@
 ---
-lessonGoals: 品牌起源与传承 · 设计风格 · 九个腕表系列
+lessonGoals: 先建立百达翡丽基因与二手市场双极生态，再分清正装复杂与三大运动主力阵营，并掌握品牌徽标、PP 印记与全套课程路线
 ---
 
+# 百达翡丽
+
 <script setup>
-import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 import SeriesPlates from '../../.vitepress/theme/components/animations/patek/SeriesPlates.vue'
+import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
 </script>
 
-# 百达翡丽品牌历史与系列
+在二手高级腕表交易体系里，百达翡丽（Patek Philippe）被称为“表王”，靠的不是营销口号，而是极罕见的**“双极生态”**：一极是以万年历、计时、世界时与三问铸就的**日内瓦复杂正装壁垒**，另一极则是以鹦鹉螺（Nautilus）、手雷（Aquanaut）与 Cubitus 构成的**高流动性运动钢王与贵金属主力**。
 
-**百达翡丽（Patek Philippe，简称 PP）** 是一家由斯登家族经营的瑞士制表企业。它以复杂功能和精细工艺闻名，既做适合搭配西装的正装表，也做适合日常休闲佩戴的运动表。
+本篇作为百达翡丽基础必修的第一课，先帮你搭起三层认知骨架：**品牌基因与历史节点 → 两大徽标与 PP 印记断代线 → 九大产品阵营与三大运动主力盲认入口**。
 
-## 一、百达与翡丽是怎样走到一起的？ {#pp-history}
+---
 
-1839 年，安东尼·百达和制表师恰佩克（Czapek）在日内瓦合伙开办表厂。早期怀表上刻着两人的姓氏，写作「Patek, Czapek & Cie」。
+## 一、品牌基因：从无匙上链到日内瓦家族独立运营 {#pp-history}
 
-当时给怀表上链、调时，往往得随身带一把小钥匙。1844 年，百达在巴黎见到制表师让·阿德里安·翡丽设计的[无钥匙上链与拨针装置](https://static.patek.com/pdf/others/Patek_Philippe_Museum_Book_2_Treasures_from_the_PP_Collection.pdf#page=5)。转动表冠就能上链，拉出表冠就能调时。
+1839 年，波兰流亡贵族安东尼·百达（Antoine Norbert de Patek）在日内瓦创立钟表商号；1845 年，发明**表冠无匙上链与调时机构**的法国制表师让·阿德里安·翡丽（Jean Adrien Philippe）正式加入，并于 1851 年定名 **Patek, Philippe & Cie**。1932 年起，斯登家族（Stern Family）入主并独立经营至今，现任总裁为蒂埃里·斯登（Thierry Stern）。
 
-百达邀请翡丽到日内瓦合作。1851 年，表厂[定名为 Patek, Philippe & Cie](https://www.patek.com/en/manufacture/a-story-of-independence/the-founders)。今天的品牌名就来自两人的姓氏。
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/overview/antoine-patek.jpg',
+      alt: '安东尼·百达肖像',
+      caption: '安东尼·百达（1812–1877）· 确立高端制表与藏家品控定位',
+      focus: [50, 24, 1.05],
+    },
+    {
+      src: '/images/brands/patek-philippe/overview/jean-adrien-philippe.jpg',
+      alt: '让·阿德里安·翡丽肖像',
+      caption: '让·阿德里安·翡丽（1815–1894）· 发明表冠无匙上链与调时机构',
+      focus: [50, 24, 1.05],
+    },
+  ]"
+/>
 
-<LessonPhotos class="portraits" :items="[
-  ['/images/brands/patek-philippe/overview/antoine-patek.jpg', '安东尼·百达', 'Antoine de Patek'],
-  ['/images/brands/patek-philippe/overview/jean-adrien-philippe.jpg', '让·阿德里安·翡丽', 'Jean Adrien Philippe'],
-]" />
+### 影响二手行情与断代的五个历史坐标 {#pp-concept}
 
-### 品牌理念 · 一只表，几代人戴 {#pp-concept}
+- **1839–1851 年 · 奠定无匙上链与高复杂基因**：废除老式独立上链钥匙，奠定现代腕表表冠交互基础；1925 年推出全球首款万年历腕表，确立复杂功能话语权。
+- **1932 年 · 斯登家族入主与 Calatrava 96 诞生**：同年发布极简圆形正装表 `Ref. 96`，开启包豪斯美学与“形式追随功能”的正装规范。
+- **1976 年 · 鹦鹉螺（Nautilus）`Ref. 3700/1A` 问世**：杰罗·尊达（Gérald Genta）以轮船舷窗为灵感设计八角圆润表圈与两侧护耳，首次将精钢奢华运动表推入顶级殿堂。
+- **1997 年 · 手雷（Aquanaut）`Ref. 5060A` 登场**：保留圆润八角表圈，取消两侧护耳，首次引入棋盘格纹表盘与 Tropical 复合橡胶表带，开辟年轻化运动主力线。
+- **2009 年 · 启用百达翡丽印记（PP 印记）**：全面取代沿用逾百年的日内瓦印记，从“仅规范机芯”跃升为“整表品质、走时精度与终身维修”体系，同时成为二手老表与现代表最清晰的分水岭。
+- **2024–2026 年 · Cubitus 首发、5 年质保与 50 周年节点**：2024 年推出 25 年来首个全新独立系列 **Cubitus**（`5821` / `5822P`，2025 年补齐 40 mm 全金 `7128`），同年 4 月起全系防水统一 30 m 实浸标准、5 月起新表质保延至 5 年；2026 年迎来鹦鹉螺 50 周年超薄双针纪念款 `5810`。
 
-一只怀表传到孙辈手里，原来的零件早已停产，谁还能修？百达翡丽对“代代相传”的理解，也体现在老表的维修上。表厂承诺为自 1839 年创立以来出品的时计提供保养和维修服务。[古董表修复工坊](https://www.patek.com/en/service/our-commitment-to-service/the-art-of-restoration)会尽量保留原有零件，让老表恢复走时，也保留它原来的模样。
+---
 
-### 设计风格 · 清晰的盘面，细腻的装饰 {#pp-style}
+## 二、先分清两大视觉标志：卡拉卓华十字 vs 百达翡丽印记 {#pp-style}
 
-以正装表[卡拉卓华 6119G](https://www.patek.com/en/collection/calatrava/6119g-001) 为例，盘面只显示时、分、秒，细密的装饰留在了表圈上。两排小金字塔随着手腕转动交替闪光，这种纹饰叫巴黎钉纹。
+新手看百达翡丽，最容易把**品牌徽标**和**品质认证印记**混为一谈。两者的位置、图形与实务用途截然不同：
 
-功能多了，读起来也可以很简单。万年历腕表 [5236P](https://www.patek.com/en/collection/grand-complications/5236p-001) 把星期、日期和月份排进同一扇长窗，从左到右就能读完。
+### 1. 卡拉卓华十字（Calatrava Cross）：品牌注册徽标 {#pp-cross}
 
-<LessonPhotos class="landscape" :items="[
-  ['/images/brands/patek-philippe/study/6119_1.jpg', '卡拉卓华 6119G', '表圈上的巴黎钉纹'],
-  ['/images/general/functions/perpetual-calendar/patek-5236p-inline.jpg', '万年历 5236P', '一行读完三项日历'],
-]" />
+1887 年注册的四瓣花饰十字，是百达翡丽的商业身份符号。二手验表时，它高频出现在**表冠正端、折叠扣扣盖（合扣后左右两半拼出完整十字）、漆面实木表盒内盖以及现代花边出生纸四角边框**。
 
-## 二、从怀表工坊到家族经营
+### 2. 百达翡丽印记（Patek Philippe Seal）：2009 年起取代日内瓦印记的整表标尺 {#pp-seal}
 
-### 1887 年，注册卡拉卓华十字 {#pp-cross}
+- **2009 年以前（日内瓦印记期）**：机芯夹板刻的是**半鹰与钥匙盾牌（Poinçon de Genève）**，它只规范机芯产地（日内瓦州）与机芯部件打磨，不管表壳、表盘或整表走时。
+- **2009 年以后（PP 印记期）**：机芯夹板改刻**交叠双 P 盾牌**，由品牌独立管控**整只成表**——涵盖表壳/表盘/宝石纯金属镶嵌（严禁胶水）、机芯手工精修、出厂走时精度以及品牌对 1839 年以来售出腕表的终身维修承诺。
+- **2024 年精度收紧**：直径 ≥ 20 mm 的常规机械机芯原标准为 `-3/+2 秒/天`；自 2024 年起，凡装配 **Spiromax®（Silinvar® 硅游丝）或传统宝玑游丝**的机械表统一收紧至 **`-1/+2 秒/天`**。
 
-[卡拉卓华十字](https://www.patek.com/en/manufacture/a-story-of-independence/the-calatrava-cross)是百达翡丽的品牌徽标。几十年后，卡拉卓华又成了一个腕表系列的名字。这个十字在其他系列上也很常见。
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/study/5990_4.jpg',
+      alt: '鹦鹉螺表扣扣盖上的卡拉卓华十字',
+      caption: '卡拉卓华十字 · 品牌徽标（表冠、表扣、表盒与花边出生纸）',
+    },
+    {
+      src: '/images/brands/patek-philippe/overview/patek-philippe-seal.jpg',
+      alt: '百达翡丽印记双 P 盾牌与日内瓦波纹微距',
+      caption: '百达翡丽印记（PP 印记）· 2009 年起刻于机芯夹板的整表品质标准',
+    },
+    {
+      src: '/images/brands/patek-philippe/study/6119_1.jpg',
+      alt: 'Calatrava 6119G 两排巴黎钉纹表圈微距',
+      caption: '经典正装标志 · Calatrava 6119G 精确两排巴黎钉纹表圈',
+    },
+    {
+      src: '/images/general/functions/perpetual-calendar/patek-5236p-inline.jpg',
+      alt: '百达翡丽 5236P 并排视窗万年历',
+      caption: '复杂功能壁垒 · 5236P 950 铂金单行并排万年历',
+    },
+  ]"
+/>
 
-![百达翡丽鹦鹉螺 5990/1A-011 钢链表扣上的卡拉卓华十字特写](/images/brands/patek-philippe/study/5990_4.jpg)
+---
 
-*鹦鹉螺 5990 的两片扣盖合拢后，拼出完整的卡拉卓华十字。*
-
-### 1932 年，斯登家族接掌表厂
-
-原先为百达翡丽制作表盘的[斯登兄弟](https://www.patek.com/en/manufacture/a-story-of-independence/the-stern-family)接掌了表厂，家族经营延续至今。同年问世的[卡拉卓华 96](https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_Calatrava_Ref_6119.pdf#page=1)把简洁的圆形表壳和清晰的时间显示结合起来，奠定了这个系列的正装风格。
-
-### 2009 年，启用百达翡丽印记 {#pp-seal}
-
-[百达翡丽印记](https://www.patek.com/en/manufacture/a-story-of-independence/the-patek-philippe-seal)常简称为 PP 印记。它代表品牌对整只腕表的品质要求，从机芯打磨、整表走时和防水性能，一直延伸到售后服务。
-
-![百达翡丽印记机芯夹板刻字特写](/images/brands/patek-philippe/overview/patek-philippe-seal.jpg)
-
-## 三、九个腕表系列总览 {#collections}
+## 三、九大腕表系列全景：先分两大阵营 {#collections}
 
 <span id="pp-collections"></span>
 
-[百达翡丽的腕表目录](https://www.patek.com/en/collection)里，有些系列以造型和佩戴场合为主，有些以功能命名。比如卡拉卓华代表经典正装风格，复杂功能系列则把世界时、年历等实用功能放进腕表。下面每个系列各选了一只代表作。
+百达翡丽现行产品线共有 **9 个系列**。在二级市场中，最实用的记法不是硬背 9 个英文名，而是先按**业务属性**切成两大阵营：
+
+- **正装与复杂功能阵营（6 大系列）**：**超级复杂功能时计（Grand Complications）**、**复杂功能时计（Complications）**、**卡拉卓华（Calatrava）**、**Gondolo**、**Golden Ellipse**、**Twenty~4**。它们代表百达翡丽最深厚的制表底蕴，也是拍卖行与资深藏家核心标的；除少数热门复杂款与罕见正装钢壳（如常规目录钢壳周历 `5212A`）外，定价高度依赖品相、稀缺配置与附件完整性。
+- **三大现代运动主力阵营（本知识库 24 款精讲核心）**：**Nautilus（鹦鹉螺）**、**Aquanaut（手雷）** 与 **Cubitus（方形运动）**。它们是二手表行周转最快、询问度最高、精钢与贵金属价差最容易反常识的核心货源。
 
 <SeriesPlates />
 
-## 四、三个运动系列的由来 {#highlights}
+---
+
+## 四、三大运动主力：一眼盲认与代际坐标 {#highlights}
 
 <span id="pp-series"></span>
 <span id="pp-timeline"></span>
 
-运动表也可以戴去上班、旅行或参加聚会。百达翡丽的三个运动系列，都从日常佩戴出发，各有自己的设计思路。
+面对客户随手发来的正面照，按**「表壳轮廓 → 左右护耳 → 盘面纹路与表带」**三步就能在一秒内把三大运动系列彻底分开：
 
-### 1976 年，鹦鹉螺（Nautilus）
+1. **Nautilus 鹦鹉螺（1976 年问世）**：
+   - **视觉指纹**：**圆润八角舷窗表圈 ＋ 3/9 点对称突出护耳 ＋ 水平浮雕横纹盘面**（女款 `7118` / `7010` 为柔和波浪纹），主力配一体式金属链带（外节拉丝、中节镜面抛光）。
+   - **代际坐标**：初代两件式 `3700` → 三件式停产钢王 `5711`（大三针）、不对称月相 `5712`、年历 `5726`、飞返计时 `5980` / 双时区飞返 `5990`、超薄白金万年历 `5740` → 2022 年回归两件式一体底壳的 41 mm 白金继任款 `5811/1G` → 2026 年 50 周年 6.9 mm 超薄双针 `5810`。
+2. **Aquanaut 手雷（1997 年问世）**：
+   - **视觉指纹**：保留圆润八角表圈，但**取消 9 点位护耳**（两地时 `5164` 左侧为 `+/-` 按键而非护耳），盘面为**地球经纬棋盘格纹**并向表带延伸，标志配置为 **Tropical 复合橡胶表带**。
+   - **主力构成**：男款经典大三针 `5167`（40.8 mm）、白金大号 `5168G`（42.2 mm）、两地时 `5164`、中性倒置年历 `5261R`、飞返计时 `5968`，以及从 35.6 mm（`5067/5068`；另含 36.4 mm 满钻高珠 `5069`）升级到 38.8 mm 一体表耳（`5267/5268/5269`）的女款 Aquanaut Luce。
+3. **Cubitus 方形运动（2024 年问世）**：
+   - **视觉指纹**：**四条长直边＋收圆四角的方形表壳**，保留两侧护耳与水平横纹表盘，21K/22K 金摆陀同步饰以专属水平横纹。
+   - **主力构成**：2024 年 45 mm 首发钢绿盘 `5821/1A`、间金蓝盘 `5821/1AR`、950 铂金 18 ms 瞬跳大日历 `5822P`（6 点表圈下侧破例嵌长方暗钻）；2025 年补齐 40 mm 全金黄金比例中号 `7128/1G`（白金）与 `7128/1R`（玫瑰金）。
 
-[第一代鹦鹉螺](https://www.patek.com/en/collection/nautilus) `3700` 从轮船舷窗获得灵感。设计师杰罗·尊达把精钢表壳与链带连成一体，让一只适合水上活动的腕表也能搭配正装。后来推出的 [5711](./nautilus/5711) 延续了这一设计，[5726](./nautilus/5726) 又把年历和月相带进了这个系列。
+<LessonPhotos
+  :items="[
+    {
+      src: '/images/brands/patek-philippe/nautilus-core/patek-5711-1a-014-olive-green.jpg',
+      alt: '鹦鹉螺 5711/1A-014 橄榄绿盘实拍',
+      caption: 'Nautilus 鹦鹉螺（1976）· 圆润八角＋双侧护耳＋水平横纹',
+    },
+    {
+      src: '/images/brands/patek-philippe/aquanaut-men/patek-5167a-001.jpg',
+      alt: '手雷 5167A-001 精钢黑盘实拍',
+      caption: 'Aquanaut 手雷（1997）· 无护耳八角＋经纬棋盘格＋Tropical 胶带',
+    },
+    {
+      src: '/images/brands/patek-philippe/cubitus/patek-5821-1a-001-front.jpg',
+      alt: 'Cubitus 5821/1A-001 精钢绿盘实拍',
+      caption: 'Cubitus（2024）· 圆角方壳＋双侧护耳＋水平横纹',
+    },
+  ]"
+/>
 
-### 1997 年，手雷（Aquanaut）
+::: tip 推荐配合盲认练习
+刚认识三大运动系列轮廓时，建议顺手进入[三大运动系列对照与盲认](./comparisons/series)或[24 款视觉定位器](./comparisons/)做一轮盲认热身，再进入下一篇学读完整编号。
+:::
 
-[Aquanaut](https://www.patek.com/en/collection/aquanaut) 走的是更轻松的休闲路线。柔韧的复合材质表带能耐受海水和紫外线，适合经常出行的人。常见的 [5167](./aquanaut/5167) 显示时间和日期，跨时区旅行时，[5164](./aquanaut/5164) 还能同时显示家乡和当地时间。
+---
 
-### 2024 年，Cubitus
+## 五、全套基础必修学习路线
 
-[Cubitus](https://www.patek.com/en/collection/cubitus) 把方形表壳带进了这组运动表。为了让方表戴在手腕上依然轻薄，设计时特别控制了表身厚度。首批作品里，[5821](./cubitus/5821) 主打日常佩戴，[5822](./cubitus/5822) 则加入了瞬跳大日历、星期和月相。
+整套百达翡丽基础必修严格按「**先读号 → 辨材质工艺 → 懂机芯功能 → 验表扣附件**」的二手验表顺序编排：
+
+1. **[型号与编码解读](./reference-guide)**：拆透四段式编号（基础型号 / 结构镶嵌码 / 材质字母 / 三位尾码）与四大反直觉编码特例。
+2. **[品牌材质](./materials)**：掌握 316L 精钢逆溢价基因、银白三兄弟（钢/白金/铂金）鉴别、间金分区、铂金三种暗钻位与 Tropical 胶带。
+3. **[工艺与设计特征](./craftsmanship)**：看懂两件式一体底壳防撬红线、八角倒角翻新定损、四大标志纹理、PP 印记与纯金属固钻。
+4. **[机芯与演变](./movements)**：建立机芯编码规则、`315→324→26-330` 换代、240 珍珠陀、CH 28-520 飞返计时与 Gyromax/Spiromax 背透鉴伪。
+5. **[特色功能](./functions)**：吃透表冠与隐藏孔操控、20:00–03:00 调校禁区 vs 无禁区例外、2024 统一 30 m 防水口径与三问听音。
+6. **[表带与表扣](./clasps)**：厘清鹦鹉螺三代扣、手雷两代扣、5811/5821 双侧 4 mm 可锁微调、胶带裁剪余量与扣内独立印记。
+7. **[保卡、证书与原厂附件](./warranty-evolution)**：掌握四代出生纸演变、2009 分水岭、`PATEKHRONS` 解码、2024 五年质保与档案摘录边界。
 
 [下一篇 · 型号与编码解读](./reference-guide)

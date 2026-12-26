@@ -4,7 +4,16 @@ import { find, samples } from './recognition'
 import Photo from '../animations/patek/Photo.vue'
 
 // Each caption belongs to the actual photograph. A catalog reference uses its full front view.
-type Example = [source: string, name: string, note?: string, reference?: string]
+type ExampleObject = {
+  src: string
+  alt?: string
+  caption?: string
+  name?: string
+  note?: string
+  reference?: string
+  focus?: [number, number, number]
+}
+type Example = [source: string, name: string, note?: string, reference?: string] | ExampleObject
 const props = defineProps<{ items?: Example[]; order?: string[]; lineup?: boolean }>()
 const brand = useData().page.value.relativePath.split('/')[1]
 // Keep related watches together without changing the indices used by the timeline and quiz.
@@ -14,13 +23,46 @@ function overviewRows() {
     const rank = new Map(props.order.map((id, i) => [id, i]))
     models.sort((a, b) => (rank.get(a.id) ?? models.length) - (rank.get(b.id) ?? models.length))
   }
-  return models.map((row) => ({ src: row.src, name: row.series, note: undefined, reference: row.id, url: row.url }))
+  return models.map((row) => ({
+    src: row.src,
+    name: row.series,
+    note: undefined,
+    reference: row.id,
+    url: row.url,
+    focus: undefined as [number, number, number] | undefined,
+    label: undefined as string | undefined,
+  }))
 }
 const rows = props.items
-  ? props.items.map(([id, name, note, reference]) => {
-      if (id.startsWith('/')) return { src: id, name, note, reference, url: undefined }
+  ? props.items.map((entry) => {
+      if (!Array.isArray(entry)) {
+        const caption = entry.caption || ''
+        const parts = caption.split(' · ')
+        const name = entry.name ?? (parts.length > 1 ? parts[0] : caption || entry.alt || '')
+        const note = entry.note ?? (parts.length > 1 ? parts.slice(1).join(' · ') : undefined)
+        return {
+          src: entry.src,
+          name,
+          note,
+          reference: entry.reference,
+          url: undefined,
+          focus: entry.focus,
+          label: entry.alt || caption || name,
+        }
+      }
+      const [id, name, note, reference] = entry
+      if (id.startsWith('/'))
+        return { src: id, name, note, reference, url: undefined, focus: undefined, label: undefined }
       const model = find(id)
-      return { src: model.photo, name, note, reference: props.lineup ? id : undefined, url: model.url }
+      return {
+        src: model.photo,
+        name,
+        note,
+        reference: props.lineup ? id : undefined,
+        url: model.url,
+        focus: undefined,
+        label: undefined,
+      }
     })
   : overviewRows()
 </script>
@@ -34,8 +76,8 @@ const rows = props.items
     <figure v-for="row in rows" :key="row.src">
       <Photo
         :src="row.src"
-        :focus="(!items || lineup) && brand === 'rolex' ? [50, 56, 1.39] : undefined"
-        :label="[row.name, row.reference, row.note].filter(Boolean).join(' ')"
+        :focus="row.focus ?? ((!items || lineup) && brand === 'rolex' ? [50, 56, 1.39] : undefined)"
+        :label="row.label || [row.name, row.reference, row.note].filter(Boolean).join(' ')"
       />
       <figcaption>
         <strong>{{ row.name }}</strong>

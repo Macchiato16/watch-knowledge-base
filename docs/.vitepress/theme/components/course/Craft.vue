@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, onBeforeUnmount } from 'vue'
+import { computed, ref, useId, watch, onBeforeUnmount } from 'vue'
 import { useData, withBase } from 'vitepress'
 import './course.css'
 type Process = [id: string, name: string, src: string, guide: string, steps: string[]]
@@ -149,6 +149,9 @@ const ring = (radius: number, n: number, offset = 0) =>
     ].join(','),
   ).join(' ')
 const point = (i: number) => [((i * 97) % 248) + 36, ((i * 41) % 124) + 51]
+const uid = useId()
+const satinId = `craft-satin-${uid}`
+const alloyId = `craft-alloy-${uid}`
 function gridSize(i: number) {
   density.value = i
   seek(100)
@@ -165,20 +168,57 @@ function gridSize(i: number) {
     <div class="pp-split">
       <svg viewBox="0 0 320 216" class="stage" role="img" :aria-label="item[1] + item[4][stage]">
         <defs>
-          <linearGradient id="satin">
+          <linearGradient :id="satinId">
             <stop stop-color="#61707d" />
             <stop offset=".28" stop-color="#f6fafc" />
             <stop offset=".67" stop-color="#8996a0" />
             <stop offset="1" stop-color="#cdd5dc" />
           </linearGradient>
-          <linearGradient id="alloy" x2="0" y2="1">
+          <linearGradient :id="alloyId" x2="0" y2="1">
             <stop stop-color="#a66b37" />
             <stop offset=".45" stop-color="#ffe2aa" />
             <stop offset="1" stop-color="#aa6f47" />
           </linearGradient>
         </defs>
-        <g v-if="id === 'hob' || id === 'tile'" transform="translate(40 48)">
-          <rect width="240" height="120" :fill="id === 'hob' ? 'url(#satin)' : '#557387'" />
+        <g v-if="id === 'hob'" transform="translate(40 58)">
+          <rect width="240" height="100" rx="10" :fill="`url(#${satinId})`" stroke="#43515b" />
+          <rect x="0" y="16" width="240" height="68" fill="#8998a4" />
+          <path d="M0 16H240M0 84H240" stroke="#f8fafc" stroke-width="2" />
+          <path
+            v-for="i in 9"
+            :key="'hc' + i"
+            :d="'M' + 24 * i + ' 16v' + 68 * t(0)"
+            stroke="#293d49"
+            stroke-width="1.8"
+          />
+          <path :d="'M0 50h' + 240 * t(1)" stroke="#263c4b" stroke-width="2" />
+          <g v-for="row in 2" :key="'hr' + row" :opacity="t(2)">
+            <g
+              v-for="col in 10"
+              :key="'hcell' + row + '-' + col"
+              :transform="'translate(' + (col - 1) * 24 + ' ' + (16 + (row - 1) * 34) + ')'"
+            >
+              <path d="M1 1H23V33H1Z" fill="#8495a1" />
+              <path d="M1 1H23L12 17Z" fill="#fcfbf3" />
+              <path d="M1 33H23V1L12 17Z" fill="#3f5869" />
+              <path d="M1 33L12 17L23 33Z" fill="#192e43" />
+            </g>
+          </g>
+          <path
+            v-if="stage < 2"
+            :transform="
+              stage === 0
+                ? 'translate(48 ' + (16 + 68 * t(0)) + ')'
+                : 'translate(' + 240 * t(1) + ' 50) rotate(-90)'
+            "
+            d="M0 0l-6 -21h12Z"
+            fill="#b06b39"
+            stroke="#683f1c"
+          />
+          <text x="120" y="120" text-anchor="middle" fill="#43515b" font-size="11">6119 表圈 · 精确两排巴黎钉纹 ＋ 外缘细光面</text>
+        </g>
+        <g v-else-if="id === 'tile'" transform="translate(40 48)">
+          <rect width="240" height="120" fill="#557387" />
           <path
             v-for="i in cols - 1"
             :key="i"
@@ -211,14 +251,14 @@ function gridSize(i: number) {
             <path d="M1 1H23L12 12Z" fill="#fcfbf3" />
             <path d="M1 23H23V1L12 12Z" fill="#3f5869" />
             <path d="M1 23L12 12L23 23Z" fill="#192e43" />
-            <rect v-if="id === 'tile'" x="4" y="4" width="16" height="16" fill="#36546b" />
+            <rect x="4" y="4" width="16" height="16" fill="#36546b" />
           </g>
           <path
             v-if="stage < 2"
             :transform="
               stage === 0
                 ? 'translate(' + side * 2 + ' ' + 120 * t(0) + ')'
-                : 'translate(' + 240 * t(1) + ' ' + side * 2 + ')'
+                : 'translate(' + 240 * t(1) + ' ' + side * 2 + ') rotate(-90)'
             "
             d="M0 0l-6 -23h12Z"
             fill="#b06b39"
@@ -228,7 +268,7 @@ function gridSize(i: number) {
         <g v-else-if="id === 'edge'">
           <path
             :d="'M30 175V67H' + (135 - 36 * t(0)) + 'L135 ' + (67 + 36 * t(0)) + 'V175Z'"
-            fill="url(#satin)"
+            :fill="`url(#${satinId})`"
             stroke="#43515b"
           />
           <path
@@ -236,20 +276,30 @@ function gridSize(i: number) {
             :stroke="stage === 2 ? '#fff' : '#af743c'"
             stroke-width="5"
           />
-          <path d="M172 178V50H286V178Z" fill="url(#satin)" />
+          <path d="M172 178V50H286V178Z" :fill="`url(#${satinId})`" />
           <rect x="172" y="50" width="16" height="128" :fill="stage === 2 ? '#fff' : '#bd925d'" :opacity="t(0)" />
           <path
-            v-for="i in 25"
+            v-for="i in 24"
             :key="i"
-            :d="'M172 ' + (48 + 5 * i) + 'l16 -4'"
+            :d="'M172 ' + (54 + 5 * (i - 1)) + 'l16 -3'"
             stroke="#263b48"
             :opacity="t(0) * (1 - t(1))"
           />
-          <g :transform="'translate(118 85) rotate(-45) translate(' + Math.sin(p * 40) * 23 + ' -6)'">
+          <g
+            :transform="
+              'translate(' +
+              (135 - 18 * t(0)) +
+              ' ' +
+              (67 + 18 * t(0)) +
+              ') rotate(45) translate(' +
+              Math.sin(p * 40) * 16 +
+              ' -6)'
+            "
+          >
             <rect
-              x="-55"
+              x="-50"
               y="-12"
-              width="110"
+              width="100"
               height="12"
               rx="3"
               :fill="['#5f635c', '#bb8353', '#fffdf3'][stage]"
@@ -257,26 +307,34 @@ function gridSize(i: number) {
           </g>
         </g>
         <g v-else-if="id === 'enamel'">
-          <circle cx="160" cy="108" r="89" fill="url(#alloy)" />
+          <circle cx="160" cy="108" r="89" :fill="`url(#${alloyId})`" />
           <circle cx="160" cy="108" r="81" fill="#fff3d8" />
           <g :opacity="t(1)">
             <circle cx="160" cy="108" r="81" fill="#236486" />
             <path
-              d="M93 62 Q130 76 148 41L192 49 184 78 213 97 168 112 150 165 127 142 132 118 111 113Z"
+              d="M101 69 Q132 80 148 47L190 54 183 80 209 98 168 112 151 162 129 140 133 118 114 113Z"
               fill="#64a49b"
             />
-            <path d="M137 90L168 112L184 78 157 69Z" fill="#ddb371" />
+            <path d="M137 90L168 112L183 80 157 71Z" fill="#ddb371" />
           </g>
           <path
-            d="M93 62 Q130 76 148 41L192 49 184 78 213 97 168 112 150 165 127 142 132 118 111 113Z M137 90L168 112L184 78 157 69Z"
+            d="M101 69 Q132 80 148 47L190 54 183 80 209 98 168 112 151 162 129 140 133 118 114 113Z M137 90L168 112L183 80 157 71Z"
             pathLength="1"
             :stroke-dasharray="t(0) + ' 1'"
             fill="none"
             stroke="#ce9a48"
-            stroke-width="3"
+            stroke-width="2.8"
+            stroke-linejoin="round"
           />
           <circle cx="160" cy="108" r="81" fill="#fc853d" :opacity="Math.sin(t(2) * Math.PI) * 0.58" />
-          <path d="M102 91Q120 40 176 42" fill="none" stroke="white" stroke-width="7" :opacity="t(2) * 0.65" />
+          <path
+            d="M104 91Q121 44 176 46"
+            fill="none"
+            stroke="white"
+            stroke-width="7"
+            stroke-linecap="round"
+            :opacity="t(2) * 0.65"
+          />
         </g>
         <g v-else-if="id === 'tpt'">
           <g v-for="i in 10" :key="i" :transform="'translate(36 ' + (169 - i * (7 + 7 * (1 - t(1)))) + ')'">

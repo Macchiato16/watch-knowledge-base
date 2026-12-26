@@ -40,12 +40,12 @@ const models: Record<string, string[]> = {
   rolex: ['126610ln', '126655', '126710blro', '126500ln', '228238'],
   'audemars-piguet': ['26331', '26240', '15720', '15407'],
 }
-const list = movements[brand]
+const list = movements[brand] ?? []
 const n = ref(0),
   zoom = ref(false),
   pinionRunning = ref(true),
   row = computed(() => list[n.value]),
-  id = computed(() => models[brand][n.value])
+  id = computed(() => (models[brand] ?? [])[n.value])
 function change(i: number) {
   n.value = i
   zoom.value = false

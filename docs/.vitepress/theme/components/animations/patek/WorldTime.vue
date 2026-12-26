@@ -32,7 +32,7 @@ const offset = computed(() => turns.value % 24)
 const clock = (v: number) => String((10 + v) % 24).padStart(2, '0') + ':00'
 const numberAngle = (h: number) => 15 * (h - 10)
 const dialLabels = cities.map((city) => {
-  if (city === '布宜诺斯艾利斯') return ['B.', 'AIRES']
+  if (city === '布宜诺斯艾利斯') return ['布宜诺', '斯']
   return city.length > 3 ? [city.slice(0, 2), city.slice(2)] : [city]
 })
 function travel(i: number) {
@@ -56,6 +56,9 @@ function travel(i: number) {
               <stop offset="1" stop-color="#f4d6ab" />
             </linearGradient>
           </defs>
+          <g transform="rotate(-60)">
+            <rect x="-8" y="-164" width="16" height="14" rx="3" fill="url(#ppRim)" stroke="#795039" stroke-width="1.5" />
+          </g>
           <circle r="155" fill="url(#ppRim)" />
           <circle r="147" fill="#f3eddb" />
           <g class="turn" :style="{ transform: 'rotate(' + -15 * turns + 'deg)' }">
@@ -72,16 +75,16 @@ function travel(i: number) {
               </text>
             </g>
             <circle r="119" fill="#192e4a" />
-            <path d="M0 -119A119 119 0 0 1 0 119Z" transform="rotate(-67.5)" fill="#e8d3a4" />
+            <path d="M0 -119A119 119 0 0 1 0 119Z" transform="rotate(-52.5)" fill="#e8d3a4" />
             <text
               v-for="(_, h) in cities"
               :key="h"
               :transform="'rotate(' + numberAngle(h) + ')'"
               y="-107"
               font-size="13"
-              :fill="h >= 6 && h < 18 ? '#2c3746' : '#fff8e6'"
+              :fill="h >= 7 && h <= 18 ? '#2c3746' : '#fff8e6'"
             >
-              {{ h }}
+              {{ h === 0 ? '🌙' : h === 12 ? '☀' : h }}
             </text>
           </g>
           <circle r="94" fill="url(#ppSea)" stroke="#d0a86a" stroke-width="3" />
@@ -146,8 +149,9 @@ svg {
 }
 .pp-pin {
   position: absolute;
-  left: 0;
-  top: 14%;
+  left: 9.6%;
+  top: 26.7%;
+  transform: translate(-50%, -50%);
   background: var(--vp-c-brand-1);
   color: var(--vp-c-bg);
   border-radius: 50%;

@@ -11,13 +11,14 @@ const pp = 'patek-philippe',
 const brand = useData().page.value.relativePath.split('/')[1]
 const sets: Record<string, Shot[]> = {
   [pp]: [
-    ['钢 · 5711', find('5711').photo, '看表圈平面的直纹，再看倒角的亮边。'],
-    ['白金 · 5811', find('5811').photo, '白金和精钢都显银白，翻到贵金属印记再核对。'],
-    ['铂金 · 5711', 'nautilus-core/patek-5711-1p-001-40th-platinum.jpg', '找钻石时标，另核 6 点壳侧暗钻。'],
-    ['黄金 · 5711J', 'nautilus-core/patek-5711j-001-strap.jpg', '看黄金表圈与皮带端粒的颜色。'],
-    ['玫瑰金 · 5711R', 'nautilus-core/patek-5711r-001-strap.jpg', '对照黄金款，特别看两侧端粒。'],
-    ['白金 · Au750', 'nautilus-comp/patek-5740-1g-001-back.png', '5740 表背左上方是含金量印记。'],
-    ['铂金 · Pt950', 'cubitus/patek-5822p-001-caseback.jpg', '5822 表背右下方找铂金成色。'],
+    ['316L 钢 · 5711/1A', find('5711').photo, '看表圈垂直拉丝与八角镜面倒角亮边，精钢配额严控常现逆溢价。'],
+    ['精钢正装 · 5212A', 'materials/patek-5212a-weekly-calendar-steel.jpg', '非运动系列极罕见的精钢壳款，无贵金属印记。'],
+    ['18K 白金 · 5811/1G', find('5811').photo, '白金与精钢同呈银白，必翻表背查 Au750 并称重辨别。'],
+    ['950 铂金 · 5711/1P', 'nautilus-core/patek-5711-1p-001-40th-platinum.jpg', '12 颗长方钻时标，必叠加核验 6 点壳缘暗钻、Pt950 与克重。'],
+    ['18K 黄金 · 5711J', 'nautilus-core/patek-5711j-001-strap.jpg', '看黄金表圈与表耳皮带端粒的纯正暖金色调。'],
+    ['18K 玫瑰金 · 5711R', 'nautilus-core/patek-5711r-001-strap.jpg', '对照黄金款，玫瑰金泛柔和暖红光泽，表扣须单独核印记。'],
+    ['钢金间金 · 5821/1AR', 'materials/patek-cubitus-5821-1ar-two-tone.jpg', '表圈、表冠与链带中节为 18K 玫瑰金，中壳护耳与外链节为精钢。'],
+    ['Tropical 胶带 · 5167A', 'aquanaut-men/patek-5167a-001.jpg', '经纬格纹复合橡胶带按腕围裁剪不可接回，收表必测剩余格数。'],
   ],
   [rm]: [
     ['Carbon TPT 碳纤', '35-auto/rm-35-02-ca-carbon-tpt.webp', '顺着螺丝孔旁斜切面找黑灰波浪层纹。'],
@@ -58,8 +59,8 @@ const sets: Record<string, Shot[]> = {
 }
 const cases: Record<string, Shot[]> = {
   [pp]: [
-    ['修复前', '/images/brands/patek-philippe/training/worn.jpg', '看 10 点方向至 2 点方向的横向划痕和上方链节。'],
-    ['修复后', '/images/brands/patek-philippe/training/restored.jpg', '沿表圈顶边看拉丝是否连贯，比较倒角宽度。'],
+    ['修复前（5711R-001）', '/images/brands/patek-philippe/training/worn.jpg', '看 10 点至 2 点表圈平面的横向划痕与上方表耳、皮带贵金属端粒的磕碰。'],
+    ['修复后（5711R-001）', '/images/brands/patek-philippe/training/restored.jpg', '沿表圈顶边看垂直拉丝是否连贯、八角抛光倒角宽窄是否保持均等不塌棱。'],
   ],
   [rm]: [
     ['边角磕碰', '35-manual/rm-035-alumagnesium-scratch.jpg', '看深色表面局部露出的浅色痕迹。'],
@@ -136,8 +137,20 @@ const rlStamps: Shot[] = [
   ['密底四耳 · 18K 黄金（228238）', '/images/brands/rolex/study/228238-back.jpg', '实心密底星期日历型：放大四个表耳背面核查印记锐度防过度抛光。'],
   ['通用印记 · 750 与 Pt950', '/images/general/materials/hallmark-pt950.jpg', '核对金属符号与纯度数字：Au750 为 18K 金，Pt950 为 950 铂金。'],
 ]
+const ppStamps: Shot[] = [
+  ['5740/1G · 白金四印记（Au750）', '/images/brands/patek-philippe/nautilus-comp/patek-5740-1g-001-back.png', '表背四角可见 Au750、圣伯纳犬头、天平与 PPCo 厂标，与正面银白壳对照区分精钢。'],
+  ['5822P · 铂金背透（Pt950）', '/images/brands/patek-philippe/cubitus/patek-5822p-001-caseback.jpg', '方壳背透右下方刻 Pt950、左上方刻 PPCo 椭圆厂标；6 点表圈下侧另嵌长方暗钻。'],
+  ['CHR 29-535 PS · 四表耳 Pt950', '/images/brands/patek-philippe/craftsmanship/patek-chr-29-535-ps-movement-macro.jpg', '四个表耳背面清晰分布 Pt950、天平、圣伯纳犬头与 PPCo 厂标，放大核查边缘锐度。'],
+  ['5711/1P · 6 点壳缘铂金暗钻', '/images/brands/patek-philippe/materials/patek-platinum-6-oclock-diamond.jpg', '传统百达翡丽铂金款在 6 点表耳间壳缘隐蔽镶嵌圆钻，仍须叠核 Pt950 与克重防后改。'],
+]
 const activeStamps =
-  tag === rm ? stamps.filter(([name]) => name !== 'Pt950') : tag === rl ? rlStamps : stamps
+  tag === pp
+    ? ppStamps
+    : tag === rm
+      ? stamps.filter(([name]) => name !== 'Pt950')
+      : tag === rl
+        ? rlStamps
+        : stamps
 const pools = [list(sets), list(cases), list(sides), activeStamps.map(([name, src, cue]) => ({ name, src, cue }))]
 
 const materialLesson = useData().page.value.relativePath.endsWith('/materials.md')
@@ -172,7 +185,7 @@ function detail(i: number, a: number, b: number) {
         {{ tag === rm ? 'TPT 与陶瓷' : '材质对照' }}</button><button :aria-pressed="mode === 2" @click="reset(2)">
         壳侧与微距</button
       ><button :aria-pressed="mode === 3" @click="reset(3)">成色印记</button
-      ><button v-if="!materialLesson || tag === rm || tag === rl" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
+      ><button v-if="!materialLesson || Boolean(cases[tag]?.length)" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
     </div>
     <div class="twins">
       <div v-for="(idx, k) in choices" :key="k" class="stack">

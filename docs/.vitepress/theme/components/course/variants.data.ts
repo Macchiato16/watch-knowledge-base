@@ -27,7 +27,15 @@ const series: Record<string, string> = {
   'gmt-master-ii': '格林尼治 II',
   'yacht-master': '游艇名仕',
 }
-const pp: Record<string, string> = { A: '精钢', AR: '钢与玫瑰金', R: '玫瑰金', J: '黄金', P: '铂金', G: '白金' }
+const pp: Record<string, string> = {
+  A: '精钢',
+  AR: '钢与玫瑰金',
+  R: '玫瑰金',
+  J: '黄金',
+  P: '铂金',
+  G: '白金',
+  T: '钛金属',
+}
 const ap: Record<string, string> = {
   ST: '精钢',
   CE: '黑陶瓷',
@@ -62,10 +70,12 @@ const more: Record<string, string> = {
   '5726/1A-014': '蓝黑渐变盘',
   '5711/1P-001': '蓝盘长方钻时标',
   '5711/1A-018': '蒂芙尼蓝盘双签',
+  '5067A-001': '黑盘圆钻圈',
+  '5067A-011': '纯白盘圆钻圈',
   '5069R-001': '玫瑰金白盘镶钻',
   '5811/1460G-001': '满钻盘无日期窗',
   '7010/1R-011': '银白盘钻圈',
-  '7010G-001': '白金钻圈款',
+  '7010G-001': '银白盘白金钻圈（织物纹带）',
   '5268/461G-001': '渐变蓝宝石圈与镶钻盘',
   '7010/1G-001': '银白盘白金链带',
   '7010G-013': '蓝盘复合带',
@@ -74,12 +84,12 @@ const more: Record<string, string> = {
   '7118/1450G-001': '满钻盘',
   '7118/1452G-001': '满钻盘配红宝石',
   '7118/1453G-001': '满钻盘配祖母绿',
-  '5810/1G-001': '蓝盘棒形时标',
-  '5810G-001': '蓝盘长方钻时标',
-  '5167A-012': '黑灰盘红色秒针',
-  '5167A-014': '蓝盘红色秒针',
-  '5980/1R-001': '黑棕盘',
-  '5980R-001': '黑棕盘',
+  '5810/1G-001': '蓝盘棒形时标（50周年限量2,000）',
+  '5810G-001': '蓝盘长方钻时标（50周年限量1,000）',
+  '5167A-012': '黑灰盘红秒针（2019新加坡限量500）',
+  '5167A-014': '蓝盘红秒针（2026米兰大展限量250）',
+  '5980/1R-001': '黑棕盘玫瑰金链带',
+  '5980R-001': '黑棕盘鳄鱼皮带',
   '126334-0033': '渐变绿盘',
   '126610LV-0001': '黑盘绿圈',
   '126655-0001': '黑盘',
@@ -287,7 +297,7 @@ export default createContentLoader('brands/*/*/*.md', {
         strap: '金属链带',
         name: '黑盘万年历计时',
         color: '黑',
-        url: '/brands/patek-philippe/reference-guide#pp-letters',
+        url: '/brands/patek-philippe/reference-guide#pp-structure',
         image: '/images/brands/patek-philippe/training/5270-1r-001.png',
       },
     ]
@@ -398,13 +408,11 @@ export default createContentLoader('brands/*/*/*.md', {
             const metal = pp[code.split('-')[0].match(/[A-Z]+$/)![0]]
             const strap = code.startsWith('5980/60')
               ? '皮带与复合带'
-              : code.includes('/1') || code.startsWith('7118')
+              : /\/1(?:[A-Z]|[234]\d{2}[A-Z])/.test(code) || code.startsWith('7118')
                 ? '金属链带'
-                : group === 'aquanaut'
-                  ? '复合胶带'
-                  : /^(5822|5810|7010\w-013)/.test(code)
-                    ? '复合带'
-                    : '皮带'
+                : group === 'aquanaut' || /^(5822|5810|7010[GR]-)/.test(code)
+                  ? '复合/胶带'
+                  : '皮带'
             if (base === '7118' && code.includes('1300')) name = '玫瑰金色盘渐变锰铝榴石圈'
             add(code, name || base, metal, strap, image)
           } else {

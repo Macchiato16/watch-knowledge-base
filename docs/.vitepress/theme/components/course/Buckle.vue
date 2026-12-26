@@ -112,7 +112,12 @@ function move(e: PointerEvent) {
               <div class="box tooth" v-for="y in [-18, 18]" :key="y" :style="{ top: y + 'px' }"></div>
             </div>
             <div v-if="['four', 'buttons', 'fold'].includes(mode)" class="box push"></div>
-            <div v-for="y in [-18, 18]" :key="y" :style="{ top: y + 'px' }" class="box hook"></div>
+            <div
+              v-for="y in ['four', 'buttons'].includes(mode) ? [-18, 18] : []"
+              :key="y"
+              :style="{ top: y + 'px' }"
+              class="box hook"
+            ></div>
           </div>
           <div v-if="mode === 'flip'" class="box lid"></div>
           <div v-for="x in [-49, 49]" :key="'line' + x" class="guide" :style="{ left: x + 'px' }"></div>
@@ -165,7 +170,7 @@ function move(e: PointerEvent) {
       <button class="active" :disabled="!locked" @click="toggle">
         {{ open ? '复原结构' : hinge ? '打开表扣' : mode === 'glide' ? '打开滑轨' : '展开结构' }}
       </button>
-      <button v-if="hinge" :aria-pressed="explode" @click="explode = !explode">分层看</button>
+      <button v-if="hinge" :aria-pressed="explode" @click="explode = !explode; if (explode) open = false">分层看</button>
       <button @click="tilt = mode === 'flex' ? (tilt > 110 ? 52 : 155) : tilt === 5 ? 68 : 5">
         {{ mode === 'flex' ? (tilt > 110 ? '翻回正面' : '翻看背面缓冲鳍') : '正面 / 侧面' }}
       </button><button @click="reset">复位</button>
@@ -331,6 +336,7 @@ function move(e: PointerEvent) {
 }
 .hook,
 .push,
+.lid,
 .core,
 .trigger,
 .tenon,
@@ -363,7 +369,7 @@ function move(e: PointerEvent) {
   transition-delay: 0s !important;
 }
 .open .hook {
-  transform: translate3d(12px, 0, -8px);
+  transform: translate3d(-12px, 0, -8px);
   transition-delay: 0s !important;
 }
 .explode .hook {
@@ -374,11 +380,11 @@ function move(e: PointerEvent) {
   height: 53px;
   left: -30px;
   top: -26px;
-  transform-origin: left;
-  transform: translateZ(25px);
+  transform-origin: top;
+  transform: translateZ(16px);
 }
 .open .lid {
-  transform: translateZ(25px) rotateY(-140deg);
+  transform: translateZ(16px) rotateX(132deg);
   transition-delay: 0s !important;
 }
 .band,

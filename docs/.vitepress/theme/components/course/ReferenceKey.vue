@@ -5,6 +5,15 @@ import { find } from './recognition'
 
 type Diagram = { model: string; parts: [string, string, string][] }
 const examples: Record<string, Diagram> = {
+  'patek-philippe': {
+    model: '5711',
+    parts: [
+      ['5711', '基础型号', '锁定表款系列、尺寸与核心功能'],
+      ['/1', '结构与镶嵌码', '/1 为原厂一体金属链带；无斜杠为皮/胶/复合带；/200·/1200·/1300 为原厂镶嵌'],
+      ['A', '表壳材质字母', 'A 精钢、J 黄金、R 玫瑰金、G 白金、P 铂金、AR 间金、T 稀有钛'],
+      ['-010', '三位配置尾码', '仅区分同型号内具体盘色/版本，严禁跨型号盲猜'],
+    ],
+  },
   'richard-mille': {
     model: 'RM 35-02',
     parts: [
@@ -43,7 +52,7 @@ const code = parts.map(([part]) => part).join('')
     </figcaption>
     <Photo
       :src="find(model).photo"
-      :focus="brand === 'rolex' ? [50, 55, 1.32] : undefined"
+      :focus="brand === 'rolex' ? [50, 55, 1.32] : brand === 'patek-philippe' ? [50, 48, 1.42] : undefined"
       :label="code + ' 正面'"
     />
     <dl>

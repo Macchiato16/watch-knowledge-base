@@ -30,8 +30,8 @@ function restart() {
   jumps.value = bonus.value = priorBonus.value = 0
 }
 const widths: Record<string, number> = { 5167: 40.8, 5168: 42.2, 5821: 45, 7128: 40, 5822: 45 }
-const maximum = Math.max(...ids.map((id) => widths[id]))
-const ratio = (id: string) => widths[id] / maximum
+const maximum = Math.max(...ids.map((id) => widths[id] ?? 40))
+const ratio = (id: string) => (widths[id] ?? 40) / maximum
 const overlay = ref(false)
 const highlighted = ref(ids[0])
 const outline = (id: string) => 'scale(' + ratio(id) + ')'
@@ -53,6 +53,11 @@ const pending = (id: string) =>
   today.value.getUTCDate() === 1 &&
   !fixed.value.includes(id) &&
   (id === '5712' || (id === '5726' && month.value !== 2))
+const wrongReading = (id: string) => {
+  if (id === '5712') return month.value === 2 ? '31 日（须手动调至 1 日）' : '29 日（须手动调至 1 日）'
+  if (id === '5726') return month.value === 1 ? '2 月 30 日（须调至 3 月 1 日）' : '2 月 29 日（须调至 3 月 1 日）'
+  return '待校正'
+}
 function rewind(i: number) {
   month.value = i
   step.value = 0
@@ -72,9 +77,9 @@ function rewind(i: number) {
         <div v-for="id in ids" :key="id" class="pp-note">
           <b>{{ id }}</b> · {{ id === '5712' ? '普通日期' : id === '5726' ? '年历' : '万年历' }}
           <div class="window" :class="{ due: pending(id) }" :key="step">
-            {{ pending(id) ? '待校正' : id === '5712' ? today.getUTCDate() + ' 日' : date }}
+            {{ pending(id) ? wrongReading(id) : id === '5712' ? today.getUTCDate() + ' 日' : date }}
           </div>
-          <button v-if="pending(id)" @click="fixed.push(id)">校正 {{ id }}</button>
+          <button v-if="pending(id)" @click="fixed.push(id)">避开禁区 · 调校笔校正 {{ id }}</button>
           <small v-else>{{ fixed.includes(id) ? '已手动校正' : step ? '自动推进' : '起始读数' }}</small>
         </div>
       </div>

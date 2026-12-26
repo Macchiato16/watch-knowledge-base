@@ -61,6 +61,7 @@ function choose(i: number, blind = false) {
   cursor.value = -1
 }
 function draw() {
+  if (!soundEnabled.value) soundEnabled.value = true
   const h = 1 + Math.floor(Math.random() * 12)
   let m = Math.floor(Math.random() * 60)
   while ([...presets, blindTime.value].some(([hr, min]) => hr === h && min === m)) m = (m + 1) % 60
@@ -137,10 +138,11 @@ onBeforeUnmount(stop)
 }
 .pp-pin {
   position: absolute;
-  top: 46%;
-  left: 3%;
-  width: 44px;
-  height: 68px;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 44px;
   background: linear-gradient(110deg, #e0c798, #fff7dd, #ad8855);
   border-radius: 14px;
   color: #423623;
@@ -169,7 +171,7 @@ onBeforeUnmount(stop)
 }
 @keyframes push {
   50% {
-    transform: translateY(-55%);
+    transform: translateX(-18%);
   }
 }
 @keyframes chime {

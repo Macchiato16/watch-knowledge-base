@@ -26,7 +26,9 @@ const modesIndex = ref(0),
   part = ref(-1)
 const norm = (str: string) =>
   str
+    .trim()
     .toUpperCase()
+    .replace(/^REF\.?\s*/i, '')
     .replace(/[\W_]/g, '')
     .replace(/^M(?=\d{6})/, '')
     .replace(/^RM0(?=\d\d$)/, 'RM')
@@ -41,8 +43,10 @@ function pieces(v: Variant) {
     return [head.slice(0, 5), head.slice(5), '.' + a, '.' + b, '.' + d]
   }
   if (rx) return [c.slice(0, 5), c[5], v.base.slice(6), c.slice(v.base.length)]
-  const [, a, b, d, e] = c.match(/^(\d{4})(\/\d+)?([A-Z]+)(-\d+)$/)!
-  return [a, b || '', d, e]
+  const match = c.match(/^(\d{2,4})(\/\d+)?([A-Z]+)(-\d+)?$/)
+  if (!match) return [v.base, '', '', '']
+  const [, a, b, d, e] = match
+  return [a, b || '', d, e || '']
 }
 function explanation(v: Variant, i: number) {
   const s = pieces(v)
@@ -88,7 +92,12 @@ const results = computed(() =>
       return (Object.keys(fields) as (keyof typeof fields)[]).every(
         (k) => !filters.value[k] || filters.value[k] === v[k],
       )
-    const key = q.value.trim().normalize('NFKC')
+    const key = q.value
+      .trim()
+      .normalize('NFKC')
+      .replace(/^ref\.?\s*/i, '')
+      .replace(/双时区/g, '两地时')
+    if (!key) return true
     const materialAlias: Record<string, string> = {
       TI: '钛金属',
       RG: '红金',
@@ -106,13 +115,19 @@ const results = computed(() =>
     if (rm && alias && materialAlias[alias])
       return norm(v.code).includes(norm(number)) && v.metal.includes(materialAlias[alias])
     if (rm && materialAlias[number]) return v.metal.includes(materialAlias[number])
-    return (
-      (norm(key) && norm(v.code).includes(norm(key))) ||
-      [v.name, v.metal, v.strap, v.series, v.color + '盘', v.code]
-        .join(' ')
-        .toUpperCase()
-        .includes(key.toUpperCase())
-    )
+    const upper = key.toUpperCase()
+    if (brand === 'patek-philippe' && /[/-]/.test(upper) && !/\s/.test(upper))
+      return v.code.toUpperCase().includes(upper)
+    const seriesAlias: Record<string, string> = {
+      NAUTILUS: '鹦鹉螺',
+      AQUANAUT: '手雷',
+      CALATRAVA: '卡拉卓华',
+    }
+    const mapped = seriesAlias[upper] || upper
+    const hay = [v.name, v.metal, v.strap, v.series, v.color + '盘', v.code].join(' ').toUpperCase()
+    if (/\s/.test(mapped))
+      return mapped.split(/\s+/).every((part) => hay.includes(seriesAlias[part] || part))
+    return (norm(mapped) && norm(v.code).includes(norm(mapped))) || hay.includes(mapped)
   }),
 )
 const diff = computed(() => pieces(primary.value).map((s, i) => s !== pieces(secondary.value)[i]))
@@ -179,7 +194,7 @@ const blank = computed(() => {
     .map(Number)
 })
 const gap = computed(() => {
-  const eligible = blank.value.filter((i) => !!pieces(target.value)[i] && !(rx && i === 3))
+  const eligible = blank.value.filter((i) => !!pieces(target.value)[i] && !((rx || brand === 'patek-philippe') && i === 3))
   return eligible[round.value % eligible.length] ?? 0
 })
 const options = computed(() => {

@@ -1181,10 +1181,10 @@ export function mixed() {
       ['先认品牌', brands[w.brand], Object.values(brands), w.cue],
       ['再认系列或款式', w.series, samples(w.brand).map((a) => a.series), w.cue],
       [
-        '这组样表里，先核对哪种材质？',
+        '按图例对照型号与特征，这只表对应哪类表壳材质（实表须以印记与型号复核）？',
         w.metal,
-        ['全黄金', '白陶瓷', '精钢', '铂金'].filter(
-          (m) => !w.metal.includes(m) && !(m === '白陶瓷' && w.id === 'RM 055'),
+        ['18K 黄金', '精钢', '白金', '铂金', '白陶瓷'].filter(
+          (m) => !w.metal.includes(m) && !(m === '白陶瓷' && (w.id === 'RM 055' || w.brand === 'patek-philippe')),
         ),
         w.ask,
       ],

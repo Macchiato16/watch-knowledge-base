@@ -40,19 +40,19 @@ function reset() {
           <g v-for="(side, i) in sides" :key="side" :transform="i ? 'translate(340 0) scale(-1 1)' : ''">
             <g class="slide" :style="{ transform: 'translateX(' + ((i ? right : left) ? -17 : 0) + 'px)' }">
               <rect x="32" y="97" width="92" height="26" rx="4" fill="url(#ppSteel)" />
+              <rect
+                x="107"
+                y="99"
+                width="23"
+                height="22"
+                rx="5"
+                :fill="(i ? right : left) ? '#f5bd65' : '#e9e7e1'"
+              />
               <g v-for="x in [26, 50, 74]" :key="x">
                 <rect :x="x" y="86" width="21" height="49" rx="4" />
                 <rect :x="x - 5" y="98" width="21" height="24" rx="3" />
               </g>
             </g>
-            <rect
-              x="107"
-              y="99"
-              width="23"
-              height="22"
-              rx="5"
-              :fill="(i ? right : left) ? '#f5bd65' : '#e9e7e1'"
-            />
             <rect v-for="y in [95, 116]" :key="y" x="135" :y="y" width="17" height="9" rx="3" />
             <g class="arm" :style="{ transform: open ? 'rotate(-110deg)' : 'rotate(0deg)' }">
               <path d="M98 99 H150 Q164 99 168 107 V123 H101 Q94 114 98 99Z" />
@@ -111,8 +111,8 @@ function reset() {
     <div role="status" class="pp-note">
       {{
         open
-          ? '扣臂已经展开。点左侧或右侧的加减号，观察对应的链节伸缩。'
-          : '表扣已合上，链带比初始长度放长 ' + extension + ' mm。按「双按」打开，看扣座两端的延伸段。'
+          ? '扣臂已展开：按压锁定钮即可将左侧或右侧分别滑出 2 mm（双侧共 4 mm），释放后自动锁止。'
+          : '表扣已合上，链带比初始长度放长 ' + extension + ' mm。按「双按」展开折叠臂，再体验双侧可锁微调。'
       }}
     </div>
   </section>
@@ -149,7 +149,7 @@ svg {
 }
 .release {
   left: 50%;
-  top: 30%;
+  top: 56.7%;
 }
 .lock {
   left: 34.7%;

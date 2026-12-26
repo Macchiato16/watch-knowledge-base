@@ -350,14 +350,17 @@ const referenceCases: PatekReferenceCase[] = [
   },
 ]
 
-referenceCases.push(...modelExamples)
+for (const ex of modelExamples) {
+  if (!referenceCases.some((item) => item.ref === ex.ref)) referenceCases.push(ex)
+}
 for (const v of variants.filter((v) => v.brand === 'patek-philippe')) {
   const known = referenceCases.find((item) => item.ref === v.code)
   if (known) {
     known.photo = v.image
     continue
   }
-  const [, base, slash, metal, suffix] = v.code.match(/^(\d{4})(\/\d+)?([A-Z]+)(-\d+)$/)!
+  const match = v.code.match(/^(\d{2,4})(\/\d+)?([A-Z]+)(-\d+)?$/)
+  const [, base, slash = '', metal = '', suffix = ''] = match ?? ['', v.base, '', '', '']
   referenceCases.push({
     id: v.code,
     ref: v.code,
@@ -391,17 +394,23 @@ const mode = ref(0)
 const search = ref('')
 const segment = ref(0)
 const results = computed(() => {
-  const term = search.value.normalize('NFKC').trim().toLowerCase().replaceAll('双时区', '两地时')
+  const alias: Record<string, string> = { nautilus: '鹦鹉螺', aquanaut: '手雷', calatrava: '卡拉卓华' }
+  const term = search.value
+    .normalize('NFKC')
+    .trim()
+    .toLowerCase()
+    .replace(/^ref\.?\s*/i, '')
+    .replaceAll('双时区', '两地时')
+  if (!term) return referenceCases
   const compact = term.replace(/[\s/-]/g, '')
-  if (/^\d{4}/.test(compact)) {
+  if (/^\d{4}[a-z0-9]*$/.test(compact) && !/\s/.test(term)) {
     return referenceCases.filter((x) => x.ref.toLowerCase().replace(/[/-]/g, '').startsWith(compact))
   }
-  return referenceCases.filter((x) =>
-    [x.ref, x.series, x.subtitle, x.tag, ...x.segments.map((s) => s.meaning)]
-      .join(' ')
-      .toLowerCase()
-      .includes(term),
-  )
+  const tokens = term.split(/\s+/).map((t) => alias[t] || t)
+  return referenceCases.filter((x) => {
+    const hay = [x.ref, x.series, x.subtitle, x.tag, ...x.segments.map((s) => s.meaning)].join(' ').toLowerCase()
+    return tokens.every((t) => hay.includes(t))
+  })
 })
 watch(results, (list) => {
   if (list.length && !list.includes(currentCase.value)) selectedId.value = list[0].id
@@ -431,7 +440,7 @@ const focus = computed(() => {
   if (segment.value === 3) return [50, 47, 2]
   if (segment.value === 2) return [64, 48, 2.2]
   if (item.ref.includes('/200')) return [36, 44, 3]
-  if (item.ref.startsWith('5270')) return [31, 43, 2.7]
+  if (item.ref.startsWith('5270')) return [50, 74, 2.5]
   return [50, 72, 2.5]
 })
 </script>
