@@ -35,11 +35,69 @@ import RichardMilleReferenceExplorer from '../../.vitepress/theme/components/ani
 
 ---
 
-## 二、后段材质后缀：先认单码，再看三明治顺序与尾标
+## 二、后段材质后缀：怎么来的、怎么读、怎么组合？
 
-理查米尔的材质后缀并非同一语种体系，记忆时先按**三大来源**拆分——**金属用英文缩写**（`TI`/`RG`/`WG`/`AL ALMG`）、**纤维用法文简称**（`CA`/`FQ`）、**陶瓷用工程代号**（`ATZ`/`TZP-N`/`CE-G`）。
+很多新人觉得理查米尔的材质后缀“乱”，其实核心原因只有两点：**第一，它混用了英文、法文和材料工程代号；第二，同一只表在官网、底盖、保修纸和二手报价单上的写法本来就不一样。** 把下面四步理顺，95% 以上的后缀一眼就能拆开。
 
-用下面的交互图鉴按顺序过三步：**先点 9 种单码认实物** → **再切到「三明治混搭与顺序」**看为什么多段代码顺序不固定 → **最后看后方特别版与编号**。
+### 1. 先分清：四个场景为什么写法不一样？
+- **品牌官网**：常只标基础型号（如 `RM 35-02`），壳料用完整文字写在详情里，不一定印代码。
+- **表背底盖与原厂保修纸**：刻录或打印**官方工程代码**（如 `RM35-02 FQ/002`、`RM61-01 CA-TZP`、`RM11-05 CA CE-G Ti 009/140`），是表证核对的最高基准。
+- **二手同行报价单**：常混用早期材料商或行业俗称——例如把 `CA` 写成 `NTPT`，把 `FQ` 写成 `QTPT`，把 `RG` 写成 `5N`；像 `RM 055` 虽然底盖常刻 `TI`（五级钛底盖框架），报价单却习惯直接写 `RM 055 ATZ`（突出最具价值的白色陶瓷前圈）。
+- **警惕一类“夹心内部码”**：部分型号的底盖与保修纸上，在基础型号和材质代码之间会出现两位原厂内部批次／架构字母，例如 `RM011 AH TI`、`RM035 AL ALMG`、`RM055 AN TI`、`RM11-03 AO CA`。其中 `AH / AL / AN / AO` 是原厂归档标识，**不是材质缩写**，核对表证时整段照抄即可。
+
+### 2. 第一步认单码：按三大来源速记 11 个常见后缀
+
+<div class="rm-suffix-map">
+  <article>
+    <span class="suf-cat">① 传统金属 · 看英文缩写</span>
+    <ul>
+      <li><code>TI</code> / <code>Ti</code>：五级钛合金（Titanium），灰银哑光极轻</li>
+      <li><code>RG</code>（亦见 <code>5N</code> / <code>PG</code>）：18K 5N 红金／玫瑰金</li>
+      <li><code>WG</code>：18K 白金（照片易混钛，必称重查 <code>Au750</code>）</li>
+      <li><code>YG</code>（亦见 <code>3N</code>） / <code>PT</code>：18K 黄金 / 铂金（偶见于经典或高阶款）</li>
+      <li><code>ALMG</code>（常与内部码连刻为 <code>AL ALMG</code>）：初代 <code>035</code> 专属微弧氧化镁铝合金</li>
+    </ul>
+  </article>
+  <article>
+    <span class="suf-cat">② TPT® 纤维 · 看法文简称</span>
+    <ul>
+      <li><code>CA</code>（法语 <i>Carbone</i>，俗称 <code>NTPT</code>）：Carbon TPT® 黑色碳纤维</li>
+      <li><code>FQ</code>（法语 <i>Fibre de Quartz</i>，俗称 <code>QTPT</code>）：Quartz TPT® 彩色石英纤维</li>
+    </ul>
+    <p class="suf-note">注意：Gold Carbon / Gold Quartz TPT® 嵌金层纹须完整写明，不可简写成普通 <code>CA</code> 或 <code>FQ</code>。</p>
+  </article>
+  <article>
+    <span class="suf-cat">③ 陶瓷与蓝宝石 · 看工程代号</span>
+    <ul>
+      <li><code>ATZ</code>：白色氧化铝增韧氧化锆陶瓷（如 <code>055</code>）</li>
+      <li><code>TZP</code> / <code>TZP-N</code>：氧化锆多晶陶瓷，<code>-N</code> 为法语 <i>Noir</i>（黑）；另有彩色款</li>
+      <li><code>CE-G</code>：灰色金属陶瓷（Cermet Grey，<code>11-05</code> 标志前圈）</li>
+      <li><code>Sapphire</code>：整块合成蓝宝石表壳（如 <code>56-02</code>，报价常直写英文）</li>
+    </ul>
+  </article>
+</div>
+
+### 3. 第二步看组合：单料、双料、三料怎么落到三明治表壳上？
+
+理查米尔采用**前表圈 ＋ 中壳 ＋ 底盖**三片式壳体，材质后缀按段数拆解：
+- **一段代码（通体单料）**：如 `RM 35-02 CA`、`RM 35-02 FQ`、`RM 67-01 TI`——通常指前圈、中壳、底盖通体同一大类材质（特例：报价单写 `RM 055 ATZ` 仅突出白陶前圈）。
+- **两段代码（双料混搭）**：如 `RM 11-03 RG-TI`、`RM 61-01 CA-TZP`、`RM 35-03 CA-FQ`、`RM 72-01 TZP-N/RG`——代表两种壳料拼合（最常见是**前后圈同料 ＋ 中壳异料**）；中间的 `-`、`/` 或空格只起分隔作用。
+- **三段代码（三层全不同）**：如 `RM 11-05 CA CE-G Ti`——前圈、中壳、底盖各用一种不同材质。
+- **最关键铁律——多段代码排列顺序并不固定！**
+  - `RM 11-03 RG-TI`：**前后圈（RG）在前** ＋ 中壳（TI）在后；
+  - `RM 61-01 CA-TZP`：**中壳（CA）在前** ＋ 前后圈（TZP 黑陶）在后；
+  - `RM 11-05 CA CE-G Ti`：**中壳（CA）→ 前圈（CE-G）→ 底盖（Ti）**。
+  - **实务口诀**：多段后缀只锁定“整表用了哪几种料”，绝不能死背“第一个代码一定是前圈”，必须结合**正面、表冠侧接缝、背面**三张实拍把每种材质落到对应层级。
+
+### 4. 第三步切“尾巴”＋ 记清后缀的能力边界
+材质后缀前后还常紧跟着三类尾标，按顺序切开就不会看花眼：
+1. **合作／赛事专有缩写**：如 `FM`（马萨）、`LMC`（勒芒经典赛）、`McLaren`（迈凯伦），只属单款名称，不是材质码；
+2. **限量序号**：如 `009/140`（斜杠前为顺位、后为总量）；
+3. **表壳个体号／样表号**：如 `/002`、`/148`（核对保修纸对应栏），展品或官拍样表偶见 `/PR01`（Prototype）。
+
+同时务必记牢：**材质后缀只锁定“壳料大类”，读不出具体配色**（例如 `FQ` 既可能是红魔 `35-02`、也可能是白/浅蓝/鲑鱼粉 `35-03` 或五色 `07-04`，双色石英撞色款同样只带 `FQ`）、**读不出是否原厂镶钻**，也**读不出表带颜色**。
+
+### 5. 互动图鉴：点单码认实物，切爆炸图看三明治顺序
 
 <RmMaterialSuffixGuide />
 
@@ -65,7 +123,7 @@ import RichardMilleReferenceExplorer from '../../.vitepress/theme/components/ani
   <figcaption>
     <dl>
       <div><dt>RM035</dt><dd>一代基础号<span>保留前导零，底盖省空格</span></dd></div>
-      <div><dt>AL ALMG</dt><dd>镁铝合金<span>微弧氧化壳，非碳纤维</span></dd></div>
+      <div><dt>AL ALMG</dt><dd>内部码 ＋ 镁铝合金<span>AL 为原厂内部架构码，ALMG 为微弧氧化镁铝合金（非碳纤维）</span></dd></div>
       <div><dt>/148</dt><dd>表壳个体号<span>密底 4 颗螺丝，正面见红框 RM035</span></dd></div>
     </dl>
   </figcaption>
@@ -318,6 +376,44 @@ import RichardMilleReferenceExplorer from '../../.vitepress/theme/components/ani
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
+.rm-suffix-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0.9em 0 1.3em;
+  font-size: var(--reading-font-size, 16px);
+}
+.rm-suffix-map article {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+}
+.suf-cat {
+  display: inline-block;
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.rm-suffix-map ul {
+  margin: 0;
+  padding-left: 1.15em;
+  font-size: 0.89em;
+  line-height: 1.6;
+}
+.rm-suffix-map li + li {
+  margin-top: 4px;
+}
+.suf-note {
+  margin: 8px 0 0;
+  font-size: 0.84em;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
 .rm-plate-strip {
   display: flex;
   flex-wrap: wrap;
@@ -422,6 +518,11 @@ import RichardMilleReferenceExplorer from '../../.vitepress/theme/components/ani
   margin: 0.4em 0 0;
   font-size: 0.92em;
   overflow-wrap: anywhere;
+}
+@media (max-width: 780px) {
+  .rm-suffix-map {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 600px) {
   .rm-gen-grid,

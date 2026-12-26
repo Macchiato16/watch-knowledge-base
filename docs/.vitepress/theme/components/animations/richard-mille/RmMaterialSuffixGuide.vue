@@ -49,7 +49,7 @@ const codes: CodeItem[] = [
   {
     code: 'AL ALMG',
     group: '金属 · 英文缩写',
-    origin: 'Alumagnesium（铝镁铜合金）',
+    origin: '内部架构码 AL ＋ Alumagnesium（铝镁铜合金）',
     name: '微弧氧化镁铝合金',
     cue: '深灰黑均匀哑光金属，无碳纤云纹，怕磕碰露白。',
     refs: 'RM 035 初代标准密底款（底盖刻 RM035 AL ALMG）',
