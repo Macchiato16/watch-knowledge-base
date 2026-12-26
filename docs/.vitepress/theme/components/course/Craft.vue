@@ -62,8 +62,8 @@ const processes: Record<string, Process[]> = {
       'ceramic',
       '陶瓷圈刻度',
       'rolex/study/126610ln-macro.jpg',
-      '从凹下去的数字看镀层。拖到最后，看平面上的金属怎样被去掉。',
-      ['制出凹刻度，烧结陶瓷。', '真空沉积金属薄层，覆盖凹槽与表面。', '磨去平面镀层，凹槽内保留金属。'],
+      '从凹下去的数字看 PVD 金属镀层（钢款镀铂金银白、金款镀金）。拖到最后看平面多余镀层怎样被抛去。',
+      ['制出凹刻度，高温烧结 Cerachrom 陶瓷。', '真空 PVD 沉积贵金属薄层，覆盖凹槽与表面。', '钻石抛磨去掉平面镀层，仅凹槽内留下金属刻度。'],
     ],
     [
       'seal',
@@ -395,7 +395,7 @@ function gridSize(i: number) {
             |　30　|
           </text>
           <path :d="'M30 145H113V' + (145 + 24 * t(0)) + 'H172V145H290V192H30Z'" fill="#162433" />
-          <path d="M30 145H113V169H172V145H290" stroke="#c99b48" stroke-width="6" fill="none" :opacity="t(1)" />
+          <path d="M30 145H113V169H172V145H290" stroke="#dfe6ec" stroke-width="6" fill="none" :opacity="t(1)" />
           <path d="M30 145H113M172 145H290" stroke="#162433" stroke-width="7" :opacity="t(2)" />
           <rect v-if="stage === 2" :x="18 + 233 * t(2)" y="119" width="50" height="22" rx="6" fill="url(#satin)" />
         </g>
@@ -405,7 +405,7 @@ function gridSize(i: number) {
           <path
             v-for="i in 10"
             :key="i"
-            :d="'M' + (90 + i * 8) + ' 79l7 9M' + (90 + i * 8) + ' 52l7 -9'"
+            :d="'M' + (90 + i * 8) + ' 80l7 9M' + (90 + i * 8) + ' 140l7 -9'"
             stroke="#576b7c"
             stroke-width="4"
           />

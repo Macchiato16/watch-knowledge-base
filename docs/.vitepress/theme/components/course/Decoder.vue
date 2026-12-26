@@ -153,7 +153,7 @@ function position(v: Variant) {
   const band = ap
     ? i === 3
     : rx
-      ? i === 3
+      ? i === 3 && (v.base.startsWith('1267') || v.base === '126334')
       : !rm && i === 1 && (!pieces(v)[1] || pieces(v)[1] === '/1' || pieces(v)[1] === '/60')
   const [x, y] = band
     ? [50, 78]
@@ -179,16 +179,14 @@ const blank = computed(() => {
     .map(Number)
 })
 const gap = computed(() => {
-  const eligible = blank.value.filter(
-    (i) => !!pieces(target.value)[i] && !(rx && i === 3 && ['126655', '126610LV'].includes(target.value.base)),
-  )
+  const eligible = blank.value.filter((i) => !!pieces(target.value)[i] && !(rx && i === 3))
   return eligible[round.value % eligible.length] ?? 0
 })
 const options = computed(() => {
   const group = new Set(drills.map((v) => pieces(v)[gap.value]).filter(Boolean))
   const ans = pieces(target.value)[gap.value]
   group.delete(ans)
-  if (brand === 'patek-philippe') {
+  if (brand === 'patek-philippe' || rx) {
     const near = drills
       .filter((v) => v.base === target.value.base)
       .map((v) => pieces(v)[gap.value])

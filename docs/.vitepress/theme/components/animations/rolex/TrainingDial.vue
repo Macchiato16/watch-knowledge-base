@@ -326,10 +326,10 @@ const angles = computed(() => [Math.floor(props.elapsed / 60) * 12, props.elapse
         <button
           v-if="minute || travel"
           class="pp-pin bezel"
-          :aria-label="id + ' 逆时针转圈'"
+          :aria-label="id + (travel || yacht(id) ? ' 双向转圈' : ' 逆时针转圈')"
           @click="$emit('turn')"
         >
-          ↶
+          {{ travel || yacht(id) ? '⇄' : '↶' }}
         </button>
       </template>
     </div>

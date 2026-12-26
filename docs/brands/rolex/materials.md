@@ -1,59 +1,127 @@
+---
+lessonGoals: 辨认劳力士四大壳材阵营 · 掌握金钢用料分区与贵金属印记 · 规避二手材质四大死穴
+---
+
 <script setup>
 import Material from '../../.vitepress/theme/components/course/Material.vue'
 import Practice from '../../.vitepress/theme/components/course/Practice.vue'
-import RolexBasics from '../../.vitepress/theme/components/animations/rolex/RolexBasics.vue'
 import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.vue'
+import RolexMaterials from '../../.vitepress/theme/components/animations/rolex/RolexMaterials.vue'
 </script>
 
 # 劳力士品牌材质
 
-表壳、表圈和表带可以用不同的材料。以日志型 `126334` 为例，表壳与外圈看起来都是银白色，外圈用的却是白色黄金。
+劳力士是瑞士少数拥有**自建贵金属铸造所**与**独立陶瓷烧结产线**的制表品牌——从 904L 蚝式钢、防氧化褪色的永恒玫瑰金到一体烧结双色陶瓷，每一类材质都直接决定二手定价、翻新可行性与防掉包核查重点。
 
-## 一、从钢、金到铂金 {#metals}
+---
 
-蚝式钢属于 904L 钢材系列。劳力士常见的 18K 金有黄金、白色黄金和永恒玫瑰金。看贵金属印记，`750` 表示含金量为 75%，`Pt950` 表示含铂量为 95%。印记刻在哪个部件上，就先核对哪个部件。
+## 一、先立全景：四大核心材质阵营与第一眼锚点
 
-<LessonPhotos :items="[
-    ['/images/general/materials/yellow-gold/rolex-daytona-116508-green-gold.jpg', '116508 · 黄金'],
-    ['/images/general/materials/platinum/rolex-daytona-116506-ice-blue.jpg', '116506 · 铂金'],
-]" />
+全品牌表壳、外圈与特殊表盘可先归入**四大阵营**：
+1. **现代金属（904L 蚝式钢 `0` · RLX 五级钛 `7`）**：主打耐腐蚀、高亮度或极轻实用，浅表划痕可专业修整。
+2. **自熔贵金属（18K 黄金 `8` / 白金 `9` / 永恒玫瑰金 `5` · 950 铂金 `6`）**：压手感鲜明，现代款统一在**表背四个表耳背面**打贵金属四印记。
+3. **金钢 Rolesor（`1 / 3 / 4`）与铂金钢 Rolesium（`2`）**：异材质分区组合，二手最易搞错“到底哪几处是金”。
+4. **Cerachrom 陶瓷圈与天然特种表盘（陨石 / 虎铁石 / 绿松石）**：极耐划伤与独特纹理，但脆硬不可抛补、严防后改。
 
-## 二、金钢的金用在哪里？ {#rolesor}
-
-蚝式钢与金的组合称为**金钢（Rolesor）**。对照下面两款，看金色有没有延伸到链带中间。
-
-<LessonPhotos :items="[
-    ['/images/brands/rolex/materials/rolex-datejust-126334-white-rolesor.jpg', '126334 · 白金钢', '白色黄金外圈，蚝式钢中壳'],
-    ['/images/brands/rolex/materials/rolex-gmt-master-ii-126711chnr-everose-rolesor.jpg', '126711CHNR · 间金', '永恒玫瑰金中节，钢制外侧链节'],
-]" />
-
-部分游艇名仕把蚝式钢与铂金组合使用，称为 `Rolesium`。同系列的 `226627` 则采用 RLX 钛金属。
-
-## 三、陶瓷字圈和金属表壳 {#ceramic}
-
-`Cerachrom` 指陶质字圈或外圈。黑色潜航者的刻度在陶质字圈上，下方中壳仍是蚝式钢。看新款钢迪，黑色陶瓷圈外还露出一圈很窄的金属边。游艇名仕 `126655` 的表圈和表带同为黑色，看两者之间的表耳，就能找到永恒玫瑰金表壳。
+先看四张高清实拍，把蚝式钢、自熔 18K 金、950 铂金冰蓝盘与双色陶瓷圈四种质感刻进脑子（点图可放大）：
 
 <LessonPhotos :items="[
-    ['/images/general/materials/rolex-gmt-master-ii-ceramic.jpg', '格林尼治型 II · 双色字圈'],
-    ['/images/general/materials/ceramic/rolex-daytona-126500ln-ceramic.jpg', '迪通拿 · 金属包边'],
+  ['/images/general/materials/steel/rolex-submariner-126610ln-steel.jpg', '① 904L 蚝式钢', '126610LN · 冷白亮泽与细腻拉丝'],
+  ['/images/general/materials/yellow-gold/rolex-daytona-116508-green-gold.jpg', '② 自熔 18K 贵金属', '116508 · 浓郁暖调 18K 黄金'],
+  ['/images/general/materials/platinum/rolex-daytona-116506-ice-blue.jpg', '③ 950 铂金', '116506 · 品牌铂金专属冰蓝盘'],
+  ['/images/brands/rolex/study/126710blro-macro.jpg', '④ Cerachrom 陶瓷', '126710BLRO · 一体烧结双色陶质字圈'],
 ]" />
 
-### 放大看材质 {#lab}
+---
 
-对照白色黄金和铂金，点图放大壳侧。切到「成色印记」找 `750` 和 `Pt950`。
+## 二、钢、钛、自熔 18K 金与 950 铂金 {#metals}
+
+### 1. 904L 蚝式钢与 RLX 五级钛
+- **蚝式钢（Oystersteel，末位 `0`）**：归属航空化工级 **904L** 奥氏体不锈钢，因铬、镍、铜含量更高，在海水与汗液下的抗点蚀能力及抛光冷白亮度明显优于常见 316L 钢。**实务纠偏**：904L 抗腐蚀强不代表更耐磨——抛光表圈与中节同样极易出现发丝“太阳纹”。
+- **RLX 钛金属（末位 `7`）**：经劳力士严选的**五级钛合金**（代表：42 mm 游艇名仕 `226627`、深海挑战型 `126067`），重量比同尺寸钢表轻约三分之一，通体细腻缎面拉丝＋倒角抛光，切忌自行拿普通抛光布乱擦。
+
+### 2. 自熔 18K 金、永恒玫瑰金锁色与 950 铂金
+- **18K 黄金（`8`）与白色黄金（`9`）**：均由劳力士日内瓦自建铸造所按 750‰ 纯度熔炼，不依赖表面电镀调色，长期佩戴后浅表划痕修整仍保持原色。
+- **18K 永恒玫瑰金（Everose Gold，末位 `5`）**：普通玫瑰金里的铜遇含氯泳池水与汗液容易缓慢氧化变黄；劳力士在合金中特别加入少量**铂金（业内估算约 2%）**锁定粉红暖调，经久不易褪色。
+- **950 铂金（末位 `6`）**：含铂量高达 95%，密度远高于钢与 18K 金，上手坠手感惊人；劳力士**冰蓝表盘（Ice-Blue）为 950 铂金专属标志**（如 `126506` 铂金迪、`228206` 铂金 DD）。
+
+<LessonPhotos :items="[
+  ['/images/general/materials/white-gold/rolex-daytona-126519ln-meteorite.jpg', '白金 vs 永恒玫瑰金同框', '左 126519LN 白金银冷，右 126515LN 玫瑰金暖红'],
+  ['/images/brands/rolex/study/126505-side.jpg', '18K 永恒玫瑰金', '126505 · 加铂锁色暖红光泽与表冠 • 🅞 •'],
+  ['/images/brands/rolex/materials/rolex-yacht-master-226627-rlx-titanium.jpg', 'RLX 五级钛金属', '226627 · 轻盈哑光拉丝与抛光倒角'],
+]" />
+
+### 3. 银白三兄弟怎么防看走眼？必核“四表耳背面贵金属印记”
+钢（`0`）、18K 白金（`9`）、950 铂金（`6`）在照片里全呈银白色，绝不可凭正面照估价——必须叠加核查**型号末位 ＋ 实表称重 ＋ 表冠点杠密码（见下篇）＋ 表背四个表耳背面印记**：现代劳力士贵金属款（无论实心密底还是透底）统一在四个表耳背面分别冲压 **`Au750` / `Pt950`、圣伯纳狗头、天平、劳力士皇冠**。
+
+<LessonPhotos :items="[
+  ['/images/brands/rolex/study/126505-back.jpg', '126505 · 四表耳 Au750', '四个表耳背面分别见 750、狗头、天平与皇冠'],
+  ['/images/brands/rolex/study/126506-back.jpg', '126506 · 四表耳 Pt950', '950 铂金四表耳印记 ＋ 现役罕见背透底盖'],
+  ['/images/brands/rolex/study/228238-back.jpg', '228238 · 密底四耳黄金印记', '实心密底款重点核查四耳印记锐度防重度抛光'],
+]" />
+
+---
+
+## 三、金钢 Rolesor 与铂金钢 Rolesium：贵金属到底用在哪？ {#rolesor}
+
+蚝式钢与 18K 金组合称为**金钢（Rolesor）**，蚝式钢与 950 铂金组合称为**铂金钢（Rolesium）**。二手表行最高频的误判，是把所有金钢都当成“半金半钢”——切换下方 5 部位动态解剖图，彻底分清**白金钢 `4`、玫瑰金钢 `1`、黄金钢 `3`、铂金钢 `2`** 的真实含金位置：
+
+<RolexMaterials />
+
+结合三张高清实拍巩固记忆——重点对比中间的间金沙士 `126711CHNR`（外排链节为钢）与右侧全玫瑰金游艇 `126655`（表耳与壳体通体玫瑰金）：
+
+<LessonPhotos :items="[
+  ['/images/brands/rolex/study/126334-side.jpg', '126334 · 白金钢（末位 4）', '仅三角坑纹外圈为 18K 白金，表冠与壳带全钢'],
+  ['/images/brands/rolex/materials/rolex-gmt-master-ii-126711chnr-everose-rolesor.jpg', '126711CHNR · 玫瑰金钢（末位 1）', '中节与实心金表冠为玫瑰金，外排链节与中壳为钢'],
+  ['/images/brands/rolex/overview/rolex-yacht-master-126655.jpg', '126655 · 全永恒玫瑰金（末位 5）', '黑陶圈黑带下露出通体 18K 永恒玫瑰金表耳与中壳'],
+]" />
+
+---
+
+## 四、Cerachrom 陶瓷外圈与天然特种表盘 {#ceramic}
+
+### 1. Cerachrom 陶质字圈：一体双色与金属防崩包边
+劳力士自产的 `Cerachrom` 高硬氧化锆/氧化铝陶瓷圈永不褪色、极耐日常刮擦，但同样**脆硬怕重摔，一旦崩边或开裂无法抛补，只能高价换原厂整圈**：
+- **一体双色烧结**：像蓝红百事圈（`BLRO`）并非两半拼接，而是在烧结前将整枚红色氧化铝陶瓷坯体的半圈精准施加特定化学溶液，经高温烧结使处理区域发生化学反应转为深蓝色，交界处自然过渡无接缝；
+- **2023 新迪金属包边防崩**：老钢迪 `116500LN` 陶瓷圈外沿裸露易磕角，2023 年新一代 `126500LN / 126518LN / 126506` 在陶瓷圈最外缘加了一圈同表壳材质的**窄金属保护包边**，既防崩边又成为跨代断代锚点。
+
+### 2. 天然特种表盘：陨石、虎铁石、绿松石与缟玛瑙
+劳力士常在高阶贵金属款上采用天然矿石或**纳米比亚吉丙铁陨石（Meteorite）**薄片切割表盘——陨石历经数百万年冷却形成的**魏德曼花纹（交错晶纹）**每只独一无二。收表务必牢记两点：**① 陨石与天然石仅用于表盘，绝不改变型号末位的表壳材质码**；**② 矿石薄片极脆，必须斜光 10 倍镜排查隐形暗裂、针孔边崩缺与后改副厂盘**。
+
+<LessonPhotos :items="[
+  ['/images/general/materials/ceramic/rolex-daytona-126500ln-ceramic.jpg', '126500LN · 陶瓷外缘金属包边', '新代迪通拿在黑陶外沿加装同材质防崩金属细边'],
+  ['/images/general/craftsmanship/dial/rolex-daytona-meteorite-dial.jpg', '天然陨石表盘（Meteorite）', '交错魏德曼晶纹用于表盘，不改变表壳材质编号'],
+  ['/images/brands/rolex/training/126715chnr-0002.jpg', '126715CHNR · 天然虎铁石盘', '2025 全玫瑰金沙士天然虎铁石盘，斜光查隐裂'],
+]" />
+
+---
+
+## 五、全篇总复习：七大材质决策卡与二手“四大死穴”
+
+学完四大阵营后，用下方筛选卡把能否专业修整、收表查验重点一次收拢：
+
+<RolexMaterials cards />
+
+### 劳力士二手收表“材质四大死穴”
+1. **银白三兄弟绝不看图定价**：钢（`0`）、白金（`9`）、铂金（`6`）必须核清末位、称重、表冠点杠与四表耳印记。
+2. **陶瓷圈崩角裂纹不可抛补**：收表重点斜光摸查 12 点夜光珠周边、陶瓷圈外缘与内缘有无细裂或崩口。
+3. **间金沙士别拿金冠当全金**：`126711CHNR` 与 `126715CHNR` 共用实心金表冠，务必看外排链节、四耳印记与克重（间金约 160–165 g，全金满节逾 210 g）。
+4. **重度翻新吃掉金重与印记**：反复抛光会让 18K 金与铂金表耳变瘦、四耳印记变浅模糊，直接拉低收藏与回收价。
+
+---
+
+## 六、实物放大对照与达标测验
+
+### 放大看材质、四耳印记与真实磨损 {#lab}
+
+在「材质对照」里并排放大白色黄金、永恒玫瑰金、950 铂金与双色陶瓷；切到「成色印记」查看真劳四表耳 `Au750` 与 `Pt950`；再切到「实物磨损」观察表耳翻新、表扣划痕与链节轴磨损实拍：
 
 <Material />
 
-[查看原厂资料](https://www.rolex.com/watches/datejust/m278274-0031)
+## 看图辨材质 {#drill}
 
-## 看图练习 {#drill}
-
-点图可以放大。答题后，黄圈会标出观察位置。
+点图可放大，答题后黄圈标出观察位置。
 
 <Practice />
 
-### 两张图里选一张 {#rolex-basics}
-
-<RolexBasics chapter="materials" />
-
-[下一篇 · 工艺与设计特征](./craftsmanship)
+[查看原厂材质资料](https://www.rolex.com/watches/datejust/m278274-0031) · [下一篇 · 工艺与设计特征](./craftsmanship)

@@ -1,5 +1,5 @@
 ---
-lessonGoals: 品牌理念与风格 · 蚝式恒动的由来 · 六个常见系列
+lessonGoals: 品牌理念与蚝式恒动 · 两大阵营六系二十四款地图 · 核心视觉辨识锚点
 ---
 
 <script setup>
@@ -8,80 +8,93 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 # 劳力士品牌历史与系列
 
-**劳力士（Rolex）** 是总部位于瑞士日内瓦的腕表品牌。它的故事始于英国伦敦。那时许多人还在用怀表，汉斯·威尔斯多夫（Hans Wilsdorf）已经看好腕表。抬手就能知道时间，当然方便。可腕表的机芯那么小，走时也能和怀表一样准吗？
+**劳力士（Rolex）** 总部位于瑞士日内瓦，是全球二手名表市场成交量最大、流动性最高的“硬通货基石”。从 1905 年伦敦起步到确立现代防水自动腕表标准，劳力士靠的不是天马行空的炫技，而是**高度标准化的耐用结构、清晰可查的跨代体系与极高辨识度的工具表设计**。
 
-## 一、从伦敦到日内瓦 {#rolex-history}
+---
 
-1905 年，威尔斯多夫和阿尔弗雷德·戴维斯在伦敦合伙开办钟表经销公司，选用瑞士制造的小型机芯。给腕表起名时，威尔斯多夫想找一个各地顾客都容易念、印在小表盘上也好看的名字。1908 年，他注册了「Rolex」商标。
+## 一、品牌基因：从伦敦到日内瓦与三大基础词 {#rolex-history}
 
-1910 年，一只劳力士腕表在瑞士比尔通过走时测试，取得了[瑞士官方时计证书](https://www.rolex.com/zh-hans/about-rolex/history/1905-1919)。1919 年，公司迁到日内瓦。
+1905 年，汉斯·威尔斯多夫（Hans Wilsdorf）在伦敦创立钟表经销公司，坚信腕表终将取代怀表；1908 年正式注册「Rolex」商标（易读、易记且印在表盘上对称美观）；1910 年在瑞士比尔取得全球首张腕表级[瑞士官方时计证书](https://www.rolex.com/zh-hans/about-rolex/history/1905-1919)；1919 年迁至日内瓦并扎根至今。
 
 <LessonPhotos class="landscape" :items="[
   ['/images/brands/rolex/overview/hans-wilsdorf.jpg', '汉斯·威尔斯多夫', '劳力士创办人'],
-  ['/images/brands/rolex/overview/geneva-1919.jpg', '1919 年的日内瓦', '劳力士办公楼'],
+  ['/images/brands/rolex/overview/geneva-1919.jpg', '1919 年的日内瓦', '品牌迁址日内瓦办公楼'],
 ]" />
 
-### 品牌理念 · 经得起日常佩戴 {#rolex-concept}
+### 品牌理念 · 为长期日常佩戴造表 {#rolex-concept}
 
-腕表在测试时走得准，戴在手上又会怎样？日常生活中，腕表免不了遇到振动、温差和水汽。劳力士在设计之初就要考虑[长期佩戴的可靠性](https://www.rolex.com/zh-hans/watchmaking/a-unique-approach)。表壳要保护机芯，表扣每天开合，日子久了也得扣得牢。
+一块表实验室测得准不算本事，常年戴在腕上扛住水汽、温差、磕碰与表扣每日反复开合依然稳定走时，才是劳力士的立身之本。[长期佩戴可靠性](https://www.rolex.com/zh-hans/watchmaking/a-unique-approach)也是它在二手市场保值流通的底层逻辑。
 
-### 设计风格 · 让常用的信息一目了然 {#rolex-style}
+### 设计风格 · 读数一眼明晰 {#rolex-style}
 
-劳力士有些很有辨识度的设计，起初是为了让人读得更清楚。[日志型](https://www.rolex.com/zh-hans/watches/datejust/big-dates)在日历窗上方加了一枚小小的凸透镜，抬手看日期时，数字就放大了。
-
-跨时区旅行时，想给家里打个电话，得先弄清那边是早上八点还是晚上八点。[格林尼治型 II](https://www.rolex.com/zh-hans/watches/gmt-master-ii/features) 用一根 24 小时指针搭配外圈显示另一地的时间。图中这款用红色半圈表示白天，蓝色半圈表示夜晚。
+劳力士最经典的外观特征几乎全都源自实用需求：1953 年在日历窗上加装 **2.5 倍小窗凸透镜（Cyclops）** 让抬手读日历一目了然；为跨洋飞行员设计的**双色 24 小时外圈＋箭头形 24 小时针**，让白天与夜晚一眼分明。
 
 <LessonPhotos class="wide" :items="[
-  ['/images/brands/rolex/materials/rolex-datejust-126334-white-rolesor.jpg', '日志型', '小窗凸透镜放大日期'],
-  ['/images/brands/rolex/study/126710blro-side.jpg', '格林尼治型 II', '红蓝外圈区分昼夜'],
+  ['/images/general/craftsmanship/overview/rolex-datejust-116334-fluted-bezel.jpg', '日志型 · 经典日历', '三角坑纹狗牙圈与 2.5 倍凸透镜日期窗'],
+  ['/images/brands/rolex/study/126710blro-side.jpg', '格林尼治型 II · 两地时', '红蓝双色 24 小时外圈直观区分昼夜'],
 ]" />
 
-## 二、腕表怎样走进日常生活？ {#rolex-oyster}
+---
 
-在腕表普及的早期，防水和每天手动上链是两个实际问题。劳力士先后给出的解决方案，后来合在一起，就成了人们常说的**蚝式恒动（Oyster Perpetual）**。
+## 二、两大发明与超卓天文台：什么是“蚝式恒动”？ {#rolex-oyster}
 
-**Oyster，蚝式。** 1926 年，劳力士推出蚝式腕表。表冠和底盖旋紧在表壳上，挡住水汽和灰尘。次年，英国泳将梅赛迪丝·吉莉丝（Mercedes Gleitze）[挑战英吉利海峡](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)，随身佩戴的蚝式腕表在水中浸泡了十多个小时，上岸后仍正常运转。
+翻开劳力士表盘，几乎都会看到 **Oyster Perpetual（蚝式恒动）** 与 **Superlative Chronometer（超卓天文台）**——进入后续专业课前，先记牢这三个高频基础词：
 
-**Perpetual，恒动。** 1931 年，劳力士推出恒动摆陀。手腕活动时，机芯里的半圆形摆陀跟着旋转，带动齿轮给发条上链。这样，日常佩戴就能为腕表补充动力。
+- **Oyster（蚝式，1926）**：全球首款防水腕表壳体架构——将外圈、旋入式底盖与旋入式防水表冠牢牢锁紧在整块金属冲压的中壳上，像牡蛎壳一样隔绝水汽灰尘。1927 年英国泳将梅赛迪丝·吉莉丝佩戴蚝式表[横渡英吉利海峡](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)浸泡十余小时仍正常运转，一举奠定名声。
+- **Perpetual（恒动，1931）**：搭载 360° 自由旋转的半圆形自动摆陀，借手腕日常活动自动为发条上链，奠定现代自动机械表原型。
+- **超卓天文台认证（2015 全面升级）**：机芯通过瑞士天文台（COSC）测试后，装壳再经劳力士自家整表实测，将日误差标准收紧至 **`-2 / +2` 秒/日**，并提供 5 年国际保证（[官方白皮书](https://newsroom-content.rolex.com/-/media/project/rolex/rolex-newsroom-int/2023/brochures/features/en/02_rolex_superlative_english_2023.pdf#page=3)）。
 
 <LessonPhotos class="landscape" :items="[
-  ['/images/brands/rolex/overview/oyster-water-test.jpg', '蚝式表壳', '现代腕表的防水测试'],
-  ['/images/brands/rolex/overview/perpetual-rotor.jpg', '恒动摆陀', '利用手腕活动自动上链'],
+  ['/images/brands/rolex/overview/oyster-water-test.jpg', '蚝式密封架构', '整表防水压力测试'],
+  ['/images/brands/rolex/overview/perpetual-rotor.jpg', '恒动自动摆陀', '借手腕活动双向持续上链'],
 ]" />
 
-如今，劳力士把精准、防水、自动上链和动力储存都纳入了[超卓天文台认证](https://newsroom-content.rolex.com/-/media/project/rolex/rolex-newsroom-int/2023/brochures/features/en/02_rolex_superlative_english_2023.pdf#page=3)。机芯通过瑞士官方天文台认证后，还要装进表壳，接受整表测试。
+---
 
-## 三、系列总览 {#collections}
+## 三、业务版图：两大阵营、六大系列、二十四款主力表 {#collections}
 
 <span id="rolex-series"></span>
 
-劳力士把蚝式表壳和自动上链用在了许多系列上。日常佩戴的人关心日期和星期，潜水员、飞行员和赛车手各有计时需求。下面是型号课里常见的六个系列。
+劳力士全系产品按定位分为**经典腕表（Classic）**与**专业腕表（Professional）**两大阵营（除以下主力外，经典阵营还包括入门无历的蚝式恒动 OP 与正装皮带 1908，专业阵营还包括探险家、海使型与空中霸王）。本课程聚焦二手表行成交最密集的 **6 大主力系列、共 24 款核心型号**：
+
+<div class="rm-grid-2">
+  <article>
+    <strong>① 经典日历阵营（日志型 DJ · 星期日历型 DD）</strong>
+    <p>主打日常通勤与正装礼仪：<b>日志型（Datejust）</b>是全品牌最畅销基石（如 <code>126334</code> 薄荷绿、绿萝）；<b>星期日历型（Day-Date）</b>仅用贵金属打造，是全金旗舰代表（<code>128238</code> 36mm / <code>228238</code> 40mm 黑冰糖、绿盘等）。</p>
+  </article>
+  <article>
+    <strong>② 专业运动工具阵营（水鬼 · 游艇 · GMT · 迪通拿）</strong>
+    <p>二手溢价与辨识度最集中的四大热门线：水下 <b>潜航者</b>（黑/绿水鬼）、航海 <b>游艇名仕</b>（玫瑰金胶带 <code>126655</code>）、跨时区 <b>格林尼治 II</b>（百事/国米/皮蛋/沙士/左冠雪碧）、赛车计时 <b>迪通拿</b>（熊猫迪、余文乐、绿金迪、冰蓝铂金、彩虹迪）。</p>
+  </article>
+</div>
+
+先看六个主力系列的正面代表款，建立第一眼外观锚点：
 
 <LessonPhotos lineup :items="[
-  ['126334', '日志型', '日常通勤与日期显示'],
-  ['228238', '星期日历型', '贵金属日历腕表'],
-  ['126610LN', '潜航者型', '水下活动计时'],
-  ['126655', '游艇名仕型', '帆船与航海休闲'],
-  ['126710BLRO', '格林尼治型 II', '跨时区旅行'],
-  ['126500LN', '宇宙计型迪通拿', '赛车计时与测速'],
+  ['126334', '日志型', '12 点皇冠 ＋ 3 点凸透镜日期'],
+  ['228238', '星期日历型', '12 点弧形星期窗 ＋ 贵金属元首带'],
+  ['126610LN', '潜航者型', '单向 60 分钟凹刻圈 ＋ 12 点夜光珠'],
+  ['126655', '游艇名仕型', '双向立体浮雕数字圈 ＋ 胶带'],
+  ['126710BLRO', '格林尼治型 II', '双色 24 小时圈 ＋ 箭头 24 小时针'],
+  ['126500LN', '宇宙计型迪通拿', '测速外圈 ＋ 三副盘 ＋ 计时按把'],
 ]" />
 
-## 四、六个系列的由来 {#highlights}
+---
 
-### 日常生活中的日历
+## 四、六大系列由来与“一眼区分”核心特征 {#highlights}
 
-1945 年，劳力士推出[日志型（Datejust）](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)，把日期显示、自动上链和防水表壳结合起来。1956 年问世的[星期日历型（Day-Date）](https://www.rolex.com/zh-hans/about-rolex/history/1953-1967)又能显示完整的星期名称。这个系列采用黄金、白色黄金、永恒玫瑰金或铂金制作，常与元首型表带搭配。
+二手收表拿到正面图，先用下面三组对比，把最容易认混的六个系列彻底拉开：
 
-### 潜入水下与出海航行
+### 1. 经典日历对决：日志型（1945）vs 星期日历型（1956）
+- **[日志型（Datejust）](https://www.rolex.com/zh-hans/about-rolex/history/1926-1945)**：1945 年首创自动上链防水天文台腕表的盘面日历窗（1956 年实现午夜瞬跳），3 点带 2.5 倍凸透镜，**12 点为独立金属皇冠**，涵括全钢、金钢与贵金属。
+- **[星期日历型（Day-Date）](https://www.rolex.com/zh-hans/about-rolex/history/1953-1967)**：1956 年问世，**只用 18K 金或 950 铂金制作**，常配三排半圆拱形元首带。**日志型与星期日历型一眼区分首先看 12 点**：星期日历型 12 点多出一枚**弧形完整星期窗**，3 点同样带凸透镜日期。
 
-1953 年推出的[潜航者型（Submariner）](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)是为潜水而设计的。潜水员需要知道自己在水下待了多久，防水和记录经过的时间同样重要。后来，潜航者又有了带日历的版本，常说的“黑水鬼”就有带历和无历两种。
+### 2. 60 分钟外圈对决：潜航者（1953）vs 游艇名仕（1992）
+- **[潜航者型（Submariner）](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)**：1953 年专为专业潜水问世（初代防水 100 米，现款升级至 300 米），标志是**逆时针单向旋转 60 分钟凹刻刻度圈**且 **12 点零位嵌有圆润夜光珠**，分无历（`124060`）与有历（黑水鬼 `126610LN` / 绿水鬼 `126610LV`）。
+- **[游艇名仕型（Yacht-Master）](https://newsroom.rolex.com/watches/oyster-collection/yacht-master)**：1992 年面向帆船航海与甲板休闲推出（100 米防水），最直观的区分点在于外圈——采用**数字凸出圈面的立体抛光浮雕外圈**、**双向旋转**且 12 点无夜光珠（如永恒玫瑰金配 Oysterflex 胶带的 `126655`）。
 
-1992 年，劳力士为帆船运动推出[游艇名仕型（Yacht-Master）](https://newsroom.rolex.com/watches/oyster-collection/yacht-master)。它兼顾甲板上的活动和上岸后的休闲佩戴，后来还采用了柔韧的 Oysterflex 表带。
+### 3. 专业复杂对决：格林尼治型 II（1955/1982）vs 宇宙计型迪通拿（1963）
+- **[格林尼治型 II（GMT-Master II）](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)**：1955 年为跨洋机组而生，1982 年升级为可独立跳调当地时针的 II 代。认准**双色 24 小时双向外圈**（下半圈可见数字 `12`）配**一天转一圈的箭头形 24 小时针**，行业按配色简称红蓝百事（`BLRO`）、蓝黑国米（`BLNR`）、灰黑皮蛋（`GRNR`）、棕黑沙士（`CHNR`）及左冠绿黑雪碧（`126720VTNR`）。
+- **宇宙计型迪通拿（Cosmograph Daytona）**：1963 年得名于美国赛车圣地戴通纳海滩。认准**外圈测速刻度（`UNITS PER HOUR`）＋ 盘面三个小副盘 ＋ 表冠上下两枚旋入式计时按把**（上键启停、下键归零），是全品牌二级市场热度与单价跨度最大的旗舰线。
 
-### 跨洋航班与赛车场
-
-1955 年，随着洲际航线发展，格林尼治型（GMT-Master）让机组人员可以同时掌握两地时间。1982 年问世的[格林尼治型 II](https://www.rolex.com/oyster-story/collection-shaped-by-innovation)能单独调整当地时针，抵达目的地后，家乡时间照常显示。
-
-1963 年，劳力士为赛车运动推出宇宙计型迪通拿（Cosmograph Daytona）。在已知长度的赛道上，车手记录跑完一段路的用时，就能换算出平均速度。系列名称取自美国的赛车胜地戴通纳海滩。
-
-[下一篇 · 型号与编码解读](./reference-guide)
+[先练六大系列看图盲认](./comparisons/series) · [下一篇 · 型号与编码解读](./reference-guide)

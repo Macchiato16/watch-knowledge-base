@@ -33,17 +33,19 @@ const sets: Record<string, Shot[]> = {
     ['蓝宝石水晶', 'materials/rm-56-02-sapphire.jpg', '整块透明刚玉切削壳体，强光斜光排查壳角与孔边暗裂。'],
   ],
   [rl]: [
-    ['蚝式钢', find('126610LN').photo, '核对外圈和精钢中壳。'],
+    ['904L 蚝式钢', find('126610LN').photo, '核对 Cerachrom 陶瓷外圈下方的 904L 蚝式钢中壳与全拉丝链带。'],
     [
-      '白色黄金',
-      '/images/general/materials/white-gold/rolex-daytona-126519ln-meteorite.jpg',
-      '白色黄金表壳，黑色陶瓷圈。',
+      '18K 白色黄金',
+      'daytona-rbow/rolex-daytona-126599rbow-0001-white-gold.webp',
+      '白色黄金色泽接近蚝式钢，必核末位 9、称重并查表耳背面 Au750 印记。',
     ],
-    ['铂金', find('126506').photo, '冰蓝盘是识别线索，结合型号 126506 核对。'],
-    ['白金钢', find('126334').photo, '126334 的白色黄金圈配钢壳。'],
-    ['间金', find('126711CHNR').photo, '看外圈下沿和链带中节的玫瑰金。'],
-    ['黄金', find('228238').photo, '比较表壳和元首带的颜色。'],
-    ['钛金属', 'materials/rolex-yacht-master-226627-rlx-titanium.jpg', '顺着表耳看拉丝与抛光棱边。'],
+    ['18K 永恒玫瑰金', 'study/126505-side.jpg', '自熔永恒玫瑰金含少量铂金防氧化褪色，看壳侧暖红光泽与表冠 • 🅞 •。'],
+    ['18K 黄金', find('228238').photo, '比较表壳、狗牙圈与元首带的浓郁黄金色调。'],
+    ['950 铂金', find('126506').photo, '冰蓝盘为劳力士铂金专属线索，结合末位 6、Pt950 与表冠 • o • 核对。'],
+    ['白金钢（末位 4）', find('126334').photo, '126334 仅三角坑纹外圈为 18K 白金，中壳、表冠与链带全为蚝式钢。'],
+    ['玫瑰金钢（末位 1）', find('126711CHNR').photo, '外圈、实心金表冠与链带中节为永恒玫瑰金，中壳与外排链节为钢。'],
+    ['RLX 钛金属（末位 7）', 'materials/rolex-yacht-master-226627-rlx-titanium.jpg', '五级钛合金轻盈哑光拉丝，顺着表耳看拉丝与抛光倒角。'],
+    ['Cerachrom 双色陶', 'study/126710blro-macro.jpg', '一体烧结红蓝双色陶瓷圈与凹刻 PVD 金属数字，脆硬不可抛补。'],
   ],
   [ap]: [
     ['精钢', find('15510').photo, '沿表圈八个转角观察拉丝。'],
@@ -128,7 +130,14 @@ const stamps: Shot[] = [
   ['Pt950', '/images/general/materials/hallmark-pt950.jpg', '放大看 Pt 和数字，留意相邻的其他印记。'],
   ['背面的位置', '/images/general/materials/hallmark-caseback.jpg', '从背透外沿开始找小字。'],
 ]
-const activeStamps = tag === rm ? stamps.filter(([name]) => name !== 'Pt950') : stamps
+const rlStamps: Shot[] = [
+  ['四表耳 · Au750（126505）', '/images/brands/rolex/study/126505-back.jpg', '现代劳力士贵金属款四耳背面分别刻 Au750、圣伯纳狗头、天平与皇冠。'],
+  ['四表耳 · Pt950（126506）', '/images/brands/rolex/study/126506-back.jpg', '铂金款四耳背面刻 Pt950 与圣伯纳狗头，126506 另带背透。'],
+  ['密底四耳 · 18K 黄金（228238）', '/images/brands/rolex/study/228238-back.jpg', '实心密底星期日历型：放大四个表耳背面核查印记锐度防过度抛光。'],
+  ['通用印记 · 750 与 Pt950', '/images/general/materials/hallmark-pt950.jpg', '核对金属符号与纯度数字：Au750 为 18K 金，Pt950 为 950 铂金。'],
+]
+const activeStamps =
+  tag === rm ? stamps.filter(([name]) => name !== 'Pt950') : tag === rl ? rlStamps : stamps
 const pools = [list(sets), list(cases), list(sides), activeStamps.map(([name, src, cue]) => ({ name, src, cue }))]
 
 const materialLesson = useData().page.value.relativePath.endsWith('/materials.md')
@@ -163,7 +172,7 @@ function detail(i: number, a: number, b: number) {
         {{ tag === rm ? 'TPT 与陶瓷' : '材质对照' }}</button><button :aria-pressed="mode === 2" @click="reset(2)">
         壳侧与微距</button
       ><button :aria-pressed="mode === 3" @click="reset(3)">成色印记</button
-      ><button v-if="!materialLesson || tag === rm" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
+      ><button v-if="!materialLesson || tag === rm || tag === rl" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
     </div>
     <div class="twins">
       <div v-for="(idx, k) in choices" :key="k" class="stack">

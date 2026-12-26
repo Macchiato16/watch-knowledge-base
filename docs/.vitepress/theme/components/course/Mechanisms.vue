@@ -19,11 +19,13 @@ const movements: Record<string, [string, string, string, string][]> = {
     ['RM 72-01', 'CRMC1', 'study-rm/rm-72-01-back.png', '首款 100% 自产飞返计时芯：采用专利双摆动小齿轮离合机制（可在下方启停体验）。'],
   ],
   rolex: [
-    ['126334', '3235', 'study/126334-movement.jpg', '与潜航者 126610LN 使用相同的日历机芯。'],
-    ['228238', '3255', 'study/228238-movement.jpg', '星期、日期两项显示。'],
-    ['126710BLRO', '3285', 'study/126710blro-movement.jpg', '本地时针可独立跳调。'],
-    ['116500LN', '4130', 'study/116500ln-movement.jpg', '前代钢迪，对照自动陀与计时机芯。'],
-    ['126500LN', '4131', 'study/126500ln-movement.jpg', '新一代迪通拿，找自动陀的镂空位置。'],
+    ['126334', 'Cal. 3235', 'study/126334-movement.jpg', '密底款（右为开盖实拍）：70h 动储单历主力，认清蓝色 Parachrom 游丝与无卡度内侧 Microstella 砝码。'],
+    ['126610LN', 'Cal. 3235', 'study/126610ln-movement.jpg', '密底款（右为开盖实拍）：与日志 126334 共用 3235，盘面 6 点带小皇冠断代标记。'],
+    ['228238', 'Cal. 3255', 'study/228238-movement.jpg', '密底款（右为开盖实拍）：32xx 首发旗舰，12 点星期与 3 点日历午夜同步瞬跳；顺看表耳 Au750 印记。'],
+    ['126710BLRO', 'Cal. 3285', 'study/126710blro-movement.jpg', '密底款（右为开盖实拍）：真旅行者 GMT 机芯，本地短时针独立跳调并双向带动日历。'],
+    ['116500LN', 'Cal. 4130', 'study/116500ln-movement.jpg', '前代密底钢迪（右为开盖实拍）：44 钻、实心自动摆陀、Kif 缓震，导柱轮＋垂直离合。'],
+    ['126500LN', 'Cal. 4131', 'study/126500ln-movement.jpg', '新一代密底钢迪（右为开盖实拍）：47 钻、镂空自动陀、Chronergy 擒纵＋Paraflex 缓震与劳力士日内瓦纹。'],
+    ['126506', 'Cal. 4131（透底）', 'craftsmanship/rolex-daytona-126506-caseback-cal4131.jpg', '现役常规目录唯一蓝宝石透底运动款：直视 18K 黄金镂空摆陀与 4131 装饰打磨。'],
   ],
   'audemars-piguet': [
     ['15202', '2121', 'study/15202-back.jpg', '双针日历。对照摆陀边缘和夹板。'],
@@ -35,7 +37,7 @@ const movements: Record<string, [string, string, string, string][]> = {
 }
 const models: Record<string, string[]> = {
   'richard-mille': ['35-03', '07-04', '65-01', '72-01', '11-05'],
-  rolex: ['126610ln', '126710blro', '126500ln'],
+  rolex: ['126610ln', '126655', '126710blro', '126500ln', '228238'],
   'audemars-piguet': ['26331', '26240', '15720', '15407'],
 }
 const list = movements[brand]

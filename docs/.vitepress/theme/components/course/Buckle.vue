@@ -16,14 +16,14 @@ const lessons: Record<string, [string, string, string, string][]> = {
     ['buttons', '手雷双按', '左右两侧同时按压，观察按钮缩进和扣臂展开。', '检查按钮回弹，再把两侧扣臂压回。'],
   ],
   rolex: [
-    ['easy', 'Easylink', '打开外盖，把折回的易调链节释放。', '短链节翻出，表带放长约 5 mm。'],
+    ['easy', 'Easylink', '打开外盖，把折回的易调链节释放。', '短链节翻出，表带放长约 5 mm（见于日志、GMT、链带迪通拿等）。'],
     [
       'glide',
       'Glidelock',
-      '以潜航者为例。打开表扣，抬起带端，再沿齿槽移动。',
-      '每格约 2 mm。选好位置，压回锁定。',
+      '以潜航者为例：打开扣盖，抬起带端沿齿槽滑动，再压回锁定。',
+      '潜航者 10 格 × 2 mm ≈ 20 mm；游艇与新胶带迪配 Oysterflex 专属短滑轨（6 格 × 2.5 mm ≈ 15 mm）。',
     ],
-    ['flex', 'Oysterflex', '移开黑色外层，观察里面的弹性金属片。', '外层贴肤，内层提供支撑。翻面看内侧缓冲结构。'],
+    ['flex', 'Oysterflex', '移开黑色弹性体外层，看内藏钛镍合金片；点下方「正面 / 翻面」看贴腕缓冲鳍片。', '外层弹性体贴肤、内藏超弹性金属片不可剪裁，背面纵向缓冲鳍片稳固表头。'],
   ],
   'audemars-piguet': [
     ['quick', '离岸型快拆', '按住带头背面的释放片，让卡爪松开。', '沿表带方向抽出带头，再按原方向推回。'],
@@ -166,7 +166,9 @@ function move(e: PointerEvent) {
         {{ open ? '复原结构' : hinge ? '打开表扣' : mode === 'glide' ? '打开滑轨' : '展开结构' }}
       </button>
       <button v-if="hinge" :aria-pressed="explode" @click="explode = !explode">分层看</button>
-      <button @click="tilt = tilt === 5 ? 68 : 5">正面 / 侧面</button><button @click="reset">复位</button>
+      <button @click="tilt = mode === 'flex' ? (tilt > 110 ? 52 : 155) : tilt === 5 ? 68 : 5">
+        {{ mode === 'flex' ? (tilt > 110 ? '翻回正面' : '翻看背面缓冲鳍') : '正面 / 侧面' }}
+      </button><button @click="reset">复位</button>
     </div>
     <template v-if="mode === 'glide'">
       <label
@@ -504,8 +506,8 @@ function move(e: PointerEvent) {
   transform: translateZ(22px) rotateX(85deg);
 }
 .slider {
-  width: 103px;
-  left: -58px;
+  width: 82px;
+  left: -94px;
   top: -21px;
   height: 42px;
 }
@@ -519,11 +521,11 @@ function move(e: PointerEvent) {
   width: 34px;
   height: 47px;
   top: -24px;
-  left: -58px;
+  left: -12px;
   transform: translateZ(16px);
-  transform-origin: left;
+  transform-origin: right;
 }
 .open .foldback {
-  transform: translateZ(16px) rotateY(-180deg);
+  transform: translateZ(16px) rotateY(180deg);
 }
 </style>

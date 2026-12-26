@@ -10,8 +10,8 @@ const examples = [
   },
   {
     code: '116518LN-0048',
-    photo: '/images/brands/rolex/daytona-of/rolex-daytona-116518ln-0048.png',
-    text: 'Oysterflex 的两段长度要分别查。核对香槟盘与黑色小盘。',
+    photo: '/images/brands/rolex/study/116518ln-0048-front.jpg',
+    text: '第 5 位 1 为胶带固定端片不可直改全金链带；Oysterflex 两段字母码须分别核对。',
   },
   {
     code: '116508-0013',
@@ -56,21 +56,19 @@ const examples = [
 ]
 const searchQuery = ref(''),
   category = ref('全部')
-const choices = computed(() =>
-  examples.filter((item, i) => {
+const choices = computed(() => {
+  const q = searchQuery.value
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, '')
+    .replace(/^M(?=[0-9])/, '')
+  return examples.filter((item, i) => {
     const group = i < 5 ? '迪通拿' : i < 7 ? '日志与星期' : '运动款'
     const v = data.find((r) => r.code === item.code)
-    return (
-      (category.value === '全部' || group === category.value) &&
-      (item.code + item.text + v?.series + v?.name).includes(
-        searchQuery.value
-          .trim()
-          .toUpperCase()
-          .replace(/^M(?=[0-9])/, ''),
-      )
-    )
-  }),
-)
+    const haystack = (item.code + item.text + (v?.series ?? '') + (v?.name ?? '') + (v?.strap ?? '')).toUpperCase()
+    return (category.value === '全部' || group === category.value) && haystack.includes(q)
+  })
+})
 const selected = ref(examples[0])
 const current = computed(() => (choices.value.includes(selected.value) ? selected.value : choices.value[0]))
 const model = computed(() => data.find((r) => r.code === current.value?.code))
@@ -107,17 +105,19 @@ const bezelSuffixMap: Record<string, string> = {
 }
 
 const liveQuickDecode = computed(() => {
-  const raw = searchQuery.value.trim().toUpperCase()
+  const raw = searchQuery.value.trim().toUpperCase().replace(/\s+/g, '')
   if (!raw || raw.length < 5) return null
-  const match = raw.match(/^M?(\d{6})([A-Z]{2,4})?(-\d{4})?$/)
+  const match = raw.match(/^M?(\d{5,6})([A-Z]{2,4})?(-\d{4})?$/)
   if (!match) return null
   const baseDigits = match[1]
   const suffix = match[2] || ''
   const lastDigit = baseDigits[baseDigits.length - 1]
+  const genNote = baseDigits.length === 5 ? '5 位经典老代（多为铝圈 / 31xx 或 4030）' : '6 位现代款'
   const matText = materialMap[lastDigit]
   const suffixText = suffix ? bezelSuffixMap[suffix] || `后缀 ${suffix}` : '无外圈字母后缀'
   return {
     baseDigits,
+    genNote,
     lastDigit,
     matText,
     suffix,
@@ -139,7 +139,7 @@ const liveQuickDecode = computed(() => {
     </div>
     <input type="search" v-model="searchQuery" aria-label="六位表头或外圈后缀" placeholder="例如 126710BLRO" />
     <div v-if="liveQuickDecode" class="pp-note">
-      {{ liveQuickDecode.baseDigits }} · 末位 {{ liveQuickDecode.lastDigit }} 常见于{{ liveQuickDecode.matText }} ·
+      {{ liveQuickDecode.baseDigits }}（{{ liveQuickDecode.genNote }}）· 末位 {{ liveQuickDecode.lastDigit }} 对应{{ liveQuickDecode.matText }} ·
       {{ liveQuickDecode.suffixText }}
     </div>
     <div class="pp-row">

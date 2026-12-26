@@ -96,8 +96,13 @@ function speedExample() {
     '示例已停在 30 秒。沿中央红针向外看，6 点处标着 120。跑完 1 公里用时 30 秒，平均时速为 3600 ÷ 30 = 120 公里。'
 }
 function jump(n: number) {
+  const prevDay = Math.floor((1400 + 60 * offset.value) / 1440)
   offset.value = Math.max(-12, Math.min(12, offset.value + n))
-  message.value = '当地短时针独立跳动。跨过午夜时，日期跟着当地时间变化。'
+  const nextDay = Math.floor((1400 + 60 * offset.value) / 1440)
+  message.value =
+    nextDay !== prevDay
+      ? `当地短时针已跨过午夜，日历同步${nextDay > prevDay ? '向前进一天' : '向后倒退一天'}（3285 靠短时针双向调历，无独立快调档）。`
+      : '当地短时针独立跳动 1 小时，秒针继续走时不停秒，分针与 24 小时参考针不受调校干扰。'
 }
 function turnZone(n: number) {
   zone.value += n
@@ -114,8 +119,13 @@ function turnRing(n: number) {
   if (n < 0) ring.value += n
   yachtRing.value += n
   aligned.value = false
-  message.value =
-    n > 0 ? '只有游艇名仕顺时针转动。潜航者的单向外圈保持原位。' : '分钟圈已逆时针转动 5 分钟刻度。'
+  if (n > 0) {
+    message.value = pair.value.some(yacht)
+      ? '只有游艇名仕顺时针转动，潜航者的单向安全外圈保持锁死不动。'
+      : '潜航者采用逆时针单向 120 格安全外圈，顺时针锁死推不动，防止水下误碰低估已用时间。'
+  } else {
+    message.value = '分钟外圈已逆时针转动 5 分钟刻度。'
+  }
 }
 function nextWeekday() {
   weekday.value = (weekday.value + 1) % 7
@@ -168,7 +178,7 @@ function advance(n: number) {
     </div>
     <small v-if="chrono">右上键启停，右下键归零。红色长针计秒，6 点小秒显示正常走时。</small>
     <small v-if="hasZone"
-      >基准时间 15:20。点表冠侧的 ＋ 调当地时间，点 ↶ 转动 24
+      >基准时间 15:20。点表冠侧的 ＋ 调当地时间，点 ⇄ 双向转动 24
       小时圈。外圈三角回到正上方，箭头针重新读基准时间。</small
     >
     <small v-if="hasMinute">先对齐零位，再推进 5 分钟。点 ↶ 试转分钟圈，表冠侧的 ＋ 用来快调日期。</small>
@@ -203,10 +213,10 @@ function advance(n: number) {
         <button @click="zero" :disabled="locked">归零</button>
       </div>
       <div class="pp-row">
-        <button :disabled="locked" @click="extra += 75">快进 75 秒</button
-        ><button :disabled="locked" @click="extra += 3900">快进 1 时 5 分</button>
+        <button :disabled="locked" @click="extra += 75; message = '快进 75 秒：观察 3 点 30 分钟累计盘推进 1 格，中央秒针指向 15 秒。'">快进 75 秒</button
+        ><button :disabled="locked" @click="extra += 3900; message = '快进 1 时 5 分：观察 9 点 12 小时盘与 3 点分钟盘同步累计。'">快进 1 时 5 分</button>
       </div>
-      <button v-if="!rainbow(pool[0])" :disabled="locked || running || amount > 0" @click="speedExample">
+      <button v-if="!rainbow(pool[0])" :disabled="locked || running" @click="speedExample">
         读测速圈 · 1 公里用时 30 秒
       </button>
     </template>
@@ -216,7 +226,7 @@ function advance(n: number) {
       </div>
       <div class="pp-row">
         <button @click="turnRing(-5)">逆时针转圈</button
-        ><button :disabled="!pair.some(yacht)" @click="turnRing(5)">顺时针转圈</button>
+        ><button @click="turnRing(5)">顺时针转圈</button>
       </div>
     </template>
     <template v-if="hasZone">
