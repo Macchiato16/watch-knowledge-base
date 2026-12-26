@@ -161,7 +161,7 @@
 }
 .mc .thumb,
 .mc .frame {
-  background: #fff;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 9px;
   position: relative;
   overflow: hidden;

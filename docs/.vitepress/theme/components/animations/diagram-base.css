@@ -1,0 +1,115 @@
+/* ==========================================================================
+   四大品牌交互图解统一基底（P3.2）
+   - 压缩嵌套视觉层次：外层柔底 + 内层干净纸面，去除冗余重边框
+   - 统一可读字号、44px 触控热区、焦点环与减弱动效（prefers-reduced-motion）
+   ========================================================================== */
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) {
+  margin: 1.5em auto;
+  padding: clamp(12px, 2.2vw, 20px);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  font-size: var(--reading-font-size, 16px);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  fill: currentColor;
+  text-anchor: middle;
+  font-size: 13.5px;
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .accent {
+  color: var(--vp-c-brand-1);
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .warning {
+  color: var(--vp-c-warning-1);
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .red {
+  color: var(--vp-c-danger-1);
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .green {
+  color: var(--vp-c-green-1);
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .blue {
+  color: var(--vp-c-indigo-1, var(--vp-c-brand-1));
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) small {
+  display: block;
+  color: var(--vp-c-text-2);
+  font-size: max(14px, 0.88em);
+  line-height: 1.55;
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .tiles,
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) .choices {
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  margin-bottom: 10px;
+}
+
+/* 压缩视觉套娃：内层卡片以干净纸面承载，去掉多余描边噪声 */
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) article {
+  min-width: 0;
+  background: var(--vp-c-bg);
+  padding: 12px 13px;
+  border-radius: 10px;
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 9px;
+  font: inherit;
+  font-size: max(14px, 0.92em);
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) button[aria-pressed='true'] {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+:is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* 页面隐藏或减弱动效偏好时暂停循环动画，减少持续运动视觉疲劳 */
+html[data-page-hidden='true'] :is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) *,
+  :is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) *::before,
+  :is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual) *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -122,7 +122,7 @@ dl div:nth-child(4) dt {
 }
 .code-key .pp-photo {
   aspect-ratio: 3 / 4;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
 }
 dl,
 dd {

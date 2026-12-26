@@ -2,6 +2,7 @@
 import { useData, withBase } from 'vitepress'
 import { find, samples } from './recognition'
 import Photo from '../animations/patek/Photo.vue'
+import type { PhotoKind } from '../../composables/usePhotoKind'
 
 // Each caption belongs to the actual photograph. A catalog reference uses its full front view.
 type ExampleObject = {
@@ -12,6 +13,7 @@ type ExampleObject = {
   note?: string
   reference?: string
   focus?: [number, number, number]
+  kind?: PhotoKind
 }
 type Example = [source: string, name: string, note?: string, reference?: string] | ExampleObject
 const props = defineProps<{ items?: Example[]; order?: string[]; lineup?: boolean }>()
@@ -31,6 +33,7 @@ function overviewRows() {
     url: row.url,
     focus: undefined as [number, number, number] | undefined,
     label: undefined as string | undefined,
+    kind: undefined as PhotoKind | undefined,
   }))
 }
 const rows = props.items
@@ -48,11 +51,12 @@ const rows = props.items
           url: undefined,
           focus: entry.focus,
           label: entry.alt || caption || name,
+          kind: entry.kind,
         }
       }
       const [id, name, note, reference] = entry
       if (id.startsWith('/'))
-        return { src: id, name, note, reference, url: undefined, focus: undefined, label: undefined }
+        return { src: id, name, note, reference, url: undefined, focus: undefined, label: undefined, kind: undefined }
       const model = find(id)
       return {
         src: model.photo,
@@ -62,6 +66,7 @@ const rows = props.items
         url: model.url,
         focus: undefined,
         label: undefined,
+        kind: undefined,
       }
     })
   : overviewRows()
@@ -76,6 +81,7 @@ const rows = props.items
     <figure v-for="row in rows" :key="row.src">
       <Photo
         :src="row.src"
+        :kind="row.kind"
         :focus="row.focus ?? ((!items || lineup) && brand === 'rolex' ? [50, 56, 1.39] : undefined)"
         :label="row.label || [row.name, row.reference, row.note].filter(Boolean).join(' ')"
       />
@@ -103,10 +109,13 @@ figure {
   min-width: 0;
 }
 .lesson-photos .pp-photo {
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border: 1px solid var(--vp-c-divider);
   max-width: 26em;
   margin: auto;
+}
+.lesson-photos .pp-photo[data-photo-kind='transparent'] {
+  background: var(--reading-photo-neutral, var(--vp-c-bg-soft));
 }
 .overview .pp-photo {
   aspect-ratio: 1;

@@ -38,7 +38,7 @@
   .study-layout .vp-doc h3 { margin-top: 24px; font-size: 17px; line-height: 1.6 }
   .study-layout .vp-doc p { margin: 16px 0 }
   .study-layout .vp-doc p > img { margin: 18px auto }
-  .study-layout .vp-doc :not(pre) > code { font-size: .94em; white-space: normal; overflow-wrap: anywhere }
+  .study-layout .vp-doc :not(pre, h1, h2, h3, h4) > code { font-size: .92em; white-space: normal; overflow-wrap: anywhere }
   .study-layout .vp-doc p:has(> img) + p:has(> em:only-child) { font-size: calc(var(--reading-font-size) - 2px); line-height: 1.65 }
   .study-layout .VPDocFooter .prev-next { grid-template-columns: 1fr; gap: 10px }
   .study-layout .VPDocFooter .pager-link.next { background: var(--vp-c-brand-soft) }
@@ -53,13 +53,24 @@
   .resume-notice button { margin-left: 12px; min-height: 44px; font-weight: 600 }
 
 @media (min-width: 768px) {
-  /* Give galleries and tables the available width while keeping paragraphs short. */
+  /* 双轨阅读宽度：正文窄栏（36–37 汉字/行）降回扫疲劳，图库/图解/实验室宽展 */
   .study-layout .VPDoc.has-aside .content-container { max-width: 1100px }
-  .study-layout .vp-doc > div > :not(.study-table, .visual, .material-room),
-  .study-layout .VPDocFooter { max-width: 732px; margin-inline: auto }
+  .study-layout .vp-doc > div > :is(h1, h2, h3, h4, p, ul, ol, blockquote, .custom-block, .cover-note, .lesson-start),
+  .study-layout .VPDocFooter { max-width: var(--reading-measure); margin-inline: auto }
+  .study-layout .vp-doc > div > :is(p:has(> img:only-child), .lesson-photos:not(.portraits), .watch-brief, .rm-visual, .rlx-visual, .pp-visual, .ap-visual, .rm-example) {
+    max-width: var(--reading-figure-width);
+    margin-inline: auto;
+  }
+  .study-layout .vp-doc > div > :is(.pp-lab, .visual, .material-room, .rm-gen-grid, .rm-box-grid, .rm-grid-2, .rm-grid-3, .rm-carbon-compare, .rm-era-nav, .rm-stage-split, .rm-checks) {
+    max-width: var(--reading-lab-width);
+    margin-inline: auto;
+  }
+  .study-layout .vp-doc > div > :is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual, .pp-lab) + :is(.rm-visual, .rlx-visual, .pp-visual, .ap-visual, .pp-lab) {
+    margin-top: 28px;
+  }
   .study-layout .vp-doc > div > hr:has(+ h2) { display: none }
   .study-layout .vp-doc h2 { line-height: 1.5 }
-  .study-layout .vp-doc :not(pre) > code { font-size: .93em }
+  .study-layout .vp-doc :not(pre, h1, h2, h3, h4) > code { font-size: .91em }
   .study-layout .vp-doc :is(.visual,.study-table) { scroll-margin-top: 132px }
   .study-layout .VPDoc .content { min-width: 0 }
   .study-layout .VPDoc .aside { flex-shrink: 0 }

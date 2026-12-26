@@ -59,7 +59,7 @@ const lens = computed(() => {
   isolation: isolate;
   aspect-ratio: 200/174;
   border-radius: 10px;
-  background: #fff;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
 }
 .focus-lens {
   height: 100%;

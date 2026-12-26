@@ -567,7 +567,7 @@ const secondary = computed(() => {
   aspect-ratio: 200/174;
   overflow: hidden;
   border-radius: 12px;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
 }
 .watch img,
 .watch svg {

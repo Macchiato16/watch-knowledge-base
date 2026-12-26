@@ -70,8 +70,11 @@ function jump(index: number) {
   height: clamp(190px, 27vw, 300px);
   object-fit: contain;
   object-position: center;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   box-shadow: none;
+}
+.cover :deep(p img[data-photo-kind='transparent']) {
+  background: var(--reading-photo-neutral, var(--vp-c-bg-soft));
 }
 .watch-brief .cover :deep(p img[src*="/richard-mille/"][src*="-front.png"]) {
   background: #000;

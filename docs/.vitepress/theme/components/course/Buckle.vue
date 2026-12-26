@@ -203,7 +203,7 @@ function move(e: PointerEvent) {
 <style scoped>
 .space {
   height: clamp(235px, 66cqw, 310px);
-  background: radial-gradient(ellipse at center, #fffcf6, #dedad0);
+  background: var(--reading-buckle-stage, radial-gradient(ellipse at center, #f4f1e9, #e4dfd5));
   position: relative;
   perspective: 790px;
   overflow: hidden;

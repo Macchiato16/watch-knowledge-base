@@ -287,7 +287,7 @@ function zoom(id: string, group: number) {
   position: relative;
   overflow: hidden;
   aspect-ratio: 5/4;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 12px;
   box-shadow: 0 0 0 1px var(--vp-c-divider);
 }
@@ -354,9 +354,9 @@ function zoom(id: string, group: number) {
   right: 6px;
   bottom: 6px;
   min-height: 36px;
-  background: #fffffff2;
-  color: #274762;
-  border: 1px solid #0002;
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-brand-1);
+  border: 1px solid var(--vp-c-divider);
   font-size: 14px;
 }
 .angles,

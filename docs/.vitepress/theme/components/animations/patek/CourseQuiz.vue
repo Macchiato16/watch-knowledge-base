@@ -215,7 +215,7 @@ progress {
 .course-quiz .pp-photo {
   width: 100%;
   max-width: 335px;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   margin: auto;
 }
 </style>

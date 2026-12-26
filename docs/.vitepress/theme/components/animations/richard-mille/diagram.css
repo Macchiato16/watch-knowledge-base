@@ -1,50 +1,6 @@
-.rm-visual {
-  margin: 1em 0;
-  padding: clamp(10px, 2vw, 18px);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  font-size: var(--reading-font-size, 16px);
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-  container-type: inline-size;
-}
+@import '../diagram-base.css';
+
 .rm-visual svg {
-  display: block;
-  width: 100%;
   max-width: 420px;
-  margin: auto;
-  fill: currentColor;
-  text-anchor: middle;
   font-size: 14px;
 }
-.rm-visual .accent { color: var(--vp-c-brand-1); }
-.rm-visual small { display: block; color: var(--vp-c-text-2); font-size: .88em; }
-.rm-visual .tiles, .rm-visual .choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 8px;
-}
-.rm-visual .choices {
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-  margin-bottom: 10px;
-}
-.rm-visual article, .rm-visual button {
-  min-width: 0;
-  background: var(--vp-c-bg);
-  padding: 10px;
-  border-radius: 9px;
-}
-.rm-visual button {
-  min-height: 44px;
-  padding: 6px;
-  border: 1px solid var(--vp-c-divider);
-  font-weight: 600;
-}
-.rm-visual button[aria-pressed=true] {
-  background: var(--vp-c-brand-soft);
-  border-color: currentColor;
-  color: var(--vp-c-brand-1);
-}
-.rm-visual button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }

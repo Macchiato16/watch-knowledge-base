@@ -67,7 +67,7 @@ const selected = shallowRef(examples[0])
 <style scoped>
 .position-photo {
   position: relative;
-  background: #fff;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 10px;
   overflow: hidden;
 }

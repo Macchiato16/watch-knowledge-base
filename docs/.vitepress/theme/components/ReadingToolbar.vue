@@ -1,28 +1,42 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { useRoute } from 'vitepress'
+import {
+  useReadingPreferences,
+  type FontSizeOption,
+  type LayoutOption,
+  type PaperOption,
+  type PhotoModeOption,
+} from '../composables/useReadingPreferences'
 
-type LightPaper = 'ivory' | 'parchment' | 'sage'
-type PaperOption = LightPaper | 'dark'
-type FontSizeOption = 'compact' | 'normal' | 'large'
-
-const STORAGE_PAPER = 'wkb-reading-paper'
-const STORAGE_SIZE = 'wkb-reading-size'
-const STORAGE_FOCUS = 'wkb-reading-focus'
-
-const { isDark } = useData()
 const route = useRoute()
+const {
+  fontSize,
+  layoutMode,
+  photoMode,
+  focusMode,
+  activeThemeId,
+  isCustomized,
+  hydrate,
+  selectPaper,
+  selectSize,
+  selectLayout,
+  selectPhotoMode,
+  toggleFocus,
+  resetDefaults,
+} = useReadingPreferences()
 
 const panelOpen = ref(false)
-const paper = ref<LightPaper>('ivory')
-const fontSize = ref<FontSizeOption>('normal')
-const focusMode = ref(false)
 const progress = ref(0)
 const hasScrollableHeight = ref(false)
+const isDesktop = ref(false)
 const rootEl = ref<HTMLElement | null>(null)
 
 let rafId = 0
 let routeTimer: ReturnType<typeof setTimeout> | null = null
+let desktopMedia: MediaQueryList | null = null
+
+const desktopFocusActive = computed(() => focusMode.value && isDesktop.value)
 
 const paperOptions: Array<{
   id: PaperOption
@@ -32,112 +46,31 @@ const paperOptions: Array<{
   ring: string
 }> = [
   { id: 'ivory', label: '暖白', hint: '柔和暖纸', swatch: '#faf8f4', ring: '#cfc8bc' },
-  { id: 'parchment', label: '羊皮纸', hint: '暖黄防眩', swatch: '#f4ecdc', ring: '#c7b89c' },
-  { id: 'sage', label: '豆沙绿', hint: '经典护眼', swatch: '#edf3ed', ring: '#aec4b0' },
-  { id: 'dark', label: '暗夜', hint: '低蓝暖炭', swatch: '#1c1b19', ring: '#524d45' }
+  { id: 'parchment', label: '羊皮纸', hint: '暖黄纸色', swatch: '#f4ecdc', ring: '#c7b89c' },
+  { id: 'sage', label: '豆沙绿', hint: '低饱和绿', swatch: '#edf3ed', ring: '#aec4b0' },
+  { id: 'dark', label: '暗夜', hint: '暖炭暗色', swatch: '#1c1b19', ring: '#524d45' },
 ]
 
 const sizeOptions: Array<{ id: FontSizeOption; label: string; px: string }> = [
   { id: 'compact', label: '紧凑', px: '15px' },
   { id: 'normal', label: '标准', px: '16px' },
-  { id: 'large', label: '大字', px: '17.5px' }
+  { id: 'large', label: '大字', px: '17.5px' },
 ]
 
-const activeThemeId = computed<PaperOption>(() => (isDark.value ? 'dark' : paper.value))
+const layoutOptions: Array<{ id: LayoutOption; label: string; hint: string }> = [
+  { id: 'standard', label: '标准', hint: '37 字宽' },
+  { id: 'relaxed', label: '舒展', hint: '34 字 · 宽行距' },
+]
 
-const activeSwatch = computed(() => {
-  return paperOptions.find((item) => item.id === activeThemeId.value)?.swatch ?? '#faf8f4'
-})
+const photoOptions: Array<{ id: PhotoModeOption; label: string; hint: string }> = [
+  { id: 'auto', label: '自动柔光', hint: '仅柔白底棚拍' },
+  { id: 'original', label: '原色优先', hint: '鉴真比色关闭滤镜' },
+]
 
 const progressPercent = computed(() => Math.round(progress.value * 100))
 
-const isCustomized = computed(() => {
-  return paper.value !== 'ivory' || isDark.value || fontSize.value !== 'normal' || focusMode.value
-})
-
-function safeGet(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
-
-function safeSet(key: string, value: string) {
-  try {
-    window.localStorage.setItem(key, value)
-  } catch {
-    // 忽略无痕/受限存储环境错误
-  }
-}
-
-function applyPaperAttr(value: LightPaper) {
-  if (typeof document === 'undefined') return
-  if (value === 'ivory') {
-    delete document.documentElement.dataset.readingPaper
-  } else {
-    document.documentElement.dataset.readingPaper = value
-  }
-}
-
-function applySizeAttr(value: FontSizeOption) {
-  if (typeof document === 'undefined') return
-  if (value === 'normal') {
-    delete document.documentElement.dataset.readingSize
-  } else {
-    document.documentElement.dataset.readingSize = value
-  }
-}
-
-function applyFocusAttr(enabled: boolean) {
-  if (typeof document === 'undefined') return
-  if (enabled) {
-    document.documentElement.dataset.readingFocus = 'true'
-  } else {
-    delete document.documentElement.dataset.readingFocus
-  }
-}
-
-function selectPaper(option: PaperOption) {
-  if (option === 'dark') {
-    isDark.value = true
-    return
-  }
-  paper.value = option
-  applyPaperAttr(option)
-  safeSet(STORAGE_PAPER, option)
-  if (isDark.value) {
-    isDark.value = false
-  }
-}
-
-function selectSize(option: FontSizeOption) {
-  fontSize.value = option
-  applySizeAttr(option)
-  safeSet(STORAGE_SIZE, option)
-}
-
-function toggleFocus() {
-  focusMode.value = !focusMode.value
-  applyFocusAttr(focusMode.value)
-  safeSet(STORAGE_FOCUS, focusMode.value ? 'true' : 'false')
-  scheduleProgressUpdate()
-}
-
-function resetDefaults() {
-  paper.value = 'ivory'
-  fontSize.value = 'normal'
-  focusMode.value = false
-  applyPaperAttr('ivory')
-  applySizeAttr('normal')
-  applyFocusAttr(false)
-  safeSet(STORAGE_PAPER, 'ivory')
-  safeSet(STORAGE_SIZE, 'normal')
-  safeSet(STORAGE_FOCUS, 'false')
-  if (isDark.value) {
-    isDark.value = false
-  }
-  scheduleProgressUpdate()
+function syncDesktopMedia() {
+  isDesktop.value = Boolean(desktopMedia?.matches)
 }
 
 function updateProgressNow() {
@@ -161,6 +94,26 @@ function scheduleProgressUpdate() {
     rafId = 0
     updateProgressNow()
   })
+}
+
+function onSelectSize(option: FontSizeOption) {
+  selectSize(option)
+  scheduleProgressUpdate()
+}
+
+function onSelectLayout(option: LayoutOption) {
+  selectLayout(option)
+  scheduleProgressUpdate()
+}
+
+function onToggleFocus() {
+  toggleFocus()
+  scheduleProgressUpdate()
+}
+
+function onResetDefaults() {
+  resetDefaults()
+  scheduleProgressUpdate()
 }
 
 function onDocumentClick(event: MouseEvent) {
@@ -192,24 +145,10 @@ watch(
 )
 
 onMounted(() => {
-  const savedPaper = safeGet(STORAGE_PAPER)
-  if (savedPaper === 'ivory' || savedPaper === 'parchment' || savedPaper === 'sage') {
-    paper.value = savedPaper
-    applyPaperAttr(savedPaper)
-  }
-
-  const savedSize = safeGet(STORAGE_SIZE)
-  if (savedSize === 'compact' || savedSize === 'normal' || savedSize === 'large') {
-    fontSize.value = savedSize
-    applySizeAttr(savedSize)
-  }
-
-  const savedFocus = safeGet(STORAGE_FOCUS)
-  if (savedFocus === 'true') {
-    focusMode.value = true
-    applyFocusAttr(true)
-  }
-
+  hydrate()
+  desktopMedia = window.matchMedia('(min-width: 960px)')
+  syncDesktopMedia()
+  desktopMedia.addEventListener('change', syncDesktopMedia)
   updateProgressNow()
   window.addEventListener('scroll', scheduleProgressUpdate, { passive: true })
   window.addEventListener('resize', scheduleProgressUpdate, { passive: true })
@@ -218,6 +157,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  desktopMedia?.removeEventListener('change', syncDesktopMedia)
+  desktopMedia = null
   if (typeof window !== 'undefined') {
     window.removeEventListener('scroll', scheduleProgressUpdate)
     window.removeEventListener('resize', scheduleProgressUpdate)
@@ -247,7 +188,7 @@ onBeforeUnmount(() => {
     <div class="rt-progress-bar" :style="{ transform: `scaleX(${progress})` }" />
   </div>
 
-  <!-- 右下角护眼阅读偏好悬浮控件 -->
+  <!-- 右下角阅读设置悬浮控件（手机端收纳至顶栏右侧） -->
   <div ref="rootEl" class="rt-root">
     <Transition name="rt-pop">
       <section
@@ -255,17 +196,17 @@ onBeforeUnmount(() => {
         id="wkb-reading-panel"
         class="rt-panel"
         role="dialog"
-        aria-label="阅读护眼设置"
+        aria-label="阅读设置"
       >
         <header class="rt-header">
           <div class="rt-title-group">
-            <span class="rt-title">护眼阅读设置</span>
+            <span class="rt-title">阅读设置</span>
             <span v-if="hasScrollableHeight" class="rt-percent">已读 {{ progressPercent }}%</span>
           </div>
           <button
             type="button"
             class="rt-close"
-            aria-label="关闭护眼设置"
+            aria-label="关闭阅读设置"
             @click="panelOpen = false"
           >
             ✕
@@ -273,8 +214,8 @@ onBeforeUnmount(() => {
         </header>
 
         <div class="rt-section">
-          <div class="rt-label">护眼色温</div>
-          <div class="rt-paper-grid" role="radiogroup" aria-label="护眼色温选择">
+          <div class="rt-label">纸色</div>
+          <div class="rt-paper-grid" role="radiogroup" aria-label="纸色选择">
             <button
               v-for="item in paperOptions"
               :key="item.id"
@@ -296,7 +237,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="rt-section">
-          <div class="rt-label">正文字号</div>
+          <div class="rt-label">字号</div>
           <div class="rt-size-group" role="radiogroup" aria-label="正文字号选择">
             <button
               v-for="item in sizeOptions"
@@ -306,10 +247,48 @@ onBeforeUnmount(() => {
               :class="{ 'is-active': fontSize === item.id }"
               role="radio"
               :aria-checked="fontSize === item.id"
-              @click="selectSize(item.id)"
+              @click="onSelectSize(item.id)"
             >
               <span class="rt-size-label">{{ item.label }}</span>
               <span class="rt-size-px">{{ item.px }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rt-section">
+          <div class="rt-label">排版节奏</div>
+          <div class="rt-pair-group" role="radiogroup" aria-label="排版节奏选择">
+            <button
+              v-for="item in layoutOptions"
+              :key="item.id"
+              type="button"
+              class="rt-size-btn"
+              :class="{ 'is-active': layoutMode === item.id }"
+              role="radio"
+              :aria-checked="layoutMode === item.id"
+              @click="onSelectLayout(item.id)"
+            >
+              <span class="rt-size-label">{{ item.label }}</span>
+              <span class="rt-size-px">{{ item.hint }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rt-section">
+          <div class="rt-label">摄影画面</div>
+          <div class="rt-pair-group" role="radiogroup" aria-label="摄影画面模式">
+            <button
+              v-for="item in photoOptions"
+              :key="item.id"
+              type="button"
+              class="rt-size-btn"
+              :class="{ 'is-active': photoMode === item.id }"
+              role="radio"
+              :aria-checked="photoMode === item.id"
+              @click="selectPhotoMode(item.id)"
+            >
+              <span class="rt-size-label">{{ item.label }}</span>
+              <span class="rt-size-px">{{ item.hint }}</span>
             </button>
           </div>
         </div>
@@ -326,7 +305,7 @@ onBeforeUnmount(() => {
             role="switch"
             :aria-checked="focusMode"
             aria-label="切换专注阅读模式"
-            @click="toggleFocus"
+            @click="onToggleFocus"
           >
             <span class="rt-switch-thumb" />
           </button>
@@ -338,7 +317,7 @@ onBeforeUnmount(() => {
             type="button"
             class="rt-reset"
             :disabled="!isCustomized"
-            @click="resetDefaults"
+            @click="onResetDefaults"
           >
             恢复默认
           </button>
@@ -349,15 +328,15 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="rt-trigger"
-      :class="{ 'is-open': panelOpen, 'is-focus': focusMode }"
+      :class="{ 'is-open': panelOpen, 'is-focus': desktopFocusActive }"
       :aria-expanded="panelOpen"
       aria-controls="wkb-reading-panel"
-      aria-label="打开阅读护眼设置"
+      aria-label="打开阅读设置"
       @click="panelOpen = !panelOpen"
     >
-      <span class="rt-trigger-dot" :style="{ backgroundColor: activeSwatch }" aria-hidden="true" />
+      <span class="rt-trigger-dot" aria-hidden="true" />
       <span class="rt-trigger-aa" aria-hidden="true">Aa</span>
-      <span class="rt-trigger-text">{{ focusMode ? '专注中' : '护眼' }}</span>
+      <span class="rt-trigger-text">{{ desktopFocusActive ? '专注中' : '阅读' }}</span>
     </button>
   </div>
 </template>
@@ -383,7 +362,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   background: var(--vp-c-brand-1);
-  opacity: 0.78;
+  opacity: 0.72;
   transform-origin: left center;
   will-change: transform;
 }
@@ -440,6 +419,7 @@ onBeforeUnmount(() => {
   width: 10px;
   height: 10px;
   border-radius: 50%;
+  background-color: var(--vp-c-bg);
   border: 1px solid var(--vp-c-border);
   flex-shrink: 0;
 }
@@ -453,7 +433,10 @@ onBeforeUnmount(() => {
 }
 
 .rt-panel {
-  width: min(304px, calc(100vw - 28px));
+  width: min(312px, calc(100vw - 24px));
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 14px 15px 12px;
   border-radius: 14px;
   border: 1px solid var(--vp-c-border);
@@ -467,7 +450,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -492,8 +475,8 @@ onBeforeUnmount(() => {
 }
 
 .rt-close {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -512,14 +495,14 @@ onBeforeUnmount(() => {
 }
 
 .rt-section {
-  margin-bottom: 13px;
+  margin-bottom: 11px;
 }
 
 .rt-label {
   font-size: 12px;
   font-weight: 600;
   color: var(--vp-c-text-2);
-  margin-bottom: 7px;
+  margin-bottom: 6px;
 }
 
 .rt-label-inline {
@@ -583,6 +566,12 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 
+.rt-pair-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
 .rt-size-btn {
   display: flex;
   flex-direction: column;
@@ -626,6 +615,13 @@ onBeforeUnmount(() => {
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
+}
+
+/* 桌面端 ≥960px 才有侧栏与右侧大纲可隐藏，平板与手机统一隐藏此开关 */
+@media (max-width: 959px) {
+  .rt-focus-row {
+    display: none;
+  }
 }
 
 .rt-focus-info {
@@ -688,7 +684,7 @@ onBeforeUnmount(() => {
 .rt-reset {
   border: none;
   background: transparent;
-  padding: 3px 6px;
+  padding: 4px 7px;
   border-radius: 6px;
   font-size: 12px;
   color: var(--vp-c-brand-1);

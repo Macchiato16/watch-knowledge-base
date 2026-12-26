@@ -4,9 +4,11 @@ import { basics, exam, trade } from './patekCourse'
 import { studyPages } from './studyPages'
 import { studyTables } from './studyTables'
 import { watchPhotos } from './watchPhotos'
+import { classifyAllPhotos } from './photoKinds'
 import { defineConfig } from 'vitepress'
 import markdownItCjkFriendly from 'markdown-it-cjk-friendly'
 
+await classifyAllPhotos()
 const photos = watchPhotos()
 
 export default defineConfig({
@@ -39,6 +41,10 @@ export default defineConfig({
           if (p === 'parchment' || p === 'sage') r.dataset.readingPaper = p;
           const s = localStorage.getItem('wkb-reading-size');
           if (s === 'compact' || s === 'large') r.dataset.readingSize = s;
+          const l = localStorage.getItem('wkb-reading-layout');
+          if (l === 'relaxed') r.dataset.readingLayout = l;
+          const m = localStorage.getItem('wkb-reading-photo');
+          if (m === 'original') r.dataset.readingPhoto = m;
           if (localStorage.getItem('wkb-reading-focus') === 'true') r.dataset.readingFocus = 'true';
         } catch {}
       })();`

@@ -224,7 +224,7 @@ const row = computed(() => filtered.value[index.value] ?? cases[0])
 }
 .rm-thumb :deep(.pp-photo) {
   aspect-ratio: 3 / 4;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 8px;
   border: 1px solid var(--vp-c-divider);
 }

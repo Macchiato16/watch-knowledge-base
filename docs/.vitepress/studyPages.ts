@@ -1,5 +1,6 @@
 import type { MarkdownRenderer } from 'vitepress'
 import { makeLesson } from './lessons'
+import { getCachedPhotoKindsSync, toPhotoLookupKey } from './photoKinds'
 
 // Compose the reader from the existing article. Keep headings, inline links and
 // captions as Markdown tokens so that search and the original anchors stay intact.
@@ -15,12 +16,18 @@ export function studyPages(md: MarkdownRenderer) {
       token.content = content + '\n'
       return token
     }
+    const photoKinds = getCachedPhotoKindsSync()
     const intro = [component('<StudyIntro />')]
     // Defer article photos and originals in closed galleries, except for the
     // model cover moved to the top of the page below.
     for (const token of tokens) {
       for (const child of token.children ?? []) {
-        if (child.type === 'image') child.attrSet('loading', 'lazy')
+        if (child.type === 'image') {
+          child.attrSet('loading', 'lazy')
+          const imgSrc = child.attrGet('src') || ''
+          const kind = photoKinds[toPhotoLookupKey(imgSrc)]
+          if (kind) child.attrSet('data-photo-kind', kind)
+        }
       }
     }
     if (/^brands\/[^/]+\/(?!comparisons\/)[^/]+\/[^/]+\.md$/.test(path)) {

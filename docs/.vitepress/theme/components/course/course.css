@@ -31,7 +31,7 @@
   max-height: 380px;
   overflow: hidden;
   border-radius: 10px;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   align-items: center;
   justify-items: center;
   margin: auto;
@@ -82,8 +82,8 @@
   width: 100%;
 }
 .academy .stage {
-  background: #ece8df;
-  color: #233647;
+  background: var(--reading-stage-bg, #eeeae1);
+  color: var(--reading-stage-ink, #293746);
 }
 .academy :is(svg text) {
   font: 600 15px system-ui;

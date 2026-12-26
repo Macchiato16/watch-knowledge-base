@@ -98,7 +98,7 @@ figure {
 }
 .series-plates .pp-photo {
   aspect-ratio: 1;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border: 1px solid var(--vp-c-divider);
 }
 figcaption {

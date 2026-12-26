@@ -195,7 +195,7 @@ function reset() {
 .watch {
   position: relative;
   overflow: hidden;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--vp-c-divider);
 }

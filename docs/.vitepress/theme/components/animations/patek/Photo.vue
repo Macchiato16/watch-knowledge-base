@@ -1,17 +1,37 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { framing } from './dials'
 import type { Highlight } from './courseQuestions'
-defineProps<{ src: string; label: string; focus?: number[]; highlights?: Highlight[] }>()
+import { getPhotoKind, type PhotoKind } from '../../../composables/usePhotoKind'
+
+const props = defineProps<{
+  src: string
+  label: string
+  focus?: number[]
+  highlights?: Highlight[]
+  kind?: PhotoKind
+}>()
+
+const photoKind = computed(() => getPhotoKind(props.src, props.kind))
 </script>
 
 <template>
   <button
     class="pp-photo"
+    :data-photo-kind="photoKind"
+    :data-photo-kind-override="props.kind || undefined"
     :aria-label="'放大查看' + label"
     @click.self="($event.currentTarget as HTMLElement).querySelector('img')?.click()"
   >
-    <img :src="withBase(src)" :alt="label" loading="lazy" :style="focus ? framing(focus) : {}" />
+    <img
+      :src="withBase(src)"
+      :alt="label"
+      :data-photo-kind="photoKind"
+      :data-photo-kind-override="props.kind || undefined"
+      loading="lazy"
+      :style="focus ? framing(focus) : {}"
+    />
     <span
       v-for="([x, y, diameter = 32], i) in highlights"
       :key="i"
@@ -28,10 +48,13 @@ button.pp-photo {
   width: 100%;
   aspect-ratio: 200/174;
   overflow: hidden;
-  background: var(--vp-c-bg-soft);
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 10px;
   padding: 0;
   cursor: zoom-in;
+}
+button.pp-photo[data-photo-kind='transparent'] {
+  background: var(--reading-photo-neutral, var(--vp-c-bg-soft));
 }
 .highlight {
   position: absolute;

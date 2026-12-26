@@ -142,11 +142,12 @@ function select(side: number, event: Event) {
   }
   .model { margin: 0; font-size: .84em }
   select { width: 100%; appearance: auto; min-height: 44px; font: inherit; background: var(--vp-c-bg-soft); padding: 4px; border-radius: 6px }
-  .photo { overflow: hidden; border-radius: 10px; background: white; width: 100%; aspect-ratio: 1; cursor: zoom-in; position: relative }
+  .photo { overflow: hidden; border-radius: 10px; background: var(--reading-photo-mat, var(--vp-c-bg-soft)); width: 100%; aspect-ratio: 1; cursor: zoom-in; position: relative }
+  .photo[data-photo-kind='transparent'] { background: var(--reading-photo-neutral, var(--vp-c-bg-soft)) }
   .model.empty { min-height: 0; height: 0 }
   .photo.front { aspect-ratio: 200/174 }
   .photo img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0 }
-  .photo::after { content: '＋'; position: absolute; right: 4px; bottom: 4px; background: #ffffffdc; color: #25415c; border-radius: 50%; width: 24px; pointer-events: none }
+  .photo::after { content: '＋'; position: absolute; right: 4px; bottom: 4px; background: var(--vp-c-bg-elv); color: var(--vp-c-brand-1); border: 1px solid var(--vp-c-divider); border-radius: 50%; width: 24px; pointer-events: none }
   .detail { font-size: .9em; color: var(--vp-c-brand-1) }
 @media (min-width: 768px) {
   .visual { margin: 30px 0 }

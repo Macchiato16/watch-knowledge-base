@@ -252,9 +252,12 @@ input[type='search'] {
   width: 52px;
   height: 60px;
   object-fit: contain;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   cursor: pointer;
   border-radius: 6px;
+}
+.matches img[data-photo-kind='transparent'] {
+  background: var(--reading-photo-neutral, var(--vp-c-bg-soft));
 }
 .question {
   display: grid;
@@ -267,8 +270,11 @@ input[type='search'] {
   height: 250px;
   object-fit: contain;
   cursor: zoom-in;
-  background: white;
+  background: var(--reading-photo-mat, var(--vp-c-bg-soft));
   border-radius: 10px;
+}
+.question img[data-photo-kind='transparent'] {
+  background: var(--reading-photo-neutral, var(--vp-c-bg-soft));
 }
 .picks {
   display: grid;
