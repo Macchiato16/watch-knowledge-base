@@ -24,24 +24,24 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 3. **现代金属与 18K 贵金属（`TI / RG / WG`）**：唯一可对浅表划痕做专业修复的阵营；白金与五级钛照片接近，须称重查 `Au750`。
 4. **特殊结构壳材（`AL ALMG` 镁铝合金、`Sapphire` 蓝宝石）**：只用于特定代表作，分别惧**破膜露白**与**隐形暗裂**。
 
-先看四张最具代表性的实物视觉锚点，把“有层纹、均质陶瓷、拉丝金属、全透明刚玉”四种质感刻进脑子：
+先看四张最具代表性的实物视觉锚点，把“有层纹、均质陶瓷、拉丝金属、全透明刚玉”四种质感刻进脑子（每张图均可点击放大）：
 
 <LessonPhotos :items="[
-  ['/images/brands/richard-mille/35-auto/rm-35-02-ca-carbon-tpt.webp', '① TPT® 复合材料', 'Carbon TPT® · 独有波浪等高线层纹'],
-  ['/images/general/materials/ceramic/rm-055-white-ceramic.png', '② 特种陶瓷', 'ATZ 白陶瓷 · 致密均匀绝无层纹'],
+  ['/images/brands/richard-mille/materials/rm-35-02-carbon-tpt.jpg', '① TPT® 复合材料', 'Carbon TPT® · 独有波浪等高线层纹'],
+  ['/images/brands/richard-mille/reference-guide/rm-055-atz.jpg', '② 特种陶瓷', 'ATZ 白陶瓷 · 致密均匀绝无层纹'],
   ['/images/brands/richard-mille/67-72/rm-67-01-titanium.jpg', '③ 现代与贵金属', '五级钛 TI · 金属拉丝与镜面倒角'],
-  ['/images/brands/richard-mille/materials/rm-56-02-sapphire.jpg', '④ 特殊结构壳材', '蓝宝石水晶 · 通体透明切削表壳'],
+  ['/images/brands/richard-mille/overview/rm-056-sapphire.jpg', '④ 特殊结构壳材', '蓝宝石水晶 · 通体透明切削表壳'],
 ]" />
 
 ---
 
 ## 二、TPT® 薄层复合材料：到底是什么，为什么“一表一指纹”？ {#rm-tpt}
 
-先对照下面两张特写——无论是黑灰碳纤维还是嵌金石英纤维，表圈转角和螺丝孔旁都有清晰流畅的**波浪状层纹**。这种纹路绝不是喷漆或贴膜，而是材料内部结构的真实剖面：
+先对照下面两张特写——无论是黑灰碳纤维还是全红石英纤维，表圈转角和螺丝孔旁都有清晰流畅的**波浪状层纹**。这种纹路绝不是喷漆或贴膜，而是材料内部结构的真实剖面：
 
 <LessonPhotos :items="[
   ['/images/brands/richard-mille/35-auto/rm-35-02-ca-carbon-tpt.webp', 'Carbon TPT®（CA）', 'RM 35-02 · 黑灰交错波浪层纹'],
-  ['/images/brands/richard-mille/materials/rm-74-02-gold-quartz-tpt.png', 'Gold Quartz TPT®', 'RM 74-02 · 22K 5N 红金箔与石英纤维交替'],
+  ['/images/brands/richard-mille/35-auto/rm-35-02-fq-all-red.webp', 'Quartz TPT®（FQ）', 'RM 35-02 · 高饱和红色石英层纹'],
 ]" />
 
 ### 1. 来历：为什么老玩家和报价单常叫它 `NTPT`？
@@ -79,6 +79,15 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 - **Gold TPT® 嵌金复合层纹**：纤维薄片间以 45° 交替压入珍贵金箔——**Gold Carbon TPT® 用 24K 黄金箔**，**Gold Quartz TPT® 用 22K 5N 红金箔**（如 `74-02` 及高珠 `07-01`）。
 - **进阶复合延伸**：部分顶级限量款还会混层压合碳纤维与橙色石英纤维（如 `11-03 McLaren`），或在树脂中掺入石墨烯制成更轻韧的 **Graph TPT®**（如 `50-03 McLaren`）。
 
+对照下面四款彩色石英、嵌金与混层实拍，感受 TPT® 家族极高的外观跨度：
+
+<LessonPhotos :items="[
+  ['/images/brands/richard-mille/55-65/rm-65-01-blue-quartz-tpt.jpg', '深蓝 Quartz TPT®', 'RM 65-01 · 洁白石英丝才能染出亮蓝'],
+  ['/images/brands/richard-mille/07/rm-07-04-green.jpg', '翠绿 Quartz TPT®', 'RM 07-04 · 同样标 FQ，具体色号看实物'],
+  ['/images/brands/richard-mille/materials/rm-74-02-gold-quartz-tpt.png', 'Gold Quartz TPT®', 'RM 74-02 · 22K 5N 红金箔交替层压'],
+  ['/images/brands/richard-mille/11/rm-11-03-mclaren.png', '碳＋橙石英混层', '11-03 McLaren · 双材交替压合显黑橙纹'],
+]" />
+
 ---
 
 ## 三、特种陶瓷与金属陶瓷：极硬均质，怎样一秒辨白壳？ {#rm-ceramic}
@@ -86,12 +95,20 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 与层压切削的 TPT® 截然不同，陶瓷家族由高纯超细粉末高压成型并高温烧结为**均质坯体**，全靠金刚石刀具研磨成型。它极抗日常细划痕且永不褪色，但脆硬怕重摔——崩出缺口后同样无法靠抛光修复：
 
 - **ATZ 白色陶瓷**：*Alumina Toughened Zirconia*（氧化铝增韧氧化锆）。近 **2,000 bar** 高压注射成型减少微孔隙，烧结后维氏硬度达 **`1,400 HV`**，纯白细腻不易发黄（代表：[055 白幽灵](./55/rm-055)、部分 [011](./11/rm-011) 与 [07-01](./07/rm-07-01)）。
-- **TZP 黑色／彩色陶瓷**：*Tetragonal Zirconia Polycrystal*（四方氧化锆多晶陶瓷）。亚微米级超细粉末造就高级的**微喷砂丝绒哑光黑**（`TZP-N` 见于 [61-01](./61/rm-61-01)、[72-01](./72/rm-72-01)），硬度约 **`1,400 HV`**、密度约 `6 g/cm³` 明显轻于精钢；`07-01` 等女款亦衍生出粉、蓝、绿、棕等彩陶。[陶瓷原理](/general/materials/ceramic)
+- **TZP 黑色／彩色陶瓷**：*Tetragonal Zirconia Polycrystal*（四方氧化锆多晶陶瓷）。亚微米级超细粉末造就高级的**微喷砂丝绒哑光黑**（`TZP-N` 见于 [61-01](./61/rm-61-01)、[72-01](./72/rm-72-01)），硬度约 **`1,400 HV`**、密度约 `6 g/cm³` 明显轻于精钢；`07-01` 等女款亦衍生出薰衣草紫、粉、蓝、绿、棕等彩陶。[陶瓷原理](/general/materials/ceramic)
 - **Grey Cermet 灰色金属陶瓷（`CE-G`）**：为了同时解决“钛轻但怕划、陶瓷耐划但偏重”的矛盾，品牌联合瑞士 IMI 集团将**金属锆基体**与**陶瓷增强相**高温高压闪烧结，做成硬度高达 **`2,360 HV`**、密度却仅 **`4.1 g/cm³`**（轻于五级钛约 `4.5 g/cm³`）的冷峻灰壳，代表作是限量 140 枚的 [11-05](./11/rm-11-05)。
+
+先看黑陶、彩陶与灰金属陶瓷三张实拍，感受“均质无纹”的致密质感：
+
+<LessonPhotos :items="[
+  ['/images/brands/richard-mille/61/rm-61-01-yohan-blake-tzp.jpg', 'TZP-N 哑光黑陶瓷', 'RM 61-01 · 亚微米丝绒哑光黑，无碳纹'],
+  ['/images/brands/richard-mille/07/rm-07-01-colored-ceramic-lavender.jpg', '彩色 TZP 陶瓷', 'RM 07-01 · 薰衣草紫陶瓷，温润均质不褪色'],
+  ['/images/brands/richard-mille/materials/rm-11-05-cermet.png', 'Grey Cermet（CE-G）', 'RM 11-05 · 2,360 HV 冷峻灰金属陶瓷前圈'],
+]" />
 
 ### 1 秒辨白壳：白色 `Quartz TPT®` vs 白色 `ATZ` 陶瓷
 
-现在把刚学完的 TPT® 与陶瓷放进同一切面动画里对比——切到「切出弧面」，一眼看懂为什么左边的白石英有波浪纹、右边的白陶瓷绝无层纹：
+把刚学完的 TPT® 与陶瓷放进同一切面动画里对比——切到「切出弧面」，一眼看懂为什么左边的白石英有波浪纹、右边的白陶瓷绝无层纹：
 
 <RmMaterials />
 
@@ -108,15 +125,26 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 
 ### 1. 五级钛合金（`Ti-6Al-4V`）与 18K 贵金属
 - **五级钛（`TI`）**：含 90% 钛、6% 铝、4% 钒，强度远高于普通二级纯钛，能做出精细拉丝与镜面倒角。它是理查米尔**最常用的金属表壳，也是绝大多数机芯底板与桥板的骨架材料**——注意收表切勿把“五级钛机芯”错当成“钛表壳”。五级钛浅表划痕可专业修复。
-- **18K 5N 红金（`RG`）与 18K 白金（`WG`）**：`5N` 红金含铜量更高、色泽温暖浓郁，上手压手感鲜明；由于 `67-01 TI` 与 `67-01 WG` 在照片里几乎同色，实务必须**称重、核对底盖 `Au750` 贵金属印记并查保修纸**。
+- **18K 5N 红金（`RG`）与 18K 白金（`WG`）**：`5N` 红金含铜量更高、色泽温暖浓郁，上手压手感鲜明；由于五级钛与 18K 白金在照片里同呈银白色，实务必须**称重、核对底盖 `Au750` 贵金属印记并查保修纸**。
+
+并排看清三类金属实拍，重点体会左侧两张“照片极近但材质天差地别”：
+
+<LessonPhotos :items="[
+  ['/images/brands/richard-mille/67-72/rm-72-01-titanium.jpg', '五级钛（TI）', 'RM 72-01 · 灰银哑光拉丝，上手极轻'],
+  ['/images/brands/richard-mille/67-72/rm-67-01-wg-diamond.jpg', '18K 白金（WG）', 'RM 67-01 · 照片极似钛，必称重查 Au750'],
+  ['/images/general/materials/rose-gold/richard-mille-rm67-01-rose-gold.jpg', '18K 5N 红金（RG）', 'RM 67-01 · 暖红金色泽，上手明显压手'],
+]" />
 
 ### 2. 初代镁铝合金（`AL ALMG`）与整块蓝宝石水晶
 - **初代镁铝合金（[RM 035](./35/rm-035) 标准款）**：2011 年 TPT® 尚未问世前，品牌将 **Alumagnesium（铝镁铜合金）** 经 **`Miarox®` 等离子微弧氧化**，在表面生成一层深灰黑陶瓷化尖晶石硬膜。它远看像黑碳但**均匀无波浪层纹**；硬化膜很薄，**一旦重磕击穿就会露出银白金属底材（露白）**，无法抛光或补漆复原。（注：同年 `RM 038` 同采 `Miarox®` 工艺，但基材为含钇 `WE54` 镁合金。）
 - **整块蓝宝石水晶（`56-02`、`056`）**：从整块莫氏 9 级合成刚玉耗费上千小时切削抛光出三片透明壳体，极难被金属刮花，但怕硬地跌落产生隐形暗裂，验货须在强光与斜光下重点排查壳角与螺丝孔周边。
 
+对照初代 `RM 035` 完好壳面与磕穿露白，以及 `RM 56-02` 蓝宝石表壳近景：
+
 <LessonPhotos :items="[
-  ['/images/brands/richard-mille/35-manual/rm-035-alumagnesium-scratch.jpg', 'RM 035 · 镁铝合金磕碰露白', 'Miarox® 微弧氧化硬膜击穿后无法抛光补漆'],
-  ['/images/brands/richard-mille/materials/rm-11-05-cermet.png', 'RM 11-05 · 灰金属陶瓷混搭', '灰 Cermet 前圈配碳纤维中壳与五级钛底盖'],
+  ['/images/brands/richard-mille/35-manual/rm-035-alumagnesium.jpg', 'RM 035 · 完好镁铝壳', 'Miarox® 微弧氧化深灰黑均匀面，无层纹'],
+  ['/images/brands/richard-mille/35-manual/rm-035-alumagnesium-scratch.jpg', 'RM 035 · 磕碰破膜露白', '硬膜击穿露银白底材，不可抛光补漆'],
+  ['/images/brands/richard-mille/materials/rm-56-02-sapphire.jpg', 'RM 56-02 · 蓝宝石表壳', '透明三片壳，强光斜光排查孔边与壳角暗裂'],
 ]" />
 
 ---
@@ -124,10 +152,15 @@ import LessonPhotos from '../../.vitepress/theme/components/course/LessonPhotos.
 ## 五、三明治混搭实战、全景决策卡与“材质四大死穴” {#layers}
 
 ### 1. 混搭款沿表冠侧两道接缝逐层落位
-遇到双料或三料款（如 `11-03 RG-TI` 红金前后圈＋钛中壳、`61-01 CA-TZP` 黑陶前后圈＋碳中壳、`11-05` 灰金属陶瓷前圈＋碳中壳＋钛底盖、`055` 白陶前圈＋包胶钛中壳底盖），直接对比下方表圈与中壳的交界，按**前圈 → 中壳 → 底盖**三面分开登记（若遇碳壳镶钻款，其独立金爪固钻原理见[下一篇 · 特种镶钻](./craftsmanship#setting)）：
+遇到双料或三料款（如 `35-03` 白石英前后圈＋碳纤中壳、`11-03 RG-TI` 红金前后圈＋钛中壳、`61-01 CA-TZP` 黑陶前后圈＋碳中壳、`11-05` 灰金属陶瓷前圈＋碳中壳＋钛底盖、`055` 白陶前圈＋包胶钛中壳底盖），必须沿表冠侧两道接缝按**前圈 → 中壳 → 底盖**三面分开登记（碳壳镶钻款独立金爪固钻原理见[下一篇 · 特种镶钻](./craftsmanship#setting)）：
+
+<LessonPhotos :items="[
+  ['/images/brands/richard-mille/craftsmanship/rm-35-03-sport-mode-curved-case.jpg', '35-03 · 双料三层接缝', '白石英前圈 ＋ 碳纤维中壳 ＋ 白石英底盖'],
+  ['/images/brands/richard-mille/study-rm/rm-11-05-side.png', '11-05 · 三料混搭壳侧', '灰金属陶瓷前圈 ＋ 碳纤维中壳 ＋ 五级钛底盖'],
+]" />
 
 <VisualCompare :study="{
-  title: '实拍对照：RG-TI 金属接缝 vs FQ 红色层纹',
+  title: '微距对照：RG-TI 金属接缝 vs FQ 红色层纹',
   note: '沿表圈与中壳交界，比较红金混搭钛壳和红色石英纤维层纹。',
   folder: '',
   fixedPair: true,
