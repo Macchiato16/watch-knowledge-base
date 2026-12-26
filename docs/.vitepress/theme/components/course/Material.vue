@@ -20,14 +20,17 @@ const sets: Record<string, Shot[]> = {
     ['铂金 · Pt950', 'cubitus/patek-5822p-001-caseback.jpg', '5822 表背右下方找铂金成色。'],
   ],
   [rm]: [
-    ['Carbon TPT', '35-auto/rm-35-02-ca-carbon-tpt.webp', '顺着螺丝旁的切面找深浅灰交错的层纹。'],
-    ['Quartz TPT', 'materials/rm-35-03-quartz-tpt.png', '看白色圈口和深色中壳的分界。'],
-    ['彩色层纹', 'materials/rm-67-02-italy-carbon-tpt.png', '看表耳转角处，观察条纹怎样随曲面展开。'],
-    ['黑陶瓷', '61/rm-61-01-yohan-blake-tzp.jpg', '看黑色外圈的哑光面和亮边。'],
-    ['白陶瓷', find('RM 055').photo, '将白色外圈和白色石英纤维并排看。'],
-    ['五级钛', '67-72/rm-67-01-titanium.jpg', '观察表冠旁的金属打磨方向。'],
-    ['白金', 'craftsmanship/rm-67-01-case-function-selector-macro.jpg', '看 67-01 的壳侧、倒角与表冠。'],
-    ['金属陶瓷', 'materials/rm-11-05-cermet.png', '11-05 的灰色表圈与下层材料分开记录。'],
+    ['Carbon TPT 碳纤', '35-auto/rm-35-02-ca-carbon-tpt.webp', '顺着螺丝孔旁斜切面找黑灰波浪层纹。'],
+    ['白 Quartz TPT', 'materials/rm-35-03-quartz-tpt.png', '看白色石英圈口转角层纹与深色中壳分界。'],
+    ['红 Quartz TPT', '35-auto/rm-35-02-fq-red-quartz.jpg', '彩色石英纤维靠着色树脂显色，层纹沿弧面流畅延展。'],
+    ['Gold Quartz TPT', 'materials/rm-74-02-gold-quartz-tpt.png', '石英纤维薄片间交替压入 22K 5N 红金箔。'],
+    ['白 ATZ 陶瓷', '/images/general/materials/ceramic/rm-055-white-ceramic.png', '与白石英并排看：表面均质致密，绝无纤维层纹。'],
+    ['黑 TZP 陶瓷', '61/rm-61-01-yohan-blake-tzp.jpg', '亚微米丝绒哑光黑陶，无碳纤维云纹。'],
+    ['灰金属陶瓷 CE-G', 'materials/rm-11-05-cermet.png', '11-05 的灰色 Cermet 前圈，与碳中壳、钛底盖分开核对。'],
+    ['五级钛 TI', '67-72/rm-67-01-titanium.jpg', '观察表冠旁拉丝与倒角；机芯用钛不代表表壳一定是钛。'],
+    ['18K 白金 WG', '67-72/rm-67-01-wg-diamond.jpg', '照片与五级钛极近，必须称重并核对底盖 Au750 印记。'],
+    ['镁铝合金 ALMG', '35-manual/rm-035-alumagnesium.jpg', '初代 035 微弧氧化深灰黑均匀面，无层纹，怕磕穿露白。'],
+    ['蓝宝石水晶', 'materials/rm-56-02-sapphire.jpg', '整块透明刚玉切削壳体，强光斜光排查壳角与孔边暗裂。'],
   ],
   [rl]: [
     ['蚝式钢', find('126610LN').photo, '核对外圈和精钢中壳。'],
@@ -125,7 +128,8 @@ const stamps: Shot[] = [
   ['Pt950', '/images/general/materials/hallmark-pt950.jpg', '放大看 Pt 和数字，留意相邻的其他印记。'],
   ['背面的位置', '/images/general/materials/hallmark-caseback.jpg', '从背透外沿开始找小字。'],
 ]
-const pools = [list(sets), list(cases), list(sides), stamps.map(([name, src, cue]) => ({ name, src, cue }))]
+const activeStamps = tag === rm ? stamps.filter(([name]) => name !== 'Pt950') : stamps
+const pools = [list(sets), list(cases), list(sides), activeStamps.map(([name, src, cue]) => ({ name, src, cue }))]
 
 const materialLesson = useData().page.value.relativePath.endsWith('/materials.md')
 const mode = ref(useData().page.value.relativePath.includes('trade-condition') ? 1 : 0),
@@ -159,7 +163,7 @@ function detail(i: number, a: number, b: number) {
         {{ tag === rm ? 'TPT 与陶瓷' : '材质对照' }}</button><button :aria-pressed="mode === 2" @click="reset(2)">
         壳侧与微距</button
       ><button :aria-pressed="mode === 3" @click="reset(3)">成色印记</button
-      ><button v-if="!materialLesson" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
+      ><button v-if="!materialLesson || tag === rm" :aria-pressed="mode === 1" @click="reset(1)">实物磨损</button>
     </div>
     <div class="twins">
       <div v-for="(idx, k) in choices" :key="k" class="stack">

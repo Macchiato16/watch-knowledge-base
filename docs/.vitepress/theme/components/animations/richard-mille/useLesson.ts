@@ -167,8 +167,8 @@ export function useLesson(id: Model) {
   function rotate() {
     select('表冠档位')
     const m = minutes.value % 1440
-    if (gear.value === 1 && !neutral && (m < 180 || m >= (split ? 21 : 20) * 60))
-      return note('当前处在夜间换历时段。先切到调时档，将时间调至白天。', true)
+    if (gear.value === 1 && !neutral && (m < 240 || m >= 20 * 60))
+      return note('当前处在 20:00–04:00 夜间换历保守禁区，强行快调易扫齿。请先切到 H 档调至白天（如 06:30）。', true)
     spins.value++
     if (!gear.value) {
       turns.value++

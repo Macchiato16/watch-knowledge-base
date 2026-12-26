@@ -3,12 +3,14 @@ import { computed, ref } from 'vue'
 import StudyPanel from '../../StudyPanel.vue'
 import Photo from '../patek/Photo.vue'
 
+const props = withDefaults(defineProps<{ view?: 'codes' | 'layers' | 'all' }>(), { view: 'all' })
+
 type Mode = 'codes' | 'layers' | 'trailing'
 
 interface CodeItem {
   code: string
   alias?: string
-  group: '金属 · 英文缩写' | '纤维 · 法文简称' | '陶瓷 · 工程代号'
+  group: '金属 · 英文缩写' | '纤维 · 法文简称' | '陶瓷与蓝宝石 · 工程代号'
   origin: string
   name: string
   cue: string
@@ -22,18 +24,18 @@ const codes: CodeItem[] = [
     alias: 'Ti',
     group: '金属 · 英文缩写',
     origin: 'Titanium（钛金属）',
-    name: '五级钛合金（Ti-6Al-4V）',
-    cue: '灰银哑光拉丝或微喷砂，上手极轻。',
+    name: '五级钛合金',
+    cue: '灰银哑光拉丝，上手极轻。',
     refs: 'RM 11-03 TI · RM 65-01 TI · RM 67-01 TI · RM 72-01 TI',
     photo: '/images/brands/richard-mille/67-72/rm-67-01-titanium.jpg'
   },
   {
     code: 'RG',
-    alias: '5N',
+    alias: '5N / PG',
     group: '金属 · 英文缩写',
-    origin: 'Red / Rose Gold（5N 为色调等级）',
-    name: '18K 5N 红金／玫瑰金',
-    cue: '暖红金色泽、上手明显压手，纯度另核底盖 Au750。',
+    origin: 'Red / Rose Gold（5N 为暖红金色调）',
+    name: '18K 红金／玫瑰金',
+    cue: '暖红金色泽、上手明显压手（纯度印记与鉴别见第 3 篇）。',
     refs: 'RM 67-01 RG · RM 72-01 RG · RM 11-03 RG-TI',
     photo: '/images/brands/richard-mille/67-72/rm-72-01-rose-gold.jpg'
   },
@@ -42,16 +44,27 @@ const codes: CodeItem[] = [
     group: '金属 · 英文缩写',
     origin: 'White Gold（白金）',
     name: '18K 白金',
-    cue: '照片中与钛接近，必须称重并核对底盖 Au750 印记。',
+    cue: '照片中与五级钛极接近，报价不能仅凭正面照下定论。',
     refs: 'RM 67-01 WG · RM 07-01 WG',
     photo: '/images/brands/richard-mille/67-72/rm-67-01-wg-diamond.jpg'
   },
   {
-    code: 'AL ALMG',
+    code: 'YG / PT',
+    alias: '3N',
     group: '金属 · 英文缩写',
-    origin: '内部架构码 AL ＋ Alumagnesium（铝镁铜合金）',
-    name: '微弧氧化镁铝合金',
-    cue: '深灰黑均匀哑光金属，无碳纤云纹，怕磕碰露白。',
+    origin: 'Yellow Gold（黄金）/ Platinum（铂金）',
+    name: '18K 黄金 ／ 铂金',
+    cue: '偶见于经典或高阶限量款，底盖与保修纸分别标注。',
+    refs: 'RM 07-01 / 经典贵金属款',
+    photo: '/images/brands/richard-mille/materials/rm-74-02-gold-quartz-tpt.png'
+  },
+  {
+    code: 'ALMG',
+    alias: 'AL ALMG',
+    group: '金属 · 英文缩写',
+    origin: 'Alumagnesium（铝镁铜合金，前常夹内部码 AL）',
+    name: '镁铝合金表壳',
+    cue: '深灰黑均匀哑光金属，无碳纤波浪层纹（初代 035 专属）。',
     refs: 'RM 035 初代标准密底款（底盖刻 RM035 AL ALMG）',
     photo: '/images/brands/richard-mille/35-manual/rm-035-alumagnesium.jpg'
   },
@@ -59,7 +72,7 @@ const codes: CodeItem[] = [
     code: 'CA',
     alias: 'NTPT',
     group: '纤维 · 法文简称',
-    origin: '法语 Carbone（早期亦称材料商 NTPT）',
+    origin: '法语 Carbone（二手行情亦沿用早期材料商简称 NTPT）',
     name: 'Carbon TPT® 碳纤维',
     cue: '黑灰交错波浪层纹，每只纹路独一无二。',
     refs: 'RM 35-01 CA · RM 35-02 CA · RM 11-03 CA · RM 65-01 CA',
@@ -71,41 +84,50 @@ const codes: CodeItem[] = [
     group: '纤维 · 法文简称',
     origin: '法语 Fibre de Quartz（石英纤维）',
     name: 'Quartz TPT® 彩色石英纤维',
-    cue: '白、红、蓝、绿、黄等高饱和彩色层纹；FQ 不锁定具体颜色。',
+    cue: '白、红、蓝、绿、黄等彩色层纹；FQ 只定材质不锁定颜色。',
     refs: 'RM 35-02 FQ · RM 07-04 FQ · RM 65-01 FQ',
     photo: '/images/brands/richard-mille/35-auto/rm-35-02-fq-red-quartz.jpg'
   },
   {
     code: 'ATZ',
-    group: '陶瓷 · 工程代号',
-    origin: 'Alumina Toughened Zirconia',
-    name: '白色氧化铝增韧氧化锆陶瓷',
-    cue: '纯白均匀质感，螺丝孔边缘绝无纤维层纹。',
+    group: '陶瓷与蓝宝石 · 工程代号',
+    origin: 'Alumina Toughened Zirconia（白色高硬陶瓷）',
+    name: '白色 ATZ 陶瓷',
+    cue: '纯白均匀质感，表面没有纤维波浪层纹。',
     refs: 'RM 055 ATZ（底盖常刻 TI）· RM 011 FM ATZ · RM 07-01 ATZ',
     photo: '/images/brands/richard-mille/reference-guide/rm-055-atz.jpg'
   },
   {
     code: 'TZP-N',
     alias: 'TZP',
-    group: '陶瓷 · 工程代号',
-    origin: 'Tetragonal Zirconia Polycrystal + 法语 Noir（黑）',
-    name: '黑色／彩色氧化锆陶瓷',
-    cue: '细密哑光陶瓷面，常见黑色及 07-01 彩色版本。',
+    group: '陶瓷与蓝宝石 · 工程代号',
+    origin: 'Tetragonal Zirconia Polycrystal ＋ 法语 Noir（黑）',
+    name: '黑色／彩色 TZP 陶瓷',
+    cue: '细腻哑光陶瓷面，常见黑色及 07-01 彩色款。',
     refs: 'RM 61-01 CA-TZP · RM 72-01 TZP-N/RG',
     photo: '/images/brands/richard-mille/61/rm-61-01-yohan-blake-tzp.jpg'
   },
   {
     code: 'CE-G',
-    group: '陶瓷 · 工程代号',
+    group: '陶瓷与蓝宝石 · 工程代号',
     origin: 'Cermet Grey（灰色金属陶瓷）',
-    name: '金属锆基体＋陶瓷增强相',
-    cue: '2,360 HV 高硬浅灰陶瓷圈，质感介于金属与陶瓷之间。',
+    name: '灰色金属陶瓷',
+    cue: '冷峻浅灰特种陶瓷前圈，RM 11-05 标志材质。',
     refs: 'RM 11-05 CA CE-G Ti（限量 140 枚）',
     photo: '/images/brands/richard-mille/materials/rm-11-05-cermet.png'
+  },
+  {
+    code: 'Sapphire',
+    group: '陶瓷与蓝宝石 · 工程代号',
+    origin: '整块合成蓝宝石（报价单常直写英文）',
+    name: '蓝宝石水晶表壳',
+    cue: '通体透明切削壳体，多见于高阶限量款。',
+    refs: 'RM 56-02 Sapphire · RM 056',
+    photo: '/images/brands/richard-mille/materials/rm-56-02-sapphire.jpg'
   }
 ]
 
-const groups = ['金属 · 英文缩写', '纤维 · 法文简称', '陶瓷 · 工程代号'] as const
+const groups = ['金属 · 英文缩写', '纤维 · 法文简称', '陶瓷与蓝宝石 · 工程代号'] as const
 
 interface LayerCase {
   title: string
@@ -172,10 +194,18 @@ const layerCases: LayerCase[] = [
   }
 ]
 
-const mode = ref<Mode>('codes')
+const mode = ref<Mode>(props.view === 'layers' ? 'layers' : 'codes')
+const activeMode = computed<Mode>(() => (props.view === 'all' ? mode.value : props.view))
+const panelTitle = computed(() =>
+  props.view === 'codes'
+    ? '11 个常见材质后缀速查图鉴'
+    : props.view === 'layers'
+      ? '三明治表壳混搭与后缀顺序图解'
+      : '材质后缀与三明治读码图鉴'
+)
 const materials: Record<string, string> = { FQ: '石英纤维', RG: '红金', TI: '五级钛', Ti: '五级钛', CA: '碳纤维', TZP: '黑陶瓷', 'CE-G': '灰金属陶瓷' }
 const shell = 'M32 9 Q85 -3 138 9 Q165 43 138 77 Q85 89 32 77 Q5 43 32 9Z M45 20 Q85 12 125 20 Q143 43 125 66 Q85 74 45 66 Q27 43 45 20Z'
-const codeIdx = ref(5) // Default to FQ (most memorable eye-opener)
+const codeIdx = ref(6) // Default to FQ
 const layerIdx = ref(2) // Default to CA-TZP (highlights non-fixed order!)
 
 const activeCode = computed(() => codes[codeIdx.value])
@@ -183,18 +213,19 @@ const activeLayer = computed(() => layerCases[layerIdx.value])
 </script>
 
 <template>
-  <StudyPanel title="材质后缀与三明治读码图鉴" v-slot="{ expanded, expand }">
-    <section class="rm-guide" aria-label="材质后缀与三明治读码图鉴">
+  <StudyPanel :title="panelTitle" v-slot="{ expanded, expand }">
+    <section class="rm-guide" :aria-label="panelTitle">
       <div class="rm-top">
-        <div class="rm-modes" role="group" aria-label="切换图鉴模式">
-          <button type="button" :aria-pressed="mode === 'codes'" @click="mode = 'codes'">点代码看实物（9 种）</button>
+        <div v-if="props.view === 'all'" class="rm-modes" role="group" aria-label="切换图鉴模式">
+          <button type="button" :aria-pressed="mode === 'codes'" @click="mode = 'codes'">点代码看实物（11 种）</button>
           <button type="button" :aria-pressed="mode === 'layers'" @click="mode = 'layers'">三明治混搭与顺序</button>
           <button type="button" :aria-pressed="mode === 'trailing'" @click="mode = 'trailing'">后方特别版与编号</button>
         </div>
+        <strong v-else class="rm-inline-title">{{ panelTitle }}</strong>
         <button v-if="!expanded" type="button" class="study-expand" @click="expand">展开图鉴 ↗</button>
       </div>
 
-      <template v-if="mode === 'codes'">
+      <template v-if="activeMode === 'codes'">
         <div class="rm-groups">
           <div v-for="g in groups" :key="g" class="rm-group">
             <span class="rm-glabel">{{ g }}</span>
@@ -227,10 +258,10 @@ const activeLayer = computed(() => layerCases[layerIdx.value])
             <div class="rm-refs">{{ activeCode.refs }}</div>
           </div>
         </div>
-        <small class="rm-foot">注：合并列出常见底盖刻字与报价简写，两者不一定逐字相同；点图可放大。</small>
+        <small class="rm-foot">注：Gold Carbon / Gold Quartz TPT® 嵌金款须完整写明，不可简写成普通 CA 或 FQ；点图可放大。</small>
       </template>
 
-      <template v-else-if="mode === 'layers'">
+      <template v-else-if="activeMode === 'layers'">
         <div class="rm-layer-tabs" role="group" aria-label="选择三明治混搭示例">
           <button
             v-for="(c, i) in layerCases"
@@ -331,6 +362,10 @@ const activeLayer = computed(() => layerCases[layerIdx.value])
   display: flex;
   flex: 1;
   gap: 5px;
+}
+.rm-inline-title {
+  font-size: 0.98em;
+  color: var(--vp-c-text-1);
 }
 .rm-modes button {
   flex: 1;

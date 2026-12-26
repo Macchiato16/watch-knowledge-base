@@ -24,7 +24,7 @@ function selectSource(i: number) {
 }
 const controls = computed(() => [
   ...[
-    ['第 3 年防水检测记录已核', '规定服务及延保资格已确认'],
+    ['第 3 年授权防水检测记录已核', '同步完成规定授权服务及延保签注'],
     ['第 3 年授权防水检测已核', '同期授权保养已核'],
     ['官方二手保修证及起算日已核'],
     ['现场核对编号及无报失状态', '买方已接收数字证书', '官方记录显示仍在保']
@@ -33,7 +33,7 @@ const controls = computed(() => [
 ])
 const checked = (i: number) => checks.value.includes(controls.value[i])
 const risk = computed(() => checked(controls.value.length - 1))
-const eligible = computed(() => source.value === 0 ? checked(1) : checked(0) && checked(1))
+const eligible = computed(() => checked(0) && checked(1))
 const status = computed(() => {
   if (risk.value) return ['停单复核', '疑似非授权拆修，确认属实则失保。', '留存痕迹，送授权网点核实。']
   if (digital.value) {
@@ -45,7 +45,7 @@ const status = computed(() => {
   if (months.value >= limit.value) return ['已达保期上限', '按整月推算已满 ' + limit.value + ' 个月。', '按凭证核准到期日，不计剩余保期。']
   if (used.value) return ['二手保期内', '独立 24 个月国际保修。', '登记认证销售日期及剩余期限。']
   if (months.value < 36) return ['首三年内', '尚未到三年节点。', '核对签售日，按原件条款提前预约授权服务。']
-  if (!eligible.value) return ['后两年待核', source.value === 0 ? (checked(0) ? '已有防水记录，仍须确认规定服务与延保资格。' : '须确认满三年前完成规定服务及延保资格。') : '本版要求每三年授权保养并检测防水，缺一不可。', '调取服务册内页与工单，未核清不按在保估价。']
+  if (!eligible.value) return ['后两年待核', source.value === 0 ? '早期 3+2 须在满三年前同时核清防水检测与规定授权服务延保签注。' : '本版要求每三年授权保养并检测防水，缺一不可。', '调取服务册内页与工单，未核清不按在保估价。']
   return ['五年期内', source.value === 0 ? '已确认延保资格，期限从首售起算。' : '已核对本版两项服务条件。', '核准截止日，按条款办理转手通知。']
 })
 const points = [
@@ -82,16 +82,16 @@ const items = computed(() => [
 ])
 const list = computed(() => lists.value[model.value])
 const missing = computed(() => items.value.filter(item => !list.value.includes(item)))
-const alert = '发现涂改、编号冲突、报失或拒验'
+const alert = '发现涂改、编号冲突、无原镶依据、报失或拒验'
 const grade = computed(() => {
   const has = (i: number) => list.value.includes(items.value[i])
   if (list.value.includes(alert)) return '高危停单复核'
   if (!list.value.length) return '待核查 · 请逐项勾选'
-  if (model.value === 3 && (!has(0) || !has(2))) return '高危停单复核'
-  if (model.value === 2 && has(0) && !has(3)) return '高危停单复核'
+  if (model.value === 3 && (!has(0) || !has(2))) return '数字核心未核清 · 暂缓结算'
   if (!has(0)) return has(1) ? '有盒无证' : '单表（同无证档）'
+  if (model.value === 2 && !has(3)) return '盒证已核 · 待补核原镶依据'
   if (!has(1)) return '有证缺盒'
-  return missing.value.length ? '盒证已核 · 其余待清点' : '标准大全套'
+  return missing.value.length ? '核心盒证已核 · 其余待清点' : '标准大全套'
 })
 </script>
 
@@ -178,10 +178,10 @@ const grade = computed(() => {
         <button v-for="item in [...items,alert]" :key="item" type="button" :class="{danger:item===alert}" :aria-pressed="list.includes(item)" @click="toggle(list,item)">{{ item }}</button>
       </div>
       <article aria-live="polite">
-        <strong :class="grade==='高危停单复核' ? 'red' : 'accent'">{{ grade }}</strong> · {{ items.length-missing.length }}/{{ items.length }}
+        <strong :class="grade==='高危停单复核' ? 'red' : grade.includes('暂缓') || grade.includes('待补核') ? 'amber' : 'accent'">{{ grade }}</strong> · {{ items.length-missing.length }}/{{ items.length }}
         <small v-if="list.includes(alert)">异常优先，暂停结算并联系品牌核实。</small>
-        <small v-else-if="grade==='高危停单复核' && model===3">数字护照须先现场核对编号、确认无报失并落实链上过户，未完成前暂缓结算。</small>
-        <small v-else-if="grade==='高危停单复核' && model===2">原镶表款缺少原厂镶钻依据，须先核实是否为后镶钻再定级。</small>
+        <small v-else-if="grade.includes('暂缓') && model===3">数字护照须先现场核对编号、确认无报失并落实链上过户，未完成前暂缓结算；如卖家拒验或有报失请勾选最下方风险项。</small>
+        <small v-else-if="grade.includes('待补核') && model===2">原镶表款须核清原厂镶钻依据方可放行；若核实为后镶或无依据，请勾选最下方风险项停单。</small>
         <small v-if="missing.length">待核或缺失　{{ missing.join('、') }}</small>
       </article>
       <button type="button" @click="lists[model]=[]">重置本款</button>
@@ -203,6 +203,7 @@ const grade = computed(() => {
 .stack button[aria-pressed=true]::before { content:'✓'; }
 .bench .danger[aria-pressed=true] { color:var(--vp-c-danger-1); background:var(--vp-c-danger-soft); border-color:var(--vp-c-danger-1); }
 .red { color:var(--vp-c-danger-1); }
+.amber { color:var(--vp-c-warning-1); }
 .paper { position:relative; width:min(90%,240px); margin:auto; }
 .paper button { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; padding:0; border-radius:50%; }
 .paper button[aria-pressed=true] { background:var(--vp-c-bg); color:var(--vp-c-brand-1); box-shadow:inset 0 0 0 3px var(--vp-c-brand-1); }

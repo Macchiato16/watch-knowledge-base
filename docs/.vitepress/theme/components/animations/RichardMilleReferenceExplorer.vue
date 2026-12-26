@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import { find } from '../course/recognition'
+import Photo from './patek/Photo.vue'
 
 interface RmCodeCase {
   model: string
@@ -135,34 +136,75 @@ const cases: RmCodeCase[] = [
   }
 ]
 
+const query = ref('')
+const filtered = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  if (!q) return cases
+  return cases.filter((c) =>
+    [c.model, c.quote, c.pattern, c.layers, c.calibre].some((field) => field.toLowerCase().includes(q))
+  )
+})
 const index = ref(0)
-const row = computed(() => cases[index.value])
+watch(filtered, () => {
+  index.value = 0
+})
+const row = computed(() => filtered.value[index.value] ?? cases[0])
 </script>
 
 <template>
   <section class="pp-lab pp-stack academy" aria-label="理查米尔 15 款编号与壳料速查">
     <strong>15 款常用型号与报价单简写速查</strong>
-    <div class="rm-grid">
-      <button v-for="(item, i) in cases" :key="item.model" type="button" :aria-pressed="index === i" @click="index = i">
+    <input
+      v-model="query"
+      type="search"
+      class="rm-search"
+      placeholder="输入型号或材质后缀筛选，如 35、FQ、CA、CE-G、ALMG、ATZ"
+      aria-label="筛选理查米尔型号或材质后缀"
+    />
+    <div v-if="filtered.length" class="rm-grid">
+      <button v-for="(item, i) in filtered" :key="item.model" type="button" :aria-pressed="index === i" @click="index = i">
         {{ item.model }}
       </button>
     </div>
-    <div class="pp-note rm-detail" aria-live="polite">
-      <div class="rm-head">
-        <strong>{{ row.quote }}</strong>
-        <span>{{ row.pattern }}</span>
+    <div v-else class="pp-note">未找到匹配「{{ query }}」的款型，可清空后直接点选上方型号。</div>
+    <div v-if="filtered.length" class="pp-note rm-detail" aria-live="polite">
+      <div class="rm-detail-body">
+        <div class="rm-thumb">
+          <Photo :src="find(row.model).photo" :label="row.model + ' 正面'" />
+        </div>
+        <div class="rm-meta">
+          <div class="rm-head">
+            <strong>{{ row.quote }}</strong>
+            <span>{{ row.pattern }}</span>
+          </div>
+          <dl class="rm-dl">
+            <div><dt>壳料拆解</dt><dd>{{ row.layers }}</dd></div>
+            <div><dt>对应机芯</dt><dd>{{ row.calibre }}</dd></div>
+            <div><dt>核验要点</dt><dd>{{ row.check }}</dd></div>
+          </dl>
+        </div>
       </div>
-      <dl class="rm-dl">
-        <div><dt>壳料拆解</dt><dd>{{ row.layers }}</dd></div>
-        <div><dt>对应机芯</dt><dd>{{ row.calibre }}</dd></div>
-        <div><dt>核验要点</dt><dd>{{ row.check }}</dd></div>
-      </dl>
     </div>
-    <a :href="withBase(find(row.model).url)">进入 {{ row.model }} 单表专章 →</a>
+    <a v-if="filtered.length" :href="withBase(find(row.model).url)">进入 {{ row.model }} 单表专章 →</a>
   </section>
 </template>
 
 <style scoped>
+.rm-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font: inherit;
+  font-size: 0.92em;
+}
+.rm-search:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
 .rm-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(5.6em, 1fr));
@@ -173,6 +215,18 @@ const row = computed(() => cases[index.value])
   font-family: var(--vp-font-family-mono);
   font-size: 0.88em;
   padding: 6px 4px;
+}
+.rm-detail-body {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.rm-thumb :deep(.pp-photo) {
+  aspect-ratio: 3 / 4;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
 }
 .rm-head {
   display: flex;
@@ -209,5 +263,15 @@ const row = computed(() => cases[index.value])
 .rm-dl dd {
   margin: 0;
   font-size: 0.93em;
+}
+@media (max-width: 560px) {
+  .rm-detail-body {
+    grid-template-columns: 1fr;
+  }
+  .rm-thumb {
+    max-width: 140px;
+    margin: 0 auto;
+    width: 100%;
+  }
 }
 </style>

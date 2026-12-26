@@ -36,18 +36,18 @@ const processes: Record<string, Process[]> = {
       ['把表圈和底盖沿孔位对正。', '中壳上下的密封圈就位。', '三层合拢，留意接缝。'],
     ],
     [
-      'tpt',
-      'TPT 层压切削',
-      'richard-mille/materials/rm-35-02-carbon-tpt.jpg',
-      '同一种纤维换方向叠层，切出曲面后能看到深浅不同的纹路。',
-      ['每叠一层改变纤维方向。', '加温、加压固化成坯。', '铣出斜面，切口穿过不同层。'],
+      'edge',
+      '钛桥板倒角',
+      '/images/general/craftsmanship/movement/rm-67-01-titanium-movement.jpg',
+      '对照五级钛镂空桥板的微喷砂暗面与外缘抛光亮边，看硬钛倒角怎样做出反差。',
+      ['沿硬钛桥板直角锉出均匀斜面。', '逐级细磨消除锉痕，保持棱线挺直。', '手工抛出连续亮边，与深灰暗面形成明暗对比。'],
     ],
     [
       'spline',
-      '花键螺丝',
+      '五齿花键螺丝',
       '/images/general/craftsmanship/case/richard-mille-rm67-01-case-spline.jpg',
-      '正视螺丝头看工具啮合，侧视螺杆看表壳怎样被夹紧。',
-      ['工具与花键轮廓对齐。', '工具贴合，带动螺杆转动。', '头部落座，夹紧上下两层。'],
+      '正视五齿星形螺丝头看专用批头啮合，侧视螺杆看三片壳体怎样定扭夹紧。',
+      ['专用五齿花键批头与槽口对正。', '批头完整贴合五瓣凹槽，均匀传递扭矩。', '螺头落座，防拧偏压裂拱形表镜或脆硬表圈。'],
     ],
   ],
   rolex: [
@@ -327,30 +327,30 @@ function gridSize(i: number) {
                 <path :d="'M-6 0h12'" stroke="#344353" :transform="'rotate(' + 45 * empty + ')'" />
               </g>
             </template>
-            <g v-else :transform="'rotate(' + (t(1) * 360 + t(2) * 90) + ')'">
+            <g v-else :transform="'rotate(' + (t(1) * 360 + t(2) * 72) + ')'">
               <circle r="66" fill="url(#satin)" />
               <circle r="38" fill="#283844" />
               <rect
-                v-for="i in 6"
+                v-for="i in 5"
                 :key="i"
                 x="-10"
-                y="-49"
+                y="-50"
                 width="20"
-                height="31"
+                height="32"
                 rx="8"
-                :transform="'rotate(' + 60 * i + ')'"
+                :transform="'rotate(' + 72 * i + ')'"
                 fill="#283844"
               />
-              <g :opacity="t(0)" :transform="'rotate(' + 30 * empty + ')'">
+              <g :opacity="t(0)" :transform="'rotate(' + 36 * empty + ')'">
                 <rect
-                  v-for="i in 6"
+                  v-for="i in 5"
                   :key="i"
                   x="-8"
                   y="-46"
                   width="16"
-                  height="47"
+                  height="46"
                   rx="6"
-                  :transform="'rotate(' + 60 * i + ')'"
+                  :transform="'rotate(' + 72 * i + ')'"
                   fill="#d6aa66"
                 />
               </g>

@@ -5,17 +5,18 @@ import { find } from './recognition'
 import './course.css'
 const ButterflyLab = defineAsyncComponent(() => import('../animations/richard-mille/ButterflyLab.vue'))
 const RichardMilleLab = defineAsyncComponent(() => import('../animations/richard-mille/RichardMilleLab.vue'))
+const PinionDemo = defineAsyncComponent(() => import('../animations/richard-mille/PinionDemo.vue'))
 const ApLab = defineAsyncComponent(() => import('../animations/audemars-piguet/ApLab.vue'))
 const RolexLab = defineAsyncComponent(() => import('../animations/rolex/RolexLab.vue'))
 
 const [, brand, file] = useData().page.value.relativePath.split('/')
 const movements: Record<string, [string, string, string, string][]> = {
   'richard-mille': [
-    ['RM 35-01', 'RMUL3', 'study-rm/rm-35-01-back.png', '手动上链。透过桥板找轮系。'],
-    ['RM 35-02', 'RMAL1', '35-auto/rm-35-02-rmal1-caseback.jpg', '看中央自动陀和下面的镂空桥板。'],
-    ['RM 35-03', 'RMAL2', '35-auto/rm-35-03-rotor-parts.jpg', '分开看左右两片翼和中央转轴。'],
-    ['RM 11-03', 'RMAC3', 'study-rm/rm-11-03-back.png', '翻过来看中央自动陀与计时结构。'],
-    ['RM 72-01', 'CRMC1', 'study-rm/rm-72-01-back.png', '对照正面三枚副盘，再看背面机芯。'],
+    ['RM 35-01', 'RMUL3', 'study-rm/rm-35-01-back.png', '手动密底款：背面为实心碳纤维封底（看不到摆陀），须从正面镂空核对桥板与摆轮砝码。'],
+    ['RM 35-02', 'RMAL1', 'study-rm/rm-35-02-back.png', '35 组首款自动透底：看中央扇形可变几何摆陀与镂空五级钛桥板。'],
+    ['RM 35-03', 'RMAL2', 'study-rm/rm-35-03-back.png', '专利蝶形摆陀：对比左右两片可对称展开的独立配重翼片。'],
+    ['RM 11-03', 'RMAC3', 'study-rm/rm-11-03-back.png', '共研自动计时芯：翻背观察可变几何摆陀与计时传动层。'],
+    ['RM 72-01', 'CRMC1', 'study-rm/rm-72-01-back.png', '首款 100% 自产飞返计时芯：采用专利双摆动小齿轮离合机制（可在下方启停体验）。'],
   ],
   rolex: [
     ['126334', '3235', 'study/126334-movement.jpg', '与潜航者 126610LN 使用相同的日历机芯。'],
@@ -33,13 +34,14 @@ const movements: Record<string, [string, string, string, string][]> = {
   ],
 }
 const models: Record<string, string[]> = {
-  'richard-mille': ['35-03', '65-01', '72-01'],
+  'richard-mille': ['35-03', '07-04', '65-01', '72-01', '11-05'],
   rolex: ['126610ln', '126710blro', '126500ln'],
   'audemars-piguet': ['26331', '26240', '15720', '15407'],
 }
 const list = movements[brand]
 const n = ref(0),
   zoom = ref(false),
+  pinionRunning = ref(true),
   row = computed(() => list[n.value]),
   id = computed(() => models[brand][n.value])
 function change(i: number) {
@@ -73,6 +75,15 @@ function change(i: number) {
     <div class="pp-note">
       <b>{{ row[1] }}</b>　{{ row[3] }}
     </div>
+    <div v-if="brand === 'richard-mille' && row[1] === 'CRMC1'" class="pp-note pp-stack">
+      <div class="pp-row">
+        <strong>CRMC1 双摆动小齿轮离合演示</strong>
+        <button type="button" :aria-pressed="pinionRunning" @click="pinionRunning = !pinionRunning">
+          {{ pinionRunning ? '暂停计时（小齿轮分离）' : '启动计时（小齿轮接合）' }}
+        </button>
+      </div>
+      <PinionDemo :running="pinionRunning" />
+    </div>
     <a :href="withBase(find(row[0]).url)">查看 {{ row[0] }} 专章 →</a>
   </div>
   <div v-else>
@@ -82,7 +93,7 @@ function change(i: number) {
       </button>
     </div>
     <ButterflyLab v-if="id === '35-03'" />
-    <RichardMilleLab v-else-if="brand === 'richard-mille'" :key="id" :model="id === '65-01' ? '65-01' : '72-01'" />
+    <RichardMilleLab v-else-if="brand === 'richard-mille'" :key="id" :model="id as any" />
     <RolexLab v-else-if="brand === 'rolex'" :key="id" :model="id" />
     <ApLab v-else :key="id" :model="id" />
   </div>

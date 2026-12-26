@@ -8,10 +8,9 @@ const examples: Record<string, Diagram> = {
   'richard-mille': {
     model: 'RM 35-02',
     parts: [
-      ['RM', '品牌简称', 'Richard Mille'],
-      [' 35', '型号组', '纳达尔运动线'],
-      ['-02', '具体款型', '35 组首款透底自动款'],
-      [' FQ', '材质后缀', 'Fibre de Quartz 石英纤维表壳'],
+      ['RM 35-02', '基础型号（前段）', '锁定表款系列与具体代际'],
+      [' FQ', '材质后缀（后段）', '锁定表壳大类，FQ 指石英纤维'],
+      ['/002', '尾标编号（尾段）', '个体号、限量号或合作缩写，用于表证配对'],
     ],
   },
   rolex: {
@@ -122,7 +121,7 @@ dd {
 }
 dl div {
   display: grid;
-  grid-template-columns: 8ch 1fr;
+  grid-template-columns: 9.5ch 1fr;
   align-items: baseline;
   font-size: max(14px, 0.92em);
   line-height: 1.5;

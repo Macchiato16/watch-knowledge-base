@@ -528,6 +528,313 @@ body,
   line-height: 21px;
 }
 
+/* ==========================================================================
+   理查米尔基础必修 · 统一结构卡片与实拍图解样式
+   ========================================================================== */
+
+.rm-gen-grid,
+.rm-box-grid,
+.rm-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0.9em 0 1.35em;
+  font-size: var(--reading-font-size, 16px);
+}
+
+.rm-carbon-compare,
+.rm-era-nav,
+.rm-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0.9em 0 1.35em;
+  font-size: var(--reading-font-size, 16px);
+}
+
+.rm-gen-grid article,
+.rm-box-grid article,
+.rm-grid-2 article,
+.rm-carbon-compare article,
+.rm-grid-3 article {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.rm-carbon-compare article.is-rm,
+.rm-grid-3 article.is-rm {
+  border-color: var(--vp-c-brand-1);
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 55%, var(--vp-c-bg-soft));
+}
+
+.rm-gen-code {
+  font-family: var(--vp-font-family-mono);
+  font-weight: 700;
+  font-size: 0.95em;
+  margin-bottom: 6px;
+}
+
+.rm-gen-code b {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.rm-gen-grid strong,
+.rm-box-grid strong,
+.rm-grid-2 strong,
+.rm-carbon-compare strong,
+.rm-grid-3 strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.98em;
+}
+
+.rm-gen-grid p,
+.rm-box-grid p,
+.rm-grid-2 p,
+.rm-carbon-compare p,
+.rm-grid-3 p {
+  margin: 4px 0;
+  font-size: 0.89em;
+  line-height: 1.56;
+}
+
+.rm-warn {
+  color: var(--vp-c-text-2);
+}
+
+.rm-era-nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.rm-era-nav a:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.rm-era-nav span {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+.rm-era-nav strong {
+  display: block;
+  margin: 2px 0;
+  font-size: 0.95em;
+  color: var(--vp-c-text-1);
+}
+
+.rm-era-nav small {
+  display: block;
+  font-size: 0.82em;
+  color: var(--vp-c-text-2);
+  line-height: 1.45;
+}
+
+.rm-stage-split {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 0.9em 0 1.4em;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  font-size: var(--reading-font-size, 16px);
+}
+
+.rm-stage-split.is-portrait {
+  grid-template-columns: minmax(0, 185px) minmax(0, 1fr);
+}
+
+.rm-stage-split .split-pic .pp-photo {
+  aspect-ratio: 1 / 1;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.rm-stage-split.is-portrait .split-pic .pp-photo {
+  aspect-ratio: 9 / 16;
+}
+
+.rm-stage-split .split-body p {
+  margin: 6px 0;
+  font-size: 0.92em;
+  line-height: 1.62;
+}
+
+.rm-stage-split .split-body p:first-child {
+  margin-top: 0;
+}
+
+.rm-stage-split .split-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rm-example {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+  max-width: 36em;
+  margin: 1.15em auto;
+  font-size: var(--reading-font-size, 16px);
+}
+
+.rm-example .pp-photo {
+  width: 36%;
+  aspect-ratio: 1;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  margin: 0;
+}
+
+.rm-example figcaption {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  margin: 0;
+}
+
+.rm-example dl {
+  margin: 0.3em 0 0;
+}
+
+.rm-example dl div {
+  display: grid;
+  grid-template-columns: min(38%, 8.5em) minmax(0, 1fr);
+  gap: 0.65em;
+  align-items: baseline;
+  padding: 0.28em 0;
+}
+
+.rm-example dl div + div {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.rm-example dl div:nth-child(2) dt {
+  color: var(--vp-c-warning-1);
+}
+
+.rm-example dl div:nth-child(3) dt {
+  color: var(--vp-c-purple-1);
+}
+
+.rm-example dt {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.rm-example dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rm-example dd span {
+  display: block;
+  color: var(--vp-c-text-2);
+  font-size: max(14px, 0.9em);
+}
+
+.rm-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+  gap: 0.85em;
+  margin: 1em 0 1.4em;
+  font-size: var(--reading-font-size, 16px);
+}
+
+.rm-checks section {
+  min-width: 0;
+  padding: 0.9em 1em;
+  background: var(--vp-c-bg-elv);
+  border-left: 3px solid #97454b;
+  border-radius: 0 8px 8px 0;
+}
+
+.rm-checks strong {
+  display: flex;
+  gap: 0.55em;
+  align-items: baseline;
+  line-height: 1.45;
+  font-size: 1.01em;
+}
+
+.rm-checks strong span {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.1em;
+  color: #946826;
+}
+
+.dark .rm-checks strong span {
+  color: #deba7e;
+}
+
+.rm-checks p {
+  margin: 0.4em 0 0;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 780px) {
+  .rm-carbon-compare,
+  .rm-era-nav,
+  .rm-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .rm-gen-grid,
+  .rm-box-grid,
+  .rm-grid-2,
+  .rm-stage-split,
+  .rm-stage-split.is-portrait {
+    grid-template-columns: 1fr;
+  }
+  .rm-stage-split .split-pic {
+    max-width: 240px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .rm-stage-split.is-portrait .split-pic {
+    max-width: 200px;
+  }
+  .rm-example {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rm-example .pp-photo {
+    width: min(100%, 240px);
+    margin: 0 auto;
+  }
+}
+
 /* 尊重系统减弱动态效果偏好 */
 @media (prefers-reduced-motion: reduce) {
   body,
