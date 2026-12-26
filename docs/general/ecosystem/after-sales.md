@@ -38,15 +38,15 @@ import TryIt from '../../.vitepress/theme/components/animations/patek/TryIt.vue'
   <article>
     <strong>理查米尔（Richard Mille）</strong>
     <p><b>现行质保：</b>常见 <b>3+2</b> 与<b>附条件 5 年保修</b>（须按原件条款、服务册及第 3 年等规定周期的官方防水检测记录核对）；官方认证二手（Pre-Owned）另附独立 <b>24 个月</b>国际保修。</p>
-    <p><b>核心凭证：</b>A4 全息防伪保修纸 ＋ 碳纤激活卡 ＋ 官方保养记录册（Service Booklet）／部分现代款数字质保与区块链护照。</p>
+    <p><b>核心凭证：</b>A4 全息防伪保修纸 ＋ 碳纤激活卡 ＋ 官方保养记录册（Service Booklet）；<code>RM 43-01</code>、<code>RM UP-01 Ferrari</code> 等现代型号正推进区块链全数字质保（配官方 <code>Richard Mille Certification</code> App，支持链上过户与报失标记核验）。</p>
     <p><b>档案与特色服务：</b>大量表款采用高度镂空结构与五级钛花键螺丝，对专用扭力工装与原厂配件要求极高，<b>维保高度绑定官方授权维修体系</b>。</p>
     <a :href="withBase('/brands/richard-mille/warranty-evolution')">深入：理查米尔保卡与附件专章 →</a>
   </article>
   <article>
     <strong>劳力士（Rolex）</strong>
     <p><b>现行质保：</b>经特约零售商购入的新表享 <b>5 年国际保证</b>；经劳力士官方服务中心（RSC）全面保养后另附 <b>2 年官方服务保证</b>；官方 RCPO 二手另享 2 年国际保证。</p>
-    <p><b>核心凭证：</b>历代纸质保证书 / 绿金卡 / 白底绿边卡 / 2020 年起<b>深绿 NFC 保卡</b>。</p>
-    <p><b>档案与特色服务：</b>全球劳服（RSC）网点最完善、报价与流程高度标准化；深绿 NFC 卡感应跳转官网<b>不能独立证明腕表真伪</b>，仍须核对卡面编号与实物机芯。</p>
+    <p><b>核心凭证：</b>历代纸质保证书 / 绿金卡 / 白底绿边卡 / 2020 年起光面深绿 NFC 卡 / <b>2026 年中起升级雾面木纹深绿 NFC 卡（日期栏增防篡改底纹，原白牌逐步切换为绿色木纹二维码吊牌）</b>。</p>
+    <p><b>档案与特色服务：</b>全球劳服（RSC）网点最完善、报价与流程高度标准化；无论光面还是木纹 NFC 卡，感应跳转官网或扫绿吊牌二维码<b>均不能独立证明腕表真伪</b>，仍须核对编号与实物机芯。</p>
     <a :href="withBase('/brands/rolex/warranty-evolution')">深入：劳力士历代保卡与白牌专章 →</a>
   </article>
   <article>
