@@ -1,8 +1,11 @@
-name: Deploy VitePress Site to GitHub Pages
+name: Deploy homepage redirect to GitHub Pages
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'redirect/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,31 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+          sparse-checkout: redirect
+          persist-credentials: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build with VitePress
-        env:
-          VITEPRESS_BASE: /watch-knowledge-base/
-        run: npm run docs:build
+      - name: Send the homepage and old article links to Cloudflare
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp redirect/index.html "$RUNNER_TEMP/pages/index.html"
+          cp redirect/index.html "$RUNNER_TEMP/pages/404.html"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: docs/.vitepress/dist
+          path: ${{ runner.temp }}/pages
+          retention-days: 1
 
   deploy:
     environment:
